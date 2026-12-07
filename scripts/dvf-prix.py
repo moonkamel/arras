@@ -48,7 +48,12 @@ def load_sales(folder):
 
     sales = []
     for rows in mutations.values():
-        dwellings = [r for r in rows if r["type_local"] in TYPES]
+        # DVF répète la ligne du logement pour chaque nature de culture du
+        # terrain (sol, jardin…) : on dédoublonne avant de compter les logements.
+        dwellings = list({
+            (r["id_parcelle"], r["lot1_numero"], r["surface_reelle_bati"], r["type_local"]): r
+            for r in rows if r["type_local"] in TYPES
+        }.values())
         if len(dwellings) != 1:
             continue
         r = dwellings[0]

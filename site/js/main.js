@@ -206,7 +206,16 @@ function bindEvents(onSubmit) {
   });
 }
 
+// Lien depuis une page de prix (/?commune=achicourt) : commune pré-remplie.
+function prefillCommune() {
+  const id = new URLSearchParams(window.location.search).get('commune');
+  if (id && !wizard.state.answers.commune && CONFIG.communes.some((c) => c.id === id)) {
+    wizard.set('commune', id);
+  }
+}
+
 applyConfig();
+prefillCommune();
 bindEvents(handleSubmit);
 render();
 initConsent({ pixelId: CONFIG.pixelId, storage: window.localStorage });

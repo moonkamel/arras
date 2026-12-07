@@ -11,6 +11,12 @@ const CONFIG = {
 
   zone: { label: 'Arras et alentours' },
 
+  // Adresse du site (sans « / » final) : liens canoniques, sitemap, partage.
+  siteUrl: 'https://estimation-arras.fr',
+  // Date affichée sur les pages de prix et dans le sitemap. À changer à chaque
+  // mise à jour des prix, puis : node scripts/build-seo.js
+  contentUpdated: { label: 'décembre 2026', iso: '2026-12-07' },
+
   // Délai de rappel annoncé aux visiteurs.
   callbackDelay: '24 h',
 
@@ -31,40 +37,41 @@ const CONFIG = {
   ],
 
   // Prix médians au m² — Source DVF — À VALIDER PAR L'EXPLOITANT AVANT MISE EN LIGNE.
-  // Calculés par scripts/dvf-prix.py (ventes de déc. 2022 à déc. 2025).
+  // Calculés par scripts/dvf-prix.py (ventes de déc. 2022 à déc. 2025, dernières
+  // données DVF publiées).
   // Quand une commune a moins de 15 ventes pour un type, ou qu'un seul programme
   // neuf domine ses ventes, la valeur de la zone (« _defaut ») est utilisée.
   prices: {
-    _defaut: { maison: 1970, appartement: 2420 },
-    arras: { maison: 1950, appartement: 2410 },
-    achicourt: { maison: 1890, appartement: 2420 },
-    agny: { maison: 1880, appartement: 2420 },
-    'anzin-saint-aubin': { maison: 2430, appartement: 2420 },
-    beaurains: { maison: 1980, appartement: 2420 },
-    dainville: { maison: 1990, appartement: 2420 },
+    _defaut: { maison: 1980, appartement: 2430 },
+    arras: { maison: 1970, appartement: 2420 },
+    achicourt: { maison: 1920, appartement: 2430 },
+    agny: { maison: 1940, appartement: 2430 },
+    'anzin-saint-aubin': { maison: 2430, appartement: 2430 },
+    beaurains: { maison: 1980, appartement: 2430 },
+    dainville: { maison: 1990, appartement: 2430 },
+    'saint-laurent-blangy': { maison: 1940, appartement: 2430 },
+    'saint-nicolas': { maison: 1820, appartement: 2430 },
     'sainte-catherine': { maison: 2220, appartement: 2110 },
-    'saint-laurent-blangy': { maison: 1940, appartement: 2420 },
-    'saint-nicolas': { maison: 1810, appartement: 2420 },
-    'tilloy-les-mofflaines': { maison: 1980, appartement: 2420 },
-    wailly: { maison: 1760, appartement: 2420 },
+    'tilloy-les-mofflaines': { maison: 1980, appartement: 2430 },
+    wailly: { maison: 1870, appartement: 2430 },
   },
 
   priceSource: {
     label: 'DVF — Demandes de valeurs foncières (data.gouv.fr)',
     period: '2022-12 – 2025-12',
     counts: {
-      _defaut: { maison: 1713, appartement: 1146 },
-      arras: { maison: 688, appartement: 918 },
-      achicourt: { maison: 195, appartement: 60 },
-      agny: { maison: 44, appartement: 0 },
-      'anzin-saint-aubin': { maison: 72, appartement: 17 },
-      beaurains: { maison: 131, appartement: 28 },
-      dainville: { maison: 145, appartement: 15 },
-      'sainte-catherine': { maison: 104, appartement: 29 },
-      'saint-laurent-blangy': { maison: 169, appartement: 49 },
-      'saint-nicolas': { maison: 117, appartement: 24 },
+      _defaut: { maison: 1793, appartement: 1157 },
+      arras: { maison: 710, appartement: 928 },
+      achicourt: { maison: 204, appartement: 61 },
+      agny: { maison: 47, appartement: 0 },
+      'anzin-saint-aubin': { maison: 82, appartement: 17 },
+      beaurains: { maison: 136, appartement: 28 },
+      dainville: { maison: 161, appartement: 15 },
+      'saint-laurent-blangy': { maison: 173, appartement: 49 },
+      'saint-nicolas': { maison: 118, appartement: 24 },
+      'sainte-catherine': { maison: 109, appartement: 29 },
       'tilloy-les-mofflaines': { maison: 26, appartement: 6 },
-      wailly: { maison: 22, appartement: 0 },
+      wailly: { maison: 27, appartement: 0 },
     },
   },
 

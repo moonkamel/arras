@@ -46,6 +46,8 @@ Les prix au m² sont des médianes des ventes réelles (base publique DVF) des
    dans un dossier, sous le nom `<année>-<code INSEE>.csv` (codes dans `site/config.js`).
 2. Lancez `python3 scripts/dvf-prix.py <dossier>`.
 3. Reportez les valeurs affichées dans `prices` et `priceSource` de `site/config.js`.
+4. Régénérez les pages de prix : `python3 scripts/dvf-stats.py <dossier> > data/seo-stats.json`,
+   changez `contentUpdated` dans `site/config.js`, puis `npm run build:seo`.
 
 Règles du calcul : ventes d'une seule maison ou d'un seul appartement, surface
 ≥ 15 m², valeurs extrêmes écartées (5 % les plus basses et les plus hautes). Si
@@ -78,6 +80,24 @@ Précision constatée sur ces mêmes ventes : la moitié des prix réels tombent
 moins de 16 à 18 % de l'estimation centrale, environ un tiers dans la fourchette
 de ±10 %. L'écart restant vient surtout de ce que le formulaire ne voit pas
 (rue exacte, finitions, vue, travaux) : c'est le rôle du rappel par un conseiller.
+
+## Référencement (SEO)
+
+Pages générées par `npm run build:seo` à partir de `site/config.js` et
+`data/seo-stats.json` (ne pas les modifier à la main) :
+
+- `prix-immobilier-<commune>.html` : prix au m² par commune (maisons, appartements,
+  terrain, évolution), avec un lien vers l'estimation pré-remplie (`/?commune=…`) ;
+- `maison-mitoyenne-prix.html` et `estimation-immobiliere-deroulement.html` : guides ;
+- le tableau des prix de l'accueil (entre les marqueurs `<!-- seo:prix -->`) ;
+- `sitemap.xml` et `robots.txt`.
+
+Un prix local n'est publié qu'avec au moins 15 ventes et sans programme neuf
+dominant (mêmes règles que l'estimateur). Un test échoue si les pages ne sont
+plus à jour.
+
+Après la mise en ligne : déclarer le site dans Google Search Console et y
+soumettre `https://estimation-arras.fr/sitemap.xml`.
 
 ## Tests
 

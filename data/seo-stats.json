@@ -1,0 +1,640 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-30",
+ "zone": {
+  "maison": {
+   "n": 1745,
+   "dominated": false,
+   "median_ppm": 1980,
+   "p25_ppm": 1660,
+   "p75_ppm": 2310,
+   "median_price": 180000,
+   "median_surface": 91,
+   "years": {
+    "2022": {
+     "n": 56,
+     "median_ppm": 2050
+    },
+    "2023": {
+     "n": 530,
+     "median_ppm": 2000
+    },
+    "2024": {
+     "n": 547,
+     "median_ppm": 1930
+    },
+    "2025": {
+     "n": 612,
+     "median_ppm": 1980
+    }
+   },
+   "median_land": 340,
+   "terrain": {
+    "moins_150": {
+     "n": 137,
+     "median_ppm": 2020,
+     "median_price": 178000
+    },
+    "150_400": {
+     "n": 810,
+     "median_ppm": 1880,
+     "median_price": 164000
+    },
+    "400_800": {
+     "n": 424,
+     "median_ppm": 2050,
+     "median_price": 204000
+    },
+    "plus_800": {
+     "n": 198,
+     "median_ppm": 2250,
+     "median_price": 280000
+    }
+   }
+  },
+  "appartement": {
+   "n": 1127,
+   "dominated": false,
+   "median_ppm": 2410,
+   "p25_ppm": 2070,
+   "p75_ppm": 2780,
+   "median_price": 120000,
+   "median_surface": 51,
+   "years": {
+    "2022": {
+     "n": 75,
+     "median_ppm": 2000
+    },
+    "2023": {
+     "n": 391,
+     "median_ppm": 2450
+    },
+    "2024": {
+     "n": 319,
+     "median_ppm": 2420
+    },
+    "2025": {
+     "n": 342,
+     "median_ppm": 2420
+    }
+   },
+   "share_annexe": 0.76
+  }
+ },
+ "communes": {
+  "62004": {
+   "name": "Achicourt",
+   "maison": {
+    "n": 201,
+    "dominated": false,
+    "median_ppm": 1920,
+    "p25_ppm": 1640,
+    "p75_ppm": 2230,
+    "median_price": 170000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 58,
+      "median_ppm": 2020
+     },
+     "2024": {
+      "n": 77,
+      "median_ppm": 1880
+     },
+     "2025": {
+      "n": 66,
+      "median_ppm": 1880
+     }
+    },
+    "median_land": 400,
+    "terrain": {
+     "150_400": {
+      "n": 82,
+      "median_ppm": 1880,
+      "median_price": 160000
+     },
+     "400_800": {
+      "n": 67,
+      "median_ppm": 1920,
+      "median_price": 182000
+     },
+     "plus_800": {
+      "n": 24,
+      "median_ppm": 2250,
+      "median_price": 271000
+     }
+    }
+   },
+   "appartement": {
+    "n": 58,
+    "dominated": true,
+    "median_ppm": 2370,
+    "p25_ppm": 2100,
+    "p75_ppm": 2530,
+    "median_price": 86000,
+    "median_surface": 37,
+    "years": {
+     "2023": {
+      "n": 15,
+      "median_ppm": 2190
+     },
+     "2024": {
+      "n": 16,
+      "median_ppm": 2420
+     },
+     "2025": {
+      "n": 24,
+      "median_ppm": 2370
+     }
+    },
+    "share_annexe": 0.96
+   }
+  },
+  "62013": {
+   "name": "Agny",
+   "maison": {
+    "n": 46,
+    "dominated": false,
+    "median_ppm": 1940,
+    "p25_ppm": 1520,
+    "p75_ppm": 2280,
+    "median_price": 190000,
+    "median_surface": 96,
+    "years": {
+     "2025": {
+      "n": 21,
+      "median_ppm": 2010
+     }
+    },
+    "median_land": 580,
+    "terrain": {
+     "400_800": {
+      "n": 16,
+      "median_ppm": 1760,
+      "median_price": 189000
+     },
+     "plus_800": {
+      "n": 15,
+      "median_ppm": 2290,
+      "median_price": 305000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62037": {
+   "name": "Anzin-Saint-Aubin",
+   "maison": {
+    "n": 80,
+    "dominated": false,
+    "median_ppm": 2430,
+    "p25_ppm": 2040,
+    "p75_ppm": 2760,
+    "median_price": 273000,
+    "median_surface": 108,
+    "years": {
+     "2023": {
+      "n": 24,
+      "median_ppm": 2210
+     },
+     "2024": {
+      "n": 24,
+      "median_ppm": 2480
+     },
+     "2025": {
+      "n": 29,
+      "median_ppm": 2570
+     }
+    },
+    "median_land": 660,
+    "terrain": {
+     "150_400": {
+      "n": 18,
+      "median_ppm": 2180,
+      "median_price": 187000
+     },
+     "400_800": {
+      "n": 30,
+      "median_ppm": 2370,
+      "median_price": 307000
+     },
+     "plus_800": {
+      "n": 22,
+      "median_ppm": 2740,
+      "median_price": 321000
+     }
+    }
+   },
+   "appartement": {
+    "n": 16,
+    "dominated": true,
+    "median_ppm": 3020,
+    "p25_ppm": 2780,
+    "p75_ppm": 3330,
+    "median_price": 164000,
+    "median_surface": 52,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "62041": {
+   "name": "Arras",
+   "maison": {
+    "n": 681,
+    "dominated": false,
+    "median_ppm": 1960,
+    "p25_ppm": 1590,
+    "p75_ppm": 2320,
+    "median_price": 175000,
+    "median_surface": 90,
+    "years": {
+     "2022": {
+      "n": 31,
+      "median_ppm": 1980
+     },
+     "2023": {
+      "n": 203,
+      "median_ppm": 1990
+     },
+     "2024": {
+      "n": 208,
+      "median_ppm": 1870
+     },
+     "2025": {
+      "n": 239,
+      "median_ppm": 1970
+     }
+    },
+    "median_land": 260,
+    "terrain": {
+     "moins_150": {
+      "n": 101,
+      "median_ppm": 2140,
+      "median_price": 195000
+     },
+     "150_400": {
+      "n": 367,
+      "median_ppm": 1830,
+      "median_price": 158000
+     },
+     "400_800": {
+      "n": 115,
+      "median_ppm": 2020,
+      "median_price": 192000
+     },
+     "plus_800": {
+      "n": 30,
+      "median_ppm": 2240,
+      "median_price": 401000
+     }
+    }
+   },
+   "appartement": {
+    "n": 904,
+    "dominated": false,
+    "median_ppm": 2410,
+    "p25_ppm": 2060,
+    "p75_ppm": 2780,
+    "median_price": 117000,
+    "median_surface": 50,
+    "years": {
+     "2022": {
+      "n": 66,
+      "median_ppm": 1950
+     },
+     "2023": {
+      "n": 309,
+      "median_ppm": 2450
+     },
+     "2024": {
+      "n": 258,
+      "median_ppm": 2440
+     },
+     "2025": {
+      "n": 271,
+      "median_ppm": 2400
+     }
+    },
+    "share_annexe": 0.72
+   }
+  },
+  "62099": {
+   "name": "Beaurains",
+   "maison": {
+    "n": 135,
+    "dominated": false,
+    "median_ppm": 1980,
+    "p25_ppm": 1710,
+    "p75_ppm": 2200,
+    "median_price": 176000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 42,
+      "median_ppm": 2050
+     },
+     "2024": {
+      "n": 32,
+      "median_ppm": 1930
+     },
+     "2025": {
+      "n": 57,
+      "median_ppm": 1980
+     }
+    },
+    "median_land": 400,
+    "terrain": {
+     "150_400": {
+      "n": 52,
+      "median_ppm": 1920,
+      "median_price": 164000
+     },
+     "400_800": {
+      "n": 42,
+      "median_ppm": 2180,
+      "median_price": 200000
+     },
+     "plus_800": {
+      "n": 20,
+      "median_ppm": 2090,
+      "median_price": 222000
+     }
+    }
+   },
+   "appartement": {
+    "n": 26,
+    "dominated": true,
+    "median_ppm": 2170,
+    "p25_ppm": 1900,
+    "p75_ppm": 2540,
+    "median_price": 115000,
+    "median_surface": 55,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "62263": {
+   "name": "Dainville",
+   "maison": {
+    "n": 159,
+    "dominated": false,
+    "median_ppm": 2000,
+    "p25_ppm": 1770,
+    "p75_ppm": 2330,
+    "median_price": 182000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 42,
+      "median_ppm": 1970
+     },
+     "2024": {
+      "n": 64,
+      "median_ppm": 1960
+     },
+     "2025": {
+      "n": 50,
+      "median_ppm": 2140
+     }
+    },
+    "median_land": 390,
+    "terrain": {
+     "150_400": {
+      "n": 75,
+      "median_ppm": 1960,
+      "median_price": 170000
+     },
+     "400_800": {
+      "n": 41,
+      "median_ppm": 2060,
+      "median_price": 208000
+     },
+     "plus_800": {
+      "n": 27,
+      "median_ppm": 2150,
+      "median_price": 234000
+     }
+    }
+   },
+   "appartement": {
+    "n": 15,
+    "dominated": true,
+    "median_ppm": 2230,
+    "p25_ppm": 2170,
+    "p75_ppm": 2360,
+    "median_price": 150000,
+    "median_surface": 67,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "62744": {
+   "name": "Sainte-Catherine",
+   "maison": {
+    "n": 108,
+    "dominated": false,
+    "median_ppm": 2230,
+    "p25_ppm": 1930,
+    "p75_ppm": 2430,
+    "median_price": 216000,
+    "median_surface": 96,
+    "years": {
+     "2023": {
+      "n": 37,
+      "median_ppm": 2210
+     },
+     "2024": {
+      "n": 29,
+      "median_ppm": 2320
+     },
+     "2025": {
+      "n": 39,
+      "median_ppm": 2210
+     }
+    },
+    "median_land": 470,
+    "terrain": {
+     "150_400": {
+      "n": 35,
+      "median_ppm": 2210,
+      "median_price": 180000
+     },
+     "400_800": {
+      "n": 42,
+      "median_ppm": 2250,
+      "median_price": 250000
+     },
+     "plus_800": {
+      "n": 18,
+      "median_ppm": 2240,
+      "median_price": 316000
+     }
+    }
+   },
+   "appartement": {
+    "n": 29,
+    "dominated": false,
+    "median_ppm": 2110,
+    "p25_ppm": 1800,
+    "p75_ppm": 2510,
+    "median_price": 127000,
+    "median_surface": 72,
+    "years": {},
+    "share_annexe": 0.92
+   }
+  },
+  "62753": {
+   "name": "Saint-Laurent-Blangy",
+   "maison": {
+    "n": 170,
+    "dominated": false,
+    "median_ppm": 1940,
+    "p25_ppm": 1680,
+    "p75_ppm": 2210,
+    "median_price": 171000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 57,
+      "median_ppm": 2000
+     },
+     "2024": {
+      "n": 55,
+      "median_ppm": 1860
+     },
+     "2025": {
+      "n": 54,
+      "median_ppm": 1930
+     }
+    },
+    "median_land": 310,
+    "terrain": {
+     "150_400": {
+      "n": 99,
+      "median_ppm": 1930,
+      "median_price": 168000
+     },
+     "400_800": {
+      "n": 27,
+      "median_ppm": 1810,
+      "median_price": 180000
+     },
+     "plus_800": {
+      "n": 15,
+      "median_ppm": 2300,
+      "median_price": 280000
+     }
+    }
+   },
+   "appartement": {
+    "n": 49,
+    "dominated": true,
+    "median_ppm": 2470,
+    "p25_ppm": 2150,
+    "p75_ppm": 2930,
+    "median_price": 150000,
+    "median_surface": 66,
+    "years": {
+     "2025": {
+      "n": 20,
+      "median_ppm": 2770
+     }
+    },
+    "share_annexe": 0.79
+   }
+  },
+  "62764": {
+   "name": "Saint-Nicolas",
+   "maison": {
+    "n": 114,
+    "dominated": false,
+    "median_ppm": 1770,
+    "p25_ppm": 1550,
+    "p75_ppm": 2010,
+    "median_price": 169000,
+    "median_surface": 97,
+    "years": {
+     "2023": {
+      "n": 42,
+      "median_ppm": 1680
+     },
+     "2024": {
+      "n": 31,
+      "median_ppm": 1750
+     },
+     "2025": {
+      "n": 39,
+      "median_ppm": 1880
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "150_400": {
+      "n": 65,
+      "median_ppm": 1720,
+      "median_price": 162000
+     },
+     "400_800": {
+      "n": 22,
+      "median_ppm": 1900,
+      "median_price": 207000
+     }
+    }
+   },
+   "appartement": {
+    "n": 24,
+    "dominated": true,
+    "median_ppm": 3890,
+    "p25_ppm": 3800,
+    "p75_ppm": 3950,
+    "median_price": 311000,
+    "median_surface": 80,
+    "years": {
+     "2023": {
+      "n": 21,
+      "median_ppm": 3900
+     }
+    },
+    "share_annexe": 0.9
+   }
+  },
+  "62817": {
+   "name": "Tilloy-lès-Mofflaines",
+   "maison": {
+    "n": 24,
+    "dominated": false,
+    "median_ppm": 1980,
+    "p25_ppm": 1790,
+    "p75_ppm": 2340,
+    "median_price": 189000,
+    "median_surface": 102,
+    "years": {},
+    "median_land": 440,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 6
+   }
+  },
+  "62869": {
+   "name": "Wailly",
+   "maison": {
+    "n": 27,
+    "dominated": false,
+    "median_ppm": 1870,
+    "p25_ppm": 1550,
+    "p75_ppm": 2370,
+    "median_price": 215000,
+    "median_surface": 112,
+    "years": {},
+    "median_land": 980,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 0
+   }
+  }
+ }
+}

@@ -39,7 +39,7 @@ before(async () => {
 
 after(async () => { await browser.close(); server.close(); });
 
-async function openPage({ abortLead = false } = {}) {
+async function openPage({ abortLead = false, keepBanner = false } = {}) {
   const context = await browser.newContext({ ...devices['iPhone 13'] });
   const page = await context.newPage();
   const leads = []; const pixel = [];
@@ -52,11 +52,14 @@ async function openPage({ abortLead = false } = {}) {
     return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
   });
   await page.goto(`${base}/?utm_source=facebook&utm_campaign=test`);
+  // Le bandeau cookies recouvre le bas de l'écran : on le ferme, sauf pour les
+  // tests qui portent sur le consentement.
+  if (!keepBanner) await page.click('[data-consent=denied]');
   return { page, context, leads, pixel };
 }
 
 async function fillUntilContact(page) {
-  await page.click('text=Maison');
+  await page.click('[data-field=type][data-value=maison]');
   await page.selectOption('[data-commune]', 'arras');
   await page.click('[data-next]');
   await page.fill('[name=surface]', '95');
@@ -95,7 +98,7 @@ test('parcours complet : une seule demande envoyée même en double-cliquant', a
 });
 
 test('pas de Pixel sans consentement, Pixel après « Accepter »', async () => {
-  const { page, context, pixel } = await openPage();
+  const { page, context, pixel } = await openPage({ keepBanner: true });
   assert.equal(await page.isVisible('[data-cookie-banner]'), true);
   await page.waitForTimeout(300);
   assert.equal(pixel.length, 0);
@@ -110,7 +113,7 @@ test('pas de Pixel sans consentement, Pixel après « Accepter »', async () => 
 });
 
 test('« Refuser » ne charge jamais le Pixel, même après envoi', async () => {
-  const { page, context, pixel } = await openPage();
+  const { page, context, pixel } = await openPage({ keepBanner: true });
   await page.click('[data-consent=denied]');
   await fillUntilContact(page);
   await page.click('[data-next]');
@@ -121,7 +124,7 @@ test('« Refuser » ne charge jamais le Pixel, même après envoi', async () => 
 
 test('rafraîchir en cours de formulaire conserve l\'étape et les réponses', async () => {
   const { page, context } = await openPage();
-  await page.click('text=Appartement');
+  await page.click('[data-field=type][data-value=appartement]');
   await page.selectOption('[data-commune]', 'achicourt');
   await page.click('[data-next]');
   await page.fill('[name=surface]', '62,5');
@@ -174,7 +177,7 @@ test('téléphone invalide : message d\'erreur, aucun envoi', async () => {
 
 test('surface hors limites : blocage à l\'étape 3', async () => {
   const { page, context } = await openPage();
-  await page.click('text=Maison');
+  await page.click('[data-field=type][data-value=maison]');
   await page.selectOption('[data-commune]', 'arras');
   await page.click('[data-next]');
   await page.fill('[name=surface]', '5000');
@@ -182,5 +185,25 @@ test('surface hors limites : blocage à l\'étape 3', async () => {
   await page.click('[data-next]');
   assert.equal(await page.textContent('[data-step-current]'), '3');
   assert.equal(await page.isVisible('fieldset[data-step="3"] [data-error]'), true);
+  await context.close();
+});
+
+test('un lien depuis une page de prix pré-remplit la commune', async () => {
+  const context = await browser.newContext({ ...devices['iPhone 13'] });
+  const page = await context.newPage();
+  await page.goto(`${base}/?commune=achicourt`);
+  await page.click('[data-field=type][data-value=maison]');
+  assert.equal(await page.inputValue('[data-commune]'), 'achicourt');
+  await context.close();
+});
+
+test('une page de prix mène à l\'estimation', async () => {
+  const context = await browser.newContext({ ...devices['iPhone 13'] });
+  const page = await context.newPage();
+  await page.goto(`${base}/prix-immobilier-dainville.html`);
+  assert.match(await page.textContent('h1'), /Dainville/);
+  await page.click('.cta >> nth=0 >> a.btn-primary');
+  await page.click('[data-field=type][data-value=appartement]');
+  assert.equal(await page.inputValue('[data-commune]'), 'dainville');
   await context.close();
 });

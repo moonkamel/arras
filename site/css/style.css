@@ -46,12 +46,13 @@ button { font: inherit; cursor: pointer; }
   flex: 1;
   width: 100%; max-width: 1120px; margin: 0 auto;
   display: grid; gap: 16px;
-  grid-template-areas: "intro" "card" "reassurance";
+  grid-template-areas: "intro" "card" "reassurance" "content";
   padding: 28px 20px 8px;
 }
 .intro { grid-area: intro; display: flex; flex-direction: column; gap: 12px; }
 .card { grid-area: card; }
 .reassurance { grid-area: reassurance; }
+.home-content { grid-area: content; }
 
 .badge {
   align-self: flex-start; font-size: 12px; font-weight: 600;
@@ -157,11 +158,40 @@ legend { font-size: 19px; font-weight: 600; padding: 0; margin-bottom: 14px; }
 .legal h2 { font-size: 18px; margin: 28px 0 8px; }
 .legal p, .legal li { color: var(--text); font-size: 15px; }
 
+/* Contenu éditorial : accueil, pages de prix, guides */
+.home-content, .article { max-width: 760px; }
+.article { margin: 0 auto; padding: 20px 20px 40px; width: 100%; }
+.home-content { padding: 8px 0 32px; }
+.article h1 { font-size: 28px; margin: 12px 0 4px; }
+.home-content h2, .article h2 { font-size: 20px; line-height: 1.25; margin: 32px 0 10px; }
+.home-content p, .article p, .article li { font-size: 16px; }
+.article .lead { margin: 16px 0; font-size: 17px; }
+.updated, .breadcrumb { font-size: 13px; color: var(--muted); margin: 0; }
+.muted { color: var(--muted); }
+.header-cta { font-size: 14px; font-weight: 600; text-decoration: none; padding: 8px 12px; border: 1px solid var(--primary); border-radius: 10px; }
+.kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 20px 0; }
+.kpi { border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.kpi-label { font-size: 13px; color: var(--muted); }
+.kpi-value { font-size: 22px; font-weight: 700; color: var(--primary); }
+.table-wrap { overflow-x: auto; margin: 12px 0; }
+table { border-collapse: collapse; width: 100%; font-size: 15px; }
+caption { text-align: left; font-weight: 600; padding-bottom: 8px; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
+tbody th { font-weight: 500; }
+td { font-variant-numeric: tabular-nums; }
+.cta { background: var(--primary-soft); border-radius: var(--radius); padding: 18px; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.cta p { margin: 0; }
+a.btn-primary { flex: none; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; padding: 0 20px; }
+details { border-bottom: 1px solid var(--border); padding: 12px 0; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 8px 0 0; color: var(--muted); }
+
 /* Ordinateur */
 @media (min-width: 960px) {
   .layout {
     grid-template-columns: minmax(0, 1fr) 480px;
-    grid-template-areas: "intro card" "reassurance card";
+    grid-template-areas: "intro card" "reassurance card" "content content";
     column-gap: 56px; align-items: start; align-content: start; padding-top: 64px;
   }
   .intro { padding-top: 24px; }
