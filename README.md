@@ -1,0 +1,82 @@
+# Estimation Arras — site d'estimation immobilière
+
+Page unique, pensée pour le mobile et le trafic publicitaire Facebook / Instagram.
+Le visiteur répond à 6 questions sur son bien, laisse ses coordonnées, et voit
+aussitôt une fourchette de prix indicative. Chaque demande arrive dans un
+Google Sheet et par e-mail, pour un rappel sous 24 h.
+
+## Contenu
+
+| Dossier / fichier | Rôle |
+|---|---|
+| `site/` | Le site publié (HTML, CSS, JS, police Inter hébergée sur place) |
+| `site/config.js` | **Le seul fichier à modifier** : nom, prix, réception des leads, Pixel, mentions légales |
+| `apps-script/` | Script Google qui reçoit les leads + [guide d'installation](apps-script/GUIDE.md) |
+| `scripts/dvf-prix.py` | Recalcule les prix au m² à partir des ventes DVF |
+| `tests/` | Tests automatiques |
+
+## Mise en ligne
+
+1. **Leads** : suivez [apps-script/GUIDE.md](apps-script/GUIDE.md), puis
+   renseignez `lead.endpoint` et `lead.token` dans `site/config.js`.
+2. **Mentions légales** : dans `site/config.js`, bloc `publisher`, renseignez au
+   minimum `name` et `email`. Ajoutez `structure`, `siren` et `address` si vous
+   créez une micro-entreprise.
+3. **Pixel Meta** : copiez l'identifiant du Pixel (Meta Events Manager) dans
+   `pixelId`. Laissez vide pour ne rien suivre : le bandeau cookies disparaît alors.
+4. **Hébergement (Vercel)** : sur [vercel.com](https://vercel.com), « Add New ›
+   Project », importez ce dépôt GitHub, aucun réglage à changer
+   (`vercel.json` publie le dossier `site/`). Ajoutez ensuite votre nom de
+   domaine dans « Settings › Domains ».
+5. **Publicités** : faites pointer les annonces vers
+   `https://votre-domaine.fr/?utm_source=facebook&utm_campaign=NOM&utm_content=VISUEL`.
+   Ces informations apparaissent dans le Google Sheet pour savoir quelle annonce
+   apporte les leads.
+
+## Mettre à jour les prix
+
+Les prix au m² sont des médianes des ventes réelles (base publique DVF) des
+36 derniers mois disponibles. Une à deux fois par an :
+
+1. Téléchargez, pour chaque commune et chaque année, le fichier
+   `https://files.data.gouv.fr/geo-dvf/latest/csv/<année>/communes/62/<code INSEE>.csv`
+   dans un dossier, sous le nom `<année>-<code INSEE>.csv` (codes dans `site/config.js`).
+2. Lancez `python3 scripts/dvf-prix.py <dossier>`.
+3. Reportez les valeurs affichées dans `prices` et `priceSource` de `site/config.js`.
+
+Règles du calcul : ventes d'une seule maison ou d'un seul appartement, surface
+≥ 15 m², valeurs extrêmes écartées (5 % les plus basses et les plus hautes). Si
+une commune a moins de 15 ventes pour un type de bien, ou si une seule rue
+(souvent un programme neuf) représente plus de 40 % de ses ventes, la valeur
+de toute la zone est utilisée.
+
+## Tests
+
+```bash
+npm test
+```
+
+```bash
+npm run test:e2e
+```
+
+```bash
+npm run check
+```
+
+`npm test` : calcul, validation, formulaire, envoi, cookies, script Google.
+`npm run test:e2e` : parcours complet sur un iPhone simulé (Playwright).
+`npm run check` : vérifie qu'aucun nom de réseau immobilier n'apparaît dans le code livré.
+
+## Checklist de lancement
+
+- [ ] Prix au m² relus et validés (`site/config.js`, bloc `prices`).
+- [ ] Mentions légales remplies (`publisher.name`, `publisher.email` au minimum) et relues.
+- [ ] Script Google déployé, `lead.endpoint` et `lead.token` renseignés.
+- [ ] Test avec un vrai lead : ligne reçue dans le Google Sheet **et** e-mail reçu.
+- [ ] Pixel testé dans Meta Events Manager (événements `PageView` et `Lead` après « Accepter »).
+- [ ] Page testée sur un vrai téléphone (iPhone et Android).
+- [ ] `npm test`, `npm run test:e2e` et `npm run check` au vert.
+- [ ] Rappel : l'éditeur, sans carte professionnelle, ne doit percevoir aucune
+      rémunération liée aux leads ou aux ventes (loi Hoguet). Le conseiller qui
+      reçoit les leads vérifie que son employeur accepte cette source de contacts.

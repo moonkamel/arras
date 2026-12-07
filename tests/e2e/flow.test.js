@@ -1,0 +1,171 @@
+import { test, before, after } from 'node:test';
+import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
+import http from 'node:http';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require('playwright');
+const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../site');
+const ENDPOINT = 'https://example.test/lead';
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+
+let server; let base; let browser;
+
+before(async () => {
+  server = http.createServer(async (req, res) => {
+    const url = new URL(req.url, 'http://x');
+    const file = path.join(SITE, url.pathname === '/' ? 'index.html' : url.pathname);
+    try {
+      let body = await readFile(file);
+      if (url.pathname === '/config.js') {
+        body = body.toString()
+          .replace("endpoint: '',", `endpoint: '${ENDPOINT}',`)
+          .replace("pixelId: '',", "pixelId: '123',")
+          .replace("email: '', // e-mail", "email: 'contact@exemple.fr', // e-mail");
+      }
+      res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
+      res.end(body);
+    } catch {
+      res.writeHead(404); res.end();
+    }
+  });
+  await new Promise((r) => server.listen(0, r));
+  base = `http://localhost:${server.address().port}`;
+  browser = await chromium.launch();
+});
+
+after(async () => { await browser.close(); server.close(); });
+
+async function openPage({ abortLead = false } = {}) {
+  const context = await browser.newContext({ ...devices['iPhone 13'] });
+  const page = await context.newPage();
+  const leads = []; const pixel = [];
+  await page.route(ENDPOINT, (route) => {
+    leads.push(JSON.parse(route.request().postData()));
+    return abortLead ? route.abort() : route.fulfill({ status: 200, body: 'ok' });
+  });
+  await page.route('https://connect.facebook.net/**', (route) => {
+    pixel.push(route.request().url());
+    return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
+  });
+  await page.goto(`${base}/?utm_source=facebook&utm_campaign=test`);
+  return { page, context, leads, pixel };
+}
+
+async function fillUntilContact(page) {
+  await page.click('text=Maison');
+  await page.selectOption('[data-commune]', 'arras');
+  await page.click('[data-next]');
+  await page.fill('[name=surface]', '95');
+  await page.click('.chip[data-field=pieces][data-value="4"]');
+  await page.click('[data-next]');
+  await page.click('text=Bon état');
+  await page.click('[data-field=exterieur][data-value=true]');
+  await page.click('[data-next]');
+  await page.click('text=Vendre dans les 3 mois');
+  await page.fill('[name=prenom]', 'Marie');
+  await page.fill('[name=telephone]', '+33 6 12 34 56 78');
+  await page.fill('[name=email]', 'marie@exemple.fr');
+  await page.check('[name=consent]');
+}
+
+test('parcours complet : une seule demande envoyée même en double-cliquant', async () => {
+  const { page, context, leads } = await openPage();
+  await fillUntilContact(page);
+  await page.waitForTimeout(4100); // délai anti-robot réaliste
+  await page.dblclick('[data-next]');
+  await page.waitForSelector('[data-result]:not([hidden])');
+  assert.match(await page.textContent('[data-result-range]'), /€/);
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].type, 'maison');
+  assert.equal(leads[0].commune, 'Arras');
+  assert.equal(leads[0].telephone, '+33612345678');
+  assert.equal(leads[0].utm_source, 'facebook');
+  assert.ok(leads[0].elapsed_ms >= 4000);
+  assert.equal(await page.textContent('[data-masked-phone]'), '06 •• •• •• 78');
+  await context.close();
+});
+
+test('pas de Pixel sans consentement, Pixel après « Accepter »', async () => {
+  const { page, context, pixel } = await openPage();
+  assert.equal(await page.isVisible('[data-cookie-banner]'), true);
+  await page.waitForTimeout(300);
+  assert.equal(pixel.length, 0);
+  await page.click('[data-consent=granted]');
+  await page.waitForTimeout(300);
+  assert.ok(pixel.length >= 1);
+  await context.close();
+});
+
+test('« Refuser » ne charge jamais le Pixel, même après envoi', async () => {
+  const { page, context, pixel } = await openPage();
+  await page.click('[data-consent=denied]');
+  await fillUntilContact(page);
+  await page.click('[data-next]');
+  await page.waitForSelector('[data-result]:not([hidden])');
+  assert.equal(pixel.length, 0);
+  await context.close();
+});
+
+test('rafraîchir en cours de formulaire conserve l\'étape et les réponses', async () => {
+  const { page, context } = await openPage();
+  await page.click('text=Appartement');
+  await page.selectOption('[data-commune]', 'achicourt');
+  await page.click('[data-next]');
+  await page.fill('[name=surface]', '62,5');
+  await page.click('.chip[data-field=pieces][data-value="3"]');
+  await page.click('[data-next]');
+  await page.reload();
+  assert.equal(await page.textContent('[data-step-current]'), '4');
+  assert.equal(await page.isVisible('[data-parking]'), true);
+  await page.click('[data-back]');
+  assert.equal(await page.inputValue('[name=surface]'), '62,5');
+  await context.close();
+});
+
+test('rafraîchir l\'écran de résultat ne renvoie pas la demande', async () => {
+  const { page, context, leads } = await openPage();
+  await fillUntilContact(page);
+  await page.click('[data-next]');
+  await page.waitForSelector('[data-result]:not([hidden])');
+  await page.reload();
+  await page.waitForSelector('[data-result]:not([hidden])');
+  assert.equal(leads.length, 1);
+  await context.close();
+});
+
+test('envoi bloqué : le résultat s\'affiche avec un contact de secours', async () => {
+  const { page, context } = await openPage({ abortLead: true });
+  await fillUntilContact(page);
+  await page.click('[data-next]');
+  await page.waitForSelector('[data-result]:not([hidden])', { timeout: 10000 });
+  assert.equal(await page.isVisible('[data-fallback]'), true);
+  assert.match(await page.textContent('[data-fallback]'), /contact@exemple\.fr/);
+  await context.close();
+});
+
+test('téléphone invalide : message d\'erreur, aucun envoi', async () => {
+  const { page, context, leads } = await openPage();
+  await fillUntilContact(page);
+  await page.fill('[name=telephone]', '12345');
+  await page.click('[data-next]');
+  assert.match(await page.textContent('fieldset[data-step="6"] [data-error]'), /téléphone/);
+  assert.equal(leads.length, 0);
+  await context.close();
+});
+
+test('surface hors limites : blocage à l\'étape 3', async () => {
+  const { page, context } = await openPage();
+  await page.click('text=Maison');
+  await page.selectOption('[data-commune]', 'arras');
+  await page.click('[data-next]');
+  await page.fill('[name=surface]', '5000');
+  await page.click('.chip[data-field=pieces][data-value="4"]');
+  await page.click('[data-next]');
+  assert.equal(await page.textContent('[data-step-current]'), '3');
+  assert.equal(await page.isVisible('fieldset[data-step="3"] [data-error]'), true);
+  await context.close();
+});
