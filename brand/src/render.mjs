@@ -69,6 +69,21 @@ const jobs = [
     file: 'logo-blanc.png', width: 760, height: 200, scale: 2, transparent: true,
     html: `<body style="display:grid;place-items:center">${LOCKUP(150, '#ffffff')}</body>`,
   },
+  {
+    // Image de partage du site (Facebook, WhatsApp, SMS…).
+    file: '../site/og.png', width: 1200, height: 630, scale: 1,
+    html: `<body style="background:${NAVY};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px">
+        ${LOCKUP(150, '#ffffff')}
+        <div style="height:3px;width:96px;background:${GOLD}"></div>
+        <div style="font-family:Inter;font-size:34px;color:#fff;opacity:.95">Estimation immobilière gratuite à Arras et alentours</div>
+      </body>`,
+  },
+  {
+    // Icône d'écran d'accueil (iPhone, Android).
+    file: '../site/apple-touch-icon.png', width: 180, height: 180, scale: 1,
+    html: `<body style="background:${NAVY};display:grid;place-items:center">
+      <div style="height:118px;width:91px">${symbol('#ffffff').replace('<svg ', '<svg style="height:100%;width:100%" ')}</div></body>`,
+  },
 ];
 
 const browser = await chromium.launch();
