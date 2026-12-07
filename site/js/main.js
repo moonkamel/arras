@@ -1,6 +1,8 @@
 import CONFIG from '../config.js';
 import { createWizard } from './wizard.js';
-import { parseSurface } from './validate.js';
+import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
+import { computeEstimate } from './estimate.js';
+import { buildLead, sendLead } from './submit.js';
 
 const TOTAL_STEPS = 6;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -8,6 +10,23 @@ const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 const form = $('#estimation');
 const wizard = createWizard({ storage: window.sessionStorage, totalSteps: TOTAL_STEPS });
+const euro = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+
+// Paramètres publicitaires (UTM, fbclid) conservés pour la session.
+const PARAMS_KEY = 'estim.params';
+function adParams() {
+  const current = new URLSearchParams(window.location.search);
+  try {
+    if (['utm_source', 'utm_campaign', 'utm_content', 'fbclid'].some((k) => current.has(k))) {
+      sessionStorage.setItem(PARAMS_KEY, current.toString());
+      return current;
+    }
+    return new URLSearchParams(sessionStorage.getItem(PARAMS_KEY) ?? '');
+  } catch {
+    return current;
+  }
+}
+const params = adParams();
 
 // --- Configuration ----------------------------------------------------------
 function applyConfig() {
@@ -35,7 +54,7 @@ function render() {
 
   form.hidden = isResult;
   $('[data-result]').hidden = !isResult;
-  if (isResult) return;
+  if (isResult) { renderResult(wizard.state.result); return; }
 
   $$('fieldset[data-step]').forEach((fs) => { fs.hidden = Number(fs.dataset.step) !== step; });
   $('[data-step-current]').textContent = step;
@@ -57,6 +76,73 @@ function render() {
   $('[data-commune-libre]').hidden = answers.commune !== 'autre';
   form.communeLibre.value = answers.communeLibre ?? '';
   if (document.activeElement !== form.surface) form.surface.value = answers.surfaceText ?? '';
+}
+
+function renderResult(result) {
+  const { estimate, phone, sent } = result;
+  $('[data-result-range]').hidden = !estimate;
+  $('[data-result-custom]').hidden = Boolean(estimate);
+  if (estimate) {
+    $('[data-low]').textContent = euro.format(estimate.low);
+    $('[data-high]').textContent = euro.format(estimate.high);
+  }
+  $('[data-masked-phone]').textContent = maskPhone(phone);
+  const fallback = $('[data-fallback]');
+  fallback.hidden = sent;
+  if (!sent) {
+    fallback.textContent = '';
+    const contact = CONFIG.fallbackPhone || CONFIG.publisher.email;
+    if (contact) {
+      fallback.append('Si vous n\'êtes pas rappelé, contactez-nous au ');
+      const link = document.createElement('a');
+      link.href = CONFIG.fallbackPhone ? `tel:${CONFIG.fallbackPhone.replace(/\s/g, '')}` : `mailto:${contact}`;
+      link.textContent = contact;
+      fallback.append(link, '.');
+    } else {
+      fallback.hidden = true;
+    }
+  }
+}
+
+// --- Envoi -------------------------------------------------------------------
+let sending = false;
+async function handleSubmit() {
+  if (sending) return;
+  const contact = {
+    prenom: form.prenom.value,
+    telephone: form.telephone.value,
+    email: form.email.value,
+    website: form.website.value,
+  };
+  const phone = normalizePhone(contact.telephone);
+  let message = '';
+  if (!contact.prenom.trim()) message = 'Indiquez votre prénom.';
+  else if (!phone) message = 'Indiquez un numéro de téléphone valide (ex. 06 12 34 56 78).';
+  else if (!isValidEmail(contact.email)) message = 'Indiquez une adresse e-mail valide.';
+  else if (!form.consent.checked) message = 'Cochez la case pour être recontacté.';
+  if (message) { showError(TOTAL_STEPS, message); return; }
+
+  sending = true;
+  const button = $('[data-next]');
+  button.disabled = true;
+  button.textContent = 'Envoi en cours…';
+
+  const { answers, startedAt } = wizard.state;
+  const estimate = computeEstimate(answers, CONFIG);
+  const lead = buildLead(answers, contact, estimate, {
+    params,
+    token: CONFIG.lead.token,
+    elapsedMs: startedAt ? Date.now() - startedAt : 0,
+    communeLabel: CONFIG.communes.find((c) => c.id === answers.commune)?.label,
+  });
+  const sent = await sendLead(lead, { endpoint: CONFIG.lead.endpoint });
+  document.dispatchEvent(new CustomEvent('lead:sent', { detail: { sent, type: answers.type } }));
+
+  wizard.complete({ estimate, phone, sent });
+  button.disabled = false;
+  sending = false;
+  render();
+  $('.card').scrollIntoView({ block: 'start', behavior: 'smooth' });
 }
 
 function showError(step, message) {
@@ -115,12 +201,12 @@ function bindEvents(onSubmit) {
     event.preventDefault();
     wizard.reset();
     form.reset();
+    hideErrors();
     render();
   });
 }
 
 applyConfig();
-bindEvents(() => {});
+bindEvents(handleSubmit);
 render();
 
-export { wizard, render, showError, $, $$, form };

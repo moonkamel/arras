@@ -1,0 +1,69 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { buildLead, sendLead } from '../../site/js/submit.js';
+
+const answers = { type: 'maison', commune: 'arras', surface: 95, pieces: 4, etat: 'bon_etat', exterieur: true, parking: false, projet: 'vendre_3_mois' };
+const contact = { prenom: ' Marie ', telephone: '06 12 34 56 78', email: 'marie@exemple.fr', website: '' };
+const meta = {
+  params: new URLSearchParams('utm_source=facebook&utm_campaign=arras-dec&utm_content=v1&fbclid=abc'),
+  token: 'tok', elapsedMs: 42000, communeLabel: 'Arras', now: new Date('2026-12-07T10:00:00Z'),
+};
+
+test('buildLead produit les clés attendues', () => {
+  const lead = buildLead(answers, contact, { low: 170000, high: 200000 }, meta);
+  assert.deepEqual(Object.keys(lead), [
+    'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'surface', 'pieces', 'etat',
+    'exterieur', 'parking', 'projet', 'estimation_basse', 'estimation_haute',
+    'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'token', 'hp', 'elapsed_ms',
+  ]);
+  assert.equal(lead.telephone, '+33612345678');
+  assert.equal(lead.prenom, 'Marie');
+  assert.equal(lead.commune, 'Arras');
+  assert.equal(lead.utm_source, 'facebook');
+  assert.equal(lead.utm_campaign, 'arras-dec');
+  assert.equal(lead.fbclid, 'abc');
+  assert.equal(lead.estimation_basse, 170000);
+  assert.equal(lead.exterieur, 'oui');
+  assert.equal(lead.date, '2026-12-07T10:00:00.000Z');
+});
+
+test('buildLead : estimation null → champs vides', () => {
+  const lead = buildLead(answers, contact, null, meta);
+  assert.equal(lead.estimation_basse, '');
+  assert.equal(lead.estimation_haute, '');
+});
+
+test('buildLead : commune libre conservée', () => {
+  const lead = buildLead({ ...answers, commune: 'autre', communeLibre: 'Duisans' }, contact, null, { ...meta, communeLabel: undefined });
+  assert.equal(lead.commune, 'Autre : Duisans');
+});
+
+test('sendLead réessaie une fois puis réussit', async () => {
+  let calls = 0;
+  const fetchImpl = async (url, opts) => {
+    calls++;
+    assert.equal(opts.method, 'POST');
+    assert.equal(opts.mode, 'no-cors');
+    assert.equal(JSON.parse(opts.body).prenom, 'Marie');
+    if (calls === 1) throw new TypeError('network');
+    return {};
+  };
+  assert.equal(await sendLead({ prenom: 'Marie' }, { endpoint: 'https://x.test', fetchImpl, retryDelayMs: 1 }), true);
+  assert.equal(calls, 2);
+});
+
+test('sendLead renvoie false après deux échecs', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls++; throw new TypeError('network'); };
+  assert.equal(await sendLead({}, { endpoint: 'https://x.test', fetchImpl, retryDelayMs: 1 }), false);
+  assert.equal(calls, 2);
+});
+
+test('sendLead sans endpoint ne fait aucun appel', async () => {
+  let calls = 0;
+  const fetchImpl = async () => { calls++; };
+  const warn = console.warn; console.warn = () => {};
+  assert.equal(await sendLead({}, { endpoint: '', fetchImpl }), false);
+  console.warn = warn;
+  assert.equal(calls, 0);
+});
