@@ -21,7 +21,7 @@ const CSS = `
 .wm { font-family: Caslon; white-space: nowrap; } .wm b { font-weight: 700; }`;
 
 const jobs = [
-  { file: 'badge.png', w: 230, h: 64, transparent: true, html: `
+  { file: 'badge.png', w: 230, h: 64, scale: 1.5, transparent: true, html: `
     <body style="display:flex;align-items:center;justify-content:center">
       <div style="display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.94);border-radius:32px;padding:9px 18px 9px 14px;box-shadow:0 2px 10px rgba(0,0,0,.18)">
         <div style="height:34px;width:26px">${svg(NAVY)}</div>
@@ -38,7 +38,7 @@ const jobs = [
 ];
 const browser = await chromium.launch();
 for (const j of jobs) {
-  const page = await browser.newPage({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: 1 });
+  const page = await browser.newPage({ viewport: { width: j.w, height: j.h }, deviceScaleFactor: j.scale ?? 1 });
   await page.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${CSS}</style></head>${j.html}</html>`);
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: path.join(OUT, j.file), omitBackground: !!j.transparent });
