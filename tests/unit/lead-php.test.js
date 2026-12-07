@@ -31,7 +31,7 @@ after(() => server?.kill());
 
 const lead = (extra = {}) => ({
   prenom: 'Marie', telephone: '+33612345678', email: 'marie@exemple.fr', type: 'maison',
-  commune: 'Arras', surface: 95, pieces: 4, etat: 'Bon état', mitoyennete: 'Mitoyenne des deux côtés',
+  commune: 'Arras', surface: 95, pieces: 4, etat: 'bon_etat', mitoyennete: 'Mitoyenne des deux côtés',
   terrain: '150 à 400 m²', dpe: 'E', projet: 'vendre_3_mois', estimation_basse: 149000,
   estimation_haute: 183000, utm_source: 'facebook', token: CONFIG.lead.token, hp: '', elapsed_ms: 6000,
   ...extra,
@@ -63,6 +63,7 @@ test('une demande valide : un e-mail et une ligne dans le fichier', opts, async 
   assert.match(last.subject, /^URGENT — Nouvelle demande — Arras — Vendre dans les 3 mois$/);
   assert.match(last.body, /Téléphone : 06 12 34 56 78/);
   assert.match(last.body, /149 000 € – 183 000 €/);
+  assert.match(last.body, /État : Bon état — DPE : E/);
   assert.ok(last.headers.includes('Reply-To: marie@exemple.fr'));
   const rows = csvRows();
   assert.match(rows[0], /date;prenom;telephone/);

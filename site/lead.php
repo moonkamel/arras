@@ -10,6 +10,7 @@ const RECIPIENT = 'contact@estimation-arras.fr';
 const SENDER = 'contact@estimation-arras.fr';
 const TOKEN = 'arras-W2yZdmZ'; // identique à lead.token dans config.js
 const MIN_ELAPSED_MS = 4000;
+const ETATS = ['a_renover' => 'À rénover', 'bon_etat' => 'Bon état', 'refait_neuf' => 'Refait à neuf'];
 const PROJETS = [
     'vendre_3_mois' => 'Vendre dans les 3 mois',
     'vendre_annee' => "Vendre dans l'année",
@@ -60,6 +61,7 @@ $row = [];
 foreach (COLUMNS as $key) {
     $v = $key === 'date' ? date('d/m/Y H:i') : ($key === 'statut' ? '' : $value($key));
     if ($key === 'projet') $v = PROJETS[$v] ?? $v;
+    if ($key === 'etat') $v = ETATS[$v] ?? $v;
     if ($key === 'telephone') $v = $phone($v);
     // Empêche le tableur d'interpréter une saisie comme formule.
     $row[] = preg_match('/^(=|@|[+\-]\D)/', $v) ? "'" . $v : $v;
@@ -97,7 +99,7 @@ $lines = [
     '',
     'Bien : ' . $value('type') . ', ' . $value('surface') . ' m², ' . $value('pieces') . ' pièces',
     'Commune : ' . $value('commune'),
-    'État : ' . $value('etat') . ' — DPE : ' . ($value('dpe') ?: '—'),
+    'État : ' . (ETATS[$value('etat')] ?? $value('etat')) . ' — DPE : ' . ($value('dpe') ?: '—'),
     $isMaison
         ? 'Maison : ' . ($value('mitoyennete') ?: '—') . ' — terrain : ' . ($value('terrain') ?: '—')
         : 'Balcon/terrasse : ' . ($value('exterieur') ?: '—') . ' — cave/garage/parking : ' . ($value('annexe') ?: '—'),
