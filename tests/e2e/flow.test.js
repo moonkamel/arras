@@ -235,3 +235,13 @@ test('étape 2 : texte tapé sans choix bloqué ; « Je ne trouve pas ma rue » 
   assert.equal(leads.length, 0);
   await context.close();
 });
+
+test('étape 2 : « 24 rue » sans nom invite à continuer, puis les suggestions viennent', async () => {
+  const { page, context } = await openPage();
+  await page.click('[data-field=type][data-value=maison]');
+  await page.fill('[name=rue]', '24 rue');
+  assert.match(await page.textContent('[data-rue-status]'), /Continuez avec le nom de la rue/);
+  await page.fill('[name=rue]', '24 rue saint aub');
+  await page.waitForSelector('[data-rue-list] li');
+  await context.close();
+});

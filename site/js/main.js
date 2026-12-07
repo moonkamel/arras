@@ -1,9 +1,9 @@
-import CONFIG from '../config.js?v=4';
-import { createWizard } from './wizard.js?v=4';
+import CONFIG from '../config.js?v=5';
+import { createWizard } from './wizard.js?v=5';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate } from './estimate.js?v=4';
-import { searchStreets, isSearchable } from './geo.js?v=4';
-import { buildLead, sendLead } from './submit.js?v=4';
+import { computeEstimate } from './estimate.js?v=5';
+import { searchStreets, isSearchable } from './geo.js?v=5';
+import { buildLead, sendLead } from './submit.js?v=5';
 import { initConsent, trackLead } from './consent.js';
 
 const TOTAL_STEPS = 6;
@@ -296,7 +296,11 @@ function bindStreetSearch() {
     clearTimeout(timer);
     controller?.abort();
     status.textContent = defaultStatus;
-    if (!isSearchable(input.value)) { close(); return; }
+    if (!isSearchable(input.value)) {
+      close();
+      if (input.value.trim()) status.textContent = 'Continuez avec le nom de la rue (ex. « 24 rue Ronville ») : les suggestions apparaissent dès les premières lettres.';
+      return;
+    }
     timer = setTimeout(async () => {
       controller = new AbortController();
       const items = await searchStreets(input.value, { signal: controller.signal });
