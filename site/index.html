@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estimation immobilière à Arras — gratuite et immédiate</title>
+  <meta name="description" content="Combien vaut votre maison ou votre appartement à Arras ? Estimation gratuite en 2 minutes, fondée sur les ventes réelles du secteur.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Combien vaut votre bien à Arras ?">
+  <meta property="og:description" content="Estimation gratuite en 2 minutes, fondée sur les ventes réelles du secteur.">
+  <meta property="og:image" content="/og.png">
+  <meta name="theme-color" content="#1E3A5F">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg>
+      <span data-config="brand.name">Estimation Arras</span>
+    </a>
+    <span class="header-note">Service local</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <span class="badge">Gratuit · 2 minutes · Sans engagement</span>
+      <h1>Combien vaut votre bien à Arras&nbsp;?</h1>
+      <p class="lead">Obtenez une fourchette de prix basée sur les ventes réelles d'Arras et de ses environs.</p>
+    </section>
+
+    <section class="card" aria-live="polite">
+      <form id="estimation" novalidate>
+        <div class="progress" data-progress>
+          <div class="progress-text"><span>Étape <span data-step-current>1</span> sur 6</span><span data-step-percent>17&nbsp;%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+        </div>
+
+        <!-- Étape 1 -->
+        <fieldset data-step="1">
+          <legend>Quel type de bien&nbsp;?</legend>
+          <div class="tiles">
+            <button type="button" class="tile" data-field="type" data-value="maison" data-auto>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+              Maison
+            </button>
+            <button type="button" class="tile" data-field="type" data-value="appartement" data-auto>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>
+              Appartement
+            </button>
+          </div>
+          <p class="error" data-error hidden>Choisissez le type de bien.</p>
+        </fieldset>
+
+        <!-- Étape 2 -->
+        <fieldset data-step="2" hidden>
+          <legend>Où se situe votre bien&nbsp;?</legend>
+          <label class="field">Commune
+            <select name="commune" data-commune>
+              <option value="">Choisissez une commune</option>
+            </select>
+          </label>
+          <label class="field" data-commune-libre hidden>Nom de la commune
+            <input name="communeLibre" type="text" autocomplete="address-level2" maxlength="80">
+          </label>
+          <p class="error" data-error hidden>Indiquez la commune.</p>
+        </fieldset>
+
+        <!-- Étape 3 -->
+        <fieldset data-step="3" hidden>
+          <legend>Quelle est sa taille&nbsp;?</legend>
+          <label class="field">Surface habitable
+            <span class="input-suffix"><input name="surface" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 95"><span>m²</span></span>
+          </label>
+          <span class="field-label" id="pieces-label">Nombre de pièces</span>
+          <div class="chips" role="group" aria-labelledby="pieces-label">
+            <button type="button" class="chip" data-field="pieces" data-value="1">1</button>
+            <button type="button" class="chip" data-field="pieces" data-value="2">2</button>
+            <button type="button" class="chip" data-field="pieces" data-value="3">3</button>
+            <button type="button" class="chip" data-field="pieces" data-value="4">4</button>
+            <button type="button" class="chip" data-field="pieces" data-value="5">5</button>
+            <button type="button" class="chip" data-field="pieces" data-value="6">6&nbsp;+</button>
+          </div>
+          <p class="error" data-error hidden>Indiquez une surface entre 10 et 1&nbsp;000&nbsp;m² et le nombre de pièces.</p>
+        </fieldset>
+
+        <!-- Étape 4 -->
+        <fieldset data-step="4" hidden>
+          <legend>Dans quel état est-il&nbsp;?</legend>
+          <div class="options">
+            <button type="button" class="option" data-field="etat" data-value="a_renover">À rénover</button>
+            <button type="button" class="option" data-field="etat" data-value="bon_etat">Bon état</button>
+            <button type="button" class="option" data-field="etat" data-value="refait_neuf">Refait à neuf</button>
+          </div>
+          <span class="field-label" id="ext-label">Jardin, terrasse ou balcon&nbsp;?</span>
+          <div class="chips" role="group" aria-labelledby="ext-label">
+            <button type="button" class="chip" data-field="exterieur" data-value="true">Oui</button>
+            <button type="button" class="chip" data-field="exterieur" data-value="false">Non</button>
+          </div>
+          <div data-parking hidden>
+            <span class="field-label" id="parking-label">Place de stationnement&nbsp;?</span>
+            <div class="chips" role="group" aria-labelledby="parking-label">
+              <button type="button" class="chip" data-field="parking" data-value="true">Oui</button>
+              <button type="button" class="chip" data-field="parking" data-value="false">Non</button>
+            </div>
+          </div>
+          <p class="error" data-error hidden>Indiquez l'état du bien.</p>
+        </fieldset>
+
+        <!-- Étape 5 -->
+        <fieldset data-step="5" hidden>
+          <legend>Quel est votre projet&nbsp;?</legend>
+          <div class="options">
+            <button type="button" class="option" data-field="projet" data-value="vendre_3_mois" data-auto>Vendre dans les 3 mois</button>
+            <button type="button" class="option" data-field="projet" data-value="vendre_annee" data-auto>Vendre dans l'année</button>
+            <button type="button" class="option" data-field="projet" data-value="curiosite" data-auto>Simple curiosité</button>
+          </div>
+          <p class="error" data-error hidden>Choisissez une réponse.</p>
+        </fieldset>
+
+        <!-- Étape 6 -->
+        <fieldset data-step="6" hidden>
+          <legend>Où vous envoyer votre estimation&nbsp;?</legend>
+          <label class="field">Prénom
+            <input name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+          </label>
+          <label class="field">Téléphone
+            <input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+          </label>
+          <label class="field">E-mail
+            <input name="email" type="email" autocomplete="email" maxlength="120" required>
+          </label>
+          <label class="hp" aria-hidden="true">Ne pas remplir
+            <input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+          <label class="consent">
+            <input name="consent" type="checkbox">
+            <span>J'accepte d'être recontacté par un conseiller immobilier partenaire au sujet de mon estimation.</span>
+          </label>
+          <p class="small">Vos données ne sont ni revendues ni utilisées à d'autres fins. <a href="/confidentialite.html">En savoir plus</a></p>
+          <p class="error" data-error hidden></p>
+        </fieldset>
+
+        <div class="actions" data-actions>
+          <button type="button" class="btn-secondary" data-back hidden>Retour</button>
+          <button type="submit" class="btn-primary" data-next>Continuer</button>
+        </div>
+      </form>
+
+      <!-- Résultat -->
+      <div class="result" data-result hidden>
+        <div data-result-range>
+          <p class="result-label">Votre bien est estimé entre</p>
+          <p class="result-value"><span data-low></span> et <span data-high></span></p>
+          <p class="small">Estimation indicative fondée sur les prix moyens constatés dans votre secteur. Seule une visite permet une estimation précise.</p>
+        </div>
+        <p class="result-custom" data-result-custom hidden>Votre bien nécessite une estimation personnalisée&nbsp;: un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span>.</p>
+        <div class="callback">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>
+          <p>Un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span> au <strong data-masked-phone></strong> pour affiner l'estimation.</p>
+        </div>
+        <p class="small" data-fallback hidden></p>
+        <p class="small"><a href="#" data-restart>Une erreur dans votre numéro&nbsp;? Recommencez.</a></p>
+      </div>
+    </section>
+
+    <section class="reassurance">
+      <div class="reassure">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <p><strong>Résultat immédiat</strong> à l'écran après vos réponses</p>
+      </div>
+      <div class="reassure">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <p><strong>Rappel sous <span data-config="callbackDelay">24 h</span></strong> par un conseiller qui connaît le secteur</p>
+      </div>
+      <div class="reassure">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <p><strong>Vos données restent privées</strong>, jamais revendues</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/mentions-legales.html">Mentions légales</a>
+    <a href="/confidentialite.html">Confidentialité</a>
+    <button type="button" class="linklike" data-cookie-settings>Gérer les cookies</button>
+  </footer>
+
+  <div class="cookie-banner" data-cookie-banner role="dialog" aria-label="Cookies" hidden>
+    <p>Nous utilisons un cookie de mesure publicitaire (Meta) uniquement si vous l'acceptez.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn-cookie" data-consent="denied">Refuser</button>
+      <button type="button" class="btn-cookie" data-consent="granted">Accepter</button>
+    </div>
+  </div>
+</body>
+</html>
