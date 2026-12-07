@@ -22,7 +22,7 @@ before(async () => {
       let body = await readFile(file);
       if (url.pathname === '/config.js') {
         body = body.toString()
-          .replace("endpoint: '',", `endpoint: '${ENDPOINT}',`)
+          .replace("endpoint: '/lead.php',", `endpoint: '${ENDPOINT}',`)
           .replace("pixelId: '',", "pixelId: '123',");
       }
       res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });

@@ -2,8 +2,9 @@
 
 Page unique, pensée pour le mobile et le trafic publicitaire Facebook / Instagram.
 Le visiteur répond à 6 questions sur son bien, laisse ses coordonnées, et voit
-aussitôt une fourchette de prix indicative. Chaque demande arrive dans un
-Google Sheet et par e-mail, pour un rappel sous 24 h.
+aussitôt une fourchette de prix indicative. Chaque demande arrive par e-mail
+sur contact@estimation-arras.fr et dans un fichier `leads.csv`, pour un rappel
+sous 24 h.
 
 ## Contenu
 
@@ -11,14 +12,17 @@ Google Sheet et par e-mail, pour un rappel sous 24 h.
 |---|---|
 | `site/` | Le site publié (HTML, CSS, JS, police Inter hébergée sur place) |
 | `site/config.js` | **Le seul fichier à modifier** : nom, prix, réception des leads, Pixel, mentions légales |
-| `apps-script/` | Script Google qui reçoit les leads + [guide d'installation](apps-script/GUIDE.md) |
+| `site/lead.php` | Reçoit les demandes sur l'hébergement OVH : e-mail + `leads.csv` |
+| `apps-script/` | Alternative non utilisée : réception par Google Sheets ([guide](apps-script/GUIDE.md)) |
 | `scripts/dvf-prix.py` | Recalcule les prix au m² à partir des ventes DVF |
 | `tests/` | Tests automatiques |
 
 ## Mise en ligne
 
-1. **Leads** : suivez [apps-script/GUIDE.md](apps-script/GUIDE.md), puis
-   renseignez `lead.endpoint` et `lead.token` dans `site/config.js`.
+1. **Leads** : `site/lead.php` envoie chaque demande à `RECIPIENT` et l'ajoute à
+   `leads.csv`, rangé **à côté** du dossier `www` (dossier `leads/`, invisible
+   depuis le web ; à télécharger par FileZilla et ouvrir avec Excel). Son
+   `TOKEN` doit rester identique à `lead.token` dans `site/config.js`.
 2. **Mentions légales** : dans `site/config.js`, bloc `publisher`, renseignez au
    minimum `name` et `email`. Ajoutez `structure`, `siren` et `address` si vous
    créez une micro-entreprise.
@@ -34,7 +38,7 @@ Google Sheet et par e-mail, pour un rappel sous 24 h.
    `https://estimation-arras.fr`.
 5. **Publicités** : faites pointer les annonces vers
    `https://votre-domaine.fr/?utm_source=facebook&utm_campaign=NOM&utm_content=VISUEL`.
-   Ces informations apparaissent dans le Google Sheet pour savoir quelle annonce
+   Ces informations apparaissent dans l'e-mail et `leads.csv` pour savoir quelle annonce
    apporte les leads.
 
 ## Mettre à jour les prix
@@ -114,7 +118,7 @@ npm run test:e2e
 npm run check
 ```
 
-`npm test` : calcul, validation, formulaire, envoi, cookies, script Google.
+`npm test` : calcul, validation, formulaire, envoi, cookies, réception PHP.
 `npm run test:e2e` : parcours complet sur un iPhone simulé (Playwright).
 `npm run check` : vérifie qu'aucun nom de réseau immobilier n'apparaît dans le code livré.
 `npm run check:launch` : vérifie que les mentions légales et la réception des leads sont configurées (échoue tant que ce n'est pas fait).
@@ -123,8 +127,8 @@ npm run check
 
 - [ ] Prix au m² relus et validés (`site/config.js`, bloc `prices`).
 - [ ] Mentions légales remplies (`publisher.name`, `publisher.email` au minimum) et relues.
-- [ ] Script Google déployé, `lead.endpoint` et `lead.token` renseignés.
-- [ ] Test avec un vrai lead : ligne reçue dans le Google Sheet **et** e-mail reçu.
+- [ ] `lead.php` déposé avec le reste du site.
+- [ ] Test avec un vrai lead : e-mail reçu **et** ligne dans `leads/leads.csv`.
 - [ ] Pixel testé dans Meta Events Manager (événements `PageView` et `Lead` après « Accepter »).
 - [ ] Page testée sur un vrai téléphone (iPhone et Android).
 - [ ] `npm test`, `npm run test:e2e`, `npm run check` et `npm run check:launch` au vert.

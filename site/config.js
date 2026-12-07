@@ -140,7 +140,7 @@ const CONFIG = {
 
   // Réception des leads (voir apps-script/GUIDE.md).
   lead: {
-    endpoint: '', // URL de l'application web Google Apps Script
+    endpoint: '/lead.php', // site/lead.php : e-mail + fichier leads.csv (hébergement OVH)
     token: 'arras-W2yZdmZ', // même valeur que la propriété TOKEN du script
   },
 
