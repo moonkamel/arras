@@ -23,7 +23,7 @@ before(async () => {
       if (url.pathname === '/config.js') {
         body = body.toString()
           .replace("endpoint: '/lead.php',", `endpoint: '${ENDPOINT}',`)
-          .replace("pixelId: '',", "pixelId: '123',");
+          .replace(/pixelId: '[^']*',/, "pixelId: '123',");
       }
       res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
       res.end(body);

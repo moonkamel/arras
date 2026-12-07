@@ -151,7 +151,7 @@ const CONFIG = {
   },
 
   // Identifiant du Pixel Meta (vide = aucun suivi chargé).
-  pixelId: '',
+  pixelId: '1230690987591453',
 
   // Téléphone affiché si l'envoi échoue (optionnel ; vide = e-mail de contact).
   fallbackPhone: '',
