@@ -18,10 +18,10 @@ Ce guide se fait une seule fois, en 10 minutes environ, avec un compte Google.
 
 1. Dans Apps Script : roue dentée **Paramètres du projet** (à gauche).
 2. En bas, **Propriétés du script › Ajouter une propriété du script** :
-   - `TOKEN` : un mot au hasard, par exemple `arras-7Kp2`. Vous mettrez le même
-     dans `site/config.js` (`lead.token`).
-   - `RECIPIENTS` : les adresses à prévenir, séparées par une virgule, par
-     exemple `vous@exemple.fr,conseiller@exemple.fr`.
+   - `TOKEN` : `arras-W2yZdmZ` (la valeur déjà inscrite dans `site/config.js`,
+     `lead.token` ; les deux doivent être identiques).
+   - `RECIPIENTS` : `contact@estimation-arras.fr` (plusieurs adresses possibles,
+     séparées par une virgule).
 3. **Enregistrer les propriétés du script**.
 
 ## 4. Déployer
@@ -42,7 +42,7 @@ Dans `site/config.js` :
 ```js
 lead: {
   endpoint: 'https://script.google.com/macros/s/…/exec',
-  token: 'arras-7Kp2',
+  token: 'arras-W2yZdmZ', // déjà rempli
 },
 ```
 

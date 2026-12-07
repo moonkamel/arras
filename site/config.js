@@ -141,7 +141,7 @@ const CONFIG = {
   // Réception des leads (voir apps-script/GUIDE.md).
   lead: {
     endpoint: '', // URL de l'application web Google Apps Script
-    token: '', // même valeur que la propriété TOKEN du script
+    token: 'arras-W2yZdmZ', // même valeur que la propriété TOKEN du script
   },
 
   // Identifiant du Pixel Meta (vide = aucun suivi chargé).
@@ -153,8 +153,8 @@ const CONFIG = {
   // Éditeur du site — affiché UNIQUEMENT dans les mentions légales et la
   // politique de confidentialité.
   publisher: {
-    name: '', // Prénom Nom de l'éditeur
-    email: '', // e-mail de contact (sert aussi pour les droits RGPD)
+    name: 'Tarik Lakel', // Prénom Nom de l'éditeur
+    email: 'contact@estimation-arras.fr', // e-mail de contact (sert aussi pour les droits RGPD)
     structure: '', // optionnel, ex. « Micro-entreprise »
     siren: '', // optionnel
     address: '', // optionnel (ou domiciliation)

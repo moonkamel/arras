@@ -23,8 +23,7 @@ before(async () => {
       if (url.pathname === '/config.js') {
         body = body.toString()
           .replace("endpoint: '',", `endpoint: '${ENDPOINT}',`)
-          .replace("pixelId: '',", "pixelId: '123',")
-          .replace("email: '', // e-mail", "email: 'contact@exemple.fr', // e-mail");
+          .replace("pixelId: '',", "pixelId: '123',");
       }
       res.writeHead(200, { 'Content-Type': TYPES[path.extname(file)] ?? 'application/octet-stream' });
       res.end(body);
@@ -161,7 +160,7 @@ test('envoi bloqué : le résultat s\'affiche avec un contact de secours', async
   await page.click('[data-next]');
   await page.waitForSelector('[data-result]:not([hidden])', { timeout: 10000 });
   assert.equal(await page.isVisible('[data-fallback]'), true);
-  assert.match(await page.textContent('[data-fallback]'), /contact@exemple\.fr/);
+  assert.match(await page.textContent('[data-fallback]'), /contact@estimation-arras\.fr/);
   await context.close();
 });
 
