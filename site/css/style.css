@@ -115,7 +115,7 @@ legend { font-size: 19px; font-weight: 600; padding: 0; margin-bottom: 14px; }
 .btn-primary, .btn-secondary { min-height: 52px; border-radius: var(--radius); font-weight: 600; font-size: 16px; }
 .btn-primary { flex: 1; border: 0; background: var(--primary); color: #fff; }
 .btn-primary:disabled { opacity: .6; cursor: progress; }
-.btn-secondary { padding: 0 18px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); }
+.btn-secondary { flex: 0 0 auto; padding: 0 18px; border: 1px solid var(--border-strong); background: #fff; color: var(--text); }
 
 /* Résultat */
 .result { display: flex; flex-direction: column; gap: 14px; }

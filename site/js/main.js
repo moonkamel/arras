@@ -45,7 +45,8 @@ function render() {
 
   $('[data-back]').hidden = step === 1;
   $('[data-next]').textContent = step === TOTAL_STEPS ? 'Voir mon estimation' : 'Continuer';
-  $('[data-actions]').hidden = step === 1 || step === 5; // tuiles à avancement automatique
+  $('[data-actions]').hidden = step === 1; // tuiles à avancement automatique
+  $('[data-next]').hidden = step === 5;
 
   $$('button[data-field]').forEach((btn) => {
     const value = parseValue(btn.dataset.field, btn.dataset.value);
