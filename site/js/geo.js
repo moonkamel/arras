@@ -8,6 +8,15 @@ export const ENDPOINTS = [
 const NEAR = { lat: '50.29', lon: '2.78' }; // Arras : résultats proches en premier
 const TIMEOUT_MS = 4000;
 
+// « 34 rue … », « 12 bis, rue … » : le numéro n'est ni utile ni envoyé.
+const stripNumber = (q) => q.replace(/^\s*\d+\s*(bis|ter|quater|[a-d](?![a-zà-ÿ]))?\s*,?\s*/i, '').trim();
+// Types de voie et articles : seuls, ils ne désignent aucune rue.
+const GENERIC = /^(rue|avenue|av|bd|boulevard|chemin|impasse|place|allée|allee|route|résidence|residence|square|quai|cours|sentier|ruelle|voie|cité|cite|hameau|lotissement|chaussée|chaussee|de|du|des|la|le|les|l|d|à|a)$/i;
+const hasStreetName = (q) => q.split(/[\s'’,.-]+/).filter((w) => w && !GENERIC.test(w)).join('').length >= 3;
+
+/** Le texte tapé contient-il un nom de rue à chercher ? */
+export const isSearchable = (query) => hasStreetName(stripNumber(query ?? ''));
+
 const toStreet = (f) => {
   const p = f?.properties;
   const [lon, lat] = f?.geometry?.coordinates ?? [];
@@ -25,8 +34,8 @@ const toStreet = (f) => {
  *   rues du Pas-de-Calais ; liste vide si rien trouvé ou service injoignable
  */
 export async function searchStreets(query, { fetch: doFetch = globalThis.fetch, signal, limit = 6 } = {}) {
-  const q = (query ?? '').trim();
-  if (q.length < 3) return [];
+  const q = stripNumber(query ?? '');
+  if (!hasStreetName(q)) return [];
   for (const endpoint of ENDPOINTS) {
     const url = new URL(endpoint);
     url.search = new URLSearchParams({ q, type: 'street', limit: String(limit + 4), autocomplete: '1', ...NEAR }).toString();

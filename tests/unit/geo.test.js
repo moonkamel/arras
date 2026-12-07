@@ -59,3 +59,20 @@ test('réponse malformée ignorée', async () => {
   const res = await searchStreets('rue gambetta', { fetch: async () => json({ features: [{ properties: {} }, null] }) });
   assert.deepEqual(res, []);
 });
+
+test('numéro tapé devant la rue : retiré avant l\'envoi', async () => {
+  const urls = [];
+  const fetch = async (url) => { urls.push(new URL(url)); return json({ features: [] }); };
+  await searchStreets('34 rue saint aubert', { fetch });
+  await searchStreets('12 bis, rue Gambetta', { fetch });
+  assert.deepEqual(urls.map((u) => u.searchParams.get('q')), ['rue saint aubert', 'rue Gambetta']);
+});
+
+test('seulement un numéro ou un type de voie (« 34 rue », « avenue de ») : aucune requête', async () => {
+  let calls = 0;
+  const fetch = async () => { calls++; return json({ features: [] }); };
+  for (const q of ['34 rue', 'rue', 'avenue de', '12 rue du', '34', 'chemin des']) {
+    assert.deepEqual(await searchStreets(q, { fetch }), []);
+  }
+  assert.equal(calls, 0);
+});

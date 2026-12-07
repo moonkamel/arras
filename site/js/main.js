@@ -1,9 +1,9 @@
-import CONFIG from '../config.js?v=3';
-import { createWizard } from './wizard.js?v=3';
+import CONFIG from '../config.js?v=4';
+import { createWizard } from './wizard.js?v=4';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate } from './estimate.js?v=3';
-import { searchStreets } from './geo.js?v=3';
-import { buildLead, sendLead } from './submit.js?v=3';
+import { computeEstimate } from './estimate.js?v=4';
+import { searchStreets, isSearchable } from './geo.js?v=4';
+import { buildLead, sendLead } from './submit.js?v=4';
 import { initConsent, trackLead } from './consent.js';
 
 const TOTAL_STEPS = 6;
@@ -296,7 +296,7 @@ function bindStreetSearch() {
     clearTimeout(timer);
     controller?.abort();
     status.textContent = defaultStatus;
-    if (input.value.trim().length < 3) { close(); return; }
+    if (!isSearchable(input.value)) { close(); return; }
     timer = setTimeout(async () => {
       controller = new AbortController();
       const items = await searchStreets(input.value, { signal: controller.signal });
