@@ -28,3 +28,4 @@ RewriteRule ^ https://estimation-arras.fr%{REQUEST_URI} [L,R=301]
 AddType font/woff2 .woff2
 AddType text/javascript .js
 AddDefaultCharset utf-8
+AddCharset utf-8 .js .css .json .xml .txt
