@@ -30,7 +30,7 @@ html, body { width: 100%; height: 100%; }
 
 const LOCKUP = (h, color = NAVY) => `
   <div style="display:flex;align-items:center;gap:${h * 0.32}px">
-    <div style="height:${h}px;width:${h * 0.8}px">${symbol(color).replace('<svg ', '<svg style="height:100%;width:100%" ')}</div>
+    <div style="height:${h}px;width:${h * 0.77}px">${symbol(color).replace('<svg ', '<svg style="height:100%;width:100%" ')}</div>
     <div class="wordmark" style="font-size:${h * 0.42}px;color:${color}">Estimation <b>Arras</b></div>
   </div>`;
 
@@ -39,7 +39,7 @@ const jobs = [
     // Photo de profil Facebook / Instagram : affichée en rond, symbole centré.
     file: 'facebook/profil.png', width: 1080, height: 1080, scale: 1,
     html: `<body style="background:${NAVY};display:grid;place-items:center">
-      <div style="height:560px;width:448px;transform:translateY(-6px)">${symbol('#ffffff').replace('<svg ', '<svg style="height:100%;width:100%" ')}</div></body>`,
+      <div style="height:560px;width:431px;transform:translateY(-6px)">${symbol('#ffffff').replace('<svg ', '<svg style="height:100%;width:100%" ')}</div></body>`,
   },
   {
     // Couverture Facebook : 820×312 affichés (×2 pour la netteté). Le mobile
