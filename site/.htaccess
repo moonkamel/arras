@@ -16,8 +16,9 @@ RewriteRule ^ https://estimation-arras.fr%{REQUEST_URI} [L,R=301]
   <FilesMatch "\.(woff2|png|svg)$">
     Header set Cache-Control "public, max-age=31536000, immutable"
   </FilesMatch>
-  <FilesMatch "\.(css|js)$">
-    Header set Cache-Control "public, max-age=86400"
+  # Revalidés à chaque visite (réponse 304 légère) : une mise à jour est vue tout de suite.
+  <FilesMatch "\.(css|js|json)$">
+    Header set Cache-Control "no-cache"
   </FilesMatch>
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"

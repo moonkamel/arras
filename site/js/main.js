@@ -1,9 +1,9 @@
-import CONFIG from '../config.js';
-import { createWizard } from './wizard.js';
+import CONFIG from '../config.js?v=3';
+import { createWizard } from './wizard.js?v=3';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate } from './estimate.js';
-import { searchStreets } from './geo.js';
-import { buildLead, sendLead } from './submit.js';
+import { computeEstimate } from './estimate.js?v=3';
+import { searchStreets } from './geo.js?v=3';
+import { buildLead, sendLead } from './submit.js?v=3';
 import { initConsent, trackLead } from './consent.js';
 
 const TOTAL_STEPS = 6;
