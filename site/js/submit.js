@@ -32,6 +32,7 @@ export function buildLead(answers, contact, estimate, meta) {
     email: contact.email.trim(),
     type: answers.type,
     commune,
+    rue: answers.sansRue ? '' : (answers.rue ?? ''),
     surface: answers.surface,
     pieces: answers.pieces === 6 ? '6+' : answers.pieces,
     etat: answers.etat,

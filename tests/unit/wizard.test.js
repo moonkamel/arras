@@ -29,6 +29,7 @@ test('next() bloqué tant que le type n\'est pas choisi', () => {
 test('étape 2 : « autre » exige le nom de la commune', () => {
   const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
   w.set('type', 'maison'); w.next();
+  w.set('sansRue', true);
   w.set('commune', 'autre');
   assert.equal(w.canAdvance(2), false);
   w.set('communeLibre', 'Duisans');
@@ -107,4 +108,22 @@ test('reset() vide le stockage', () => {
   w.reset();
   assert.equal(w.state.step, 1);
   assert.equal(storage.getItem(STORAGE_KEY), null);
+});
+
+test('étape 2 : une rue choisie dans la liste (avec commune et coordonnées)', () => {
+  const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
+  w.set('type', 'maison'); w.next();
+  w.set('rue', 'Rue Saint-Aubert'); w.set('commune', 'arras');
+  assert.equal(w.canAdvance(2), false, 'rue sans coordonnées : pas choisie dans la liste');
+  w.set('lat', 50.29); w.set('lon', 2.77);
+  assert.equal(w.canAdvance(2), true);
+});
+
+test('étape 2 : sans rue, la commune suffit', () => {
+  const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
+  w.set('type', 'maison'); w.next();
+  w.set('sansRue', true);
+  assert.equal(w.canAdvance(2), false);
+  w.set('commune', 'arras');
+  assert.equal(w.canAdvance(2), true);
 });

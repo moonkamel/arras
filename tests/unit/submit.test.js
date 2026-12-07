@@ -12,13 +12,14 @@ const meta = {
 test('buildLead produit les clés attendues', () => {
   const lead = buildLead(answers, contact, { low: 170000, high: 200000 }, meta);
   assert.deepEqual(Object.keys(lead), [
-    'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'surface', 'pieces', 'etat',
+    'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'rue', 'surface', 'pieces', 'etat',
     'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse', 'estimation_haute',
     'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'token', 'hp', 'elapsed_ms',
   ]);
   assert.equal(lead.telephone, '+33612345678');
   assert.equal(lead.prenom, 'Marie');
   assert.equal(lead.commune, 'Arras');
+  assert.equal(lead.rue, '');
   assert.equal(lead.utm_source, 'facebook');
   assert.equal(lead.utm_campaign, 'arras-dec');
   assert.equal(lead.fbclid, 'abc');
@@ -80,4 +81,9 @@ test('sendLead sans endpoint ne fait aucun appel', async () => {
   assert.equal(await sendLead({}, { endpoint: '', fetchImpl }), false);
   console.warn = warn;
   assert.equal(calls, 0);
+});
+
+test('buildLead : la rue choisie est transmise', () => {
+  const lead = buildLead({ ...answers, rue: 'Rue Saint-Aubert' }, contact, null, meta);
+  assert.equal(lead.rue, 'Rue Saint-Aubert');
 });

@@ -128,3 +128,37 @@ test('centre hors bornes → null', () => {
   assert.equal(computeEstimate({ ...maison, surface: 1000 }, { ...config, bounds: { min: 20000, max: 1000000 } }), null);
   assert.equal(computeEstimate({ ...maison, surface: 5 }, config), null);
 });
+
+// --- Prix du voisinage --------------------------------------------------------
+import { localPrice } from '../../site/js/estimate.js';
+
+const KX = 71.1; const KY = 110.57;
+const at = { lat: 50.29, lon: 2.78 };
+const key = `${Math.floor((at.lon * KX) / 0.2)},${Math.floor((at.lat * KY) / 0.2)}`;
+const grid = (cell) => ({ cellM: 200, radiusM: 500, kx: KX, ky: KY, cells: { [key]: cell } });
+const voisinage = { poids: 20, plancher: 0.75, plafond: 1.3 };
+
+test('localPrice mélange le médian local et le prix de la commune selon le nombre de ventes', () => {
+  assert.deepEqual(localPrice(at, 'maison', 2000, grid({ m: [3000, 20] }), voisinage), { price: 2500, n: 20 });
+});
+
+test('localPrice : écart extrême adouci (plafond et plancher)', () => {
+  assert.deepEqual(localPrice(at, 'maison', 2000, grid({ m: [5000, 200] }), voisinage), { price: 2600, n: 200 });
+  assert.deepEqual(localPrice(at, 'maison', 2000, grid({ m: [500, 200] }), voisinage), { price: 1500, n: 200 });
+});
+
+test('localPrice : pas de données pour ce carreau, ce type ou ces coordonnées → null', () => {
+  assert.equal(localPrice(at, 'maison', 2000, grid({ a: [3000, 40] }), voisinage), null);
+  assert.equal(localPrice({ lat: 48, lon: 2 }, 'maison', 2000, grid({ m: [3000, 40] }), voisinage), null);
+  assert.equal(localPrice({}, 'maison', 2000, grid({ m: [3000, 40] }), voisinage), null);
+  assert.equal(localPrice(at, 'maison', 2000, null, voisinage), null);
+});
+
+test('computeEstimate part du prix du voisinage quand la rue est connue', () => {
+  const cfg = { ...config, voisinage };
+  const g = grid({ m: [3000, 20] }); // commune x : 2000 → local 2500
+  assert.deepEqual(computeEstimate({ ...maison, ...at }, cfg, g), { ...range(250000), nearby: 20 });
+  // sans grille ou sans rue : prix de la commune, comme avant
+  assert.deepEqual(computeEstimate({ ...maison, ...at }, cfg, null), range(200000));
+  assert.deepEqual(computeEstimate(maison, cfg, g), range(200000));
+});

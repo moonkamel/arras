@@ -1,12 +1,15 @@
 // État du formulaire en étapes, persisté dans sessionStorage.
 
-export const STORAGE_KEY = 'estim.v2'; // v2 : questions mitoyenneté, terrain, annexe, DPE
+export const STORAGE_KEY = 'estim.v3'; // v3 : rue (v2 : mitoyenneté, terrain, annexe, DPE)
 
 const fresh = () => ({ step: 1, answers: {}, startedAt: null, submittedAt: null, result: null });
 
 const RULES = {
   1: (a) => Boolean(a.type),
-  2: (a) => Boolean(a.commune) && (a.commune !== 'autre' || Boolean(a.communeLibre?.trim())),
+  // Rue choisie dans la liste (coordonnées connues), ou « je ne trouve pas ma rue » + commune.
+  2: (a) => (a.sansRue
+    ? Boolean(a.commune) && (a.commune !== 'autre' || Boolean(a.communeLibre?.trim()))
+    : Boolean(a.rue) && Number.isFinite(a.lat) && Number.isFinite(a.lon) && Boolean(a.commune)),
   3: (a) => typeof a.surface === 'number' && Boolean(a.pieces) && (a.type === 'maison'
     ? Boolean(a.mitoyennete) && Boolean(a.terrain)
     : typeof a.exterieur === 'boolean' && Boolean(a.annexe)),

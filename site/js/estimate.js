@@ -21,14 +21,43 @@ export function surfaceCoef(surface, bands) {
 }
 
 /**
+ * Prix au m² de départ tiré des ventes proches de la rue (site/data/voisinage.json,
+ * produit par scripts/dvf-voisinage.py), mélangé au prix de la commune :
+ * (n × médian local + poids × prix commune) / (n + poids), borné à
+ * [plancher, plafond] × prix commune pour adoucir les écarts extrêmes.
+ * @param {{lat?:number, lon?:number}} point
+ * @param {'maison'|'appartement'} type
+ * @param {number} base prix au m² de la commune
+ * @param {{cellM:number, kx:number, ky:number, cells:Object<string, {m?:number[], a?:number[]}>}|null} grid
+ * @param {{poids:number, plancher:number, plafond:number}} opts
+ * @returns {{price:number, n:number} | null}
+ */
+export function localPrice(point, type, base, grid, opts) {
+  const { lat, lon } = point ?? {};
+  if (!grid?.cells || !opts || !Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  const step = grid.cellM / 1000;
+  const cell = grid.cells[`${Math.floor((lon * grid.kx) / step)},${Math.floor((lat * grid.ky) / step)}`];
+  const entry = cell?.[type === 'maison' ? 'm' : 'a'];
+  if (!Array.isArray(entry)) return null;
+  const [median, n] = entry;
+  if (!(median > 0) || !(n > 0)) return null;
+  const blended = (n * median + opts.poids * base) / (n + opts.poids);
+  const price = Math.min(base * opts.plafond, Math.max(base * opts.plancher, blended));
+  return { price: clean(price), n };
+}
+
+/**
  * @param {{type:string, commune:string, surface:number, etat:string,
+ *          lat?:number, lon?:number,                    // rue choisie
  *          mitoyennete?:string, terrain?:string,        // maison
  *          exterieur?:boolean, annexe?:string,          // appartement
  *          dpe?:string}} answers
- * @param {object} config CONFIG (prices, coefficients, margin, bounds)
- * @returns {{low:number, high:number} | null}
+ * @param {object} config CONFIG (prices, coefficients, margin, bounds, voisinage)
+ * @param {object|null} [grid] prix du voisinage (voir localPrice)
+ * @returns {{low:number, high:number, nearby?:number} | null}
+ *   nearby : nombre de ventes proches utilisées, si le prix du voisinage a servi
  */
-export function computeEstimate(answers, config) {
+export function computeEstimate(answers, config, grid = null) {
   const { type, commune, surface, etat } = answers;
   const { prices, coefficients: k, margin, bounds } = config;
 
@@ -37,7 +66,9 @@ export function computeEstimate(answers, config) {
   const coefEtat = k.etat[etat];
   if (!coefEtat) return null;
 
-  const pricePerM2 = (prices[commune] ?? prices._defaut)[type];
+  const base = (prices[commune] ?? prices._defaut)[type];
+  const local = localPrice(answers, type, base, grid, config.voisinage);
+  const pricePerM2 = local ? local.price : base;
 
   let coef = coefEtat * surfaceCoef(surface, k.surface?.[type]);
   if (type === 'maison') {
@@ -52,8 +83,9 @@ export function computeEstimate(answers, config) {
   const centre = clean(surface * pricePerM2 * coef);
   if (centre < bounds.min || centre > bounds.max) return null;
 
-  return {
+  const range = {
     low: Math.floor(clean(centre * (1 - margin)) / 1000) * 1000,
     high: Math.ceil(clean(centre * (1 + margin)) / 1000) * 1000,
   };
+  return local ? { ...range, nearby: local.n } : range;
 }
