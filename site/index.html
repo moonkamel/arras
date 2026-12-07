@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="3YM9H26mAyyNW_7jJ6iVlI5AXliPLQcGuvLuXuGjCP8">
   <title>Estimation immobilière gratuite à Arras : maison et appartement</title>
   <meta name="description" content="Combien vaut votre maison ou votre appartement à Arras ? Estimation gratuite en 2 minutes, fondée sur les ventes réelles du secteur.">
   <link rel="canonical" href="https://estimation-arras.fr/">
@@ -12,7 +13,7 @@
   <meta property="og:description" content="Estimation gratuite en 2 minutes, fondée sur les ventes réelles du secteur.">
   <meta property="og:image" content="https://estimation-arras.fr/og.png">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Estimation Arras", "url": "https://estimation-arras.fr/"}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "L'estimation est-elle vraiment gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La fourchette s'affiche immédiatement, sans frais ni engagement. Si vous l'acceptez, un conseiller du secteur vous rappelle pour affiner l'estimation, sans obligation de vendre."}}, {"@type": "Question", "name": "Comment le prix est-il calculé ?", "acceptedAnswer": {"@type": "Answer", "text": "À partir du prix médian au m² des ventes réellement enregistrées dans votre commune (base publique DVF, trois dernières années publiées), ajusté selon la surface, le terrain, la mitoyenneté, la cave ou le parking, l'état et l'étiquette énergie."}}, {"@type": "Question", "name": "Pourquoi une fourchette et pas un prix exact ?", "acceptedAnswer": {"@type": "Answer", "text": "Un formulaire ne voit ni la rue exacte, ni les finitions, ni les travaux récents. La fourchette donne le bon ordre de grandeur ; la visite d'un professionnel permet de fixer un prix précis."}}, {"@type": "Question", "name": "Quelles communes sont couvertes ?", "acceptedAnswer": {"@type": "Answer", "text": "Arras, Achicourt, Agny, Anzin-Saint-Aubin, Beaurains, Dainville, Sainte-Catherine, Saint-Laurent-Blangy, Saint-Nicolas, Tilloy-lès-Mofflaines et Wailly. Pour une autre commune, l'estimation utilise la référence du secteur d'Arras."}}, {"@type": "Question", "name": "Que deviennent mes coordonnées ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles sont transmises uniquement au conseiller qui vous rappelle, jamais revendues. Vous pouvez demander leur suppression à tout moment."}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "L'estimation est-elle vraiment gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La fourchette s'affiche immédiatement, sans frais ni engagement. Si vous l'acceptez, un conseiller du secteur vous rappelle pour affiner l'estimation, sans obligation de vendre."}}, {"@type": "Question", "name": "Comment le prix est-il calculé ?", "acceptedAnswer": {"@type": "Answer", "text": "À partir du prix médian au m² des ventes réellement enregistrées autour de votre rue, à moins de 500 m (base publique DVF, trois dernières années publiées), combiné à celui de votre commune quand les ventes proches sont peu nombreuses, puis ajusté selon la surface, le terrain, la mitoyenneté, la cave ou le parking, l'état et l'étiquette énergie."}}, {"@type": "Question", "name": "Pourquoi une fourchette et pas un prix exact ?", "acceptedAnswer": {"@type": "Answer", "text": "Un formulaire ne voit ni l'emplacement exact dans la rue, ni les finitions, ni la vue, ni les travaux récents. La fourchette donne le bon ordre de grandeur ; la visite d'un professionnel permet de fixer un prix précis."}}, {"@type": "Question", "name": "Quelles communes sont couvertes ?", "acceptedAnswer": {"@type": "Answer", "text": "Arras, Achicourt, Agny, Anzin-Saint-Aubin, Beaurains, Dainville, Sainte-Catherine, Saint-Laurent-Blangy, Saint-Nicolas, Tilloy-lès-Mofflaines et Wailly. Pour une autre commune, l'estimation utilise la référence du secteur d'Arras."}}, {"@type": "Question", "name": "Que deviennent mes coordonnées ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles sont transmises uniquement au conseiller qui vous rappelle, jamais revendues. Vous pouvez demander leur suppression à tout moment."}}]}</script>
   <meta name="theme-color" content="#1E3A5F">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -63,15 +64,28 @@
         <!-- Étape 2 -->
         <fieldset data-step="2" hidden>
           <legend>Où se situe votre bien&nbsp;?</legend>
-          <label class="field">Commune
-            <select name="commune" data-commune>
-              <option value="">Choisissez une commune</option>
-            </select>
-          </label>
-          <label class="field" data-commune-libre hidden>Nom de la commune
-            <input name="communeLibre" type="text" autocomplete="address-level2" maxlength="80">
-          </label>
-          <p class="error" data-error hidden>Indiquez la commune.</p>
+          <div data-rue-zone>
+            <label class="field" for="rue">Votre rue</label>
+            <div class="combo">
+              <input id="rue" name="rue" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"
+                placeholder="ex. rue Saint-Aubert, Arras" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rue-list">
+              <ul id="rue-list" class="suggestions" role="listbox" data-rue-list hidden></ul>
+            </div>
+            <p class="small" data-rue-status>Le numéro n'est pas nécessaire&nbsp;: la rue suffit pour situer le quartier.</p>
+            <button type="button" class="linklike" data-sans-rue="true">Je ne trouve pas ma rue</button>
+          </div>
+          <div data-commune-zone hidden>
+            <label class="field">Commune
+              <select name="commune" data-commune>
+                <option value="">Choisissez une commune</option>
+              </select>
+            </label>
+            <label class="field" data-commune-libre hidden>Nom de la commune
+              <input name="communeLibre" type="text" autocomplete="address-level2" maxlength="80">
+            </label>
+            <button type="button" class="linklike" data-sans-rue="false">Rechercher ma rue</button>
+          </div>
+          <p class="error" data-error hidden>Choisissez votre rue dans la liste.</p>
         </fieldset>
 
         <!-- Étape 3 -->
@@ -186,6 +200,7 @@
         <div data-result-range>
           <p class="result-label">Votre bien est estimé entre</p>
           <p class="result-value"><span data-low></span> et <span data-high></span></p>
+          <p class="small" data-basis></p>
           <p class="small">Estimation indicative fondée sur les prix moyens constatés dans votre secteur. Seule une visite permet une estimation précise.</p>
         </div>
         <p class="result-custom" data-result-custom hidden>Votre bien nécessite une estimation personnalisée&nbsp;: un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span>.</p>
@@ -216,7 +231,7 @@
     <section class="home-content">
       <h2>Une estimation fondée sur les ventes réelles</h2>
       <p>Les prix affichés en vitrine ou dans les annonces sont des prix demandés, souvent plus élevés que les prix finalement signés. Notre estimation part des ventes réellement enregistrées chez les notaires d'Arras et des communes voisines, publiées par l'administration dans la base DVF, sur les trois dernières années disponibles.</p>
-      <p>Le prix médian au m² de votre commune est ensuite ajusté selon ce qui fait vraiment varier les prix dans le secteur&nbsp;: la surface (le prix au m² baisse quand la surface augmente), la taille du terrain, la mitoyenneté, la présence d'une cave ou d'un parking, l'état du bien et son étiquette énergie. <a href="/maison-mitoyenne-prix.html">Maison mitoyenne&nbsp;: quel impact sur le prix&nbsp;?</a></p>
+      <p>Le prix médian au m² des ventes proches de votre rue (à moins de 500&nbsp;m, combiné à celui de la commune quand elles sont peu nombreuses) est ensuite ajusté selon ce qui fait vraiment varier les prix dans le secteur&nbsp;: la surface (le prix au m² baisse quand la surface augmente), la taille du terrain, la mitoyenneté, la présence d'une cave ou d'un parking, l'état du bien et son étiquette énergie. <a href="/maison-mitoyenne-prix.html">Maison mitoyenne&nbsp;: quel impact sur le prix&nbsp;?</a></p>
 
       <h2>Prix au m² à Arras et dans les communes voisines</h2>
 <!-- seo:prix -->
@@ -247,11 +262,11 @@
       </details>
       <details>
         <summary>Comment le prix est-il calculé ?</summary>
-        <p>À partir du prix médian au m² des ventes réellement enregistrées dans votre commune (base publique DVF, trois dernières années publiées), ajusté selon la surface, le terrain, la mitoyenneté, la cave ou le parking, l'état et l'étiquette énergie.</p>
+        <p>À partir du prix médian au m² des ventes réellement enregistrées autour de votre rue, à moins de 500 m (base publique DVF, trois dernières années publiées), combiné à celui de votre commune quand les ventes proches sont peu nombreuses, puis ajusté selon la surface, le terrain, la mitoyenneté, la cave ou le parking, l'état et l'étiquette énergie.</p>
       </details>
       <details>
         <summary>Pourquoi une fourchette et pas un prix exact ?</summary>
-        <p>Un formulaire ne voit ni la rue exacte, ni les finitions, ni les travaux récents. La fourchette donne le bon ordre de grandeur ; la visite d'un professionnel permet de fixer un prix précis.</p>
+        <p>Un formulaire ne voit ni l'emplacement exact dans la rue, ni les finitions, ni la vue, ni les travaux récents. La fourchette donne le bon ordre de grandeur ; la visite d'un professionnel permet de fixer un prix précis.</p>
       </details>
       <details>
         <summary>Quelles communes sont couvertes ?</summary>

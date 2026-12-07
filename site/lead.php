@@ -18,7 +18,7 @@ const PROJETS = [
 ];
 
 const COLUMNS = [
-    'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'surface', 'pieces', 'etat',
+    'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'rue', 'surface', 'pieces', 'etat',
     'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse',
     'estimation_haute', 'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'statut',
 ];
@@ -71,6 +71,15 @@ foreach (COLUMNS as $key) {
 $dir = getenv('LEADS_DIR') ?: dirname(__DIR__) . '/leads';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
 $file = $dir . '/leads.csv';
+// Colonnes changées depuis la création du fichier : on le met de côté et on en
+// commence un nouveau, pour que chaque colonne reste sous le bon titre.
+if (file_exists($file)) {
+    $rh = fopen($file, 'r');
+    $first = $rh ? (fgets($rh) ?: '') : '';
+    if ($rh) fclose($rh);
+    $header = str_getcsv(preg_replace('/^\xEF\xBB\xBF/', '', trim($first)), ';');
+    if ($header !== COLUMNS) @rename($file, $dir . '/leads-ancien-' . date('Ymd-His') . '.csv');
+}
 $isNew = !file_exists($file);
 $fh = @fopen($file, 'a');
 if ($fh) {
@@ -99,6 +108,7 @@ $lines = [
     '',
     'Bien : ' . $value('type') . ', ' . $value('surface') . ' m², ' . $value('pieces') . ' pièces',
     'Commune : ' . $value('commune'),
+    'Rue : ' . ($value('rue') ?: 'non précisée'),
     'État : ' . (ETATS[$value('etat')] ?? $value('etat')) . ' — DPE : ' . ($value('dpe') ?: '—'),
     $isMaison
         ? 'Maison : ' . ($value('mitoyennete') ?: '—') . ' — terrain : ' . ($value('terrain') ?: '—')

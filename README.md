@@ -15,6 +15,7 @@ sous 24 h.
 | `site/lead.php` | Reçoit les demandes sur l'hébergement OVH : e-mail + `leads.csv` |
 | `apps-script/` | Alternative non utilisée : réception par Google Sheets ([guide](apps-script/GUIDE.md)) |
 | `scripts/dvf-prix.py` | Recalcule les prix au m² à partir des ventes DVF |
+| `scripts/dvf-voisinage.py` | Recalcule les prix du voisinage (`site/data/voisinage.json`) |
 | `tests/` | Tests automatiques |
 
 ## Mise en ligne
@@ -51,6 +52,8 @@ Les prix au m² sont des médianes des ventes réelles (base publique DVF) des
    dans un dossier, sous le nom `<année>-<code INSEE>.csv` (codes dans `site/config.js`).
 2. Lancez `python3 scripts/dvf-prix.py <dossier>`.
 3. Reportez les valeurs affichées dans `prices` et `priceSource` de `site/config.js`.
+   Puis `python3 scripts/dvf-voisinage.py <dossier>` (même dossier) pour les prix
+   du voisinage ; déposez le nouveau `data/voisinage.json`.
 4. Régénérez les pages de prix : `python3 scripts/dvf-stats.py <dossier> > data/seo-stats.json`,
    changez `contentUpdated` dans `site/config.js`, puis `npm run build:seo`.
 
@@ -62,7 +65,17 @@ de toute la zone est utilisée.
 
 ## Pondérations de l'estimation
 
-Prix de la commune × surface, multiplié par une pondération pour chaque réponse
+**Prix de départ.** Le visiteur choisit sa rue (suggestions de la Base Adresse
+Nationale ; sans le numéro). On prend le prix médian au m² des ventes à moins de
+500 m (grille de carreaux de 200 m, au moins 12 ventes, aucune rue à plus de
+40 % des ventes), mélangé au prix de la commune :
+`(n × médian local + 20 × prix commune) / (n + 20)`, borné entre 0,75 et
+1,3 × prix commune (bloc `voisinage` de `site/config.js`). Rue introuvable,
+trop peu de ventes ou service d'adresses injoignable : prix de la commune.
+Sur les ventes 2022-2025, l'écart médian entre prix réel et estimation passe de
+17,2 % à 16,7 % (maisons) et de 15,7 % à 15,4 % (appartements).
+
+Prix de départ × surface, multiplié par une pondération pour chaque réponse
 (bloc `coefficients` de `site/config.js`), puis fourchette de ±10 %.
 
 | Critère | Valeurs | Origine |

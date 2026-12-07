@@ -135,6 +135,12 @@ const CONFIG = {
     },
   },
 
+  // Prix du voisinage (rue choisie) : ventes à moins de 500 m, mélangées au prix
+  // de la commune (poids = nombre de ventes « fictives » au prix de la commune),
+  // puis bornées entre plancher et plafond × prix de la commune.
+  // Données : site/data/voisinage.json (scripts/dvf-voisinage.py).
+  voisinage: { url: '/data/voisinage.json', poids: 20, plancher: 0.75, plafond: 1.3 },
+
   margin: 0.1, // fourchette ±10 %
   bounds: { min: 20000, max: 1500000 }, // hors bornes : pas de fourchette affichée
 

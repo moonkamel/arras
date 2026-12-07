@@ -110,6 +110,23 @@ legend { font-size: 19px; font-weight: 600; padding: 0; margin-bottom: 14px; }
   min-height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 10px;
   font: 500 16px Inter, system-ui, sans-serif; color: var(--text); background: #fff; width: 100%;
 }
+/* Recherche de rue */
+[data-rue-zone], [data-commune-zone] { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+[data-rue-zone][hidden], [data-commune-zone][hidden] { display: none; }
+[data-rue-zone] > *, [data-commune-zone] > .field { align-self: stretch; }
+.combo { position: relative; }
+.combo input {
+  min-height: 48px; padding: 0 14px; border: 1px solid var(--border-strong); border-radius: 10px;
+  font: 500 16px Inter, system-ui, sans-serif; color: var(--text); background: #fff; width: 100%;
+}
+.suggestions {
+  list-style: none; margin: 4px 0 0; padding: 4px; border: 1px solid var(--border-strong); border-radius: 10px;
+  background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+.suggestions li { padding: 11px 10px; border-radius: 8px; cursor: pointer; font-size: 15px; line-height: 1.3; }
+.suggestions li small { display: block; color: var(--muted); font-size: 13px; }
+.suggestions li[aria-selected="true"], .suggestions li:hover { background: var(--primary-soft); }
+.linklike[data-sans-rue] { font-size: 14px; }
 .input-suffix { position: relative; display: block; }
 .input-suffix span { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; }

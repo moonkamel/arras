@@ -10,7 +10,7 @@ var SHEET_NAME = 'Leads';
 var MIN_ELAPSED_MS = 4000;
 
 var HEADER = [
-  'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'surface', 'pieces', 'etat',
+  'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'rue', 'surface', 'pieces', 'etat',
   'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse', 'estimation_haute',
   'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'statut',
 ];

@@ -50,6 +50,13 @@ async function openPage({ abortLead = false, keepBanner = false } = {}) {
     pixel.push(route.request().url());
     return route.fulfill({ status: 200, contentType: 'text/javascript', body: '' });
   });
+  await page.route('https://data.geopf.fr/**', (route) => route.fulfill({
+    status: 200, contentType: 'application/json',
+    body: JSON.stringify({ features: [{
+      type: 'Feature', geometry: { type: 'Point', coordinates: [2.7737, 50.2918] },
+      properties: { label: 'Rue Saint-Aubert 62000 Arras', name: 'Rue Saint-Aubert', city: 'Arras', citycode: '62041', postcode: '62000', type: 'street' },
+    }] }),
+  }));
   await page.goto(`${base}/?utm_source=facebook&utm_campaign=test`);
   // Le bandeau cookies recouvre le bas de l'écran : on le ferme, sauf pour les
   // tests qui portent sur le consentement.
@@ -57,9 +64,14 @@ async function openPage({ abortLead = false, keepBanner = false } = {}) {
   return { page, context, leads, pixel };
 }
 
+async function chooseStreet(page) {
+  await page.fill('[name=rue]', 'rue saint aubert');
+  await page.click('[data-rue-list] li >> nth=0');
+}
+
 async function fillUntilContact(page) {
   await page.click('[data-field=type][data-value=maison]');
-  await page.selectOption('[data-commune]', 'arras');
+  await chooseStreet(page);
   await page.click('[data-next]');
   await page.fill('[name=surface]', '95');
   await page.click('.chip[data-field=pieces][data-value="4"]');
@@ -86,6 +98,8 @@ test('parcours complet : une seule demande envoyée même en double-cliquant', a
   assert.equal(leads.length, 1);
   assert.equal(leads[0].type, 'maison');
   assert.equal(leads[0].commune, 'Arras');
+  assert.equal(leads[0].rue, 'Rue Saint-Aubert');
+  assert.match(await page.textContent('[data-basis]'), /Basé sur \d+ ventes à moins de 500 m de votre rue/);
   assert.equal(leads[0].mitoyennete, 'Mitoyenne des deux côtés');
   assert.equal(leads[0].terrain, '150 à 400 m²');
   assert.equal(leads[0].dpe, 'E');
@@ -124,7 +138,7 @@ test('« Refuser » ne charge jamais le Pixel, même après envoi', async () => 
 test('rafraîchir en cours de formulaire conserve l\'étape et les réponses', async () => {
   const { page, context } = await openPage();
   await page.click('[data-field=type][data-value=appartement]');
-  await page.selectOption('[data-commune]', 'achicourt');
+  await chooseStreet(page);
   await page.click('[data-next]');
   await page.fill('[name=surface]', '62,5');
   await page.click('.chip[data-field=pieces][data-value="3"]');
@@ -177,7 +191,7 @@ test('téléphone invalide : message d\'erreur, aucun envoi', async () => {
 test('surface hors limites : blocage à l\'étape 3', async () => {
   const { page, context } = await openPage();
   await page.click('[data-field=type][data-value=maison]');
-  await page.selectOption('[data-commune]', 'arras');
+  await chooseStreet(page);
   await page.click('[data-next]');
   await page.fill('[name=surface]', '5000');
   await page.click('.chip[data-field=pieces][data-value="4"]');
@@ -204,5 +218,20 @@ test('une page de prix mène à l\'estimation', async () => {
   await page.click('.cta >> nth=0 >> a.btn-primary');
   await page.click('[data-field=type][data-value=appartement]');
   assert.equal(await page.inputValue('[data-commune]'), 'dainville');
+  await context.close();
+});
+
+test('étape 2 : texte tapé sans choix bloqué ; « Je ne trouve pas ma rue » mène à la commune', async () => {
+  const { page, context, leads } = await openPage();
+  await page.click('[data-field=type][data-value=appartement]');
+  await page.fill('[name=rue]', 'rue inventée');
+  await page.click('[data-next]');
+  assert.equal(await page.textContent('[data-step-current]'), '2');
+  assert.match(await page.textContent('fieldset[data-step="2"] [data-error]'), /rue dans la liste/);
+  await page.click('[data-sans-rue=true]');
+  await page.selectOption('[data-commune]', 'achicourt');
+  await page.click('[data-next]');
+  assert.equal(await page.textContent('[data-step-current]'), '3');
+  assert.equal(leads.length, 0);
   await context.close();
 });

@@ -2,6 +2,7 @@ import CONFIG from '../config.js';
 import { createWizard } from './wizard.js';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
 import { computeEstimate } from './estimate.js';
+import { searchStreets } from './geo.js';
 import { buildLead, sendLead } from './submit.js';
 import { initConsent, trackLead } from './consent.js';
 
@@ -28,6 +29,14 @@ function adParams() {
   }
 }
 const params = adParams();
+
+// Prix du voisinage (22 Ko), chargés en arrière-plan ; sans eux, prix de la commune.
+const gridPromise = fetch(CONFIG.voisinage.url)
+  .then((r) => (r.ok ? r.json() : null))
+  .catch(() => null);
+const gridOrNull = () => Promise.race([gridPromise, new Promise((r) => { setTimeout(() => r(null), 2000); })]);
+
+const communeByInsee = (code) => CONFIG.communes.find((c) => c.insee === code);
 
 // --- Configuration ----------------------------------------------------------
 function applyConfig() {
@@ -73,6 +82,11 @@ function render() {
     btn.setAttribute('aria-pressed', String(answers[btn.dataset.field] === value));
   });
   $$('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== answers.type; });
+  $('[data-rue-zone]').hidden = Boolean(answers.sansRue);
+  $('[data-commune-zone]').hidden = !answers.sansRue;
+  if (document.activeElement !== form.rue) form.rue.value = answers.rueText ?? '';
+  const prefilled = CONFIG.communes.find((c) => c.id === answers.commune);
+  form.rue.placeholder = `ex. rue Saint-Aubert, ${prefilled && !answers.rue ? prefilled.label : 'Arras'}`;
   $('[data-commune]').value = answers.commune ?? '';
   $('[data-commune-libre]').hidden = answers.commune !== 'autre';
   form.communeLibre.value = answers.communeLibre ?? '';
@@ -80,12 +94,17 @@ function render() {
 }
 
 function renderResult(result) {
-  const { estimate, phone, sent } = result;
+  const { estimate, phone, sent, place, radiusM } = result;
   $('[data-result-range]').hidden = !estimate;
   $('[data-result-custom]').hidden = Boolean(estimate);
   if (estimate) {
     $('[data-low]').textContent = euro.format(estimate.low);
     $('[data-high]').textContent = euro.format(estimate.high);
+    const basis = $('[data-basis]');
+    basis.textContent = estimate.nearby
+      ? `Basé sur ${estimate.nearby} ventes à moins de ${radiusM ?? 500} m de votre rue (base publique DVF, 3 dernières années).`
+      : (place ? `Basé sur les ventes ${place} (base publique DVF, 3 dernières années).` : '');
+    basis.hidden = !basis.textContent;
   }
   $('[data-masked-phone]').textContent = maskPhone(phone);
   const fallback = $('[data-fallback]');
@@ -129,7 +148,10 @@ async function handleSubmit() {
   button.textContent = 'Envoi en cours…';
 
   const { answers, startedAt } = wizard.state;
-  const estimate = computeEstimate(answers, CONFIG);
+  const grid = answers.sansRue ? null : await gridOrNull();
+  const estimate = computeEstimate(answers, CONFIG, grid);
+  const known = CONFIG.communes.find((c) => c.id === answers.commune);
+  const place = known ? `à ${known.label}` : 'à Arras et alentours';
   const lead = buildLead(answers, contact, estimate, {
     params,
     token: CONFIG.lead.token,
@@ -139,7 +161,7 @@ async function handleSubmit() {
   const sent = await sendLead(lead, { endpoint: CONFIG.lead.endpoint });
   document.dispatchEvent(new CustomEvent('lead:sent', { detail: { sent, type: answers.type } }));
 
-  wizard.complete({ estimate, phone, sent });
+  wizard.complete({ estimate, phone, sent, place, radiusM: grid?.radiusM });
   button.disabled = false;
   sending = false;
   render();
@@ -165,6 +187,8 @@ function goNext() {
     legend?.setAttribute('tabindex', '-1');
     legend?.focus({ preventScroll: true });
     $('.card').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  } else if (step === 2) {
+    showError(2, wizard.state.answers.sansRue ? 'Indiquez la commune.' : 'Choisissez votre rue dans la liste proposée.');
   } else {
     showError(step);
   }
@@ -182,6 +206,14 @@ function bindEvents(onSubmit) {
     if (btn.hasAttribute('data-auto')) goNext();
   });
 
+  bindStreetSearch();
+  $$('[data-sans-rue]').forEach((btn) => btn.addEventListener('click', () => {
+    const sans = btn.dataset.sansRue === 'true';
+    wizard.set('sansRue', sans);
+    hideErrors();
+    render();
+    (sans ? $('[data-commune]') : form.rue).focus();
+  }));
   $('[data-commune]').addEventListener('change', (e) => { wizard.set('commune', e.target.value); hideErrors(); render(); });
   form.communeLibre.addEventListener('input', (e) => wizard.set('communeLibre', e.target.value));
   form.surface.addEventListener('input', (e) => {
@@ -204,6 +236,83 @@ function bindEvents(onSubmit) {
     hideErrors();
     render();
   });
+}
+
+// --- Recherche de rue (liste de suggestions accessible au clavier) -----------
+function bindStreetSearch() {
+  const input = form.rue;
+  const list = $('[data-rue-list]');
+  const status = $('[data-rue-status]');
+  const defaultStatus = status.textContent;
+  let results = []; let active = -1; let timer; let controller;
+
+  const close = () => {
+    list.hidden = true; list.textContent = ''; results = []; active = -1;
+    input.setAttribute('aria-expanded', 'false');
+    input.removeAttribute('aria-activedescendant');
+  };
+  const highlight = (i) => {
+    active = i;
+    [...list.children].forEach((li, j) => li.setAttribute('aria-selected', String(j === i)));
+    if (i >= 0) input.setAttribute('aria-activedescendant', `rue-opt-${i}`);
+  };
+  const choose = (s) => {
+    const known = communeByInsee(s.citycode);
+    wizard.set('rue', s.name);
+    wizard.set('rueText', `${s.name}, ${s.city}`);
+    wizard.set('lat', s.lat);
+    wizard.set('lon', s.lon);
+    wizard.set('commune', known ? known.id : 'autre');
+    wizard.set('communeLibre', known ? '' : s.city);
+    input.value = `${s.name}, ${s.city}`;
+    close();
+    status.textContent = defaultStatus;
+    hideErrors();
+    render();
+  };
+  const show = (items) => {
+    results = items;
+    list.textContent = '';
+    items.forEach((s, i) => {
+      const li = document.createElement('li');
+      li.id = `rue-opt-${i}`;
+      li.setAttribute('role', 'option');
+      li.append(s.name);
+      const small = document.createElement('small');
+      small.textContent = `${s.postcode} ${s.city}`.trim();
+      li.append(small);
+      // pointerdown : avant la perte de focus du champ
+      li.addEventListener('pointerdown', (e) => { e.preventDefault(); choose(s); });
+      list.append(li);
+    });
+    list.hidden = items.length === 0;
+    input.setAttribute('aria-expanded', String(items.length > 0));
+    highlight(-1);
+  };
+
+  input.addEventListener('input', () => {
+    wizard.set('rueText', input.value);
+    if (wizard.state.answers.rue) { wizard.set('rue', ''); wizard.set('lat', null); wizard.set('lon', null); }
+    clearTimeout(timer);
+    controller?.abort();
+    status.textContent = defaultStatus;
+    if (input.value.trim().length < 3) { close(); return; }
+    timer = setTimeout(async () => {
+      controller = new AbortController();
+      const items = await searchStreets(input.value, { signal: controller.signal });
+      if (controller.signal.aborted) return;
+      show(items);
+      if (!items.length) status.textContent = 'Aucune rue trouvée. Vérifiez l\'orthographe, ou choisissez « Je ne trouve pas ma rue ».';
+    }, 250);
+  });
+  input.addEventListener('keydown', (e) => {
+    if (list.hidden) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); highlight((active + 1) % results.length); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); highlight((active - 1 + results.length) % results.length); }
+    else if (e.key === 'Enter') { e.preventDefault(); choose(results[Math.max(active, 0)]); }
+    else if (e.key === 'Escape') close();
+  });
+  input.addEventListener('blur', () => setTimeout(close, 150));
 }
 
 // Lien depuis une page de prix (/?commune=achicourt) : commune pré-remplie.

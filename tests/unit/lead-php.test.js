@@ -1,7 +1,7 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, readFileSync, existsSync, writeFileSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,7 +31,7 @@ after(() => server?.kill());
 
 const lead = (extra = {}) => ({
   prenom: 'Marie', telephone: '+33612345678', email: 'marie@exemple.fr', type: 'maison',
-  commune: 'Arras', surface: 95, pieces: 4, etat: 'bon_etat', mitoyennete: 'Mitoyenne des deux côtés',
+  commune: 'Arras', rue: 'Rue Saint-Aubert', surface: 95, pieces: 4, etat: 'bon_etat', mitoyennete: 'Mitoyenne des deux côtés',
   terrain: '150 à 400 m²', dpe: 'E', projet: 'vendre_3_mois', estimation_basse: 149000,
   estimation_haute: 183000, utm_source: 'facebook', token: CONFIG.lead.token, hp: '', elapsed_ms: 6000,
   ...extra,
@@ -64,9 +64,10 @@ test('une demande valide : un e-mail et une ligne dans le fichier', opts, async 
   assert.match(last.body, /Téléphone : 06 12 34 56 78/);
   assert.match(last.body, /149 000 € – 183 000 €/);
   assert.match(last.body, /État : Bon état — DPE : E/);
+  assert.match(last.body, /Rue : Rue Saint-Aubert/);
   assert.ok(last.headers.includes('Reply-To: marie@exemple.fr'));
   const rows = csvRows();
-  assert.match(rows[0], /date;prenom;telephone/);
+  assert.match(rows[0], /date;prenom;telephone;email;type;commune;rue;surface/);
   assert.match(rows.at(-1), /"'=HYPERLINK\(""x""\)";"06 12 34 56 78"/, 'formule neutralisée, téléphone lisible');
 });
 
@@ -83,4 +84,13 @@ test('robots et envois invalides : ni e-mail ni ligne', opts, async () => {
 
 test('GET refusé', opts, async () => {
   assert.equal((await fetch(`${base}/lead.php`)).status, 405);
+});
+
+test('ancien fichier sans la colonne rue : mis de côté, nouveau fichier', opts, async () => {
+  writeFileSync(path.join(dir, 'leads.csv'), '\uFEFFdate;prenom;telephone;email;type;commune;surface\n"x";"y"\n');
+  assert.equal(await (await post(lead())).text(), 'ok');
+  assert.ok(readdirSync(dir).some((f) => f.startsWith('leads-ancien-')));
+  const rows = csvRows();
+  assert.equal(rows.length, 2);
+  assert.match(rows[0], /;rue;/);
 });
