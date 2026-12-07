@@ -24,6 +24,9 @@ Google Sheet et par e-mail, pour un rappel sous 24 h.
    créez une micro-entreprise.
 3. **Pixel Meta** : copiez l'identifiant du Pixel (Meta Events Manager) dans
    `pixelId`. Laissez vide pour ne rien suivre : le bandeau cookies disparaît alors.
+   Dans Events Manager, laissez **désactivée** la « correspondance avancée
+   automatique » : la politique de confidentialité promet qu'aucune donnée du
+   formulaire n'est envoyée à Meta (le site la désactive aussi de son côté).
 4. **Hébergement (Vercel)** : sur [vercel.com](https://vercel.com), « Add New ›
    Project », importez ce dépôt GitHub, aucun réglage à changer
    (`vercel.json` publie le dossier `site/`). Ajoutez ensuite votre nom de
@@ -67,6 +70,7 @@ npm run check
 `npm test` : calcul, validation, formulaire, envoi, cookies, script Google.
 `npm run test:e2e` : parcours complet sur un iPhone simulé (Playwright).
 `npm run check` : vérifie qu'aucun nom de réseau immobilier n'apparaît dans le code livré.
+`npm run check:launch` : vérifie que les mentions légales et la réception des leads sont configurées (échoue tant que ce n'est pas fait).
 
 ## Checklist de lancement
 
@@ -76,7 +80,7 @@ npm run check
 - [ ] Test avec un vrai lead : ligne reçue dans le Google Sheet **et** e-mail reçu.
 - [ ] Pixel testé dans Meta Events Manager (événements `PageView` et `Lead` après « Accepter »).
 - [ ] Page testée sur un vrai téléphone (iPhone et Android).
-- [ ] `npm test`, `npm run test:e2e` et `npm run check` au vert.
+- [ ] `npm test`, `npm run test:e2e`, `npm run check` et `npm run check:launch` au vert.
 - [ ] Rappel : l'éditeur, sans carte professionnelle, ne doit percevoir aucune
       rémunération liée aux leads ou aux ventes (loi Hoguet). Le conseiller qui
       reçoit les leads vérifie que son employeur accepte cette source de contacts.

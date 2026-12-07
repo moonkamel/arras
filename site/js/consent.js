@@ -28,6 +28,9 @@ function loadPixel(pixelId, doc) {
   t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
   doc,'script','https://connect.facebook.net/en_US/fbevents.js');
   /* eslint-enable */
+  // Pas de « correspondance avancée automatique » : aucune donnée saisie
+  // dans le formulaire (e-mail, téléphone) n'est envoyée à Meta.
+  window.fbq('set', 'autoConfig', false, pixelId);
   window.fbq('init', pixelId);
   window.fbq('track', 'PageView');
 }

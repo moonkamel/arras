@@ -97,6 +97,10 @@ test('pas de Pixel sans consentement, Pixel après « Accepter »', async () => 
   await page.click('[data-consent=granted]');
   await page.waitForTimeout(300);
   assert.ok(pixel.length >= 1);
+  const queue = await page.evaluate(() => window.fbq.queue.map((args) => [...args]));
+  const autoConfig = queue.findIndex((a) => a[0] === 'set' && a[1] === 'autoConfig' && a[2] === false && a[3] === '123');
+  const init = queue.findIndex((a) => a[0] === 'init');
+  assert.ok(autoConfig !== -1 && autoConfig < init, 'autoConfig désactivé avant init (pas de correspondance avancée automatique)');
   await context.close();
 });
 
