@@ -27,10 +27,11 @@ Google Sheet et par e-mail, pour un rappel sous 24 h.
    Dans Events Manager, laissez **désactivée** la « correspondance avancée
    automatique » : la politique de confidentialité promet qu'aucune donnée du
    formulaire n'est envoyée à Meta (le site la désactive aussi de son côté).
-4. **Hébergement (Vercel)** : sur [vercel.com](https://vercel.com), « Add New ›
-   Project », importez ce dépôt GitHub, aucun réglage à changer
-   (`vercel.json` publie le dossier `site/`). Ajoutez ensuite votre nom de
-   domaine dans « Settings › Domains ».
+4. **Hébergement (OVHcloud)** : déposez le **contenu** du dossier `site/`
+   (y compris le fichier caché `.htaccess`) dans le dossier `www` de
+   l'hébergement web, par FTP. Activez d'abord le certificat SSL gratuit
+   (Multisite › estimation-arras.fr et www) : `.htaccess` redirige tout vers
+   `https://estimation-arras.fr`.
 5. **Publicités** : faites pointer les annonces vers
    `https://votre-domaine.fr/?utm_source=facebook&utm_campaign=NOM&utm_content=VISUEL`.
    Ces informations apparaissent dans le Google Sheet pour savoir quelle annonce

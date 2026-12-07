@@ -159,8 +159,8 @@ const CONFIG = {
     siren: '', // optionnel
     address: '', // optionnel (ou domiciliation)
     host: {
-      name: 'Vercel Inc.',
-      address: '440 N Barranca Ave #4133, Covina, CA 91723, États-Unis',
+      name: 'OVH SAS',
+      address: '2 rue Kellermann, 59100 Roubaix, France',
     },
     recipientLabel: 'un conseiller immobilier partenaire exerçant dans le secteur d\'Arras',
     retention: '3 ans après le dernier contact',
