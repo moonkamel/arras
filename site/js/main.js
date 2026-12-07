@@ -3,6 +3,7 @@ import { createWizard } from './wizard.js';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
 import { computeEstimate } from './estimate.js';
 import { buildLead, sendLead } from './submit.js';
+import { initConsent, trackLead } from './consent.js';
 
 const TOTAL_STEPS = 6;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -209,4 +210,6 @@ function bindEvents(onSubmit) {
 applyConfig();
 bindEvents(handleSubmit);
 render();
+initConsent({ pixelId: CONFIG.pixelId, storage: window.localStorage });
+document.addEventListener('lead:sent', (e) => { if (e.detail.sent) trackLead(e.detail.type); });
 
