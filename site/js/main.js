@@ -72,7 +72,7 @@ function render() {
     const value = parseValue(btn.dataset.field, btn.dataset.value);
     btn.setAttribute('aria-pressed', String(answers[btn.dataset.field] === value));
   });
-  $('[data-parking]').hidden = answers.type !== 'appartement';
+  $$('[data-only]').forEach((el) => { el.hidden = el.dataset.only !== answers.type; });
   $('[data-commune]').value = answers.commune ?? '';
   $('[data-commune-libre]').hidden = answers.commune !== 'autre';
   form.communeLibre.value = answers.communeLibre ?? '';
@@ -177,7 +177,6 @@ function bindEvents(onSubmit) {
     if (!btn) return;
     const field = btn.dataset.field;
     wizard.set(field, parseValue(field, btn.dataset.value));
-    if (field === 'type' && btn.dataset.value === 'maison') wizard.set('parking', false);
     hideErrors();
     render();
     if (btn.hasAttribute('data-auto')) goNext();

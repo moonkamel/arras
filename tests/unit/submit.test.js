@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildLead, sendLead } from '../../site/js/submit.js';
 
-const answers = { type: 'maison', commune: 'arras', surface: 95, pieces: 4, etat: 'bon_etat', exterieur: true, parking: false, projet: 'vendre_3_mois' };
+const answers = { type: 'maison', commune: 'arras', surface: 95, pieces: 4, etat: 'bon_etat', mitoyennete: 'deux_cotes', terrain: '150_400', dpe: 'f', projet: 'vendre_3_mois' };
 const contact = { prenom: ' Marie ', telephone: '06 12 34 56 78', email: 'marie@exemple.fr', website: '' };
 const meta = {
   params: new URLSearchParams('utm_source=facebook&utm_campaign=arras-dec&utm_content=v1&fbclid=abc'),
@@ -13,7 +13,7 @@ test('buildLead produit les clés attendues', () => {
   const lead = buildLead(answers, contact, { low: 170000, high: 200000 }, meta);
   assert.deepEqual(Object.keys(lead), [
     'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'surface', 'pieces', 'etat',
-    'exterieur', 'parking', 'projet', 'estimation_basse', 'estimation_haute',
+    'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse', 'estimation_haute',
     'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'token', 'hp', 'elapsed_ms',
   ]);
   assert.equal(lead.telephone, '+33612345678');
@@ -23,8 +23,22 @@ test('buildLead produit les clés attendues', () => {
   assert.equal(lead.utm_campaign, 'arras-dec');
   assert.equal(lead.fbclid, 'abc');
   assert.equal(lead.estimation_basse, 170000);
-  assert.equal(lead.exterieur, 'oui');
+  assert.equal(lead.mitoyennete, 'Mitoyenne des deux côtés');
+  assert.equal(lead.terrain, '150 à 400 m²');
+  assert.equal(lead.dpe, 'F');
+  assert.equal(lead.exterieur, '');
+  assert.equal(lead.annexe, '');
   assert.equal(lead.date, '2026-12-07T10:00:00.000Z');
+});
+
+test('buildLead appartement : extérieur et annexe, pas de critères maison', () => {
+  const a = { type: 'appartement', commune: 'arras', surface: 55, pieces: 3, etat: 'bon_etat', exterieur: true, annexe: 'non', mitoyennete: 'un_cote', projet: 'curiosite' };
+  const lead = buildLead(a, contact, null, meta);
+  assert.equal(lead.exterieur, 'oui');
+  assert.equal(lead.annexe, 'non');
+  assert.equal(lead.mitoyennete, '');
+  assert.equal(lead.terrain, '');
+  assert.equal(lead.dpe, 'Ne sait pas');
 });
 
 test('buildLead : estimation null → champs vides', () => {

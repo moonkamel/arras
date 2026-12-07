@@ -1,13 +1,15 @@
 // État du formulaire en étapes, persisté dans sessionStorage.
 
-export const STORAGE_KEY = 'estim.v1';
+export const STORAGE_KEY = 'estim.v2'; // v2 : questions mitoyenneté, terrain, annexe, DPE
 
 const fresh = () => ({ step: 1, answers: {}, startedAt: null, submittedAt: null, result: null });
 
 const RULES = {
   1: (a) => Boolean(a.type),
   2: (a) => Boolean(a.commune) && (a.commune !== 'autre' || Boolean(a.communeLibre?.trim())),
-  3: (a) => typeof a.surface === 'number' && Boolean(a.pieces),
+  3: (a) => typeof a.surface === 'number' && Boolean(a.pieces) && (a.type === 'maison'
+    ? Boolean(a.mitoyennete) && Boolean(a.terrain)
+    : typeof a.exterieur === 'boolean' && Boolean(a.annexe)),
   4: (a) => Boolean(a.etat),
   5: (a) => Boolean(a.projet),
   6: () => true,

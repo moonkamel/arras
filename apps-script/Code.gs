@@ -11,7 +11,7 @@ var MIN_ELAPSED_MS = 4000;
 
 var HEADER = [
   'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'surface', 'pieces', 'etat',
-  'exterieur', 'parking', 'projet', 'estimation_basse', 'estimation_haute',
+  'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse', 'estimation_haute',
   'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'statut',
 ];
 
@@ -100,7 +100,10 @@ function notify(lead, recipients) {
     '',
     'Bien : ' + lead.type + ', ' + lead.surface + ' m², ' + lead.pieces + ' pièces',
     'Commune : ' + lead.commune,
-    'État : ' + lead.etat + ' — extérieur : ' + (lead.exterieur || '—') + ' — parking : ' + (lead.parking || '—'),
+    'État : ' + lead.etat + ' — DPE : ' + (lead.dpe || '—'),
+    lead.type === 'maison'
+      ? 'Maison : ' + (lead.mitoyennete || '—') + ' — terrain : ' + (lead.terrain || '—')
+      : 'Balcon/terrasse : ' + (lead.exterieur || '—') + ' — cave/garage/parking : ' + (lead.annexe || '—'),
     'Projet : ' + projet,
     'Estimation affichée : ' + euros(lead.estimation_basse) + ' – ' + euros(lead.estimation_haute),
     '',

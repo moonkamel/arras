@@ -53,6 +53,32 @@ une commune a moins de 15 ventes pour un type de bien, ou si une seule rue
 (souvent un programme neuf) représente plus de 40 % de ses ventes, la valeur
 de toute la zone est utilisée.
 
+## Pondérations de l'estimation
+
+Prix de la commune × surface, multiplié par une pondération pour chaque réponse
+(bloc `coefficients` de `site/config.js`), puis fourchette de ±10 %.
+
+| Critère | Valeurs | Origine |
+|---|---|---|
+| Surface (par tranche) | maison 1,08 (≤ 70 m²) → 0,89 (> 160 m²) ; appartement 1,11 (≤ 30 m²) → 0,92 (> 85 m²) | DVF, mesurée |
+| Terrain (maison) | 0,87 (< 150 m²) → 1,26 (> 1 500 m²) | DVF, mesurée |
+| Cave, garage ou parking (appartement) | oui 1,015 ; non 0,95 | DVF, mesurée |
+| Mitoyenneté (maison) | individuelle 1,03 ; un côté 1,00 ; deux côtés 0,97 | Références publiées, effet réduit (le terrain en capte déjà une partie) |
+| DPE | maison F 0,91, G 0,87 ; appartement F 0,97, G 0,94 ; autres ou « je ne sais pas » 1,00 | Notaires de France, ventes 2024 (national), effet réduit de moitié environ (l'état « à rénover » en capte déjà une partie) |
+| État | à rénover 0,85 ; bon état 1,00 ; refait à neuf 1,10 | Réglage par défaut, non mesurable |
+| Balcon ou terrasse (appartement) | 1,05 | Réglage par défaut, non mesurable |
+
+« Mesurée » : régression du prix au m² sur les ventes DVF de déc. 2022 à
+déc. 2025, à quartier (carreaux d'environ 400 m) et année identiques, puis
+normalisation pour qu'un bien moyen garde le prix médian de sa commune. Pour
+recalculer : `python3 scripts/dvf-ponderations.py <dossier>` (même dossier que
+pour les prix).
+
+Précision constatée sur ces mêmes ventes : la moitié des prix réels tombent à
+moins de 16 à 18 % de l'estimation centrale, environ un tiers dans la fourchette
+de ±10 %. L'écart restant vient surtout de ce que le formulaire ne voit pas
+(rue exacte, finitions, vue, travaux) : c'est le rôle du rappel par un conseiller.
+
 ## Tests
 
 ```bash

@@ -37,10 +37,37 @@ test('étape 2 : « autre » exige le nom de la commune', () => {
 
 test('étape 3 : surface null bloque', () => {
   const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
+  w.set('type', 'appartement'); w.set('annexe', 'oui'); w.set('exterieur', false);
   w.set('surface', null); w.set('pieces', 3);
   assert.equal(w.canAdvance(3), false);
   w.set('surface', 95);
   assert.equal(w.canAdvance(3), true);
+});
+
+test('étape 3 maison : mitoyenneté et terrain obligatoires', () => {
+  const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
+  w.set('type', 'maison'); w.set('surface', 95); w.set('pieces', 4);
+  assert.equal(w.canAdvance(3), false);
+  w.set('mitoyennete', 'un_cote');
+  assert.equal(w.canAdvance(3), false);
+  w.set('terrain', '150_400');
+  assert.equal(w.canAdvance(3), true);
+});
+
+test('étape 3 appartement : extérieur et annexe obligatoires', () => {
+  const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
+  w.set('type', 'appartement'); w.set('surface', 55); w.set('pieces', 3);
+  assert.equal(w.canAdvance(3), false);
+  w.set('exterieur', false);
+  assert.equal(w.canAdvance(3), false);
+  w.set('annexe', 'non');
+  assert.equal(w.canAdvance(3), true);
+});
+
+test('étape 4 : le DPE est facultatif', () => {
+  const w = createWizard({ storage: memoryStorage(), totalSteps: 6 });
+  w.set('etat', 'a_renover');
+  assert.equal(w.canAdvance(4), true);
 });
 
 test('étapes 4 et 5 exigent état et projet', () => {

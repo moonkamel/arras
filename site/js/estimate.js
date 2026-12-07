@@ -5,14 +5,31 @@ const TYPES = ['maison', 'appartement'];
 // Évite les artefacts flottants (216000.00000000003) avant floor/ceil.
 const clean = (x) => Math.round(x * 100) / 100;
 
+// Coefficient d'une réponse ; réponse absente ou inconnue → neutre.
+const pick = (table, key) => table?.[key] ?? 1;
+
+/**
+ * Coefficient de la tranche de surface (tranches triées ; la dernière sans
+ * `upTo` couvre le reste).
+ * @param {number} surface
+ * @param {{upTo?:number, coef:number}[]} bands
+ */
+export function surfaceCoef(surface, bands) {
+  if (!bands) return 1;
+  const band = bands.find((b) => b.upTo === undefined || surface <= b.upTo);
+  return band ? band.coef : 1;
+}
+
 /**
  * @param {{type:string, commune:string, surface:number, etat:string,
- *          exterieur:boolean, parking:boolean}} answers
+ *          mitoyennete?:string, terrain?:string,        // maison
+ *          exterieur?:boolean, annexe?:string,          // appartement
+ *          dpe?:string}} answers
  * @param {object} config CONFIG (prices, coefficients, margin, bounds)
  * @returns {{low:number, high:number} | null}
  */
 export function computeEstimate(answers, config) {
-  const { type, commune, surface, etat, exterieur, parking } = answers;
+  const { type, commune, surface, etat } = answers;
   const { prices, coefficients: k, margin, bounds } = config;
 
   if (!TYPES.includes(type)) return null;
@@ -22,11 +39,15 @@ export function computeEstimate(answers, config) {
 
   const pricePerM2 = (prices[commune] ?? prices._defaut)[type];
 
-  let coef = coefEtat;
-  if (exterieur) coef *= 1 + k.exterieur;
-  if (parking && type === 'appartement') coef *= 1 + k.parking;
-  if (surface <= k.petiteSurface.maxM2) coef *= k.petiteSurface.coef;
-  else if (surface >= k.grandeSurface.minM2) coef *= k.grandeSurface.coef;
+  let coef = coefEtat * surfaceCoef(surface, k.surface?.[type]);
+  if (type === 'maison') {
+    coef *= pick(k.maison?.mitoyennete, answers.mitoyennete);
+    coef *= pick(k.maison?.terrain, answers.terrain);
+  } else {
+    if (answers.exterieur === true) coef *= k.appartement?.exterieur ?? 1;
+    coef *= pick(k.appartement?.annexe, answers.annexe);
+  }
+  coef *= pick(k.dpe?.[type], answers.dpe);
 
   const centre = clean(surface * pricePerM2 * coef);
   if (centre < bounds.min || centre > bounds.max) return null;

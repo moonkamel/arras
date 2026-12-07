@@ -11,8 +11,8 @@ const { shouldReject, formatLeadRow, HEADER } = ctx;
 
 const lead = {
   date: '2026-12-07T10:00:00.000Z', prenom: 'Marie', telephone: '+33612345678', email: 'm@e.fr',
-  type: 'maison', commune: 'Arras', surface: 95, pieces: 4, etat: 'bon_etat', exterieur: 'oui',
-  parking: '', projet: 'vendre_3_mois', estimation_basse: 178000, estimation_haute: 211000,
+  type: 'maison', commune: 'Arras', surface: 95, pieces: 4, etat: 'bon_etat',
+  mitoyennete: 'Individuelle', terrain: '400 à 800 m²', exterieur: '', annexe: '', dpe: 'D', projet: 'vendre_3_mois', estimation_basse: 178000, estimation_haute: 211000,
   utm_source: 'facebook', utm_campaign: 'c', utm_content: 'v', fbclid: 'f',
   token: 'tok', hp: '', elapsed_ms: 42000,
 };
@@ -60,4 +60,10 @@ test('neutralise les formules dans les champs texte', () => {
 test('le téléphone +33 reste du texte dans le tableur', () => {
   const row = formatLeadRow(lead);
   assert.equal(row[HEADER.indexOf('telephone')], "'+33612345678");
+});
+
+test('l\'en-tête suit les critères du formulaire (mitoyenneté, terrain, annexe, DPE)', () => {
+  for (const k of ['mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe']) assert.ok(HEADER.includes(k), k);
+  assert.equal(HEADER.includes('parking'), false);
+  assert.equal(formatLeadRow(lead)[HEADER.indexOf('terrain')], '400 à 800 m²');
 });

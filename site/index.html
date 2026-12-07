@@ -71,7 +71,7 @@
 
         <!-- Étape 3 -->
         <fieldset data-step="3" hidden>
-          <legend>Quelle est sa taille&nbsp;?</legend>
+          <legend>Parlez-nous de votre bien</legend>
           <label class="field">Surface habitable
             <span class="input-suffix"><input name="surface" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 95"><span>m²</span></span>
           </label>
@@ -84,7 +84,35 @@
             <button type="button" class="chip" data-field="pieces" data-value="5">5</button>
             <button type="button" class="chip" data-field="pieces" data-value="6">6&nbsp;+</button>
           </div>
-          <p class="error" data-error hidden>Indiquez une surface entre 10 et 1&nbsp;000&nbsp;m² et le nombre de pièces.</p>
+          <div data-only="maison" hidden>
+            <span class="field-label" id="mitoyennete-label">Votre maison est…</span>
+            <div class="chips" role="group" aria-labelledby="mitoyennete-label">
+              <button type="button" class="chip" data-field="mitoyennete" data-value="individuelle">Individuelle</button>
+              <button type="button" class="chip" data-field="mitoyennete" data-value="un_cote">Mitoyenne d'un côté</button>
+              <button type="button" class="chip" data-field="mitoyennete" data-value="deux_cotes">Mitoyenne des deux côtés</button>
+            </div>
+            <span class="field-label" id="terrain-label">Surface du terrain (jardin, cour compris)</span>
+            <div class="chips" role="group" aria-labelledby="terrain-label">
+              <button type="button" class="chip" data-field="terrain" data-value="moins_150">Moins de 150&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="150_400">150 à 400&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="400_800">400 à 800&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="800_1500">800 à 1&nbsp;500&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="plus_1500">Plus de 1&nbsp;500&nbsp;m²</button>
+            </div>
+          </div>
+          <div data-only="appartement" hidden>
+            <span class="field-label" id="ext-label">Balcon ou terrasse&nbsp;?</span>
+            <div class="chips" role="group" aria-labelledby="ext-label">
+              <button type="button" class="chip" data-field="exterieur" data-value="true">Oui</button>
+              <button type="button" class="chip" data-field="exterieur" data-value="false">Non</button>
+            </div>
+            <span class="field-label" id="annexe-label">Cave, garage ou place de parking&nbsp;?</span>
+            <div class="chips" role="group" aria-labelledby="annexe-label">
+              <button type="button" class="chip" data-field="annexe" data-value="oui">Oui</button>
+              <button type="button" class="chip" data-field="annexe" data-value="non">Non</button>
+            </div>
+          </div>
+          <p class="error" data-error hidden>Indiquez la surface (entre 10 et 1&nbsp;000&nbsp;m²), le nombre de pièces et répondez à chaque question.</p>
         </fieldset>
 
         <!-- Étape 4 -->
@@ -95,17 +123,15 @@
             <button type="button" class="option" data-field="etat" data-value="bon_etat">Bon état</button>
             <button type="button" class="option" data-field="etat" data-value="refait_neuf">Refait à neuf</button>
           </div>
-          <span class="field-label" id="ext-label">Jardin, terrasse ou balcon&nbsp;?</span>
-          <div class="chips" role="group" aria-labelledby="ext-label">
-            <button type="button" class="chip" data-field="exterieur" data-value="true">Oui</button>
-            <button type="button" class="chip" data-field="exterieur" data-value="false">Non</button>
-          </div>
-          <div data-parking hidden>
-            <span class="field-label" id="parking-label">Place de stationnement&nbsp;?</span>
-            <div class="chips" role="group" aria-labelledby="parking-label">
-              <button type="button" class="chip" data-field="parking" data-value="true">Oui</button>
-              <button type="button" class="chip" data-field="parking" data-value="false">Non</button>
-            </div>
+          <span class="field-label" id="dpe-label">Étiquette énergie (DPE), si vous la connaissez</span>
+          <div class="chips" role="group" aria-labelledby="dpe-label">
+            <button type="button" class="chip" data-field="dpe" data-value="a_b">A ou B</button>
+            <button type="button" class="chip" data-field="dpe" data-value="c">C</button>
+            <button type="button" class="chip" data-field="dpe" data-value="d">D</button>
+            <button type="button" class="chip" data-field="dpe" data-value="e">E</button>
+            <button type="button" class="chip" data-field="dpe" data-value="f">F</button>
+            <button type="button" class="chip" data-field="dpe" data-value="g">G</button>
+            <button type="button" class="chip" data-field="dpe" data-value="inconnu">Je ne sais pas</button>
           </div>
           <p class="error" data-error hidden>Indiquez l'état du bien.</p>
         </fieldset>

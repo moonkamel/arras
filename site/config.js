@@ -68,15 +68,67 @@ const CONFIG = {
     },
   },
 
+  // Pondérations. Sauf mention contraire, elles sont mesurées sur les mêmes
+  // ventes DVF que les prix (régression : prix/m² selon la caractéristique, à
+  // quartier et année identiques — carreaux d'environ 400 m). Elles sont
+  // normalisées pour qu'un bien « moyen » de l'échantillon garde le prix médian.
   coefficients: {
+    // Non mesurable dans DVF : réglage par défaut, à ajuster par l'exploitant.
     etat: { a_renover: 0.85, bon_etat: 1.0, refait_neuf: 1.1 },
-    exterieur: 0.05, // jardin, terrasse ou balcon : +5 %
-    parking: 0.03, // appartement avec stationnement : +3 %
-    petiteSurface: { maxM2: 30, coef: 1.05 },
-    grandeSurface: { minM2: 150, coef: 0.95 },
+
+    // DVF : plus le bien est grand, plus le prix au m² baisse.
+    surface: {
+      maison: [
+        { upTo: 70, coef: 1.08 },
+        { upTo: 90, coef: 1.02 },
+        { upTo: 110, coef: 0.99 },
+        { upTo: 130, coef: 0.98 },
+        { upTo: 160, coef: 0.95 },
+        { coef: 0.89 },
+      ],
+      appartement: [
+        { upTo: 30, coef: 1.11 },
+        { upTo: 45, coef: 1.03 },
+        { upTo: 65, coef: 0.99 },
+        { upTo: 85, coef: 0.93 },
+        { coef: 0.92 },
+      ],
+    },
+
+    maison: {
+      // Non mesurable dans DVF. Les références publiées (presse immobilière)
+      // donnent 5 à 10 % de décote pour un côté et 10 à 15 % pour deux côtés
+      // face à une maison individuelle. Écart volontairement réduit (6 %) :
+      // le terrain, mesuré ci-dessous, capte déjà une partie de cet effet.
+      mitoyennete: { individuelle: 1.03, un_cote: 1.0, deux_cotes: 0.97 },
+      // DVF : surface totale des parcelles vendues avec la maison.
+      terrain: {
+        moins_150: 0.87,
+        '150_400': 0.96,
+        '400_800': 1.04,
+        '800_1500': 1.14,
+        plus_1500: 1.26,
+      },
+    },
+
+    appartement: {
+      // Non mesurable dans DVF : réglage par défaut.
+      exterieur: 1.05, // balcon ou terrasse
+      // DVF : cave, garage ou parking vendu avec l'appartement.
+      annexe: { oui: 1.015, non: 0.95 },
+    },
+
+    // Notaires de France, ventes 2024 (chiffres nationaux) : maisons F −18 %,
+    // G −25 % ; appartements G jusqu'à −12 %, par rapport à D. Effet réduit
+    // de moitié environ : l'état « à rénover » en capte déjà une partie.
+    // Autres étiquettes ou « je ne sais pas » : neutre.
+    dpe: {
+      maison: { f: 0.91, g: 0.87 },
+      appartement: { f: 0.97, g: 0.94 },
+    },
   },
 
-  margin: 0.08, // fourchette ±8 %
+  margin: 0.1, // fourchette ±10 %
   bounds: { min: 20000, max: 1500000 }, // hors bornes : pas de fourchette affichée
 
   // Réception des leads (voir apps-script/GUIDE.md).

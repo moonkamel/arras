@@ -65,6 +65,11 @@ La dernière colonne, **statut**, est à remplir à la main : « Appelé »,
 Après toute modification de `Code.gs` : **Déployer › Gérer les déploiements ›
 crayon › Version : Nouvelle version › Déployer**. L'URL ne change pas.
 
+Si l'onglet **Leads** a été créé avec une ancienne version du script (colonne
+« parking » au lieu de « mitoyennete », « terrain », « annexe », « dpe »),
+renommez-le, par exemple « Leads (ancien) » : le script recrée un onglet
+**Leads** avec les nouvelles colonnes au lead suivant.
+
 ## Conservation des données
 
 Supprimez les lignes de plus de 3 ans après le dernier contact (durée annoncée
