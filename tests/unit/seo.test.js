@@ -192,3 +192,11 @@ test('article étapes de la vente : délai de rétractation légal de 10 jours',
   assert.match(html, /10(&nbsp;| | )jours/);
   assert.match(html, /préemption/);
 });
+
+test('preuve sociale de l\'accueil : nombre réel de ventes analysées, calculé depuis les données', () => {
+  const total = Object.values(stats.communes).reduce((s, c) => s + c.maison.n + c.appartement.n, 0);
+  const block = files['index.html'].match(/<!-- seo:preuve -->([\s\S]*?)<!-- \/seo:preuve -->/)[1];
+  assert.ok(block.replace(/\s/g, '').includes(String(total)), `total ${total}`);
+  assert.match(block, /ventes réelles/);
+  assert.ok(!/avis|étoile|propriétaires nous/i.test(block), 'pas de faux avis');
+});

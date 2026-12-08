@@ -60,7 +60,7 @@ export function layout({ config, path, title, description, h1, body, jsonld = []
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=9">
+  <link rel="stylesheet" href="/css/style.css?v=10">
 ${ld}</head>
 <body>
   <header class="site-header">
@@ -207,6 +207,15 @@ function communePage(c, ctx) {
   return [path, layout({ config, path, title, description, h1, body, jsonld, updated: ctx.updated })];
 }
 
+// Preuve sociale de l'accueil : uniquement des faits vérifiables (nombre de ventes analysées).
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const moisAnnee = (ym) => { const [y, m] = ym.split('-'); return `${MOIS[Number(m) - 1]} ${y}`; };
+function proof({ config, stats }) {
+  const total = Object.values(stats.communes).reduce((s, c) => s + (c.maison?.n ?? 0) + (c.appartement?.n ?? 0), 0);
+  const [a, b] = config.priceSource.period.match(/\d{4}-\d{2}/g);
+  return `<strong>${num(total)} ventes réelles</strong> analysées à Arras et alentours, de ${moisAnnee(a)} à ${moisAnnee(b)}`;
+}
+
 // --- Assemblage --------------------------------------------------------------
 
 function sitemap(config, paths, updated) {
@@ -237,7 +246,11 @@ export function buildSite({ config, stats, quartiers = null, tendance = null, in
   }
   const marker = /(<!-- seo:prix -->\n)[\s\S]*?(\s*<!-- \/seo:prix -->)/;
   if (!marker.test(indexHtml)) throw new Error('Marqueur <!-- seo:prix --> absent de index.html');
-  files['index.html'] = indexHtml.replace(marker, (_, open, close) => `${open}${communesTable(ctx)}${close}`);
+  const proofMarker = /(<!-- seo:preuve -->)[\s\S]*?(<!-- \/seo:preuve -->)/;
+  if (!proofMarker.test(indexHtml)) throw new Error('Marqueur <!-- seo:preuve --> absent de index.html');
+  files['index.html'] = indexHtml
+    .replace(marker, (_, open, close) => `${open}${communesTable(ctx)}${close}`)
+    .replace(proofMarker, (_, open, close) => `${open}${proof(ctx)}${close}`);
   files['sitemap.xml'] = sitemap(config, ['index.html', ...Object.keys(files).filter((p) => p.endsWith('.html') && p !== 'index.html')], config.contentUpdated.iso);
   files['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /stats.php\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`;
   return files;

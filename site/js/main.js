@@ -1,11 +1,11 @@
-import CONFIG from '../config.js?v=9';
-import { createWizard } from './wizard.js?v=9';
+import CONFIG from '../config.js?v=10';
+import { createWizard } from './wizard.js?v=10';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate, findSales } from './estimate.js?v=9';
-import { searchStreets, isSearchable } from './geo.js?v=9';
-import { buildLead, sendLead } from './submit.js?v=9';
+import { computeEstimate, findSales } from './estimate.js?v=10';
+import { searchStreets, isSearchable } from './geo.js?v=10';
+import { buildLead, sendLead } from './submit.js?v=10';
 import { initConsent, trackLead } from './consent.js';
-import { createStepCounter, trafficSource } from './stats.js?v=9';
+import { createStepCounter, trafficSource } from './stats.js?v=10';
 
 const TOTAL_STEPS = 6;
 const $ = (sel, root = document) => root.querySelector(sel);
