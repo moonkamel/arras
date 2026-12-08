@@ -30,6 +30,26 @@ SMALL = {'de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'au', 'aux', 'sur', '
 ABBR = {'R': 'rue', 'AV': 'avenue', 'BD': 'boulevard', 'PL': 'place', 'IMP': 'impasse',
         'CHE': 'chemin', 'RTE': 'route', 'ALL': 'allée', 'SQ': 'square', 'CRS': 'cours',
         'RES': 'résidence', 'QUAI': 'quai', 'PAS': 'passage', 'CITE': 'cité', 'LOT': 'lotissement'}
+# DVF écrit les noms sans accents et abrège les titres : mots courants rétablis.
+WORDS = {
+    'gal': 'Général', 'cdt': 'Commandant', 'mal': 'Maréchal', 'pdt': 'Président', 'st': 'Saint',
+    'ste': 'Sainte', 'dr': 'Docteur', 'lt': 'Lieutenant', 'cne': 'Capitaine', 'col': 'Colonel',
+    'republique': 'République', 'liberte': 'Liberté', 'egalite': 'Égalité', 'fraternite': 'Fraternité',
+    'moliere': 'Molière', 'beguinage': 'Béguinage', 'piete': 'Piété', 'abbe': 'Abbé',
+    'emile': 'Émile', 'frederic': 'Frédéric', 'athenes': 'Athènes', 'beregovoy': 'Bérégovoy',
+    'elie': 'Élie', 'jaures': 'Jaurès', 'theatre': 'Théâtre', 'ecole': 'École', 'ecoles': 'Écoles',
+    'eglise': 'Église', 'hotel': 'Hôtel', 'pres': 'Prés', 'cite': 'Cité', 'residence': 'Résidence',
+    'allee': 'Allée', 'allees': 'Allées', 'general': 'Général', 'marechal': 'Maréchal',
+    'president': 'Président', 'helene': 'Hélène', 'therese': 'Thérèse', 'genevieve': 'Geneviève',
+    'gery': 'Géry', 'meaulens': 'Méaulens', 'leon': 'Léon', 'andre': 'André', 'rene': 'René',
+    'eugene': 'Eugène', 'jeremie': 'Jérémie', 'benoit': 'Benoît', 'francois': 'François',
+    'chateau': 'Château', 'fosse': 'Fossé', 'fosses': 'Fossés', 'cure': 'Curé', 'prevot': 'Prévôt',
+    'bapaume': 'Bapaume', 'eveche': 'Évêché', 'etats': 'États', 'etienne': 'Étienne',
+    'edouard': 'Édouard', 'eugenie': 'Eugénie', 'desire': 'Désiré', 'regiment': 'Régiment',
+    'deportes': 'Déportés', 'fusilles': 'Fusillés', 'resistance': 'Résistance', 'verite': 'Vérité',
+    'lycee': 'Lycée', 'ecu': 'Écu', 'lumiere': 'Lumière', 'liberation': 'Libération', 'mesanges': 'Mésanges',
+    'oeillets': 'Œillets', 'noel': 'Noël', 'atrebates': 'Atrébates', 'cathedrale': 'Cathédrale', 'nore': 'Noré', 'clement': 'Clément',
+}
 
 
 def street_label(raw):
@@ -44,13 +64,20 @@ def street_label(raw):
     out = []
     for i, w in enumerate(words):
         lw = w.lower()
-        if i > 0 and lw in SMALL:
+        if i > 0 and lw == 'a':
+            out.append('à')
+        elif i > 0 and lw in SMALL:
             out.append(lw)
         elif re.match(r"^[dl]'", lw):
-            out.append(lw[:2] + lw[2:].capitalize())
+            out.append(lw[:2] + WORDS.get(lw[2:], lw[2:].capitalize()))
         else:
-            out.append('-'.join(p.capitalize() for p in lw.split('-')))
+            out.append('-'.join(WORDS.get(p, p.capitalize()) for p in lw.split('-')))
+    # « Allée Allée Jules Poutas » : mot répété dans DVF.
+    out = [w for i, w in enumerate(out) if i == 0 or w.lower() != out[i - 1].lower()]
     label = ' '.join(out)
+    label = label.replace('Place Grand Place', 'Grand-Place')
+    # « Rue Saint Aubert » → « Rue Saint-Aubert »
+    label = re.sub(r"\b(Saint|Sainte) (?=[A-ZÉÈ])", r"\1-", label)
     return label[0].upper() + label[1:]
 
 

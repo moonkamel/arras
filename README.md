@@ -17,6 +17,7 @@ sous 24 h.
 | `apps-script/` | Alternative non utilisée : réception par Google Sheets ([guide](apps-script/GUIDE.md)) |
 | `scripts/dvf-prix.py` | Recalcule les prix au m² à partir des ventes DVF |
 | `scripts/dvf-voisinage.py` | Recalcule les prix du voisinage (`site/data/voisinage.json`) |
+| `scripts/dvf-quartiers.py` | Prix par quartier d'Arras (zones IRIS de l'INSEE) et par rue (`data/seo-quartiers.json`) |
 | `scripts/dvf-ventes.py` | Ventes récentes une à une (`site/data/ventes.json`) : comparables et « ventes près de chez vous » |
 | `tests/` | Tests automatiques |
 
@@ -63,6 +64,7 @@ Les prix au m² sont des médianes des ventes réelles (base publique DVF) des
    `python3 scripts/dvf-ventes.py <dossier>` (même dossier) pour les prix du
    voisinage et les ventes comparables (`site/data/`).
 4. Régénérez les pages de prix : `python3 scripts/dvf-stats.py <dossier> > data/seo-stats.json`,
+   `python3 scripts/dvf-quartiers.py <dossier> > data/seo-quartiers.json` (quartiers et rues d'Arras),
    changez `contentUpdated` dans `site/config.js`, puis `npm run build:seo`.
 
 Règles du calcul : ventes d'une seule maison ou d'un seul appartement, surface
@@ -113,6 +115,17 @@ Précision constatée sur ces mêmes ventes : la moitié des prix réels tombent
 moins de 16 à 18 % de l'estimation centrale, environ un tiers dans la fourchette
 de ±10 %. L'écart restant vient surtout de ce que le formulaire ne voit pas
 (rue exacte, finitions, vue, travaux) : c'est le rôle du rappel par un conseiller.
+
+## Pages quartiers et rues d'Arras
+
+13 pages `prix-immobilier-arras-<quartier>.html` et `prix-m2-rues-arras.html`,
+générées par `npm run build:seo`. Quartiers : zones IRIS de l'INSEE
+(`data/iris-arras.geojson`, IGN Géoplateforme, Licence Ouverte), zones
+numérotées d'un même quartier regroupées. Médiane publiée à partir de 15 ventes
+par quartier (et pas si une seule rue concentre plus de 40 % des ventes), de 10
+ventes par rue. Aucune vente une à une sur ces pages : elles sont indexées, ce
+que les conditions de réutilisation de DVF interdisent pour les données ligne à
+ligne (d'où aussi `Disallow: /data/`).
 
 ## Suivi du formulaire (compteur anonyme)
 

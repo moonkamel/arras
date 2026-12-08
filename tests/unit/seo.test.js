@@ -5,8 +5,9 @@ import CONFIG from '../../site/config.js';
 import { buildSite, communePath, formatPpm } from '../../scripts/seo/build.js';
 
 const stats = JSON.parse(readFileSync(new URL('../../data/seo-stats.json', import.meta.url), 'utf8'));
+const quartiers = JSON.parse(readFileSync(new URL('../../data/seo-quartiers.json', import.meta.url), 'utf8'));
 const indexHtml = readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8');
-const files = buildSite({ config: CONFIG, stats, indexHtml });
+const files = buildSite({ config: CONFIG, stats, quartiers, indexHtml });
 const SITE = new URL('../../site/', import.meta.url);
 
 const pick = (html, re) => html.match(re)?.[1];
@@ -93,4 +94,57 @@ test('un prix local égal par hasard à celui du secteur reste un prix local', (
   // Beaurains (136 ventes de maisons) a le même médian que le secteur.
   const row = files['index.html'].match(/prix-immobilier-beaurains\.html">Beaurains<\/a><\/th><td>([^<]+)</)[1];
   assert.equal(row, formatPpm(CONFIG.prices.beaurains.maison));
+});
+
+// --- Quartiers d'Arras et rues ------------------------------------------------
+const qPath = (q) => `prix-immobilier-arras-${q.id}.html`;
+
+test('une page par quartier d\'Arras, liée depuis la page d\'Arras', () => {
+  assert.equal(quartiers.quartiers.length, 13);
+  const arras = files['prix-immobilier-arras.html'];
+  for (const q of quartiers.quartiers) {
+    assert.ok(files[qPath(q)], q.id);
+    assert.ok(arras.includes(`href="/${qPath(q)}"`), `lien vers ${q.id}`);
+    assert.match(files[qPath(q)], new RegExp(`<h1>[^<]*${q.name}`));
+  }
+  assert.ok(arras.includes('href="/prix-m2-rues-arras.html"'));
+});
+
+test('quartier : médiane publiée à partir de 15 ventes, sinon « pas assez de ventes »', () => {
+  const hyper = quartiers.quartiers.find((q) => q.id === 'hyper-centre');
+  assert.ok(files[qPath(hyper)].includes(formatPpm(hyper.appartement.median_ppm)));
+  const hochettes = quartiers.quartiers.find((q) => q.id === 'les-hochettes');
+  assert.ok(hochettes.appartement.n < 15);
+  assert.match(files[qPath(hochettes)], /Pas assez de ventes d'appartements/);
+});
+
+test('quartier dominé par un programme : médiane biaisée non publiée', () => {
+  const q = quartiers.quartiers.find((x) => x.appartement.dominated);
+  assert.ok(q, 'au moins un cas dans les données');
+  assert.ok(!files[qPath(q)].includes(formatPpm(q.appartement.median_ppm)));
+  assert.match(files[qPath(q)], /programme/);
+});
+
+test('quartier : plan avec le quartier mis en évidence, autres quartiers cliquables', () => {
+  const html = files['prix-immobilier-arras-saint-michel.html'];
+  assert.match(html, /<svg class="plan"/);
+  assert.match(html, /<path class="on" d="M/);
+  assert.match(html, /<a href="\/prix-immobilier-arras-ronville\.html"/);
+});
+
+test('page des rues : médianes des rues d\'au moins 10 ventes, triées, sans vente détaillée', () => {
+  const html = files['prix-m2-rues-arras.html'];
+  for (const t of ['maison', 'appartement']) {
+    for (const r of quartiers.rues[t]) {
+      assert.ok(r.n >= 10);
+      assert.ok(html.includes(r.rue.replace(/'/g, '&#39;')) || html.includes(r.rue), r.rue);
+    }
+  }
+  const first = quartiers.rues.appartement[0];
+  assert.ok(html.indexOf(first.rue) < html.indexOf(quartiers.rues.appartement.at(-1).rue));
+  assert.ok(!/\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d\d\b/.test(html.replace(/Mis à jour en [^<]+/, '')));
+});
+
+test('l\'accueil mène aux prix par quartier et par rue', () => {
+  assert.ok(files['index.html'].includes('href="/prix-m2-rues-arras.html"'));
 });

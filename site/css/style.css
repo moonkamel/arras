@@ -211,6 +211,16 @@ th:first-child, td:first-child { white-space: normal; }
 thead th { font-size: 13px; color: var(--muted); font-weight: 600; }
 tbody th { font-weight: 500; }
 td { font-variant-numeric: tabular-nums; }
+.plan-wrap { margin: 20px 0; }
+.plan { display: block; width: 100%; max-width: 420px; height: auto; }
+.plan path { fill: var(--primary-soft); stroke: #fff; stroke-width: 1.5; stroke-linejoin: round; }
+.plan a path { fill: #DCE5F0; transition: fill .15s; }
+.plan a:hover path, .plan a:focus path { fill: #B9C9DE; }
+.plan path.on { fill: var(--primary); }
+.plan-wrap figcaption { margin-top: 6px; }
+.streets { padding-left: 20px; }
+.table-wrap td:nth-child(2) { white-space: normal; }
+.article td small { display: block; color: var(--muted); font-size: 12px; }
 .cta { background: var(--primary-soft); border-radius: var(--radius); padding: 18px; margin: 24px 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .cta p { margin: 0; }
 a.btn-primary { flex: none; display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: #fff; padding: 0 20px; }

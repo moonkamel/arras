@@ -3,18 +3,19 @@
 // Fonction pure : renvoie { chemin: contenu } ; scripts/build-seo.js écrit les fichiers.
 
 import { articles } from './articles.js';
+import { quartierPages, quartiersSection } from './quartiers.js';
 
-const NBSP = ' ';
+export const NBSP = ' ';
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-const num = (n) => nf.format(n).replace(/ /g, NBSP);
+export const num = (n) => nf.format(n).replace(/ /g, NBSP);
 export const formatPpm = (n) => `${num(n)}${NBSP}€/m²`;
 export const formatEur = (n) => `${num(n)}${NBSP}€`;
-const pct = (x) => `${num(Math.abs(Math.round(x * 100)))}${NBSP}%`;
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+export const pct = (x) => `${num(Math.abs(Math.round(x * 100)))}${NBSP}%`;
+export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 export const communePath = (c) => `prix-immobilier-${c.id}.html`;
 
-const MIN_SALES = 15;
+export const MIN_SALES = 15;
 const TERRAIN_LABELS = {
   moins_150: 'Moins de 150 m²', '150_400': '150 à 400 m²', '400_800': '400 à 800 m²', plus_800: 'Plus de 800 m²',
 };
@@ -40,7 +41,7 @@ function compare(price, zone) {
 
 // --- Gabarit ---------------------------------------------------------------
 
-function layout({ config, path, title, description, h1, body, jsonld = [], updated }) {
+export function layout({ config, path, title, description, h1, body, jsonld = [], updated }) {
   const url = path === 'index.html' ? `${config.siteUrl}/` : `${config.siteUrl}/${path}`;
   const ld = jsonld.map((o) => `  <script type="application/ld+json">${JSON.stringify(o)}</script>\n`).join('');
   return `<!doctype html>
@@ -59,7 +60,7 @@ function layout({ config, path, title, description, h1, body, jsonld = [], updat
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=8">
+  <link rel="stylesheet" href="/css/style.css?v=9">
 ${ld}</head>
 <body>
   <header class="site-header">
@@ -77,6 +78,7 @@ ${body}
   </main>
   <footer class="site-footer">
     <a href="/prix-immobilier-arras.html">Prix par commune</a>
+    <a href="/prix-m2-rues-arras.html">Prix par quartier et par rue</a>
     <a href="/mentions-legales.html">Mentions légales</a>
     <a href="/confidentialite.html">Confidentialité</a>
   </footer>
@@ -85,7 +87,7 @@ ${body}
 `;
 }
 
-const breadcrumb = (config, path, name) => ({
+export const breadcrumb = (config, path, name) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -94,7 +96,7 @@ const breadcrumb = (config, path, name) => ({
   ],
 });
 
-const cta = (c, text) => `    <aside class="cta">
+export const cta = (c, text) => `    <aside class="cta">
       <p><strong>${esc(text)}</strong> Fourchette de prix immédiate selon votre surface, votre terrain et l'état du bien, puis rappel d'un conseiller du secteur si vous le souhaitez.</p>
       <a class="btn-primary" href="/${c ? `?commune=${c.id}` : ''}">Estimer mon bien gratuitement</a>
     </aside>`;
@@ -190,6 +192,7 @@ function communePage(c, ctx) {
     typeSection(c, 'maison', ctx),
     cta(c, `Votre bien à ${c.label} vaut-il plus ou moins que la médiane ?`),
     typeSection(c, 'appartement', ctx),
+    isArras && ctx.quartiers ? quartiersSection(ctx) : '',
     `    <h2>Ce qui fait varier le prix d'un bien à ${esc(c.label)}</h2>
     <p>À quartier égal, les ventes du secteur montrent que le prix au m² baisse avec la surface (une maison de plus de 160${NBSP}m² se vend environ ${pct(1 - k.surface.maison.at(-1).coef)} moins cher au m² que la moyenne) et monte avec le terrain (jusqu'à ${pct(k.maison.terrain.plus_1500 - 1)} au-delà de 1${NBSP}500${NBSP}m²). La mitoyenneté, l'étiquette énergie et l'état comptent aussi&nbsp;: voir <a href="/maison-mitoyenne-prix.html">l'impact de la mitoyenneté sur le prix</a>.</p>`,
     `    <h2>${isArras ? 'Prix dans les communes autour d\'Arras' : 'Prix dans les communes voisines'}</h2>`,
@@ -197,7 +200,7 @@ function communePage(c, ctx) {
     `    <h2>D'où viennent ces chiffres&nbsp;?</h2>
     <p>Base DVF (Demandes de valeurs foncières), publiée par l'administration fiscale sous Licence Ouverte. Seules les ventes d'une maison ou d'un appartement seul sont retenues&nbsp;; les 5${NBSP}% de prix au m² les plus bas et les plus hauts sont écartés. En dessous de ${MIN_SALES} ventes, aucun prix local n'est publié. Ces médianes décrivent le marché&nbsp;: la valeur d'un bien précis dépend de sa rue, de son état et de ses prestations. <a href="/estimation-immobiliere-deroulement.html">Comment se passe une estimation&nbsp;?</a></p>`,
     cta(c, `Estimez votre bien à ${c.label}.`),
-  ].join('\n');
+  ].filter(Boolean).join('\n');
   const jsonld = [breadcrumb(config, path, h1)];
   return [path, layout({ config, path, title, description, h1, body, jsonld, updated: ctx.updated })];
 }
@@ -217,15 +220,16 @@ ${urls}
  * @param {{config:object, stats:object, indexHtml:string}} input
  * @returns {Record<string,string>} chemin (relatif à site/) → contenu
  */
-export function buildSite({ config, stats, indexHtml }) {
+export function buildSite({ config, stats, quartiers = null, indexHtml }) {
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
-  const ctx = { config, stats, years, updated: config.contentUpdated.label };
+  const ctx = { config, stats, quartiers, years, updated: config.contentUpdated.label };
   const files = {};
   for (const c of config.communes) {
     const [p, html] = communePage(c, ctx);
     files[p] = html;
   }
+  if (quartiers) Object.assign(files, quartierPages(ctx));
   for (const a of articles(ctx)) {
     files[a.path] = layout({ config, updated: ctx.updated, jsonld: [breadcrumb(config, a.path, a.h1)], ...a });
   }
