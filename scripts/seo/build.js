@@ -79,6 +79,7 @@ ${body}
   <footer class="site-footer">
     <a href="/prix-immobilier-arras.html">Prix par commune</a>
     <a href="/prix-m2-rues-arras.html">Prix par quartier et par rue</a>
+    <a href="/evolution-prix-immobilier-arras.html">Évolution des prix</a>
     <a href="/mentions-legales.html">Mentions légales</a>
     <a href="/confidentialite.html">Confidentialité</a>
   </footer>
@@ -194,7 +195,8 @@ function communePage(c, ctx) {
     typeSection(c, 'appartement', ctx),
     isArras && ctx.quartiers ? quartiersSection(ctx) : '',
     `    <h2>Ce qui fait varier le prix d'un bien à ${esc(c.label)}</h2>
-    <p>À quartier égal, les ventes du secteur montrent que le prix au m² baisse avec la surface (une maison de plus de 160${NBSP}m² se vend environ ${pct(1 - k.surface.maison.at(-1).coef)} moins cher au m² que la moyenne) et monte avec le terrain (jusqu'à ${pct(k.maison.terrain.plus_1500 - 1)} au-delà de 1${NBSP}500${NBSP}m²). La mitoyenneté, l'étiquette énergie et l'état comptent aussi&nbsp;: voir <a href="/maison-mitoyenne-prix.html">l'impact de la mitoyenneté sur le prix</a>.</p>`,
+    <p>À quartier égal, les ventes du secteur montrent que le prix au m² baisse avec la surface (une maison de plus de 160${NBSP}m² se vend environ ${pct(1 - k.surface.maison.at(-1).coef)} moins cher au m² que la moyenne) et monte avec le terrain (jusqu'à ${pct(k.maison.terrain.plus_1500 - 1)} au-delà de 1${NBSP}500${NBSP}m²). La mitoyenneté, l'étiquette énergie et l'état comptent aussi&nbsp;: voir <a href="/maison-mitoyenne-prix.html">l'impact de la mitoyenneté sur le prix</a> et <a href="/vendre-maison-dpe-f-g-arras.html">la décote d'une maison classée F ou G</a>.</p>`,
+    isArras && ctx.tendance ? `    <p>Comment ces prix ont-ils évolué depuis ${ctx.tendance.years[0]}&nbsp;? <a href="/evolution-prix-immobilier-arras.html">Évolution des prix à Arras, année par année</a>.</p>` : '',
     `    <h2>${isArras ? 'Prix dans les communes autour d\'Arras' : 'Prix dans les communes voisines'}</h2>`,
     communesTable(ctx, c.id),
     `    <h2>D'où viennent ces chiffres&nbsp;?</h2>
@@ -220,10 +222,10 @@ ${urls}
  * @param {{config:object, stats:object, indexHtml:string}} input
  * @returns {Record<string,string>} chemin (relatif à site/) → contenu
  */
-export function buildSite({ config, stats, quartiers = null, indexHtml }) {
+export function buildSite({ config, stats, quartiers = null, tendance = null, indexHtml }) {
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
-  const ctx = { config, stats, quartiers, years, updated: config.contentUpdated.label };
+  const ctx = { config, stats, quartiers, tendance, years, updated: config.contentUpdated.label };
   const files = {};
   for (const c of config.communes) {
     const [p, html] = communePage(c, ctx);

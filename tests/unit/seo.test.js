@@ -7,7 +7,8 @@ import { buildSite, communePath, formatPpm } from '../../scripts/seo/build.js';
 const stats = JSON.parse(readFileSync(new URL('../../data/seo-stats.json', import.meta.url), 'utf8'));
 const quartiers = JSON.parse(readFileSync(new URL('../../data/seo-quartiers.json', import.meta.url), 'utf8'));
 const indexHtml = readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8');
-const files = buildSite({ config: CONFIG, stats, quartiers, indexHtml });
+const tendance = JSON.parse(readFileSync(new URL('../../data/seo-tendance.json', import.meta.url), 'utf8'));
+const files = buildSite({ config: CONFIG, stats, quartiers, tendance, indexHtml });
 const SITE = new URL('../../site/', import.meta.url);
 
 const pick = (html, re) => html.match(re)?.[1];
@@ -147,4 +148,47 @@ test('page des rues : médianes des rues d\'au moins 10 ventes, triées, sans ve
 
 test('l\'accueil mène aux prix par quartier et par rue', () => {
   assert.ok(files['index.html'].includes('href="/prix-m2-rues-arras.html"'));
+});
+
+// --- Articles : tendance, DPE, étapes de la vente -----------------------------
+const buildWith = (t) => buildSite({ config: CONFIG, stats, quartiers, tendance: t, indexHtml });
+
+test('article tendance : médianes annuelles tirées des données, sans prédiction', () => {
+  const html = files['evolution-prix-immobilier-arras.html'];
+  assert.ok(html, 'page générée');
+  for (const t of ['maison', 'appartement']) {
+    for (const r of tendance.arras[t]) assert.ok(html.includes(formatPpm(r.median_ppm)), `${t} ${r.year}`);
+  }
+  assert.match(html, /<h1>[^<]*2027/);
+  assert.match(html, /personne ne peut/i);
+  assert.ok(!/(vont|devraient) (remonter|baisser|augmenter)\b(?![^<]*\?)/.test(html), 'aucune prédiction affirmée');
+  assert.ok(files['prix-immobilier-arras.html'].includes('href="/evolution-prix-immobilier-arras.html"'));
+});
+
+test('article tendance : le texte suit les chiffres (hausse, baisse ou stabilité)', () => {
+  const t = structuredClone(tendance);
+  t.arras.maison = [{ year: 2021, n: 100, median_ppm: 2000 }, { year: 2022, n: 100, median_ppm: 1600 }];
+  const html = buildWith(t)['evolution-prix-immobilier-arras.html'];
+  assert.match(html, /baisse de 20/);
+});
+
+test('sans données de tendance : pas de page tendance', () => {
+  assert.equal(buildWith(null)['evolution-prix-immobilier-arras.html'], undefined);
+});
+
+test('article DPE F/G : décotes de l\'estimateur issues de la config, source notaires citée', () => {
+  const html = files['vendre-maison-dpe-f-g-arras.html'];
+  assert.ok(html);
+  const d = CONFIG.coefficients.dpe;
+  assert.ok(html.includes(`−${Math.round((1 - d.maison.g) * 100)}`), 'décote G maison de l\'estimateur');
+  assert.ok(html.includes(`−${Math.round((1 - d.maison.f) * 100)}`), 'décote F maison de l\'estimateur');
+  assert.match(html, /notaires\.fr/);
+  assert.match(html, /audit énergétique/i);
+});
+
+test('article étapes de la vente : délai de rétractation légal de 10 jours', () => {
+  const html = files['vendre-maison-arras-etapes-delais.html'];
+  assert.ok(html);
+  assert.match(html, /10(&nbsp;| | )jours/);
+  assert.match(html, /préemption/);
 });
