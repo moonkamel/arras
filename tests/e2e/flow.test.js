@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const { chromium, devices } = require('playwright');
 const SITE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../site');
 const ENDPOINT = 'https://example.test/lead';
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json' };
 
 let server; let base; let browser;
 
@@ -41,7 +41,11 @@ after(async () => { await browser.close(); server.close(); });
 async function openPage({ abortLead = false, keepBanner = false } = {}) {
   const context = await browser.newContext({ ...devices['iPhone 13'] });
   const page = await context.newPage();
-  const leads = []; const pixel = [];
+  const leads = []; const pixel = []; const steps = [];
+  await page.route('**/stats.php', (route) => {
+    steps.push(JSON.parse(route.request().postData()));
+    return route.fulfill({ status: 200, body: 'ok' });
+  });
   await page.route(ENDPOINT, (route) => {
     leads.push(JSON.parse(route.request().postData()));
     return abortLead ? route.abort() : route.fulfill({ status: 200, body: 'ok' });
@@ -61,7 +65,7 @@ async function openPage({ abortLead = false, keepBanner = false } = {}) {
   // Le bandeau cookies recouvre le bas de l'écran : on le ferme, sauf pour les
   // tests qui portent sur le consentement.
   if (!keepBanner) await page.click('[data-consent=denied]');
-  return { page, context, leads, pixel };
+  return { page, context, leads, pixel, steps };
 }
 
 async function chooseStreet(page) {
@@ -85,6 +89,7 @@ async function fillUntilContact(page) {
   await page.fill('[name=prenom]', 'Marie');
   await page.fill('[name=telephone]', '+33 6 12 34 56 78');
   await page.fill('[name=email]', 'marie@exemple.fr');
+  await page.click('[data-field=creneau][data-value=matin]');
   await page.check('[name=consent]');
 }
 
@@ -107,6 +112,43 @@ test('parcours complet : une seule demande envoyée même en double-cliquant', a
   assert.equal(leads[0].utm_source, 'facebook');
   assert.ok(leads[0].elapsed_ms >= 4000);
   assert.equal(await page.textContent('[data-masked-phone]'), '06 •• •• •• 78');
+  assert.equal(leads[0].creneau, 'Le matin');
+  assert.match(await page.textContent('.callback'), /de préférence le matin/);
+  // Ventes récentes comparables près de la rue choisie (centre d'Arras).
+  const recent = await page.$$eval('[data-recent-list] li', (lis) => lis.map((li) => li.textContent));
+  assert.ok(recent.length >= 1 && recent.length <= 4, `ventes affichées : ${recent.length}`);
+  assert.match(recent[0], /€.*m².*pièce/);
+  assert.ok(!(await page.isHidden('[data-recent]')));
+  await context.close();
+});
+
+test('compteur anonyme : chaque étape signalée une fois, avec la source', async () => {
+  const { page, context, steps } = await openPage();
+  await fillUntilContact(page);
+  await page.click('[data-back]');
+  await page.click('text=Vendre dans les 3 mois'); // retour à l'étape 6 : déjà comptée
+  await page.waitForTimeout(4100);
+  await page.click('[data-next]');
+  await page.waitForSelector('[data-result]:not([hidden])');
+  await page.waitForTimeout(200);
+  assert.deepEqual(steps.map((x) => x.e), ['visite', 's2', 's3', 's4', 's5', 's6', 'envoi']);
+  assert.ok(steps.every((x) => x.src === 'facebook'));
+  await context.close();
+});
+
+test('e-mail facultatif : demande envoyée sans adresse ; adresse erronée signalée', async () => {
+  const { page, context, leads } = await openPage();
+  await fillUntilContact(page);
+  await page.fill('[name=email]', 'marie@');
+  await page.waitForTimeout(4100);
+  await page.click('[data-next]');
+  assert.match(await page.textContent('fieldset[data-step="6"] [data-error]'), /e-mail/);
+  assert.equal(leads.length, 0);
+  await page.fill('[name=email]', '');
+  await page.click('[data-next]');
+  await page.waitForSelector('[data-result]:not([hidden])');
+  assert.equal(leads.length, 1);
+  assert.equal(leads[0].email, '');
   await context.close();
 });
 

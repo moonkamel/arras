@@ -141,6 +141,20 @@ const CONFIG = {
   // Données : site/data/voisinage.json (scripts/dvf-voisinage.py).
   voisinage: { url: '/data/voisinage.json', poids: 20, plancher: 0.75, plafond: 1.3 },
 
+  // Ventes comparables (rue choisie) : ventes du même type, de surface proche
+  // (± ecart), à moins de rayonM ; au plus « max », les plus proches. Leur prix
+  // au m² médian est mélangé au prix ci-dessus (poids = ventes « fictives »).
+  // Données : site/data/ventes.json (scripts/dvf-ventes.py). Mesuré sur 3 ans de
+  // ventes : erreur médiane des appartements 14,8 % → 13,3 %. Aucun gain pour les
+  // maisons : pas de bloc « maison », elles gardent le prix du voisinage.
+  // « affichage » : ventes proches montrées au visiteur sur la page de résultat.
+  comparables: {
+    url: '/data/ventes.json',
+    max: 15,
+    appartement: { rayonM: 1200, ecart: 0.35, min: 5, poids: 6 },
+    affichage: { rayonM: 800, ecart: 0.35, nombre: 4 },
+  },
+
   margin: 0.1, // fourchette ±10 %
   bounds: { min: 20000, max: 1500000 }, // hors bornes : pas de fourchette affichée
 
@@ -149,6 +163,10 @@ const CONFIG = {
     endpoint: '/lead.php', // site/lead.php : e-mail + fichier leads.csv (hébergement OVH)
     token: 'arras-W2yZdmZ', // même valeur que la propriété TOKEN du script
   },
+
+  // Compteur anonyme des étapes du formulaire (site/stats.php ; vide = désactivé).
+  // Tableau de suivi : https://estimation-arras.fr/stats.php (lien envoyé par e-mail).
+  statsEndpoint: '/stats.php',
 
   // Identifiant du Pixel Meta (vide = aucun suivi chargé).
   pixelId: '1230690987591453',

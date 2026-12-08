@@ -12,10 +12,12 @@ sous 24 h.
 |---|---|
 | `site/` | Le site publié (HTML, CSS, JS, police Inter hébergée sur place) |
 | `site/config.js` | **Le seul fichier à modifier** : nom, prix, réception des leads, Pixel, mentions légales |
-| `site/lead.php` | Reçoit les demandes sur l'hébergement OVH : e-mail + `leads.csv` |
+| `site/lead.php` | Reçoit les demandes sur l'hébergement OVH : e-mail + `leads.csv`, e-mail de confirmation au visiteur |
+| `site/stats.php` | Compteur anonyme des étapes du formulaire et tableau de suivi |
 | `apps-script/` | Alternative non utilisée : réception par Google Sheets ([guide](apps-script/GUIDE.md)) |
 | `scripts/dvf-prix.py` | Recalcule les prix au m² à partir des ventes DVF |
 | `scripts/dvf-voisinage.py` | Recalcule les prix du voisinage (`site/data/voisinage.json`) |
+| `scripts/dvf-ventes.py` | Ventes récentes une à une (`site/data/ventes.json`) : comparables et « ventes près de chez vous » |
 | `tests/` | Tests automatiques |
 
 ## Mise en ligne
@@ -57,8 +59,9 @@ Les prix au m² sont des médianes des ventes réelles (base publique DVF) des
    dans un dossier, sous le nom `<année>-<code INSEE>.csv` (codes dans `site/config.js`).
 2. Lancez `python3 scripts/dvf-prix.py <dossier>`.
 3. Reportez les valeurs affichées dans `prices` et `priceSource` de `site/config.js`.
-   Puis `python3 scripts/dvf-voisinage.py <dossier>` (même dossier) pour les prix
-   du voisinage ; déposez le nouveau `data/voisinage.json`.
+   Puis `python3 scripts/dvf-voisinage.py <dossier>` et
+   `python3 scripts/dvf-ventes.py <dossier>` (même dossier) pour les prix du
+   voisinage et les ventes comparables (`site/data/`).
 4. Régénérez les pages de prix : `python3 scripts/dvf-stats.py <dossier> > data/seo-stats.json`,
    changez `contentUpdated` dans `site/config.js`, puis `npm run build:seo`.
 
@@ -79,6 +82,13 @@ Nationale ; sans le numéro). On prend le prix médian au m² des ventes à moin
 trop peu de ventes ou service d'adresses injoignable : prix de la commune.
 Sur les ventes 2022-2025, l'écart médian entre prix réel et estimation passe de
 17,2 % à 16,7 % (maisons) et de 15,7 % à 15,4 % (appartements).
+
+**Ventes comparables (appartements).** Les appartements vendus à moins de
+1,2 km, de surface proche (± 35 %), les 15 plus proches (au moins 5) : leur
+prix au m² médian, ramené à la surface et à l'annexe du bien, est mélangé au
+prix ci-dessus avec un poids de 6 (bloc `comparables` de `site/config.js`).
+Écart médian 14,8 % → 13,3 % sur les ventes 2022-2025. Testé aussi pour les
+maisons : aucun gain (15,9 % → 16,2 %), donc non utilisé.
 
 Prix de départ × surface, multiplié par une pondération pour chaque réponse
 (bloc `coefficients` de `site/config.js`), puis fourchette de ±10 %.
@@ -103,6 +113,26 @@ Précision constatée sur ces mêmes ventes : la moitié des prix réels tombent
 moins de 16 à 18 % de l'estimation centrale, environ un tiers dans la fourchette
 de ±10 %. L'écart restant vient surtout de ce que le formulaire ne voit pas
 (rue exacte, finitions, vue, travaux) : c'est le rôle du rappel par un conseiller.
+
+## Suivi du formulaire (compteur anonyme)
+
+Chaque visite signale, une fois, les étapes atteintes (visite, étapes 2 à 6,
+demande envoyée) et sa source (Facebook/Instagram ou autre) à `site/stats.php`,
+qui les cumule par jour dans `leads/etapes.json` (à côté de `leads.csv`). Ni
+cookie, ni adresse IP, ni réponse au formulaire.
+
+**Voir le tableau** : ouvrez `https://estimation-arras.fr/stats.php`. La
+première fois, un lien privé (`stats.php?cle=…`) est envoyé par e-mail à
+l'adresse de contact ; gardez-le en favori. La clé est dans
+`leads/stats-cle.txt` sur l'hébergement, pas dans ce dépôt public. Pour la
+changer : supprimez ce fichier et rouvrez `stats.php`.
+
+## E-mail de confirmation au visiteur
+
+S'il a laissé son adresse (facultative), le visiteur reçoit sa fourchette, le
+rappel « un conseiller vous rappelle sous 24 h au 06 •• •• •• XX », la mention
+du caractère indicatif, signé « Estimation Arras » (aucun nom de conseiller).
+Réponse à cet e-mail → adresse de contact du site.
 
 ## Référencement (SEO)
 

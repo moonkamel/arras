@@ -54,20 +54,21 @@ test('le site envoie les demandes à lead.php, avec le même jeton', () => {
 
 test('une demande valide : un e-mail et une ligne dans le fichier', opts, async () => {
   const before = mails().length;
-  const res = await post(lead({ prenom: '=HYPERLINK("x")' }));
+  const res = await post(lead({ prenom: '=HYPERLINK("x")', creneau: 'Le matin' }));
   assert.equal(await res.text(), 'ok');
-  const m = mails();
-  assert.equal(m.length, before + 1);
-  const last = m.at(-1);
+  const m = mails().slice(before);
+  const last = m.find((x) => x.to === 'contact@estimation-arras.fr');
   assert.equal(last.to, 'contact@estimation-arras.fr');
   assert.match(last.subject, /^URGENT — Nouvelle demande — Arras — Vendre dans les 3 mois$/);
   assert.match(last.body, /Téléphone : 06 12 34 56 78/);
   assert.match(last.body, /149 000 € – 183 000 €/);
   assert.match(last.body, /État : Bon état — DPE : E/);
   assert.match(last.body, /Rue : Rue Saint-Aubert/);
+  assert.match(last.body, /Rappel souhaité : Le matin/);
   assert.ok(last.headers.includes('Reply-To: marie@exemple.fr'));
   const rows = csvRows();
   assert.match(rows[0], /date;prenom;telephone;email;type;commune;rue;surface/);
+  assert.match(rows[0], /;projet;creneau;estimation_basse;/);
   assert.match(rows.at(-1), /"'=HYPERLINK\(""x""\)";"06 12 34 56 78"/, 'formule neutralisée, téléphone lisible');
 });
 
@@ -93,4 +94,36 @@ test('ancien fichier sans la colonne rue : mis de côté, nouveau fichier', opts
   const rows = csvRows();
   assert.equal(rows.length, 2);
   assert.match(rows[0], /;rue;/);
+});
+
+test('e-mail de confirmation au visiteur : fourchette, rappel, sans nom de conseiller', opts, async () => {
+  const before = mails().length;
+  await post(lead());
+  const m = mails().slice(before);
+  assert.equal(m.length, 2);
+  const mine = m.find((x) => x.to === 'marie@exemple.fr');
+  assert.equal(mine.subject, 'Votre estimation immobilière — Estimation Arras');
+  assert.match(mine.body, /^Bonjour Marie,/);
+  assert.match(mine.body, /entre 149 000 € et 183 000 €/);
+  assert.match(mine.body, /au 06 •• •• •• 78/);
+  assert.match(mine.body, /indicative/);
+  assert.match(mine.body, /estimation-arras\.fr/);
+  assert.ok(mine.headers.includes('Reply-To: contact@estimation-arras.fr'));
+  assert.doesNotMatch(mine.body, new RegExp(CONFIG.publisher.name));
+});
+
+test('e-mail de confirmation : estimation personnalisée quand il n\'y a pas de fourchette', opts, async () => {
+  const before = mails().length;
+  await post(lead({ estimation_basse: '', estimation_haute: '' }));
+  const mine = mails().slice(before).find((x) => x.to === 'marie@exemple.fr');
+  assert.match(mine.body, /estimation personnalisée/);
+});
+
+test('sans e-mail, ou e-mail invalide : seul l\'exploitant est prévenu', opts, async () => {
+  for (const email of ['', 'pas-un-email', 'a@b.c\r\nBcc: x@y.z']) {
+    const before = mails().length;
+    assert.equal(await (await post(lead({ email }))).text(), 'ok');
+    const m = mails().slice(before);
+    assert.deepEqual(m.map((x) => x.to), ['contact@estimation-arras.fr']);
+  }
 });

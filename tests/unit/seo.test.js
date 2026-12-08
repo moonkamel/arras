@@ -57,6 +57,15 @@ test('le sitemap liste toutes les pages indexables, robots.txt le déclare', () 
   }
   assert.ok(!sitemap.includes('mentions-legales'));
   assert.match(files['robots.txt'], new RegExp(`Sitemap: ${CONFIG.siteUrl}/sitemap.xml`));
+  // Données DVF ligne à ligne et suivi : jamais indexés (conditions de réutilisation de DVF).
+  assert.match(files['robots.txt'], /^Disallow: \/data\/$/m);
+  assert.match(files['robots.txt'], /^Disallow: \/stats\.php$/m);
+});
+
+test('tableau des communes : « peu de ventes » plutôt qu\'un prix avec astérisque', () => {
+  const table = files['index.html'].match(/<!-- seo:prix -->[\s\S]*?<!-- \/seo:prix -->/)[0];
+  assert.match(table, /<span class="muted">peu de ventes<\/span>/);
+  assert.ok(!table.includes('*'));
 });
 
 test('tous les liens internes mènent à une page existante', () => {

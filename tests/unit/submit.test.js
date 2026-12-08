@@ -13,7 +13,7 @@ test('buildLead produit les clés attendues', () => {
   const lead = buildLead(answers, contact, { low: 170000, high: 200000 }, meta);
   assert.deepEqual(Object.keys(lead), [
     'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'rue', 'surface', 'pieces', 'etat',
-    'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse', 'estimation_haute',
+    'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'creneau', 'estimation_basse', 'estimation_haute',
     'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'token', 'hp', 'elapsed_ms',
   ]);
   assert.equal(lead.telephone, '+33612345678');
@@ -30,6 +30,16 @@ test('buildLead produit les clés attendues', () => {
   assert.equal(lead.exterieur, '');
   assert.equal(lead.annexe, '');
   assert.equal(lead.date, '2026-12-07T10:00:00.000Z');
+  assert.equal(lead.creneau, '');
+});
+
+test('buildLead : créneau de rappel en clair', () => {
+  assert.equal(buildLead({ ...answers, creneau: 'matin' }, contact, null, meta).creneau, 'Le matin');
+  assert.equal(buildLead({ ...answers, creneau: 'soir' }, contact, null, meta).creneau, 'En fin de journée');
+});
+
+test('buildLead : e-mail facultatif', () => {
+  assert.equal(buildLead(answers, { ...contact, email: '  ' }, null, meta).email, '');
 });
 
 test('buildLead appartement : extérieur et annexe, pas de critères maison', () => {

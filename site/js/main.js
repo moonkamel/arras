@@ -1,10 +1,11 @@
-import CONFIG from '../config.js?v=7';
-import { createWizard } from './wizard.js?v=7';
+import CONFIG from '../config.js?v=8';
+import { createWizard } from './wizard.js?v=8';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate } from './estimate.js?v=7';
-import { searchStreets, isSearchable } from './geo.js?v=7';
-import { buildLead, sendLead } from './submit.js?v=7';
+import { computeEstimate, findSales } from './estimate.js?v=8';
+import { searchStreets, isSearchable } from './geo.js?v=8';
+import { buildLead, sendLead } from './submit.js?v=8';
 import { initConsent, trackLead } from './consent.js';
+import { createStepCounter, trafficSource } from './stats.js?v=8';
 
 const TOTAL_STEPS = 6;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -30,11 +31,35 @@ function adParams() {
 }
 const params = adParams();
 
+// Compteur anonyme des étapes (site/stats.php) : sans cookie ni donnée personnelle.
+const countStep = createStepCounter({
+  storage: window.sessionStorage,
+  source: trafficSource(params),
+  send: (body) => {
+    if (!CONFIG.statsEndpoint) return;
+    try { navigator.sendBeacon(CONFIG.statsEndpoint, body); } catch { /* sans importance */ }
+  },
+});
+
 // Prix du voisinage (22 Ko), chargés en arrière-plan ; sans eux, prix de la commune.
 const gridPromise = fetch(CONFIG.voisinage.url)
   .then((r) => (r.ok ? r.json() : null))
   .catch(() => null);
-const gridOrNull = () => Promise.race([gridPromise, new Promise((r) => { setTimeout(() => r(null), 2000); })]);
+const timeout = (ms) => new Promise((r) => { setTimeout(() => r(null), ms); });
+const gridOrNull = () => Promise.race([gridPromise, timeout(2000)]);
+
+// Ventes récentes (~40 Ko compressés) : chargées une fois la rue choisie.
+let salesPromise = null;
+const loadSales = () => {
+  salesPromise ??= fetch(CONFIG.comparables.url)
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null);
+  return salesPromise;
+};
+const salesOrNull = () => Promise.race([loadSales(), timeout(2500)]);
+
+const CRENEAUX = { matin: 'le matin', midi: 'entre midi et 14 h', soir: 'en fin de journée' };
+const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
 const communeByInsee = (code) => CONFIG.communes.find((c) => c.insee === code);
 
@@ -67,6 +92,7 @@ function render() {
   if (isResult) { renderResult(wizard.state.result); return; }
 
   $$('fieldset[data-step]').forEach((fs) => { fs.hidden = Number(fs.dataset.step) !== step; });
+  if (step > 1) countStep(`s${step}`);
   $('[data-step-current]').textContent = step;
   const pct = Math.round((step / TOTAL_STEPS) * 100);
   $('[data-step-percent]').textContent = `${pct} %`;
@@ -94,7 +120,7 @@ function render() {
 }
 
 function renderResult(result) {
-  const { estimate, phone, sent, place, radiusM } = result;
+  const { estimate, phone, sent, place, radiusM, recent = [], creneau } = result;
   $('[data-result-range]').hidden = !estimate;
   $('[data-result-custom]').hidden = Boolean(estimate);
   if (estimate) {
@@ -104,9 +130,15 @@ function renderResult(result) {
     basis.textContent = estimate.nearby
       ? `Basé sur ${estimate.nearby} ventes à moins de ${radiusM ?? 500} m de votre rue (base publique DVF, 3 dernières années).`
       : (place ? `Basé sur les ventes ${place} (base publique DVF, 3 dernières années).` : '');
+    if (estimate.comparables) {
+      const km = (CONFIG.comparables.appartement.rayonM / 1000).toLocaleString('fr-FR');
+      basis.textContent += ` Affiné avec ${estimate.comparables} appartements de surface proche vendus à moins de ${km} km.`;
+    }
     basis.hidden = !basis.textContent;
   }
+  renderRecent(recent);
   $('[data-masked-phone]').textContent = maskPhone(phone);
+  $('[data-creneau-text]').textContent = CRENEAUX[creneau] ? `, de préférence ${CRENEAUX[creneau]},` : '';
   const fallback = $('[data-fallback]');
   fallback.hidden = sent;
   if (!sent) {
@@ -124,6 +156,24 @@ function renderResult(result) {
   }
 }
 
+// Ventes proches : rue (sans numéro), mois, surface, pièces, prix.
+function renderRecent(recent) {
+  const list = $('[data-recent-list]');
+  list.textContent = '';
+  for (const v of recent) {
+    const li = document.createElement('li');
+    const head = document.createElement('span');
+    head.className = 'recent-price';
+    head.textContent = euro.format(v.prix);
+    const detail = document.createElement('span');
+    const mois = `${MOIS[(v.mois % 100) - 1]} ${Math.floor(v.mois / 100)}`;
+    detail.textContent = `${v.surface} m², ${v.pieces} pièce${v.pieces > 1 ? 's' : ''} · ${v.rue || 'rue non précisée'} · ${mois}`;
+    li.append(head, detail);
+    list.append(li);
+  }
+  $('[data-recent]').hidden = recent.length === 0;
+}
+
 // --- Envoi -------------------------------------------------------------------
 let sending = false;
 async function handleSubmit() {
@@ -138,7 +188,7 @@ async function handleSubmit() {
   let message = '';
   if (!contact.prenom.trim()) message = 'Indiquez votre prénom.';
   else if (!phone) message = 'Indiquez un numéro de téléphone valide (ex. 06 12 34 56 78).';
-  else if (!isValidEmail(contact.email)) message = 'Indiquez une adresse e-mail valide.';
+  else if (contact.email.trim() && !isValidEmail(contact.email)) message = 'Vérifiez votre adresse e-mail, ou laissez le champ vide.';
   else if (!form.consent.checked) message = 'Cochez la case pour être recontacté.';
   if (message) { showError(TOTAL_STEPS, message); return; }
 
@@ -148,8 +198,14 @@ async function handleSubmit() {
   button.textContent = 'Envoi en cours…';
 
   const { answers, startedAt } = wizard.state;
-  const grid = answers.sansRue ? null : await gridOrNull();
-  const estimate = computeEstimate(answers, CONFIG, grid);
+  const [grid, sales] = answers.sansRue ? [null, null] : await Promise.all([gridOrNull(), salesOrNull()]);
+  const estimate = computeEstimate(answers, CONFIG, grid, sales);
+  const { affichage } = CONFIG.comparables;
+  const recent = estimate
+    ? findSales(answers, answers.type, answers.surface, sales, affichage)
+      .sort((a, b) => b.mois - a.mois).slice(0, affichage.nombre)
+      .map(({ rue, mois, surface, pieces, prix }) => ({ rue, mois, surface, pieces, prix }))
+    : [];
   const known = CONFIG.communes.find((c) => c.id === answers.commune);
   const place = known ? `à ${known.label}` : 'à Arras et alentours';
   const lead = buildLead(answers, contact, estimate, {
@@ -160,8 +216,9 @@ async function handleSubmit() {
   });
   const sent = await sendLead(lead, { endpoint: CONFIG.lead.endpoint });
   document.dispatchEvent(new CustomEvent('lead:sent', { detail: { sent, type: answers.type } }));
+  if (sent) countStep('envoi');
 
-  wizard.complete({ estimate, phone, sent, place, radiusM: grid?.radiusM });
+  wizard.complete({ estimate, phone, sent, place, radiusM: grid?.radiusM, recent, creneau: answers.creneau });
   button.disabled = false;
   sending = false;
   render();
@@ -264,6 +321,7 @@ function bindStreetSearch() {
     wizard.set('lon', s.lon);
     wizard.set('commune', known ? known.id : 'autre');
     wizard.set('communeLibre', known ? '' : s.city);
+    loadSales();
     input.value = `${s.name}, ${s.city}`;
     close();
     status.textContent = defaultStatus;
@@ -331,6 +389,7 @@ applyConfig();
 prefillCommune();
 bindEvents(handleSubmit);
 render();
+countStep('visite');
 initConsent({ pixelId: CONFIG.pixelId, storage: window.localStorage });
 document.addEventListener('lead:sent', (e) => { if (e.detail.sent) trackLead(e.detail.type); });
 

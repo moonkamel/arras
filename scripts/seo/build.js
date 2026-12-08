@@ -59,7 +59,7 @@ function layout({ config, path, title, description, h1, body, jsonld = [], updat
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=7">
+  <link rel="stylesheet" href="/css/style.css?v=8">
 ${ld}</head>
 <body>
   <header class="site-header">
@@ -103,7 +103,7 @@ const cta = (c, text) => `    <aside class="cta">
 export function communesTable({ config, stats }, current) {
   const cell = (c, t) => {
     const p = priceInfo(c, t, { config, stats });
-    return p.kind === 'local' ? formatPpm(p.price) : `<span class="muted">${formatPpm(p.zone)}*</span>`;
+    return p.kind === 'local' ? formatPpm(p.price) : '<span class="muted">peu de ventes</span>';
   };
   const rows = config.communes.map((c) => {
     const name = c.id === current ? `<strong>${esc(c.label)}</strong>` : `<a href="/${communePath(c)}">${esc(c.label)}</a>`;
@@ -117,7 +117,7 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="small">Prix médian au m², ventes de ${esc(config.priceSource.period.replace(' – ', ' à '))} (base publique DVF). * Trop peu de ventes ou ventes dominées par un programme neuf&nbsp;: référence du secteur.</p>`;
+    <p class="small">Prix médian au m², ventes de ${esc(config.priceSource.period.replace(' – ', ' à '))} (base publique DVF). «&nbsp;Peu de ventes&nbsp;»&nbsp;: trop peu de ventes, ou ventes dominées par un programme neuf, pour publier un prix fiable&nbsp;; l'estimation utilise alors la référence du secteur.</p>`;
 }
 
 // --- Page commune -------------------------------------------------------------
@@ -233,6 +233,6 @@ export function buildSite({ config, stats, indexHtml }) {
   if (!marker.test(indexHtml)) throw new Error('Marqueur <!-- seo:prix --> absent de index.html');
   files['index.html'] = indexHtml.replace(marker, (_, open, close) => `${open}${communesTable(ctx)}${close}`);
   files['sitemap.xml'] = sitemap(config, ['index.html', ...Object.keys(files).filter((p) => p.endsWith('.html') && p !== 'index.html')], config.contentUpdated.iso);
-  files['robots.txt'] = `User-agent: *\nAllow: /\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`;
+  files['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /stats.php\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`;
   return files;
 }

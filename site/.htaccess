@@ -23,6 +23,10 @@ RewriteRule ^ https://estimation-arras.fr%{REQUEST_URI} [L,R=301]
   <FilesMatch "\.(html|xml|txt)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
+  # Ventes DVF ligne à ligne : jamais indexées (conditions de réutilisation de DVF).
+  <FilesMatch "\.json$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
 </IfModule>
 
 AddType font/woff2 .woff2

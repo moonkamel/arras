@@ -11,6 +11,7 @@ const LABELS = {
     '800_1500': '800 à 1 500 m²', plus_1500: 'Plus de 1 500 m²',
   },
   dpe: { a_b: 'A ou B', c: 'C', d: 'D', e: 'E', f: 'F', g: 'G' },
+  creneau: { matin: 'Le matin', midi: 'Entre midi et 14 h', soir: 'En fin de journée', indifferent: 'Peu importe' },
 };
 
 /**
@@ -29,7 +30,7 @@ export function buildLead(answers, contact, estimate, meta) {
     date: (meta.now ?? new Date()).toISOString(),
     prenom: contact.prenom.trim(),
     telephone: normalizePhone(contact.telephone) ?? contact.telephone,
-    email: contact.email.trim(),
+    email: (contact.email ?? '').trim(),
     type: answers.type,
     commune,
     rue: answers.sansRue ? '' : (answers.rue ?? ''),
@@ -42,6 +43,7 @@ export function buildLead(answers, contact, estimate, meta) {
     annexe: isMaison ? '' : (answers.annexe ?? ''),
     dpe: LABELS.dpe[answers.dpe] ?? 'Ne sait pas',
     projet: answers.projet,
+    creneau: LABELS.creneau[answers.creneau] ?? '',
     estimation_basse: estimate ? estimate.low : '',
     estimation_haute: estimate ? estimate.high : '',
     utm_source: p.get('utm_source') ?? '',

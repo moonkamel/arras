@@ -8,6 +8,7 @@
 
 const RECIPIENT = 'contact@estimation-arras.fr';
 const SENDER = 'contact@estimation-arras.fr';
+const SITE = 'estimation-arras.fr';
 const TOKEN = 'arras-W2yZdmZ'; // identique à lead.token dans config.js
 const MIN_ELAPSED_MS = 4000;
 const ETATS = ['a_renover' => 'À rénover', 'bon_etat' => 'Bon état', 'refait_neuf' => 'Refait à neuf'];
@@ -19,8 +20,8 @@ const PROJETS = [
 
 const COLUMNS = [
     'date', 'prenom', 'telephone', 'email', 'type', 'commune', 'rue', 'surface', 'pieces', 'etat',
-    'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'estimation_basse',
-    'estimation_haute', 'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'statut',
+    'mitoyennete', 'terrain', 'exterieur', 'annexe', 'dpe', 'projet', 'creneau',
+    'estimation_basse', 'estimation_haute', 'utm_source', 'utm_campaign', 'utm_content', 'fbclid', 'statut',
 ];
 
 header('Content-Type: text/plain; charset=utf-8');
@@ -114,6 +115,7 @@ $lines = [
         ? 'Maison : ' . ($value('mitoyennete') ?: '—') . ' — terrain : ' . ($value('terrain') ?: '—')
         : 'Balcon/terrasse : ' . ($value('exterieur') ?: '—') . ' — cave/garage/parking : ' . ($value('annexe') ?: '—'),
     'Projet : ' . $projet,
+    'Rappel souhaité : ' . ($value('creneau') ?: 'non précisé'),
     'Estimation affichée : ' . $euros($lead['estimation_basse'] ?? '') . ' – ' . $euros($lead['estimation_haute'] ?? ''),
     '',
     'Source : ' . ($value('utm_source') ?: '—') . ' / ' . ($value('utm_campaign') ?: '—') . ' / ' . ($value('utm_content') ?: '—'),
@@ -128,14 +130,51 @@ $headers = [
 ];
 $email = $value('email');
 if (filter_var($email, FILTER_VALIDATE_EMAIL)) $headers[] = 'Reply-To: ' . $email;
-$encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
 $body = implode("\r\n", $lines);
 
-$log = getenv('LEAD_MAIL_LOG');
-if ($log) {
-    file_put_contents($log, json_encode(['to' => RECIPIENT, 'subject' => $subject, 'body' => $body, 'headers' => $headers], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
-} else {
-    @mail(RECIPIENT, $encodedSubject, $body, implode("\r\n", $headers), '-f' . SENDER);
+$send = function ($to, $subject, $body, $headers) {
+    $log = getenv('LEAD_MAIL_LOG');
+    if ($log) {
+        file_put_contents($log, json_encode(['to' => $to, 'subject' => $subject, 'body' => $body, 'headers' => $headers], JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND);
+    } else {
+        @mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $body, implode("\r\n", $headers), '-f' . SENDER);
+    }
+};
+$send(RECIPIENT, $subject, $body, $headers);
+
+// --- Confirmation au visiteur (s'il a laissé une adresse valide) ---------------
+// Pas de nom de conseiller : signature du service uniquement.
+if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $tel = $phone($value('telephone'));
+    $masked = preg_match('/^(\d{2}) \d{2} \d{2} \d{2} (\d{2})$/', $tel, $m) ? $m[1] . ' •• •• •• ' . $m[2] : $tel;
+    $low = $lead['estimation_basse'] ?? '';
+    $high = $lead['estimation_haute'] ?? '';
+    $range = is_numeric($low) && is_numeric($high)
+        ? 'D\'après vos réponses, votre bien est estimé entre ' . $euros($low) . ' et ' . $euros($high) . '.'
+        : 'Votre bien nécessite une estimation personnalisée.';
+    $hello = $value('prenom') !== '' && !preg_match('/^[=@+\-]/', $value('prenom')) ? 'Bonjour ' . $value('prenom') . ',' : 'Bonjour,';
+    $confirmation = [
+        $hello,
+        '',
+        'Merci pour votre demande d\'estimation sur ' . SITE . '.',
+        '',
+        $range,
+        'Cette fourchette est indicative : elle s\'appuie sur les ventes enregistrées près de chez vous (base publique DVF) et sur vos réponses. Seule une visite permet de fixer un prix précis.',
+        '',
+        'Un conseiller vous rappelle sous 24 h au ' . $masked . ' pour affiner l\'estimation, sans engagement.',
+        '',
+        'Vous n\'êtes pas à l\'origine de cette demande, ou vous souhaitez que vos données soient supprimées ? Répondez simplement à cet e-mail.',
+        '',
+        'Estimation Arras',
+        SITE,
+    ];
+    $send($email, 'Votre estimation immobilière — Estimation Arras', implode("\r\n", $confirmation), [
+        'From: Estimation Arras <' . SENDER . '>',
+        'Reply-To: ' . RECIPIENT,
+        'MIME-Version: 1.0',
+        'Content-Type: text/plain; charset=UTF-8',
+        'Content-Transfer-Encoding: 8bit',
+    ]);
 }
 
 echo 'ok';
