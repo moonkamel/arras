@@ -37,6 +37,11 @@ sous 24 h.
    l'hébergement web, par FTP. Activez d'abord le certificat SSL gratuit
    (Multisite › estimation-arras.fr et www) : `.htaccess` redirige tout vers
    `https://estimation-arras.fr`.
+   **Mise en ligne automatique** : `.github/workflows/deploy.yml` envoie `site/`
+   dans `www` par SFTP à chaque modification poussée sur GitHub, après les
+   tests. Il faut une seule fois ajouter le mot de passe SFTP en secret du dépôt
+   (`OVH_SFTP_PASSWORD`, GitHub › Settings › Secrets and variables › Actions).
+   Lancement manuel : onglet Actions › Mise en ligne OVH › Run workflow.
 5. **Publicités** : faites pointer les annonces vers
    `https://votre-domaine.fr/?utm_source=facebook&utm_campaign=NOM&utm_content=VISUEL`.
    Ces informations apparaissent dans l'e-mail et `leads.csv` pour savoir quelle annonce
