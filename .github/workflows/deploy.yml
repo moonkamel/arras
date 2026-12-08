@@ -50,8 +50,8 @@ jobs:
             set sftp:auto-confirm yes;
             set net:max-retries 3; set net:timeout 30;
             open --env-password -u $SFTP_USER sftp://$SFTP_HOST;
-            mirror --reverse --delete --verbose site/video/ www/video/;
-            mirror --reverse --verbose --exclude-glob .DS_Store site/ www/
+            mirror --reverse --delete --ignore-time --verbose site/video/ www/video/;
+            mirror --reverse --verbose --exclude-glob .DS_Store --exclude video/ site/ www/
           "
 
       - name: Remise à zéro du compteur de visites (sur demande)
