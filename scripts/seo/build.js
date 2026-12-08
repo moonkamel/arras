@@ -59,7 +59,7 @@ function layout({ config, path, title, description, h1, body, jsonld = [], updat
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=6">
+  <link rel="stylesheet" href="/css/style.css?v=7">
 ${ld}</head>
 <body>
   <header class="site-header">
