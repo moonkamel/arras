@@ -9,6 +9,11 @@ on:
     branches: [claude/zen-darwin-rkdu5x, main]
     paths: ['site/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
+    inputs:
+      reset_stats:
+        description: "Remettre à zéro le compteur de visites (supprime seulement leads/etapes.json)"
+        type: boolean
+        default: false
 
 concurrency: deploy-ovh
 
@@ -47,3 +52,24 @@ jobs:
             open --env-password -u $SFTP_USER sftp://$SFTP_HOST;
             mirror --reverse --verbose --exclude-glob .DS_Store site/ www/
           "
+
+      - name: Remise à zéro du compteur de visites (sur demande)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_stats }}
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          [ -z "$LFTP_PASSWORD" ] && exit 0
+          if lftp -c "set sftp:auto-confirm yes; open --env-password -u $SFTP_USER sftp://$SFTP_HOST; cls leads/etapes.json" >/dev/null 2>&1; then
+            echo "Compteur trouvé : suppression."
+          else
+            echo "::warning::leads/etapes.json introuvable (déjà vide ?)."
+          fi
+          lftp -c "
+            set sftp:auto-confirm yes;
+            open --env-password -u $SFTP_USER sftp://$SFTP_HOST;
+            rm -f leads/etapes.json
+          "
+          if lftp -c "set sftp:auto-confirm yes; open --env-password -u $SFTP_USER sftp://$SFTP_HOST; cls leads/etapes.json" >/dev/null 2>&1; then
+            echo "::error::leads/etapes.json est toujours présent."; exit 1
+          fi
+          echo "Compteur remis à zéro."
