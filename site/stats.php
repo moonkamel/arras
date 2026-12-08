@@ -3,6 +3,7 @@
  * Compteur anonyme des étapes du formulaire.
  *  - POST {e, src} (envoyé par site/js/stats.js) : ajoute 1 au compteur du jour,
  *    dans etapes.json, rangé HORS du dossier www. Ni adresse IP, ni cookie.
+ *    Le navigateur n'envoie chaque étape qu'une fois par jour (vues uniques).
  *  - GET stats.php?cle=… : tableau de suivi (visites, étapes, demandes, taux).
  *    La clé est créée à la première consultation sans clé, et envoyée par e-mail
  *    à RECIPIENT (au plus un e-mail par heure). Elle n'est pas dans le code
@@ -129,6 +130,6 @@ table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}th,t
 thead th{background:#F2F6FB}tbody th{text-align:left}small{display:block;color:#4A5668;font-size:12px}p{color:#4A5668;font-size:14px}
 </style></head><body>
 <h1>Suivi du formulaire</h1>
-<p>Nombre de visiteurs ayant atteint chaque étape (une fois par visite), et part des visiteurs. « Demandes » : formulaire envoyé avec les coordonnées. Les visiteurs qui bloquent JavaScript ne sont pas comptés.</p>
+<p>Visiteurs uniques ayant atteint chaque étape : chaque navigateur est compté une seule fois par jour (un rechargement, un nouvel onglet ou un retour le même jour ne compte pas). Sur 7 ou 30 jours, une personne revenue plusieurs jours est comptée une fois par jour. « Demandes » : formulaire envoyé avec les coordonnées. Les visiteurs qui bloquent JavaScript ne sont pas comptés.</p>
 <?= $body ?>
 </body></html>

@@ -1,11 +1,11 @@
-import CONFIG from '../config.js?v=10';
-import { createWizard } from './wizard.js?v=10';
+import CONFIG from '../config.js?v=11';
+import { createWizard } from './wizard.js?v=11';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate, findSales } from './estimate.js?v=10';
-import { searchStreets, isSearchable } from './geo.js?v=10';
-import { buildLead, sendLead } from './submit.js?v=10';
+import { computeEstimate, findSales } from './estimate.js?v=11';
+import { searchStreets, isSearchable } from './geo.js?v=11';
+import { buildLead, sendLead } from './submit.js?v=11';
 import { initConsent, trackLead } from './consent.js';
-import { createStepCounter, trafficSource } from './stats.js?v=10';
+import { createStepCounter, trafficSource } from './stats.js?v=11';
 
 const TOTAL_STEPS = 6;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -33,7 +33,7 @@ const params = adParams();
 
 // Compteur anonyme des étapes (site/stats.php) : sans cookie ni donnée personnelle.
 const countStep = createStepCounter({
-  storage: window.sessionStorage,
+  storage: (() => { try { return window.localStorage; } catch { return window.sessionStorage; } })(),
   source: trafficSource(params),
   send: (body) => {
     if (!CONFIG.statsEndpoint) return;

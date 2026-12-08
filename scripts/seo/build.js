@@ -60,7 +60,7 @@ export function layout({ config, path, title, description, h1, body, jsonld = []
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=10">
+  <link rel="stylesheet" href="/css/style.css?v=11">
 ${ld}</head>
 <body>
   <header class="site-header">
