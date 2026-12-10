@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-site-verification" content="3YM9H26mAyyNW_7jJ6iVlI5AXliPLQcGuvLuXuGjCP8">
+  <title>Estimation immobilière gratuite à Arras : maison et appartement</title>
+  <meta name="description" content="Combien vaut votre maison ou votre appartement à Arras ? Estimation gratuite en 2 minutes, fondée sur les ventes réelles du secteur.">
+  <link rel="canonical" href="https://estimation-arras.fr/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://estimation-arras.fr/">
+  <meta property="og:title" content="Combien vaut votre bien à Arras ?">
+  <meta property="og:description" content="Estimation gratuite en 2 minutes, fondée sur les ventes réelles du secteur.">
+  <meta property="og:image" content="https://estimation-arras.fr/og.png">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Estimation Arras", "url": "https://estimation-arras.fr/"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "L'estimation est-elle vraiment gratuite ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La fourchette s'affiche immédiatement, sans frais ni engagement. Si vous l'acceptez, un conseiller du secteur vous rappelle pour affiner l'estimation, sans obligation de vendre."}}, {"@type": "Question", "name": "Comment le prix est-il calculé ?", "acceptedAnswer": {"@type": "Answer", "text": "À partir du prix médian au m² des ventes réellement enregistrées autour de votre rue, à moins de 500 m (base publique DVF, trois dernières années publiées), combiné à celui de votre commune quand les ventes proches sont peu nombreuses, puis ajusté selon la surface, le terrain, la mitoyenneté, la cave ou le parking, l'état et l'étiquette énergie."}}, {"@type": "Question", "name": "Pourquoi une fourchette et pas un prix exact ?", "acceptedAnswer": {"@type": "Answer", "text": "Un formulaire ne voit ni l'emplacement exact dans la rue, ni les finitions, ni la vue, ni les travaux récents. La fourchette donne le bon ordre de grandeur ; la visite d'un professionnel permet de fixer un prix précis."}}, {"@type": "Question", "name": "Quelles communes sont couvertes ?", "acceptedAnswer": {"@type": "Answer", "text": "Arras, Achicourt, Agny, Anzin-Saint-Aubin, Beaurains, Dainville, Sainte-Catherine, Saint-Laurent-Blangy, Saint-Nicolas, Tilloy-lès-Mofflaines et Wailly. Pour une autre commune, l'estimation utilise la référence du secteur d'Arras."}}, {"@type": "Question", "name": "Que deviennent mes coordonnées ?", "acceptedAnswer": {"@type": "Answer", "text": "Elles sont transmises uniquement au conseiller qui vous rappelle, jamais revendues. Vous pouvez demander leur suppression à tout moment."}}]}</script>
+  <meta name="theme-color" content="#FBF7F1">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/style.css?v=12">
+  <script type="module" src="/js/main.js?v=12"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <svg class="brand-mark" width="23" height="30" viewBox="0 0 200 260" aria-hidden="true"><path fill="#1E3A5F" d="M76 44V57H54V79H32V101H12V138C12 182 62 208 100 254C138 208 188 182 188 138V101H168V79H146V57H124V44H108V73H130V95H152V117H172V138C172 164 132 184 100 214C68 184 28 164 28 138V117H48V95H70V73H92V44Z"/><path fill="#C9A227" d="M100 6L122 30H110L100 19L90 30H78Z"/></svg>
+      <span class="brand-name">Estimation <b>Arras</b></span>
+    </a>
+    <span class="header-note">Arras et alentours</span>
+  </header>
+
+  <main class="layout">
+    <section class="intro">
+      <span class="badge">Gratuit · 2 minutes · Sans engagement</span>
+      <h1>Combien vaut votre bien <span class="h1-accent">à Arras</span>&nbsp;?</h1>
+      <p class="lead">Obtenez une fourchette de prix basée sur les ventes réelles d'Arras et de ses environs.</p>
+    </section>
+
+    <img class="hero-illu" src="/img/arras-grand-place.svg?v=12" width="640" height="360" alt="La Grand-Place et le beffroi d'Arras" fetchpriority="high">
+
+    <section class="card" aria-live="polite">
+      <form id="estimation" novalidate>
+        <div class="progress" data-progress>
+          <div class="progress-text"><span>Étape <span data-step-current>1</span> sur 6</span><span data-step-percent>17&nbsp;%</span></div>
+          <div class="progress-bar"><div class="progress-fill" data-progress-fill></div></div>
+        </div>
+
+        <!-- Étape 1 -->
+        <fieldset data-step="1">
+          <legend>Quel type de bien&nbsp;?</legend>
+          <div class="tiles">
+            <button type="button" class="tile" data-field="type" data-value="maison" data-auto>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>
+              Maison
+            </button>
+            <button type="button" class="tile" data-field="type" data-value="appartement" data-auto>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/></svg>
+              Appartement
+            </button>
+          </div>
+          <p class="error" data-error hidden>Choisissez le type de bien.</p>
+        </fieldset>
+
+        <!-- Étape 2 -->
+        <fieldset data-step="2" hidden>
+          <legend>Où se situe votre bien&nbsp;?</legend>
+          <div data-rue-zone>
+            <label class="field" for="rue">Votre rue</label>
+            <div class="combo">
+              <input id="rue" name="rue" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120"
+                placeholder="ex. rue Saint-Aubert, Arras" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="rue-list">
+              <ul id="rue-list" class="suggestions" role="listbox" data-rue-list hidden></ul>
+            </div>
+            <p class="small" data-rue-status>Le numéro n'est pas nécessaire&nbsp;: la rue suffit pour situer le quartier.</p>
+            <button type="button" class="linklike" data-sans-rue="true">Je ne trouve pas ma rue</button>
+          </div>
+          <div data-commune-zone hidden>
+            <label class="field">Commune
+              <select name="commune" data-commune>
+                <option value="">Choisissez une commune</option>
+              </select>
+            </label>
+            <label class="field" data-commune-libre hidden>Nom de la commune
+              <input name="communeLibre" type="text" autocomplete="address-level2" maxlength="80">
+            </label>
+            <button type="button" class="linklike" data-sans-rue="false">Rechercher ma rue</button>
+          </div>
+          <p class="error" data-error hidden>Choisissez votre rue dans la liste.</p>
+        </fieldset>
+
+        <!-- Étape 3 -->
+        <fieldset data-step="3" hidden>
+          <legend>Parlez-nous de votre bien</legend>
+          <label class="field">Surface habitable
+            <span class="input-suffix"><input name="surface" type="text" inputmode="decimal" autocomplete="off" placeholder="ex. 95"><span>m²</span></span>
+          </label>
+          <span class="field-label" id="pieces-label">Nombre de pièces</span>
+          <div class="chips" role="group" aria-labelledby="pieces-label">
+            <button type="button" class="chip" data-field="pieces" data-value="1">1</button>
+            <button type="button" class="chip" data-field="pieces" data-value="2">2</button>
+            <button type="button" class="chip" data-field="pieces" data-value="3">3</button>
+            <button type="button" class="chip" data-field="pieces" data-value="4">4</button>
+            <button type="button" class="chip" data-field="pieces" data-value="5">5</button>
+            <button type="button" class="chip" data-field="pieces" data-value="6">6&nbsp;+</button>
+          </div>
+          <div data-only="maison" hidden>
+            <span class="field-label" id="mitoyennete-label">Votre maison est…</span>
+            <div class="chips" role="group" aria-labelledby="mitoyennete-label">
+              <button type="button" class="chip" data-field="mitoyennete" data-value="individuelle">Individuelle</button>
+              <button type="button" class="chip" data-field="mitoyennete" data-value="un_cote">Mitoyenne d'un côté</button>
+              <button type="button" class="chip" data-field="mitoyennete" data-value="deux_cotes">Mitoyenne des deux côtés</button>
+            </div>
+            <span class="field-label" id="terrain-label">Surface du terrain (jardin, cour compris)</span>
+            <div class="chips" role="group" aria-labelledby="terrain-label">
+              <button type="button" class="chip" data-field="terrain" data-value="moins_150">Moins de 150&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="150_400">150 à 400&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="400_800">400 à 800&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="800_1500">800 à 1&nbsp;500&nbsp;m²</button>
+              <button type="button" class="chip" data-field="terrain" data-value="plus_1500">Plus de 1&nbsp;500&nbsp;m²</button>
+            </div>
+          </div>
+          <div data-only="appartement" hidden>
+            <span class="field-label" id="ext-label">Balcon ou terrasse&nbsp;?</span>
+            <div class="chips" role="group" aria-labelledby="ext-label">
+              <button type="button" class="chip" data-field="exterieur" data-value="true">Oui</button>
+              <button type="button" class="chip" data-field="exterieur" data-value="false">Non</button>
+            </div>
+            <span class="field-label" id="annexe-label">Cave, garage ou place de parking&nbsp;?</span>
+            <div class="chips" role="group" aria-labelledby="annexe-label">
+              <button type="button" class="chip" data-field="annexe" data-value="oui">Oui</button>
+              <button type="button" class="chip" data-field="annexe" data-value="non">Non</button>
+            </div>
+          </div>
+          <p class="error" data-error hidden>Indiquez la surface (entre 10 et 1&nbsp;000&nbsp;m²), le nombre de pièces et répondez à chaque question.</p>
+        </fieldset>
+
+        <!-- Étape 4 -->
+        <fieldset data-step="4" hidden>
+          <legend>Dans quel état est-il&nbsp;?</legend>
+          <div class="options">
+            <button type="button" class="option" data-field="etat" data-value="a_renover">À rénover</button>
+            <button type="button" class="option" data-field="etat" data-value="bon_etat">Bon état</button>
+            <button type="button" class="option" data-field="etat" data-value="refait_neuf">Refait à neuf</button>
+          </div>
+          <span class="field-label" id="dpe-label">Étiquette énergie (DPE), si vous la connaissez</span>
+          <div class="chips" role="group" aria-labelledby="dpe-label">
+            <button type="button" class="chip" data-field="dpe" data-value="a_b">A ou B</button>
+            <button type="button" class="chip" data-field="dpe" data-value="c">C</button>
+            <button type="button" class="chip" data-field="dpe" data-value="d">D</button>
+            <button type="button" class="chip" data-field="dpe" data-value="e">E</button>
+            <button type="button" class="chip" data-field="dpe" data-value="f">F</button>
+            <button type="button" class="chip" data-field="dpe" data-value="g">G</button>
+            <button type="button" class="chip" data-field="dpe" data-value="inconnu">Je ne sais pas</button>
+          </div>
+          <p class="error" data-error hidden>Indiquez l'état du bien.</p>
+        </fieldset>
+
+        <!-- Étape 5 -->
+        <fieldset data-step="5" hidden>
+          <legend>Quel est votre projet&nbsp;?</legend>
+          <div class="options">
+            <button type="button" class="option" data-field="projet" data-value="vendre_3_mois" data-auto>Vendre dans les 3 mois</button>
+            <button type="button" class="option" data-field="projet" data-value="vendre_annee" data-auto>Vendre dans l'année</button>
+            <button type="button" class="option" data-field="projet" data-value="curiosite" data-auto>Simple curiosité</button>
+          </div>
+          <p class="error" data-error hidden>Choisissez une réponse.</p>
+        </fieldset>
+
+        <!-- Étape 6 -->
+        <fieldset data-step="6" hidden>
+          <legend>Où vous envoyer votre estimation&nbsp;?</legend>
+          <div class="ready" data-ready hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <p><strong>Votre estimation est prête.</strong> <span data-ready-basis></span></p>
+          </div>
+          <label class="field">Prénom
+            <input name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
+          </label>
+          <label class="field">Téléphone
+            <input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
+          </label>
+          <p class="small field-help">Votre numéro sert uniquement à vous rappeler, au créneau de votre choix, pour affiner l'estimation.</p>
+          <label class="field">E-mail <span class="optional">(facultatif, pour recevoir votre estimation)</span>
+            <input name="email" type="email" autocomplete="email" maxlength="120">
+          </label>
+          <span class="field-label" id="creneau-label">Quand préférez-vous être rappelé&nbsp;?</span>
+          <div class="chips" role="group" aria-labelledby="creneau-label">
+            <button type="button" class="chip" data-field="creneau" data-value="matin">Le matin</button>
+            <button type="button" class="chip" data-field="creneau" data-value="midi">Entre midi et 14&nbsp;h</button>
+            <button type="button" class="chip" data-field="creneau" data-value="soir">En fin de journée</button>
+            <button type="button" class="chip" data-field="creneau" data-value="indifferent">Peu importe</button>
+          </div>
+          <label class="hp" aria-hidden="true">Ne pas remplir
+            <input name="website" type="text" tabindex="-1" autocomplete="off">
+          </label>
+          <label class="consent">
+            <input name="consent" type="checkbox">
+            <span>J'accepte d'être recontacté par un conseiller immobilier partenaire au sujet de mon estimation.</span>
+          </label>
+          <p class="small">Vos données ne sont ni revendues ni utilisées à d'autres fins. <a href="/confidentialite.html">En savoir plus</a></p>
+          <p class="error" data-error hidden></p>
+        </fieldset>
+
+        <div class="actions" data-actions>
+          <button type="button" class="btn-secondary" data-back hidden>Retour</button>
+          <button type="submit" class="btn-primary" data-next>Continuer</button>
+        </div>
+      </form>
+
+      <!-- Résultat -->
+      <div class="result" data-result hidden>
+        <div data-result-range>
+          <p class="result-label">Votre bien est estimé entre</p>
+          <p class="result-value"><span data-low></span> et <span data-high></span></p>
+          <p class="small" data-basis></p>
+          <p class="small">Estimation indicative fondée sur les prix de vente constatés près de chez vous. Seule une visite permet une estimation précise.</p>
+        </div>
+        <div class="recent" data-recent hidden>
+          <h2>Ventes récentes près de chez vous</h2>
+          <ul data-recent-list></ul>
+          <p class="small">Biens comparables (même type, surface proche) vendus à moins de 800&nbsp;m. Source&nbsp;: base publique DVF.</p>
+        </div>
+        <p class="result-custom" data-result-custom hidden>Votre bien nécessite une estimation personnalisée&nbsp;: un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span>.</p>
+        <div class="callback">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>
+          <p>Un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span> au <strong data-masked-phone></strong><span data-creneau-text></span> pour affiner l'estimation.</p>
+        </div>
+        <p class="small" data-fallback hidden></p>
+        <p class="small"><a href="#" data-restart>Une erreur dans votre numéro&nbsp;? Recommencez.</a></p>
+      </div>
+    </section>
+
+    <section class="reassurance">
+      <div class="reassure">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <p><strong>Résultat immédiat</strong> à l'écran après vos réponses</p>
+      </div>
+      <div class="reassure">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <p><strong>Rappel sous <span data-config="callbackDelay">24 h</span></strong> par un conseiller qui connaît le secteur</p>
+      </div>
+      <div class="reassure">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+        <p><strong>Vos données restent privées</strong>, jamais revendues</p>
+      </div>
+      <p class="proof">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>
+        <span><!-- seo:preuve --><strong>2 872 ventes réelles</strong> analysées à Arras et alentours, de décembre 2022 à décembre 2025<!-- /seo:preuve --></span>
+      </p>
+    </section>
+
+    <section class="home-content">
+      <h2>Une estimation fondée sur les ventes réelles</h2>
+      <p>Les prix affichés en vitrine ou dans les annonces sont des prix demandés, souvent plus élevés que les prix finalement signés. Notre estimation part des ventes réellement enregistrées chez les notaires d'Arras et des communes voisines, publiées par l'administration dans la base DVF, sur les trois dernières années disponibles.</p>
+      <p>Le prix médian au m² des ventes proches de votre rue (à moins de 500&nbsp;m, combiné à celui de la commune quand elles sont peu nombreuses) est ensuite ajusté selon ce qui fait vraiment varier les prix dans le secteur&nbsp;: la surface (le prix au m² baisse quand la surface augmente), la taille du terrain, la mitoyenneté, la présence d'une cave ou d'un parking, l'état du bien et son étiquette énergie. <a href="/maison-mitoyenne-prix.html">Maison mitoyenne&nbsp;: quel impact sur le prix&nbsp;?</a></p>
+
+      <h2>Prix au m² à Arras et dans les communes voisines</h2>
+<!-- seo:prix -->
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">Commune</th><th scope="col">Maison</th><th scope="col">Appartement</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="/prix-immobilier-arras.html">Arras</a></th><td>1 970 €/m²</td><td>2 420 €/m²</td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-achicourt.html">Achicourt</a></th><td>1 920 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-agny.html">Agny</a></th><td>1 940 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-anzin-saint-aubin.html">Anzin-Saint-Aubin</a></th><td>2 430 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-beaurains.html">Beaurains</a></th><td>1 980 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-dainville.html">Dainville</a></th><td>1 990 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-sainte-catherine.html">Sainte-Catherine</a></th><td>2 220 €/m²</td><td>2 110 €/m²</td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-saint-laurent-blangy.html">Saint-Laurent-Blangy</a></th><td>1 940 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-saint-nicolas.html">Saint-Nicolas</a></th><td>1 820 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-tilloy-les-mofflaines.html">Tilloy-lès-Mofflaines</a></th><td>1 980 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        <tr><th scope="row"><a href="/prix-immobilier-wailly.html">Wailly</a></th><td>1 870 €/m²</td><td><span class="muted">peu de ventes</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">Prix médian au m², ventes de 2022-12 à 2025-12 (base publique DVF). «&nbsp;Peu de ventes&nbsp;»&nbsp;: trop peu de ventes, ou ventes dominées par un programme neuf, pour publier un prix fiable&nbsp;; l'estimation utilise alors la référence du secteur.</p><!-- /seo:prix -->
+      <p><a href="/prix-m2-rues-arras.html">Prix au m² par quartier et par rue à Arras</a></p>
+
+      <h2>Questions fréquentes</h2>
+      <details>
+        <summary>L'estimation est-elle vraiment gratuite ?</summary>
+        <p>Oui. La fourchette s'affiche immédiatement, sans frais ni engagement. Si vous l'acceptez, un conseiller du secteur vous rappelle pour affiner l'estimation, sans obligation de vendre.</p>
+      </details>
+      <details>
+        <summary>Comment le prix est-il calculé ?</summary>
+        <p>À partir du prix médian au m² des ventes réellement enregistrées autour de votre rue, à moins de 500 m (base publique DVF, trois dernières années publiées), combiné à celui de votre commune quand les ventes proches sont peu nombreuses, puis ajusté selon la surface, le terrain, la mitoyenneté, la cave ou le parking, l'état et l'étiquette énergie.</p>
+      </details>
+      <details>
+        <summary>Pourquoi une fourchette et pas un prix exact ?</summary>
+        <p>Un formulaire ne voit ni l'emplacement exact dans la rue, ni les finitions, ni la vue, ni les travaux récents. La fourchette donne le bon ordre de grandeur ; la visite d'un professionnel permet de fixer un prix précis.</p>
+      </details>
+      <details>
+        <summary>Quelles communes sont couvertes ?</summary>
+        <p>Arras, Achicourt, Agny, Anzin-Saint-Aubin, Beaurains, Dainville, Sainte-Catherine, Saint-Laurent-Blangy, Saint-Nicolas, Tilloy-lès-Mofflaines et Wailly. Pour une autre commune, l'estimation utilise la référence du secteur d'Arras.</p>
+      </details>
+      <details>
+        <summary>Que deviennent mes coordonnées ?</summary>
+        <p>Elles sont transmises uniquement au conseiller qui vous rappelle, jamais revendues. Vous pouvez demander leur suppression à tout moment.</p>
+      </details>
+      <p><a href="/estimation-immobiliere-deroulement.html">Comment se passe une estimation immobilière, étape par étape</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a href="/mentions-legales.html">Mentions légales</a>
+    <a href="/confidentialite.html">Confidentialité</a>
+    <button type="button" class="linklike" data-cookie-settings>Gérer les cookies</button>
+  </footer>
+
+  <div class="cookie-banner" data-cookie-banner role="dialog" aria-label="Cookies" hidden>
+    <p>Nous utilisons un cookie de mesure publicitaire (Meta) uniquement si vous l'acceptez.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn-cookie" data-consent="denied">Refuser</button>
+      <button type="button" class="btn-cookie" data-consent="granted">Accepter</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "estimation-arras",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node --test \"tests/e2e/*.test.js\"",
+    "check": "sh scripts/check-brand.sh",
+    "check:launch": "node scripts/check-launch.js",
+    "build:seo": "node scripts/build-seo.js"
+  }
+}

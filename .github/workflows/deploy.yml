@@ -1,0 +1,77 @@
+# Mise en ligne automatique sur l'hébergement OVH (dossier www), par SFTP.
+# Se lance à chaque envoi qui modifie site/ ; vérifie d'abord le site (tests).
+# Le mot de passe SFTP est un secret du dépôt : OVH_SFTP_PASSWORD
+# (GitHub › Settings › Secrets and variables › Actions). Sans lui, rien n'est envoyé.
+name: Mise en ligne OVH
+
+on:
+  push:
+    branches: [claude/zen-darwin-rkdu5x, main]
+    paths: ['site/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+    inputs:
+      reset_stats:
+        description: "Remettre à zéro le compteur de visites (supprime seulement leads/etapes.json)"
+        type: boolean
+        default: false
+
+concurrency: deploy-ovh
+
+env:
+  SFTP_HOST: ftp.cluster129.hosting.ovh.net
+  SFTP_USER: estimar
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Vérifications (calcul, formulaire, réception PHP, marques, mentions légales)
+        run: |
+          npm test
+          npm run check
+          npm run check:launch
+
+      - name: Envoi sur OVH
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          if [ -z "$LFTP_PASSWORD" ]; then
+            echo "::warning::Secret OVH_SFTP_PASSWORD absent : rien n'est envoyé."
+            exit 0
+          fi
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -c "
+            set sftp:auto-confirm yes;
+            set net:max-retries 3; set net:timeout 30;
+            open --env-password -u $SFTP_USER sftp://$SFTP_HOST;
+            mirror --reverse --delete --ignore-time --verbose site/video/ www/video/;
+            mirror --reverse --verbose --exclude-glob .DS_Store --exclude video/ site/ www/;
+            cls -l --sort=name www/video/
+          "
+
+      - name: Remise à zéro du compteur de visites (sur demande)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_stats }}
+        env:
+          LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
+        run: |
+          [ -z "$LFTP_PASSWORD" ] && exit 0
+          if lftp -c "set sftp:auto-confirm yes; open --env-password -u $SFTP_USER sftp://$SFTP_HOST; cls leads/etapes.json" >/dev/null 2>&1; then
+            echo "Compteur trouvé : suppression."
+          else
+            echo "::warning::leads/etapes.json introuvable (déjà vide ?)."
+          fi
+          lftp -c "
+            set sftp:auto-confirm yes;
+            open --env-password -u $SFTP_USER sftp://$SFTP_HOST;
+            rm -f leads/etapes.json
+          "
+          if lftp -c "set sftp:auto-confirm yes; open --env-password -u $SFTP_USER sftp://$SFTP_HOST; cls leads/etapes.json" >/dev/null 2>&1; then
+            echo "::error::leads/etapes.json est toujours présent."; exit 1
+          fi
+          echo "Compteur remis à zéro."
