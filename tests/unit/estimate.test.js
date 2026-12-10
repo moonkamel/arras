@@ -162,3 +162,15 @@ test('computeEstimate part du prix du voisinage quand la rue est connue', () => 
   assert.deepEqual(computeEstimate({ ...maison, ...at }, cfg, null), range(200000));
   assert.deepEqual(computeEstimate(maison, cfg, g), range(200000));
 });
+
+test('readyMessage : annonce une estimation prête, avec le vrai nombre de ventes', async () => {
+  const { readyMessage } = await import('../../site/js/estimate.js');
+  assert.equal(readyMessage({ low: 1, high: 2, nearby: 34 }, { radiusM: 500 }),
+    'Calculée à partir de 34 ventes signées à moins de 500 m de votre rue.');
+  assert.equal(readyMessage({ low: 1, high: 2, nearby: 34, comparables: 9 }, { radiusM: 500 }),
+    'Calculée à partir de 34 ventes signées à moins de 500 m de votre rue.');
+  assert.equal(readyMessage({ low: 1, high: 2 }, { place: 'à Achicourt' }),
+    'Calculée à partir des ventes signées à Achicourt.');
+  assert.equal(readyMessage({ low: 1, high: 2 }, {}), 'Calculée à partir des ventes signées près de chez vous.');
+  assert.equal(readyMessage(null, {}), null);
+});

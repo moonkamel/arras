@@ -20,8 +20,8 @@
   <link rel="preload" href="/fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=11">
-  <script type="module" src="/js/main.js?v=11"></script>
+  <link rel="stylesheet" href="/css/style.css?v=12">
+  <script type="module" src="/js/main.js?v=12"></script>
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +39,7 @@
       <p class="lead">Obtenez une fourchette de prix basée sur les ventes réelles d'Arras et de ses environs.</p>
     </section>
 
-    <img class="hero-illu" src="/img/arras-grand-place.svg?v=11" width="640" height="360" alt="La Grand-Place et le beffroi d'Arras" fetchpriority="high">
+    <img class="hero-illu" src="/img/arras-grand-place.svg?v=12" width="640" height="360" alt="La Grand-Place et le beffroi d'Arras" fetchpriority="high">
 
     <section class="card" aria-live="polite">
       <form id="estimation" novalidate>
@@ -172,12 +172,17 @@
         <!-- Étape 6 -->
         <fieldset data-step="6" hidden>
           <legend>Où vous envoyer votre estimation&nbsp;?</legend>
+          <div class="ready" data-ready hidden>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
+            <p><strong>Votre estimation est prête.</strong> <span data-ready-basis></span></p>
+          </div>
           <label class="field">Prénom
             <input name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
           </label>
           <label class="field">Téléphone
             <input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
           </label>
+          <p class="small field-help">Votre numéro sert uniquement à vous rappeler, au créneau de votre choix, pour affiner l'estimation.</p>
           <label class="field">E-mail <span class="optional">(facultatif, pour recevoir votre estimation)</span>
             <input name="email" type="email" autocomplete="email" maxlength="120">
           </label>

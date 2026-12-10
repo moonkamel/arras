@@ -284,3 +284,9 @@ details p { margin: 8px 0 0; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+/* Étape 6 : estimation prête */
+.ready { display: flex; gap: 12px; align-items: flex-start; background: var(--green-soft); color: var(--green); border-radius: 12px; padding: 14px 16px; margin: -4px 0 18px; }
+.ready svg { flex: none; margin-top: 1px; }
+.ready p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--green); }
+.field-help { margin: -6px 0 14px; }

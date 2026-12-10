@@ -1,11 +1,11 @@
-import CONFIG from '../config.js?v=11';
-import { createWizard } from './wizard.js?v=11';
+import CONFIG from '../config.js?v=12';
+import { createWizard } from './wizard.js?v=12';
 import { parseSurface, normalizePhone, isValidEmail, maskPhone } from './validate.js';
-import { computeEstimate, findSales } from './estimate.js?v=11';
-import { searchStreets, isSearchable } from './geo.js?v=11';
-import { buildLead, sendLead } from './submit.js?v=11';
+import { computeEstimate, findSales, readyMessage } from './estimate.js?v=12';
+import { searchStreets, isSearchable } from './geo.js?v=12';
+import { buildLead, sendLead } from './submit.js?v=12';
 import { initConsent, trackLead } from './consent.js';
-import { createStepCounter, trafficSource } from './stats.js?v=11';
+import { createStepCounter, trafficSource } from './stats.js?v=12';
 
 const TOTAL_STEPS = 6;
 const $ = (sel, root = document) => root.querySelector(sel);
@@ -93,6 +93,7 @@ function render() {
 
   $$('fieldset[data-step]').forEach((fs) => { fs.hidden = Number(fs.dataset.step) !== step; });
   if (step > 1) countStep(`s${step}`);
+  if (step === TOTAL_STEPS) showReady();
   $('[data-step-current]').textContent = step;
   const pct = Math.round((step / TOTAL_STEPS) * 100);
   $('[data-step-percent]').textContent = `${pct} %`;
@@ -172,6 +173,24 @@ function renderRecent(recent) {
     list.append(li);
   }
   $('[data-recent]').hidden = recent.length === 0;
+}
+
+// Étape 6 : l'estimation est calculée avant la demande de coordonnées, pour
+// l'annoncer avec le vrai nombre de ventes utilisées (sans afficher de prix).
+let readyToken = 0;
+async function showReady() {
+  const box = $('[data-ready]');
+  const token = ++readyToken;
+  const { answers } = wizard.state;
+  const [grid, sales] = answers.sansRue ? [null, null] : await Promise.all([gridOrNull(), salesOrNull()]);
+  if (token !== readyToken || wizard.state.step !== TOTAL_STEPS) return;
+  const known = CONFIG.communes.find((c) => c.id === answers.commune);
+  const text = readyMessage(computeEstimate(answers, CONFIG, grid, sales), {
+    radiusM: grid?.radiusM,
+    place: known ? `à ${known.label}` : undefined,
+  });
+  $('[data-ready-basis]').textContent = text ?? '';
+  box.hidden = !text;
 }
 
 // --- Envoi -------------------------------------------------------------------

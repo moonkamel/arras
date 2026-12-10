@@ -86,6 +86,10 @@ async function fillUntilContact(page) {
   await page.click('[data-field=dpe][data-value=e]');
   await page.click('[data-next]');
   await page.click('text=Vendre dans les 3 mois');
+  await page.waitForSelector('[data-ready]:not([hidden])');
+  assert.match(await page.textContent('[data-ready]'), /Votre estimation est prête/);
+  assert.match(await page.textContent('[data-ready]'), /Calculée à partir de \d+ ventes signées à moins de 500 m de votre rue/);
+  assert.doesNotMatch(await page.textContent('fieldset[data-step="6"]'), /\d[\d\s ]*€/);
   await page.fill('[name=prenom]', 'Marie');
   await page.fill('[name=telephone]', '+33 6 12 34 56 78');
   await page.fill('[name=email]', 'marie@exemple.fr');

@@ -149,3 +149,16 @@ export function computeEstimate(answers, config, grid = null, sales = null) {
   if (comparables) range.comparables = comparables;
   return range;
 }
+
+/**
+ * Phrase affichée avant la demande de coordonnées : l'estimation est calculée,
+ * avec le nombre réel de ventes utilisées (jamais de prix à ce stade).
+ * @param {{nearby?:number}|null} estimate
+ * @param {{radiusM?:number, place?:string}} ctx
+ * @returns {string|null}
+ */
+export function readyMessage(estimate, { radiusM, place } = {}) {
+  if (!estimate) return null;
+  if (estimate.nearby) return `Calculée à partir de ${estimate.nearby} ventes signées à moins de ${radiusM ?? 500} m de votre rue.`;
+  return `Calculée à partir des ventes signées ${place ?? 'près de chez vous'}.`;
+}
