@@ -143,7 +143,7 @@ test('page des rues : médianes des rues d\'au moins 10 ventes, triées, sans ve
   }
   const first = quartiers.rues.appartement[0];
   assert.ok(html.indexOf(first.rue) < html.indexOf(quartiers.rues.appartement.at(-1).rue));
-  assert.ok(!/\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d\d\b/.test(html.replace(/Mis à jour en [^<]+/, '')));
+  assert.ok(!/\b(janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre) 20\d\d\b/.test(html.replace(/Mis à jour en [^<]+/, '').replace(/de \S+ 20\d\d à \S+ 20\d\d/g, '')));
 });
 
 test('l\'accueil mène aux prix par quartier et par rue', () => {
@@ -210,4 +210,27 @@ test('accessibilité : plan des quartiers en groupe de liens nommés, pas de lan
     }
     assert.ok((html.match(/<aside\b/g) ?? []).length <= 1, `${path} : plusieurs <aside>`);
   }
+});
+
+test('SEO quartiers : titres courts sur « quartier X Arras », descriptions sous 160 caractères', () => {
+  const pages = Object.entries(files).filter(([p]) => /^prix-immobilier-arras-.+\.html$|^prix-m2-rues-arras\.html$/.test(p));
+  assert.ok(pages.length >= 14);
+  for (const [p, html] of pages) {
+    const title = pick(html, /<title>([^<]*)<\/title>/).replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'");
+    const desc = pick(html, /<meta name="description" content="([^"]*)"/).replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'");
+    assert.ok(title.length <= 62, `${p} : titre de ${title.length} caractères`);
+    assert.ok(desc.length <= 158, `${p} : description de ${desc.length} caractères`);
+    if (p !== 'prix-m2-rues-arras.html') assert.match(title, /^Quartier .+, Arras : prix au m²/, p);
+  }
+});
+
+test('SEO quartiers : pas de « quartier Quartier », dates en toutes lettres, accord correct', () => {
+  for (const [p, html] of Object.entries(files)) {
+    if (!p.endsWith('.html')) continue;
+    assert.doesNotMatch(html, /quartier Quartier/i, p);
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, ''), /\b20\d\d-(0[1-9]|1[0-2])\b/, `${p} : date au format AAAA-MM`);
+    assert.doesNotMatch(html, /maisons se sont vendus/, p);
+  }
+  assert.match(files['prix-immobilier-arras-saint-michel.html'], /de décembre 2022 à décembre 2025/);
+  assert.match(files['prix-immobilier-arras.html'], /<h1[^>]*>Prix immobilier à Arras : prix au m² et par quartier<\/h1>/);
 });

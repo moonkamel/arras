@@ -10,6 +10,10 @@ const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
 export const num = (n) => nf.format(n).replace(/ /g, NBSP);
 export const formatPpm = (n) => `${num(n)}${NBSP}€/m²`;
 export const formatEur = (n) => `${num(n)}${NBSP}€`;
+const MONTHS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+/** "2022-12 – 2025-12" → "décembre 2022 à décembre 2025" */
+export const frPeriod = (p) => p.replace(/(\d{4})-(\d{2})/g, (_, y, m) => `${MONTHS[Number(m) - 1]} ${y}`).replace(' – ', ' à ');
+
 export const pct = (x) => `${num(Math.abs(Math.round(x * 100)))}${NBSP}%`;
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -120,7 +124,7 @@ ${rows}
         </tbody>
       </table>
     </div>
-    <p class="small">Prix médian au m², ventes de ${esc(config.priceSource.period.replace(' – ', ' à '))} (base publique DVF). «&nbsp;Peu de ventes&nbsp;»&nbsp;: trop peu de ventes, ou ventes dominées par un programme neuf, pour publier un prix fiable&nbsp;; l'estimation utilise alors la référence du secteur.</p>`;
+    <p class="small">Prix médian au m², ventes de ${esc(frPeriod(config.priceSource.period))} (base publique DVF). «&nbsp;Peu de ventes&nbsp;»&nbsp;: trop peu de ventes, ou ventes dominées par un programme neuf, pour publier un prix fiable&nbsp;; l'estimation utilise alors la référence du secteur.</p>`;
 }
 
 // --- Page commune -------------------------------------------------------------
@@ -180,12 +184,12 @@ function communePage(c, ctx) {
   const isArras = c.id === 'arras';
   const total = (m.n ?? 0) + (a.n ?? 0);
   const head = [m.kind === 'local' ? `maisons ${formatPpm(m.price)}` : null, a.kind === 'local' ? `appartements ${formatPpm(a.price)}` : null].filter(Boolean).join(', ');
-  const h1 = `Prix immobilier à ${c.label} : prix au m² ${isArras ? 'par commune' : 'des maisons et appartements'}`;
+  const h1 = `Prix immobilier à ${c.label} : prix au m² ${isArras ? 'et par quartier' : 'des maisons et appartements'}`;
   const title = `Prix m² ${c.label} (${c.insee.slice(0, 2)}) : ventes réelles ${ctx.years} | ${config.brand.name}`;
   const description = `Prix au m² à ${c.label}${head ? ` : ${head}` : ''}. Médianes calculées sur ${num(total)} ventes réelles (DVF), terrain, évolution et estimation gratuite.`;
   const k = config.coefficients;
   const body = [
-    `    <p class="lead">Prix calculés sur les ventes réellement enregistrées à ${esc(c.label)} de ${esc(config.priceSource.period.replace(' – ', ' à '))} (base publique DVF, dernières données publiées), et non sur des prix d'annonces.</p>`,
+    `    <p class="lead">Prix calculés sur les ventes réellement enregistrées à ${esc(c.label)} de ${esc(frPeriod(config.priceSource.period))} (base publique DVF, dernières données publiées), et non sur des prix d'annonces.</p>`,
     `    <div class="kpis">
       <div class="kpi"><span class="kpi-label">Maison</span><span class="kpi-value">${m.kind === 'local' ? formatPpm(m.price) : '—'}</span></div>
       <div class="kpi"><span class="kpi-label">Appartement</span><span class="kpi-value">${a.kind === 'local' ? formatPpm(a.price) : '—'}</span></div>

@@ -3,7 +3,7 @@
 // médianes : jamais de vente une à une sur une page indexée (règles DVF).
 
 import {
-  NBSP, MIN_SALES, num, pct, esc, formatPpm, formatEur, layout, cta,
+  NBSP, MIN_SALES, num, pct, esc, formatPpm, formatEur, layout, cta, frPeriod,
 } from './build.js';
 
 export const quartierPath = (q) => `prix-immobilier-arras-${q.id}.html`;
@@ -49,7 +49,10 @@ ${rows}
     <p class="small">Prix médian au m², ventes de ${esc(period(ctx))} (base publique DVF). Quartiers&nbsp;: zones IRIS de l'INSEE. «&nbsp;Peu de ventes&nbsp;»&nbsp;: moins de ${MIN_SALES} ventes, ou ventes dominées par un même programme.</p>`;
 }
 
-const period = (ctx) => ctx.quartiers.period.replace(' – ', ' à ');
+const period = (ctx) => frPeriod(ctx.quartiers.period);
+/** « quartier Saint-Michel », mais « Quartier Universitaire » (pas de mot en double). */
+const inQ = (name) => (/^quartier\b/i.test(name) ? name : `quartier ${name}`);
+const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Plan des quartiers : le quartier courant en couleur, les autres mènent à leur page. */
 function plan(ctx, current) {
@@ -72,7 +75,7 @@ function typeSection(ctx, q, type) {
   const p = info(q, type);
   const label = LABEL[type];
   const ref = arrasPrice(ctx, type);
-  const title = `    <h2>Prix des ${label} dans le quartier ${esc(q.name)}</h2>`;
+  const title = `    <h2>Prix des ${label} dans le ${esc(inQ(q.name))}</h2>`;
   if (p.kind === 'rare') {
     return `${title}
     <p>Pas assez de ventes d'${label} dans le quartier sur la période (${p.n}) pour publier un prix fiable. Repère&nbsp;: la médiane d'Arras est de ${formatPpm(ref)}.</p>`;
@@ -83,7 +86,7 @@ function typeSection(ctx, q, type) {
   }
   const { s } = p;
   const parts = [`${title}
-    <p>Sur ${num(p.n)} ventes, le prix médian est de <strong>${formatPpm(p.price)}</strong>, ${vsArras(p.price, ref)}. La moitié des ${label} se sont vendus entre ${formatPpm(s.p25_ppm)} et ${formatPpm(s.p75_ppm)}. ${ONE[type]} typique de ${num(s.median_surface)}${NBSP}m² s'est vendu${type === 'maison' ? 'e' : ''} autour de ${formatEur(s.median_price)}.</p>`];
+    <p>Sur ${num(p.n)} ventes, le prix médian est de <strong>${formatPpm(p.price)}</strong>, ${vsArras(p.price, ref)}. La moitié des ${label} se sont vendu${type === 'maison' ? 'e' : ''}s entre ${formatPpm(s.p25_ppm)} et ${formatPpm(s.p75_ppm)}. ${ONE[type]} typique de ${num(s.median_surface)}${NBSP}m² s'est vendu${type === 'maison' ? 'e' : ''} autour de ${formatEur(s.median_price)}.</p>`];
   if (type === 'maison' && s.median_land) {
     parts.push(`    <p>Le terrain médian vendu avec une maison du quartier mesure ${num(s.median_land)}${NBSP}m².</p>`);
   }
@@ -114,9 +117,9 @@ function quartierPage(ctx, q) {
   const m = info(q, 'maison');
   const a = info(q, 'appartement');
   const head = [m.kind === 'local' ? `maisons ${formatPpm(m.price)}` : null, a.kind === 'local' ? `appartements ${formatPpm(a.price)}` : null].filter(Boolean).join(', ');
-  const h1 = `Prix immobilier quartier ${q.name} à Arras`;
-  const title = `Prix m² ${q.name}, Arras : ventes réelles ${ctx.years} | ${config.brand.name}`;
-  const description = `Prix au m² dans le quartier ${q.name} à Arras${head ? ` : ${head}` : ''}. Médianes calculées sur ${num(q.n)} ventes réelles (DVF) et estimation gratuite de votre bien.`;
+  const h1 = `Prix immobilier ${inQ(q.name)} à Arras`;
+  const title = `${capFirst(inQ(q.name))}, Arras : prix au m² ${ctx.years}`;
+  const description = `${capFirst(inQ(q.name))} à Arras${head ? ` : ${head}` : ''}. Médianes de ${num(q.n)} ventes réelles (DVF). Estimez votre bien gratuitement.`;
   const streets = q.streets.length
     ? `    <h2>Rues du quartier où il s'est le plus vendu</h2>
     <ul class="streets">
@@ -125,21 +128,21 @@ ${q.streets.map((r) => `      <li>${esc(r.rue)} <span class="muted">(${num(r.n)}
     <p>Prix au m² des rues les plus actives d'Arras&nbsp;: <a href="/${RUES_PATH}">prix par rue</a>.</p>`
     : '';
   const body = [
-    `    <p class="lead">Prix calculés sur les ${num(q.n)} ventes de maisons et d'appartements réellement enregistrées dans le quartier ${esc(q.name)} de ${esc(period(ctx))} (base publique DVF), et non sur des prix d'annonces.</p>`,
+    `    <p class="lead">Prix calculés sur les ${num(q.n)} ventes de maisons et d'appartements réellement enregistrées dans le ${esc(inQ(q.name))} de ${esc(period(ctx))} (base publique DVF), et non sur des prix d'annonces.</p>`,
     `    <div class="kpis">
       <div class="kpi"><span class="kpi-label">Maison</span><span class="kpi-value">${m.kind === 'local' ? formatPpm(m.price) : '—'}</span></div>
       <div class="kpi"><span class="kpi-label">Appartement</span><span class="kpi-value">${a.kind === 'local' ? formatPpm(a.price) : '—'}</span></div>
     </div>`,
     plan(ctx, q.id),
     typeSection(ctx, q, 'maison'),
-    cta(arras(ctx), `Votre bien dans le quartier ${q.name} vaut-il plus ou moins que la médiane ?`),
+    cta(arras(ctx), `Votre bien dans le ${inQ(q.name)} vaut-il plus ou moins que la médiane ?`),
     typeSection(ctx, q, 'appartement'),
     streets,
     `    <h2>Prix dans les autres quartiers d'Arras</h2>`,
     quartiersTable(ctx, q.id),
     `    <h2>D'où viennent ces chiffres&nbsp;?</h2>
     <p>Base DVF (Demandes de valeurs foncières), publiée par l'administration fiscale sous Licence Ouverte&nbsp;; quartiers selon les zones IRIS de l'INSEE. Seules les ventes d'une maison ou d'un appartement seul sont retenues&nbsp;; les 5${NBSP}% de prix au m² les plus bas et les plus hauts sont écartés. En dessous de ${MIN_SALES} ventes, aucun prix n'est publié. Une médiane décrit le marché du quartier&nbsp;: la valeur d'un bien précis dépend de sa rue, de son état et de ses prestations. Voir aussi <a href="/prix-immobilier-arras.html">les prix à Arras et dans les communes voisines</a>.</p>`,
-    cta(arras(ctx), `Estimez votre bien dans le quartier ${q.name}.`),
+    cta(arras(ctx), `Estimez votre bien dans le ${inQ(q.name)}.`),
   ].filter(Boolean).join('\n');
   return [path, layout({ config, path, title, description, h1, body, jsonld: [crumbs(config, path, h1)], updated: ctx.updated })];
 }
@@ -177,8 +180,8 @@ function ruesPage(ctx) {
   const { rues } = ctx.quartiers;
   const top = rues.appartement[0];
   const h1 = 'Prix au m² par rue et par quartier à Arras';
-  const title = `Prix m² par rue à Arras : rues et quartiers ${ctx.years} | ${config.brand.name}`;
-  const description = `Prix au m² des rues d'Arras qui comptent le plus de ventes et des ${ctx.quartiers.quartiers.length} quartiers, d'après les ventes réelles (DVF). Plan des quartiers et estimation gratuite.`;
+  const title = `Prix au m² par rue et par quartier à Arras (${ctx.years})`;
+  const description = `Prix au m² des ${ctx.quartiers.quartiers.length} quartiers d'Arras et des rues les plus vendues, d'après les ventes réelles (DVF). Plan interactif et estimation gratuite.`;
   const body = [
     `    <p class="lead">Le prix au m² varie nettement d'une rue à l'autre à Arras. Voici les médianes calculées sur les ventes réellement enregistrées de ${esc(period(ctx))} (base publique DVF), pour chaque quartier et pour les rues qui comptent au moins 10 ventes.</p>`,
     plan(ctx, null),
