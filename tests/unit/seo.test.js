@@ -234,3 +234,43 @@ test('SEO quartiers : pas de « quartier Quartier », dates en toutes lettres, a
   assert.match(files['prix-immobilier-arras-saint-michel.html'], /de décembre 2022 à décembre 2025/);
   assert.match(files['prix-immobilier-arras.html'], /<h1[^>]*>Prix immobilier à Arras : prix au m² et par quartier<\/h1>/);
 });
+
+const CHOISIR = 'quel-quartier-choisir-arras.html';
+const strip = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;| /g, ' ').replace(/\s+/g, ' ');
+
+test('page « quel quartier choisir » : titre et description courts, liée depuis les pages de prix', () => {
+  const html = files[CHOISIR];
+  assert.ok(html, 'page générée');
+  const title = pick(html, /<title>([^<]+)<\/title>/);
+  const desc = pick(html, /<meta name="description" content="([^"]+)"/);
+  assert.match(title, /^Quel quartier choisir à Arras/);
+  assert.ok(title.length <= 62, title);
+  assert.ok(desc.length <= 158, desc);
+  for (const p of ['prix-immobilier-arras.html', 'prix-m2-rues-arras.html', 'prix-immobilier-arras-vauban.html']) {
+    assert.ok(files[p].includes(`href="/${CHOISIR}"`), p);
+  }
+  assert.ok(files['sitemap.xml'].includes(`/${CHOISIR}`));
+  for (const q of quartiers.quartiers) assert.ok(html.includes(`href="/prix-immobilier-arras-${q.id}.html"`), q.id);
+});
+
+test('page « quel quartier choisir » : classements calculés depuis les ventes, médianes biaisées exclues', () => {
+  const text = strip(files[CHOISIR]);
+  const local = (t) => quartiers.quartiers.filter((q) => q[t].n >= 15 && !q[t].dominated);
+  // Budget maison : les 3 prix de vente médians les plus bas, dans l'ordre.
+  const cheap = local('maison').sort((a, b) => a.maison.median_price - b.maison.median_price).slice(0, 3);
+  const budget = text.slice(text.indexOf('petit budget'));
+  let at = 0;
+  for (const q of cheap) {
+    const i = budget.indexOf(q.name);
+    assert.ok(i > at - 1, `${q.name} dans l'ordre`);
+    at = i;
+  }
+  // Grand terrain : le quartier au terrain médian le plus grand est cité.
+  const land = local('maison').sort((a, b) => b.maison.median_land - a.maison.median_land)[0];
+  assert.ok(text.slice(text.indexOf('jardin')).includes(land.name));
+  // Faubourg d'Amiens : appartements dominés par un programme, prix 850 €/m² jamais publié.
+  assert.ok(!text.includes('850 €/m²'));
+  // Honnêteté : pas de « meilleur quartier », limites rappelées.
+  assert.ok(!/meilleur quartier/i.test(text.replace(/Quel est le meilleur quartier/g, '')));
+  assert.match(text, /écoles|transports/);
+});
