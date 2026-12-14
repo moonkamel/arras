@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Équipements et quartiers voisins de chaque quartier d'Arras, pour donner à
-chaque page quartier un contenu propre.
+"""Équipements et voisins de chaque quartier d'Arras et de chaque commune du
+secteur, pour donner à chaque page quartier ou commune un contenu propre.
 
 Usage : python3 scripts/quartiers-contexte.py > data/seo-contexte.json
 Puis : node scripts/build-seo.js
@@ -13,7 +13,11 @@ Puis : node scripts/build-seo.js
   les équipements nommés.
 - Voisins : deux quartiers sont voisins quand leurs contours se touchent
   (sommets à moins de 25 m), d'après data/iris-arras.geojson.
+- Communes (site/config.js) : équipements rattachés par code INSEE, communes
+  limitrophes, population (INSEE, via la couche « commune » de la BD TOPO) et
+  distance à vol d'oiseau entre la mairie et l'hôtel de ville d'Arras.
 """
+import re
 import json
 import math
 import sys
@@ -24,7 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 WFS = 'https://data.geopf.fr/wfs/ows'
-BBOX = '50.265,2.72,50.315,2.82,urn:ogc:def:crs:EPSG::4326'
+BBOX = '50.20,2.64,50.36,2.90,urn:ogc:def:crs:EPSG::4326'
 LAYERS = ['BDTOPO_V3:zone_d_activite_ou_d_interet', 'BDTOPO_V3:equipement_de_transport']
 
 # (nature, nature détaillée ou None) → rubrique de la page.
@@ -108,7 +112,58 @@ def metres(a, b):
     return math.hypot(dx, dy)
 
 
+def cells(geom):
+    """Cases d'environ 20 m traversées par le contour (pour détecter les contours qui se touchent)."""
+    out = set()
+    for poly in geom['coordinates']:
+        ring = poly[0]
+        for i in range(len(ring)):
+            (x1, y1), (x2, y2) = ring[i - 1][:2], ring[i][:2]
+            steps = max(1, int(metres((x1, y1), (x2, y2)) / 10))
+            for k in range(steps + 1):
+                x = x1 + (x2 - x1) * k / steps
+                y = y1 + (y2 - y1) * k / steps
+                out.add((round(x * 3500), round(y * 5500)))
+    return out
+
+
+def touches(a, b):
+    return any((x + dx, y + dy) in b for x, y in a for dx in (-1, 0, 1) for dy in (-1, 0, 1))
+
+
+def site_communes():
+    text = (ROOT / 'site/config.js').read_text()
+    return re.findall(r"\{ id: '([^']+)', label: '[^']+', insee: '(\d{5})' \}", text)
+
+
+FIXES = [(r'^Sq ', 'Square '), (r'^Pl ', 'Place '), (r'^Ecole ', 'École '), (r'^Ssr ', 'SSR '), (r'^Usld ', 'USLD ')]
+
+
+def clean(name):
+    for pattern, repl in FIXES:
+        name = re.sub(pattern, repl, name)
+    return name[0].upper() + name[1:]
+
+
+def add(eq, key, name):
+    name = clean(name)
+    names = eq.setdefault(key, [])
+    if name not in names:
+        names.append(name)
+
+
+def tidy(eq):
+    # Un même lieu peut être à la fois jardin et musée (Cité Nature) : une seule rubrique.
+    if 'culture' in eq and 'verts' in eq:
+        eq['verts'] = [n for n in eq['verts'] if n not in eq['culture']]
+        if not eq['verts']:
+            del eq['verts']
+    for names in eq.values():
+        names.sort()
+
+
 def main():
+    features = {layer: fetch(layer) for layer in LAYERS}
     iris = json.loads((ROOT / 'data/iris-arras.geojson').read_text())['features']
     quartiers = json.loads((ROOT / 'data/seo-quartiers.json').read_text())['quartiers']
     code_to_id = {code: q['id'] for q in quartiers for code in q['iris']}
@@ -130,7 +185,7 @@ def main():
 
     # Équipements.
     for layer in LAYERS:
-        for f in fetch(layer):
+        for f in features[layer]:
             p = f['properties']
             if not f.get('geometry') or p.get('etat_de_l_objet', 'En service') != 'En service':
                 continue
@@ -140,22 +195,53 @@ def main():
             x, y = centre(f['geometry'])
             qid = next((qid for qid, geom in zones if contains(geom, x, y)), None)
             if qid:
-                names = out[qid]['equipements'].setdefault(key, [])
-                if p['toponyme'] not in names:
-                    names.append(p['toponyme'])
+                add(out[qid]['equipements'], key, p['toponyme'])
     for v in out.values():
         v['voisins'].sort()
-        eq = v['equipements']
-        # Un même lieu peut être à la fois jardin et musée (Cité Nature) : une seule rubrique.
-        if 'culture' in eq and 'verts' in eq:
-            eq['verts'] = [n for n in eq['verts'] if n not in eq['culture']]
-            if not eq['verts']:
-                del eq['verts']
-        for names in eq.values():
-            names.sort()
+        tidy(v['equipements'])
+
+    # Communes du secteur.
+    mine = dict((insee, cid) for cid, insee in site_communes())
+    shapes = {f['properties']['code_insee']: f for f in fetch('BDTOPO_V3:commune')}
+    zai = features[LAYERS[0]]
+    mairies = {}
+    for f in zai:
+        p = f['properties']
+        if p.get('nature') == 'Mairie' and f.get('geometry') and p.get('insee_commune') in mine:
+            # L'hôtel de ville prime sur une mairie annexe.
+            if p.get('nature_detaillee') == 'Hôtel de ville' or p['insee_commune'] not in mairies:
+                mairies[p['insee_commune']] = centre(f['geometry'])
+    town_hall = mairies.get('62041')
+    grid = {code: cells(f['geometry']) for code, f in shapes.items() if f.get('geometry')}
+    communes = {}
+    for insee, cid in mine.items():
+        if cid == 'arras' or insee not in shapes:
+            continue
+        sp = shapes[insee]['properties']
+        near = [code for code in grid if code != insee and touches(grid[insee], grid[code])]
+        c = {
+            'population': sp.get('population'),
+            'recensement': (sp.get('date_du_recensement') or '')[:4],
+            'voisins': sorted(mine[code] for code in near if code in mine),
+            'autres_voisins': sorted(shapes[code]['properties']['nom_officiel'] for code in near if code not in mine),
+            'equipements': {},
+        }
+        if town_hall and insee in mairies:
+            c['mairie_km'] = round(metres(mairies[insee], town_hall) / 1000, 1)
+        communes[cid] = c
+    for layer in LAYERS:
+        for f in features[layer]:
+            p = f['properties']
+            cid = mine.get(p.get('insee_commune'))
+            if cid in communes and p.get('etat_de_l_objet', 'En service') == 'En service':
+                key = rubric(p)
+                if key:
+                    add(communes[cid]['equipements'], key, p['toponyme'])
+    for c in communes.values():
+        tidy(c['equipements'])
 
     json.dump({'source': 'IGN BD TOPO (Géoplateforme), Licence Ouverte', 'date': date.today().isoformat(),
-               'quartiers': out}, sys.stdout, ensure_ascii=False, indent=1)
+               'quartiers': out, 'communes': communes}, sys.stdout, ensure_ascii=False, indent=1)
     sys.stdout.write('\n')
 
 

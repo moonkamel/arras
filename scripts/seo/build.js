@@ -4,6 +4,7 @@
 
 import { articles } from './articles.js';
 import { quartierPages, quartiersSection } from './quartiers.js';
+import { communeContext } from './communes.js';
 
 export const NBSP = ' ';
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
@@ -28,7 +29,7 @@ const TYPE_LABEL = { maison: 'maisons', appartement: 'appartements' };
 // Prix publié pour un type dans une commune : celui de l'estimateur, sauf
 // quand l'estimateur se rabat sur la référence du secteur (même règles que
 // scripts/dvf-prix.py : moins de 15 ventes, ou une rue > 40 % des ventes).
-function priceInfo(c, type, { config, stats }) {
+export function priceInfo(c, type, { config, stats }) {
   const s = stats.communes[c.insee]?.[type] ?? { n: 0 };
   const price = config.prices[c.id]?.[type];
   const zone = config.prices._defaut[type];
@@ -194,6 +195,7 @@ function communePage(c, ctx) {
       <div class="kpi"><span class="kpi-label">Maison</span><span class="kpi-value">${m.kind === 'local' ? formatPpm(m.price) : '—'}</span></div>
       <div class="kpi"><span class="kpi-label">Appartement</span><span class="kpi-value">${a.kind === 'local' ? formatPpm(a.price) : '—'}</span></div>
     </div>`,
+    isArras ? '' : communeContext(ctx, c).portrait,
     typeSection(c, 'maison', ctx),
     cta(c, `Votre bien à ${c.label} vaut-il plus ou moins que la médiane ?`),
     typeSection(c, 'appartement', ctx),
@@ -201,7 +203,9 @@ function communePage(c, ctx) {
     `    <h2>Ce qui fait varier le prix d'un bien à ${esc(c.label)}</h2>
     <p>À quartier égal, les ventes du secteur montrent que le prix au m² baisse avec la surface (une maison de plus de 160${NBSP}m² se vend environ ${pct(1 - k.surface.maison.at(-1).coef)} moins cher au m² que la moyenne) et monte avec le terrain (jusqu'à ${pct(k.maison.terrain.plus_1500 - 1)} au-delà de 1${NBSP}500${NBSP}m²). La mitoyenneté, l'étiquette énergie et l'état comptent aussi&nbsp;: voir <a href="/maison-mitoyenne-prix.html">l'impact de la mitoyenneté sur le prix</a> et <a href="/vendre-maison-dpe-f-g-arras.html">la décote d'une maison classée F ou G</a>.</p>`,
     isArras && ctx.tendance ? `    <p>Comment ces prix ont-ils évolué depuis ${ctx.tendance.years[0]}&nbsp;? <a href="/evolution-prix-immobilier-arras.html">Évolution des prix à Arras, année par année</a>.</p>` : '',
-    `    <h2>${isArras ? 'Prix dans les communes autour d\'Arras' : 'Prix dans les communes voisines'}</h2>`,
+    isArras ? '' : communeContext(ctx, c).vivre,
+    isArras ? '' : communeContext(ctx, c).voisines,
+    `    <h2>${isArras ? 'Prix dans les communes autour d\'Arras' : 'Prix dans les autres communes du secteur'}</h2>`,
     communesTable(ctx, c.id),
     `    <h2>D'où viennent ces chiffres&nbsp;?</h2>
     <p>Base DVF (Demandes de valeurs foncières), publiée par l'administration fiscale sous Licence Ouverte. Seules les ventes d'une maison ou d'un appartement seul sont retenues&nbsp;; les 5${NBSP}% de prix au m² les plus bas et les plus hauts sont écartés. En dessous de ${MIN_SALES} ventes, aucun prix local n'est publié. Ces médianes décrivent le marché&nbsp;: la valeur d'un bien précis dépend de sa rue, de son état et de ses prestations. <a href="/estimation-immobiliere-deroulement.html">Comment se passe une estimation&nbsp;?</a></p>`,

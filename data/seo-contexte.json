@@ -53,8 +53,8 @@
      "Jardin des Allées"
     ],
     "culture": [
-     "Mur des Fusillés",
-     "la Citadelle"
+     "La Citadelle",
+     "Mur des Fusillés"
     ],
     "sport": [
      "Halle des Sports R. Tetelin",
@@ -78,12 +78,12 @@
     "culture": [
      "Cathédrale Saint-Vaast",
      "Hôtel de Guines",
+     "Le Casino",
+     "Les Boves",
      "Musée des Beaux-Arts",
      "Musée du Compagnonnage la Maison Robespierre",
      "Médiathèque de l'Abbaye Saint-Vaast",
-     "Théâtre d'Arras",
-     "le Casino",
-     "les Boves"
+     "Théâtre d'Arras"
     ],
     "ecoles": [
      "Collège Gambetta",
@@ -125,7 +125,7 @@
      "Établissement d'Enseignement Technique Privé Web International School"
     ],
     "culture": [
-     "la Carrière Wellington"
+     "La Carrière Wellington"
     ]
    }
   },
@@ -263,8 +263,8 @@
      "Salle Voltaire"
     ],
     "culture": [
-     "Médiathèque Verlaine",
-     "le Pharos"
+     "Le Pharos",
+     "Médiathèque Verlaine"
     ],
     "superieur": [
      "Institut de Formation en Soins Infirmiers Croix Rouge Française"
@@ -303,6 +303,315 @@
      "École les Louez Dieu"
     ]
    }
+  }
+ },
+ "communes": {
+  "achicourt": {
+   "population": 7873,
+   "recensement": "2023",
+   "voisins": [
+    "agny",
+    "arras",
+    "beaurains",
+    "dainville",
+    "wailly"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Leo Lagrange",
+     "Piscine Municipale Achicourt",
+     "Salle des Sports Adam de la Halle",
+     "Stade Albert Leu"
+    ],
+    "ecoles": [
+     "Collège Adam de la Halle",
+     "École Léopold Bernard",
+     "École Léopold Sédar Senghor",
+     "École Michel Darras",
+     "École Primaire Macé-Prévert"
+    ],
+    "verts": [
+     "Parc de la Bassure",
+     "Parc de la Tourelle",
+     "Square Benoni Carpentier",
+     "Square Edmond Delcourt"
+    ],
+    "culture": [
+     "Espace François Mitterrand"
+    ]
+   },
+   "mairie_km": 2.4
+  },
+  "agny": {
+   "population": 1871,
+   "recensement": "2023",
+   "voisins": [
+    "achicourt",
+    "beaurains",
+    "wailly"
+   ],
+   "autres_voisins": [
+    "Ficheux",
+    "Mercatel"
+   ],
+   "equipements": {
+    "verts": [
+     "Les Trésors Simples"
+    ],
+    "sport": [
+     "Complexe Léo Lagrange"
+    ]
+   },
+   "mairie_km": 3.7
+  },
+  "anzin-saint-aubin": {
+   "population": 2833,
+   "recensement": "2022",
+   "voisins": [
+    "arras",
+    "sainte-catherine"
+   ],
+   "autres_voisins": [
+    "Duisans",
+    "Marœuil",
+    "Neuville-Saint-Vaast"
+   ],
+   "equipements": {
+    "sport": [
+     "Golf d'Arras"
+    ],
+    "ecoles": [
+     "Collège les Louez Dieu",
+     "École Florent Delattre",
+     "École Primaire Emmanuelle Charpentier"
+    ],
+    "culture": [
+     "Médiathèque Albert Uderzo"
+    ]
+   },
+   "mairie_km": 3.3
+  },
+  "beaurains": {
+   "population": 5559,
+   "recensement": "2023",
+   "voisins": [
+    "achicourt",
+    "agny",
+    "arras",
+    "tilloy-les-mofflaines"
+   ],
+   "autres_voisins": [
+    "Mercatel",
+    "Neuville-Vitasse"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Jean Haniquaut",
+     "École Jean Moulin",
+     "École Saint-Jean-Notre-Dame"
+    ],
+    "sport": [
+     "Stade François Bourbotte"
+    ],
+    "verts": [
+     "Jardin Émile Duquesnoy",
+     "Parc Chico-Mendès"
+    ]
+   },
+   "mairie_km": 3.2
+  },
+  "dainville": {
+   "population": 5683,
+   "recensement": "2023",
+   "voisins": [
+    "achicourt",
+    "arras",
+    "wailly"
+   ],
+   "autres_voisins": [
+    "Berneville",
+    "Duisans",
+    "Warlus"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Denis Diderot",
+     "École Charles Brisse",
+     "École Maternelle Charles Perrault",
+     "École Primaire Charles de Montesquieu",
+     "École Primaire Daudet-Fort"
+    ],
+    "verts": [
+     "Le Champ Bel-Air",
+     "Parc Municipale de Dainville",
+     "Square Gonzalès Caron",
+     "Square de la Tamise"
+    ],
+    "sport": [
+     "Complexe Sportif Dainville"
+    ],
+    "sante": [
+     "Résidence la Terre du Potier",
+     "SSR du Centre Hospitalier d'Arras",
+     "USLD du Centre Hospitalier d'Arras"
+    ],
+    "culture": [
+     "Maison de l'Archéologie du Pas-de-Calais"
+    ]
+   },
+   "mairie_km": 4.0
+  },
+  "sainte-catherine": {
+   "population": 3471,
+   "recensement": "2023",
+   "voisins": [
+    "anzin-saint-aubin",
+    "arras",
+    "saint-nicolas"
+   ],
+   "autres_voisins": [
+    "Neuville-Saint-Vaast",
+    "Roclincourt",
+    "Écurie"
+   ],
+   "equipements": {
+    "sante": [
+     "La Juvenery",
+     "Maison de Santé le Ryonval"
+    ],
+    "ecoles": [
+     "École Claudie Haigneré",
+     "École René Carette"
+    ],
+    "verts": [
+     "Base de Loisirs les Grandes Prairies"
+    ],
+    "sport": [
+     "Pôle Tennistique de l'Arrageois"
+    ]
+   },
+   "mairie_km": 1.8
+  },
+  "saint-laurent-blangy": {
+   "population": 6459,
+   "recensement": "2023",
+   "voisins": [
+    "arras",
+    "saint-nicolas",
+    "tilloy-les-mofflaines"
+   ],
+   "autres_voisins": [
+    "Athies",
+    "Bailleul-Sir-Berthoult",
+    "Feuchy",
+    "Roclincourt"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Paul Langevin",
+     "École Primaire du Petit Pont de Bois - Lenglet-Vivot"
+    ],
+    "verts": [
+     "Les Jardins du Val de Scarpe",
+     "Les Prairies d'Hervin",
+     "Parc Jean-Pierre Deleury",
+     "Parc d'Immercourt",
+     "Parc de Vaudry Fontaine",
+     "Parc de la Scarpe",
+     "Parc des Rosati",
+     "Square Gilbert Scodeller",
+     "Square Salvador Allende"
+    ],
+    "sport": [
+     "Complexe Aquatique - Aquarena",
+     "Complexe Georges Cuvilly",
+     "Complexe Jean Zay"
+    ],
+    "culture": [
+     "Médiathèque Jean-Paul Fleurquin"
+    ]
+   },
+   "mairie_km": 2.0
+  },
+  "saint-nicolas": {
+   "population": 4494,
+   "recensement": "2023",
+   "voisins": [
+    "arras",
+    "saint-laurent-blangy",
+    "sainte-catherine"
+   ],
+   "autres_voisins": [
+    "Roclincourt"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Charles Desavary - Constant Dutilleux",
+     "École Primaire Henri Grenier"
+    ],
+    "verts": [
+     "Espace Vert Mathot",
+     "Square des Quatre Saisons"
+    ],
+    "sport": [
+     "Hall des Sports Mathot"
+    ],
+    "culture": [
+     "Médiathèque Chanteclair"
+    ]
+   },
+   "mairie_km": 1.2
+  },
+  "tilloy-les-mofflaines": {
+   "population": 1616,
+   "recensement": "2023",
+   "voisins": [
+    "arras",
+    "beaurains",
+    "saint-laurent-blangy"
+   ],
+   "autres_voisins": [
+    "Feuchy",
+    "Neuville-Vitasse",
+    "Wancourt"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Agro-Environnement du Pas de Calais",
+     "École Jacques Prévert"
+    ],
+    "verts": [
+     "Parc René Lefrère"
+    ],
+    "sport": [
+     "Complexe Sportif Tilloy-lès-Mofflaines",
+     "Salle des Sports Pierre de Coubertin"
+    ]
+   },
+   "mairie_km": 3.4
+  },
+  "wailly": {
+   "population": 1062,
+   "recensement": "2023",
+   "voisins": [
+    "achicourt",
+    "agny",
+    "dainville"
+   ],
+   "autres_voisins": [
+    "Beaumetz-lès-Loges",
+    "Berneville",
+    "Blairville",
+    "Ficheux",
+    "Rivière"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Robert Doisneau"
+    ]
+   },
+   "mairie_km": 6.3
   }
  }
 }

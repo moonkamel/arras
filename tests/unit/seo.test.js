@@ -311,3 +311,37 @@ test('contenu propre : portrait chiffré avec le rang du quartier', () => {
   assert.ok(bare['prix-immobilier-arras-vauban.html'].includes('Prix des maisons'));
   assert.ok(!bare['prix-immobilier-arras-vauban.html'].includes('Quartiers voisins'));
 });
+
+const voisines = CONFIG.communes.filter((c) => c.id !== 'arras');
+const cPage = (c) => files[communePath(c)];
+
+test('communes : équipements IGN, population INSEE et distance à Arras', () => {
+  for (const c of voisines) {
+    const html = cPage(c);
+    const k = contexte.communes[c.id];
+    for (const names of Object.values(k.equipements)) {
+      for (const n of names) assert.ok(html.includes(n.replace(/'/g, '&#39;')) || html.includes(n), `${c.id} : ${n}`);
+    }
+    assert.ok(strip(html).includes(`${new Intl.NumberFormat('fr-FR').format(k.population).replace(/\s/g, ' ')} habitants`), `${c.id} population`);
+    if (k.mairie_km) assert.ok(strip(html).includes(`${String(k.mairie_km).replace('.', ',')} km`), `${c.id} distance`);
+    assert.match(html, /IGN/);
+  }
+});
+
+test('communes : communes voisines liées avec leurs prix, voisines hors secteur citées', () => {
+  for (const c of voisines) {
+    const html = cPage(c);
+    const at = html.indexOf('Communes voisines');
+    assert.ok(at > 0, c.id);
+    for (const v of contexte.communes[c.id].voisins) assert.ok(html.indexOf(`href="/prix-immobilier-${v}.html"`, at) > 0, `${c.id} → ${v}`);
+    for (const n of contexte.communes[c.id].autres_voisins) assert.ok(html.indexOf(n, at) > 0, `${c.id} ~ ${n}`);
+  }
+});
+
+test('communes : portrait chiffré avec le rang de la commune', () => {
+  const text = strip(cPage(CONFIG.communes.find((c) => c.id === 'achicourt')));
+  assert.match(text, /Achicourt en bref/);
+  assert.match(text, /maisons[^.]*(le plus cher|le moins cher|\d+e sur \d+)[^.]*communes/);
+  // La page d'Arras garde ses quartiers et n'a pas de section « en bref » de commune.
+  assert.ok(!files['prix-immobilier-arras.html'].includes('Communes voisines'));
+});

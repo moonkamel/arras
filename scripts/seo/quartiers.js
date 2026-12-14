@@ -52,7 +52,7 @@ ${rows}
 const period = (ctx) => frPeriod(ctx.quartiers.period);
 /** « quartier Saint-Michel », mais « Quartier Universitaire » (pas de mot en double). */
 const inQ = (name) => (/^quartier\b/i.test(name) ? name : `quartier ${name}`);
-const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+export const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
 /** Plan des quartiers : le quartier courant en couleur, les autres mènent à leur page. */
 function plan(ctx, current) {
@@ -111,9 +111,9 @@ ${rows}
 
 // --- Contenu propre à chaque quartier -----------------------------------------
 
-const ordinal = (n) => (n === 1 ? '1er' : `${n}e`);
-const share = (x) => `${Math.round(100 * x)}${NBSP}%`;
-const andJoin = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0]);
+export const ordinal = (n) => (n === 1 ? '1er' : `${n}e`);
+export const share = (x) => `${Math.round(100 * x)}${NBSP}%`;
+export const andJoin = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0]);
 
 /** Rang du quartier au prix médian au m², parmi les quartiers où un prix est publié. */
 function priceRank(ctx, q, type) {
@@ -128,7 +128,7 @@ function priceRank(ctx, q, type) {
 }
 
 /** « plus grande » / « plus petite » / « de taille comparable », avec les deux valeurs. */
-function versus(value, ref, unit, [more, less, same]) {
+export function versus(value, ref, unit, [more, less, same]) {
   const d = value / ref - 1;
   const word = Math.abs(d) < 0.05 ? same : d > 0 ? more : less;
   return `${word} (${num(value)}${NBSP}${unit} contre ${num(ref)}${NBSP}${unit})`;
@@ -182,7 +182,7 @@ function portrait(ctx, q) {
     <p>${prices.join(' ')}</p>${trends.length ? `\n    <p>${trends.join(' ')}</p>` : ''}`;
 }
 
-const RUBRICS = [
+export const RUBRICS = [
   ['ecoles', 'Écoles, collèges et lycées'],
   ['superieur', 'Enseignement supérieur'],
   ['transport', 'Transports'],
@@ -195,15 +195,19 @@ const RUBRICS = [
 /** Équipements recensés par l'IGN dans le quartier. */
 function equipements(ctx, q) {
   const c = ctx.contexte?.quartiers?.[q.id];
-  const rows = RUBRICS.filter(([k]) => c?.equipements?.[k]?.length)
-    .map(([k, label]) => `      <li><strong>${label}</strong>&nbsp;: ${andJoin(c.equipements[k].map((n) => esc(capFirst(n))))}</li>`);
-  if (!rows.length) return '';
+  const list = equipList(c?.equipements);
+  if (!list) return '';
   return `    <h2>Vivre dans le ${esc(inQ(q.name))}</h2>
     <p>Équipements nommés recensés par l'IGN dans le périmètre du quartier&nbsp;:</p>
-    <ul class="equip">
-${rows.join('\n')}
-    </ul>
+${list}
     <p class="small">Source&nbsp;: IGN, BD TOPO (Licence Ouverte), relevé de ${esc(frPeriod(ctx.contexte.date.slice(0, 7)))}. Liste non exhaustive&nbsp;; un équipement situé en limite peut être rattaché au quartier voisin.</p>`;
+}
+
+/** Liste à puces des équipements par rubrique, ou '' s'il n'y en a aucun. */
+export function equipList(eq) {
+  const rows = RUBRICS.filter(([k]) => eq?.[k]?.length)
+    .map(([k, label]) => `      <li><strong>${label}</strong>&nbsp;: ${andJoin(eq[k].map((n) => esc(capFirst(n))))}</li>`);
+  return rows.length ? `    <ul class="equip">\n${rows.join('\n')}\n    </ul>` : '';
 }
 
 /** Quartiers voisins et écart de prix avec le quartier courant. */
