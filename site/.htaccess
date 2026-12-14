@@ -1,0 +1,35 @@
+# Hébergement web OVHcloud (Apache).
+Options -Indexes
+DirectoryIndex index.html
+
+# Une seule adresse : https://estimation-arras.fr (sans www).
+# À n'activer qu'une fois le certificat SSL actif (sinon le site devient inaccessible).
+RewriteEngine On
+RewriteCond %{SERVER_PORT} 80 [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^ https://estimation-arras.fr%{REQUEST_URI} [L,R=301]
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "DENY"
+  <FilesMatch "\.(woff2|png|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # Revalidés à chaque visite (réponse 304 légère) : une mise à jour est vue tout de suite.
+  <FilesMatch "\.(css|js|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(html|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # Ventes DVF ligne à ligne : jamais indexées (conditions de réutilisation de DVF).
+  <FilesMatch "\.json$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType text/javascript .js
+AddDefaultCharset utf-8
+AddCharset utf-8 .js .css .json .xml .txt

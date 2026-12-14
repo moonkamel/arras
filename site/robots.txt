@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /data/
+Disallow: /stats.php
+
+Sitemap: https://estimation-arras.fr/sitemap.xml

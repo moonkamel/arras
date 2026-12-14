@@ -11,8 +11,13 @@ de l'immobilier) rappelle chaque contact **sous 24 h**.
 
 Le site se présente comme un **service local d'estimation**, sous une marque neutre
 configurable (défaut : « Estimation Arras »). Il ne mentionne jamais Foncia, n'affiche
-ni nom ni prénom d'agent dans les pages commerciales, et n'utilise aucun logo ou
-asset d'un réseau immobilier.
+ni nom ni prénom d'agent, et n'utilise aucun logo ou asset d'un réseau immobilier.
+
+**Qui fait quoi** : le site est édité à titre personnel par l'exploitant (une
+personne physique, sans carte professionnelle), qui transmet **gratuitement** les
+leads à un conseiller immobilier salarié d'une agence d'Arras (un proche). C'est
+ce conseiller qui rappelle les propriétaires. L'exploitant est l'éditeur du site et
+le responsable du traitement des données ; le conseiller est le destinataire.
 
 ## 2. Objectifs, non-objectifs, anti-objectifs
 
@@ -42,10 +47,18 @@ asset d'un réseau immobilier.
 
 ## 3. Contraintes
 
-- **Légales** : l'identité de l'exploitant (nom ou raison sociale, adresse, statut,
-  n° carte T ou RSAC, assurance RCP, hébergeur) figure **uniquement** dans
-  `mentions-legales.html` et `confidentialite.html`, alimentés par la config.
-  Consentement explicite (case non pré-cochée) pour être recontacté.
+- **Légales** : l'identité de l'éditeur (nom, e-mail de contact, et si elle existe
+  la structure : micro-entreprise + SIREN, adresse ou domiciliation) et celle de
+  l'hébergeur figurent **uniquement** dans `mentions-legales.html` et
+  `confidentialite.html`, alimentés par la config. Aucune carte T/RSAC : l'éditeur
+  ne réalise pas de transaction. La politique de confidentialité indique que les
+  coordonnées sont transmises à « un conseiller immobilier partenaire exerçant
+  dans le secteur d'Arras » (catégorie de destinataire, RGPD art. 13), sans le
+  nommer. Consentement explicite (case non pré-cochée) : « J'accepte d'être
+  recontacté par un conseiller immobilier partenaire au sujet de mon estimation. »
+- **Loi Hoguet** : l'éditeur, non titulaire de la carte, ne doit percevoir aucune
+  rémunération liée aux leads ou aux ventes. Le site ne contient aucune mention de
+  commission ou de tarif.
 - **Performance** : HTML/CSS/JS sans framework ni dépendance d'exécution ; police
   Inter auto-hébergée (pas d'appel à Google Fonts, évite un transfert de données
   hors UE et une requête bloquante) ; poids total de la page < 150 Ko hors police.
@@ -108,9 +121,18 @@ haut    = arrondi_supérieur(centre × (1 + marge), 1 000 €)
 affichée, message « Votre bien nécessite une estimation personnalisée : un
 conseiller vous rappelle sous 24 h. » (le lead est quand même envoyé).
 
-Valeurs par défaut des prix au m² : ordres de grandeur 2025 pour Arras et
-communes limitrophes, **à valider/mettre à jour par l'exploitant** (commentaire
-explicite dans la config).
+Prix au m² : **calculés à partir des ventes DVF** (données publiques
+data.gouv.fr, fichiers géolocalisés par commune) pour Arras, Achicourt, Agny,
+Anzin-Saint-Aubin, Beaurains, Dainville, Sainte-Catherine, Saint-Laurent-Blangy,
+Saint-Nicolas, Tilloy-lès-Mofflaines et Wailly. Méthode : ventes de type
+« Vente » des 2 à 3 dernières années disponibles, une seule maison ou un seul
+appartement par mutation, surface bâtie ≥ 15 m², prix au m² **médian** par
+commune et par type, exclusion des valeurs extrêmes (hors 5e–95e centiles). Si
+une commune a moins de 15 ventes pour un type, on prend la médiane de la zone.
+Le script de calcul est versionné (`scripts/dvf-prix.py`), la config indique la
+source, la période et le nombre de ventes par valeur, et **l'exploitant valide
+les chiffres avant la mise en ligne** (case dans la checklist de lancement).
+Prix par défaut de la zone (« Autre commune ») = médiane de toutes les ventes.
 
 ### 5.3 Réception des leads
 
@@ -121,7 +143,8 @@ explicite dans la config).
     commune, surface, pièces, état, extérieur, parking, projet, fourchette basse,
     fourchette haute, source UTM (`utm_source`, `utm_campaign`, `utm_content`),
     `fbclid`, statut (vide → l'exploitant remplit « Appelé », « RDV », etc.) ;
-  - envoie un e-mail d'alerte à l'adresse configurée dans le script, objet
+  - envoie un e-mail d'alerte à **une ou plusieurs adresses** configurées dans le
+    script (l'exploitant et le conseiller), objet
     « Nouveau lead — {commune} — {projet} », priorité visuelle si « 3 mois » ;
   - rejette silencieusement les envois avec le champ piège rempli ou un temps de
     remplissage < 4 s ; vérifie un jeton partagé simple (anti-spam basique, pas
@@ -143,9 +166,12 @@ explicite dans la config).
 
 Marque (nom, accroche, couleur principale), zone (nom affiché), liste des communes
 et prix au m², coefficients, marge, bornes, URL Apps Script + jeton, ID Pixel,
-téléphone de secours, délai de rappel (« 24 h »), et bloc **éditeur** (raison
-sociale, forme, adresse, SIREN/RSAC, carte T, RCP, directeur de publication,
-hébergeur, e-mail RGPD, durée de conservation des leads — défaut 3 ans).
+téléphone de secours **optionnel** (si vide, le message de secours renvoie vers
+l'e-mail de contact), délai de rappel (« 24 h »), plus un bloc **éditeur** : nom de l'éditeur,
+e-mail de contact (sert aussi pour les droits RGPD), structure optionnelle (forme,
+SIREN, adresse), hébergeur (nom, adresse), libellé du destinataire des données
+(défaut « un conseiller immobilier partenaire exerçant dans le secteur d'Arras »),
+durée de conservation des leads (défaut 3 ans après le dernier contact).
 
 ### 5.6 Pages
 
