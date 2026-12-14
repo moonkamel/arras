@@ -89,6 +89,10 @@ async function fillUntilContact(page) {
   await page.waitForSelector('[data-ready]:not([hidden])');
   assert.match(await page.textContent('[data-ready]'), /Votre estimation est prête/);
   assert.match(await page.textContent('[data-ready]'), /Calculée à partir de \d+ ventes signées à moins de 500 m de votre rue/);
+  // Textes de l'étape 6 : on dit clairement que l'estimation s'affiche tout de suite.
+  assert.match(await page.textContent('fieldset[data-step="6"] legend'), /Dernière étape avant votre estimation/);
+  assert.match(await page.textContent('[data-ready]'), /Elle s'affiche dès que vous validez\./);
+  assert.match(await page.textContent('fieldset[data-step="6"]'), /Gratuit et sans engagement\. Vos coordonnées sont transmises uniquement à ce conseiller, jamais revendues\./);
   assert.doesNotMatch(await page.textContent('fieldset[data-step="6"]'), /\d[\d\s ]*€/);
   await page.fill('[name=prenom]', 'Marie');
   await page.fill('[name=telephone]', '+33 6 12 34 56 78');

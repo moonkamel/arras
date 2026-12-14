@@ -171,19 +171,19 @@
 
         <!-- Étape 6 -->
         <fieldset data-step="6" hidden>
-          <legend>Où vous envoyer votre estimation&nbsp;?</legend>
+          <legend>Dernière étape avant votre estimation</legend>
           <div class="ready" data-ready hidden>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>
-            <p><strong>Votre estimation est prête.</strong> <span data-ready-basis></span></p>
+            <p><strong>Votre estimation est prête.</strong> <span data-ready-basis></span> Elle s'affiche dès que vous validez.</p>
           </div>
-          <label class="field">Prénom
+          <label class="field">Votre prénom
             <input name="prenom" type="text" autocomplete="given-name" maxlength="60" required>
           </label>
-          <label class="field">Téléphone
+          <label class="field">Votre téléphone
             <input name="telephone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required>
           </label>
-          <p class="small field-help">Votre numéro sert uniquement à vous rappeler, au créneau de votre choix, pour affiner l'estimation.</p>
-          <label class="field">E-mail <span class="optional">(facultatif, pour recevoir votre estimation)</span>
+          <p class="small field-help">Pour qu'un conseiller du secteur vous rappelle au créneau choisi et affine l'estimation avec vous.</p>
+          <label class="field">E-mail <span class="optional">(facultatif, pour garder une trace écrite de l'estimation)</span>
             <input name="email" type="email" autocomplete="email" maxlength="120">
           </label>
           <span class="field-label" id="creneau-label">Quand préférez-vous être rappelé&nbsp;?</span>
@@ -198,9 +198,9 @@
           </label>
           <label class="consent">
             <input name="consent" type="checkbox">
-            <span>J'accepte d'être recontacté par un conseiller immobilier partenaire au sujet de mon estimation.</span>
+            <span>J'accepte qu'un conseiller immobilier partenaire, du secteur d'Arras, me rappelle au sujet de mon estimation.</span>
           </label>
-          <p class="small">Vos données ne sont ni revendues ni utilisées à d'autres fins. <a href="/confidentialite.html">En savoir plus</a></p>
+          <p class="small">Gratuit et sans engagement. Vos coordonnées sont transmises uniquement à ce conseiller, jamais revendues. <a href="/confidentialite.html">En savoir plus</a></p>
           <p class="error" role="alert" id="err-contact" data-error hidden></p>
         </fieldset>
 
