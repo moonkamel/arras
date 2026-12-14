@@ -57,7 +57,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 header('Content-Type: text/html; charset=utf-8');
 $keyFile = $dir . '/stats-cle.txt';
 $key = is_file($keyFile) ? trim((string) file_get_contents($keyFile)) : '';
-$given = (string) ($_GET['cle'] ?? '');
+$given = is_string($_GET['cle'] ?? null) ? $_GET['cle'] : '';
 
 if ($key === '' || $given === '' || !hash_equals($key, $given)) {
     http_response_code(403);

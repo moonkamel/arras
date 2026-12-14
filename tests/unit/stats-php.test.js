@@ -15,7 +15,7 @@ before(async () => {
   if (!hasPhp) return;
   dir = mkdtempSync(path.join(tmpdir(), 'stats-'));
   const port = 19000 + Math.floor(Math.random() * 1000);
-  server = spawn('php', ['-S', `127.0.0.1:${port}`, '-t', SITE], {
+  server = spawn('php', ['-d', 'display_errors=1', '-S', `127.0.0.1:${port}`, '-t', SITE], {
     env: { ...process.env, LEADS_DIR: dir, LEAD_MAIL_LOG: path.join(dir, 'mail.log') }, stdio: 'ignore',
   });
   base = `http://127.0.0.1:${port}`;
@@ -74,4 +74,11 @@ test('tableau : taux de conversion visite → demande', opts, async () => {
   const key = readFileSync(path.join(dir, 'stats-cle.txt'), 'utf8').trim();
   const html = await (await fetch(`${base}/stats.php?cle=${key}`)).text();
   assert.match(html, /5,0 %/);
+});
+
+test('sécurité : clé passée sous forme de tableau → accès refusé, sans message d\'erreur PHP', opts, async () => {
+  const res = await fetch(`${base}/stats.php?cle[]=x`);
+  assert.equal(res.status, 403);
+  const html = await res.text();
+  assert.doesNotMatch(html, /Warning|Notice|stats\.php on line/);
 });
