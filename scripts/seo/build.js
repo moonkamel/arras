@@ -60,7 +60,7 @@ export function layout({ config, path, title, description, h1, body, jsonld = []
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=11">
+  <link rel="stylesheet" href="/css/style.css?v=13">
 ${ld}</head>
 <body>
   <header class="site-header">
@@ -97,10 +97,10 @@ export const breadcrumb = (config, path, name) => ({
   ],
 });
 
-export const cta = (c, text) => `    <aside class="cta">
+export const cta = (c, text) => `    <div class="cta">
       <p><strong>${esc(text)}</strong> Fourchette de prix immédiate selon votre surface, votre terrain et l'état du bien, puis rappel d'un conseiller du secteur si vous le souhaitez.</p>
       <a class="btn-primary" href="/${c ? `?commune=${c.id}` : ''}">Estimer mon bien gratuitement</a>
-    </aside>`;
+    </div>`;
 
 // Tableau des communes (accueil et pages de prix).
 export function communesTable({ config, stats }, current) {

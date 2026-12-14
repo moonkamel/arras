@@ -59,11 +59,11 @@ function plan(ctx, current) {
     const q = byId[id];
     const title = `<title>${esc(q?.name ?? id)}</title>`;
     if (id === current) return `<path class="on" d="${d}">${title}</path>`;
-    return q ? `<a href="/${quartierPath(q)}"><path d="${d}">${title}</path></a>` : `<path d="${d}">${title}</path>`;
+    return q ? `<a href="/${quartierPath(q)}" aria-label="${esc(`Prix immobilier ${q.name}`)}"><path d="${d}">${title}</path></a>` : `<path d="${d}">${title}</path>`;
   }).join('');
   const name = current ? byId[current].name : null;
   return `    <figure class="plan-wrap">
-      <svg class="plan" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(name ? `Plan des quartiers d'Arras, ${name} en couleur` : 'Plan des quartiers d\'Arras')}">${shapes}</svg>
+      <svg class="plan" viewBox="0 0 ${width} ${height}" role="group" aria-label="${esc(name ? `Plan des quartiers d'Arras, ${name} en couleur` : 'Plan des quartiers d\'Arras')}">${shapes}</svg>
       <figcaption class="small">${name ? `${esc(name)} en couleur. ` : ''}Touchez un quartier pour voir ses prix. Contours&nbsp;: IGN / INSEE (zones IRIS).</figcaption>
     </figure>`;
 }

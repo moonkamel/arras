@@ -200,3 +200,14 @@ test('preuve sociale de l\'accueil : nombre réel de ventes analysées, calculé
   assert.match(block, /ventes réelles/);
   assert.ok(!/avis|étoile|propriétaires nous/i.test(block), 'pas de faux avis');
 });
+
+test('accessibilité : plan des quartiers en groupe de liens nommés, pas de landmarks en double', () => {
+  for (const [path, html] of Object.entries(files)) {
+    if (!path.endsWith('.html')) continue;
+    assert.doesNotMatch(html, /<svg class="plan"[^>]*role="img"/, `${path} : plan déclaré comme image`);
+    for (const a of html.match(/<svg class="plan"[\s\S]*?<\/svg>/)?.[0].match(/<a [^>]*>/g) ?? []) {
+      assert.match(a, /aria-label="[^"]+"/, `${path} : lien du plan sans nom`);
+    }
+    assert.ok((html.match(/<aside\b/g) ?? []).length <= 1, `${path} : plusieurs <aside>`);
+  }
+});

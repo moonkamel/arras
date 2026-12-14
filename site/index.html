@@ -20,8 +20,8 @@
   <link rel="preload" href="/fonts/libre-caslon-text-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/style.css?v=12">
-  <script type="module" src="/js/main.js?v=12"></script>
+  <link rel="stylesheet" href="/css/style.css?v=13">
+  <script type="module" src="/js/main.js?v=13"></script>
 </head>
 <body>
   <header class="site-header">
@@ -41,7 +41,7 @@
 
     <img class="hero-illu" src="/img/arras-grand-place.svg?v=12" width="640" height="360" alt="La Grand-Place et le beffroi d'Arras" fetchpriority="high">
 
-    <section class="card" aria-live="polite">
+    <section class="card">
       <form id="estimation" novalidate>
         <div class="progress" data-progress>
           <div class="progress-text"><span>Étape <span data-step-current>1</span> sur 6</span><span data-step-percent>17&nbsp;%</span></div>
@@ -61,7 +61,7 @@
               Appartement
             </button>
           </div>
-          <p class="error" data-error hidden>Choisissez le type de bien.</p>
+          <p class="error" role="alert" data-error hidden>Choisissez le type de bien.</p>
         </fieldset>
 
         <!-- Étape 2 -->
@@ -88,7 +88,7 @@
             </label>
             <button type="button" class="linklike" data-sans-rue="false">Rechercher ma rue</button>
           </div>
-          <p class="error" data-error hidden>Choisissez votre rue dans la liste.</p>
+          <p class="error" role="alert" data-error hidden>Choisissez votre rue dans la liste.</p>
         </fieldset>
 
         <!-- Étape 3 -->
@@ -134,7 +134,7 @@
               <button type="button" class="chip" data-field="annexe" data-value="non">Non</button>
             </div>
           </div>
-          <p class="error" data-error hidden>Indiquez la surface (entre 10 et 1&nbsp;000&nbsp;m²), le nombre de pièces et répondez à chaque question.</p>
+          <p class="error" role="alert" data-error hidden>Indiquez la surface (entre 10 et 1&nbsp;000&nbsp;m²), le nombre de pièces et répondez à chaque question.</p>
         </fieldset>
 
         <!-- Étape 4 -->
@@ -155,7 +155,7 @@
             <button type="button" class="chip" data-field="dpe" data-value="g">G</button>
             <button type="button" class="chip" data-field="dpe" data-value="inconnu">Je ne sais pas</button>
           </div>
-          <p class="error" data-error hidden>Indiquez l'état du bien.</p>
+          <p class="error" role="alert" data-error hidden>Indiquez l'état du bien.</p>
         </fieldset>
 
         <!-- Étape 5 -->
@@ -166,7 +166,7 @@
             <button type="button" class="option" data-field="projet" data-value="vendre_annee" data-auto>Vendre dans l'année</button>
             <button type="button" class="option" data-field="projet" data-value="curiosite" data-auto>Simple curiosité</button>
           </div>
-          <p class="error" data-error hidden>Choisissez une réponse.</p>
+          <p class="error" role="alert" data-error hidden>Choisissez une réponse.</p>
         </fieldset>
 
         <!-- Étape 6 -->
@@ -201,7 +201,7 @@
             <span>J'accepte d'être recontacté par un conseiller immobilier partenaire au sujet de mon estimation.</span>
           </label>
           <p class="small">Vos données ne sont ni revendues ni utilisées à d'autres fins. <a href="/confidentialite.html">En savoir plus</a></p>
-          <p class="error" data-error hidden></p>
+          <p class="error" role="alert" id="err-contact" data-error hidden></p>
         </fieldset>
 
         <div class="actions" data-actions>
@@ -213,7 +213,7 @@
       <!-- Résultat -->
       <div class="result" data-result hidden>
         <div data-result-range>
-          <p class="result-label">Votre bien est estimé entre</p>
+          <p class="result-label" tabindex="-1" data-result-focus>Votre bien est estimé entre</p>
           <p class="result-value"><span data-low></span> et <span data-high></span></p>
           <p class="small" data-basis></p>
           <p class="small">Estimation indicative fondée sur les prix de vente constatés près de chez vous. Seule une visite permet une estimation précise.</p>
@@ -223,7 +223,7 @@
           <ul data-recent-list></ul>
           <p class="small">Biens comparables (même type, surface proche) vendus à moins de 800&nbsp;m. Source&nbsp;: base publique DVF.</p>
         </div>
-        <p class="result-custom" data-result-custom hidden>Votre bien nécessite une estimation personnalisée&nbsp;: un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span>.</p>
+        <p class="result-custom" tabindex="-1" data-result-custom hidden>Votre bien nécessite une estimation personnalisée&nbsp;: un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span>.</p>
         <div class="callback">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 01-2.2 2 19.8 19.8 0 01-8.6-3.1 19.5 19.5 0 01-6-6A19.8 19.8 0 012.1 4.2 2 2 0 014.1 2h3a2 2 0 012 1.7c.1.9.4 1.8.7 2.7a2 2 0 01-.5 2.1L8 9.8a16 16 0 006 6l1.3-1.3a2 2 0 012.1-.4c.9.3 1.8.6 2.7.7a2 2 0 011.7 2z"/></svg>
           <p>Un conseiller vous rappelle sous <span data-config="callbackDelay">24 h</span> au <strong data-masked-phone></strong><span data-creneau-text></span> pour affiner l'estimation.</p>

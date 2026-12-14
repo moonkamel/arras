@@ -39,7 +39,7 @@ a { color: var(--primary); }
 a:hover { color: #132840; }
 [hidden] { display: none !important; }
 button { font: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid #7FA6D6; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #1E3A5F; outline-offset: 2px; }
 
 /* En-tête */
 .site-header {

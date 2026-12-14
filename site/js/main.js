@@ -204,12 +204,12 @@ async function handleSubmit() {
     website: form.website.value,
   };
   const phone = normalizePhone(contact.telephone);
-  let message = '';
-  if (!contact.prenom.trim()) message = 'Indiquez votre prénom.';
-  else if (!phone) message = 'Indiquez un numéro de téléphone valide (ex. 06 12 34 56 78).';
-  else if (contact.email.trim() && !isValidEmail(contact.email)) message = 'Vérifiez votre adresse e-mail, ou laissez le champ vide.';
-  else if (!form.consent.checked) message = 'Cochez la case pour être recontacté.';
-  if (message) { showError(TOTAL_STEPS, message); return; }
+  let message = ''; let field = null;
+  if (!contact.prenom.trim()) { message = 'Indiquez votre prénom.'; field = form.prenom; }
+  else if (!phone) { message = 'Indiquez un numéro de téléphone valide (ex. 06 12 34 56 78).'; field = form.telephone; }
+  else if (contact.email.trim() && !isValidEmail(contact.email)) { message = 'Vérifiez votre adresse e-mail, ou laissez le champ vide.'; field = form.email; }
+  else if (!form.consent.checked) { message = 'Cochez la case pour être recontacté.'; field = form.consent; }
+  if (message) { showError(TOTAL_STEPS, message, field); return; }
 
   sending = true;
   const button = $('[data-next]');
@@ -242,16 +242,29 @@ async function handleSubmit() {
   sending = false;
   render();
   $('.card').scrollIntoView({ block: 'start', behavior: 'smooth' });
+  // Amène le focus clavier (et le lecteur d'écran) sur le résultat.
+  const target = [$('[data-result-focus]'), $('[data-result-custom]')].find((el) => el && el.offsetParent);
+  target?.focus({ preventScroll: true });
 }
 
-function showError(step, message) {
+function showError(step, message, field) {
+  hideErrors();
   const el = $(`fieldset[data-step="${step}"] [data-error]`);
   if (message) el.textContent = message;
   el.hidden = false;
+  if (field) {
+    field.setAttribute('aria-invalid', 'true');
+    if (el.id) field.setAttribute('aria-describedby', el.id);
+    field.focus();
+  }
 }
 
 function hideErrors() {
   $$('[data-error]').forEach((el) => { el.hidden = true; });
+  $$('[aria-invalid]').forEach((el) => {
+    el.removeAttribute('aria-invalid');
+    el.removeAttribute('aria-describedby');
+  });
 }
 
 function goNext() {

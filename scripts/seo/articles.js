@@ -7,10 +7,10 @@ import { formatPpm, num } from './build.js';
 const NBSP = ' ';
 const pct = (x) => `${Math.round(Math.abs(x) * 100)}${NBSP}%`;
 
-const cta = (text) => `    <aside class="cta">
+const cta = (text) => `    <div class="cta">
       <p><strong>${text}</strong> Fourchette immédiate, puis rappel d'un conseiller du secteur si vous le souhaitez.</p>
       <a class="btn-primary" href="/">Estimer mon bien gratuitement</a>
-    </aside>`;
+    </div>`;
 
 function mitoyennete({ config }) {
   const k = config.coefficients;

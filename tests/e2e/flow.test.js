@@ -104,6 +104,8 @@ test('parcours complet : une seule demande envoyée même en double-cliquant', a
   await page.dblclick('[data-next]');
   await page.waitForSelector('[data-result]:not([hidden])');
   assert.match(await page.textContent('[data-result-range]'), /€/);
+  // Accessibilité : le focus clavier est amené sur le résultat.
+  assert.ok(await page.evaluate(() => document.querySelector('[data-result]').contains(document.activeElement)));
   assert.equal(leads.length, 1);
   assert.equal(leads[0].type, 'maison');
   assert.equal(leads[0].commune, 'Arras');
@@ -230,6 +232,11 @@ test('téléphone invalide : message d\'erreur, aucun envoi', async () => {
   await page.fill('[name=telephone]', '12345');
   await page.click('[data-next]');
   assert.match(await page.textContent('fieldset[data-step="6"] [data-error]'), /téléphone/);
+  // Accessibilité : champ signalé en erreur, relié au message, et focus dessus.
+  assert.equal(await page.getAttribute('[name=telephone]', 'aria-invalid'), 'true');
+  const errId = await page.getAttribute('fieldset[data-step="6"] [data-error]', 'id');
+  assert.ok(errId && (await page.getAttribute('[name=telephone]', 'aria-describedby')).includes(errId));
+  assert.equal(await page.evaluate(() => document.activeElement.name), 'telephone');
   assert.equal(leads.length, 0);
   await context.close();
 });
