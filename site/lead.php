@@ -162,6 +162,10 @@ if ($fh) {
     fclose($fh);
 }
 
+// Durée de conservation : demandes de plus de 3 ans supprimées (une fois par jour).
+require_once __DIR__ . '/retention.php';
+purge_old_leads($dir);
+
 // --- E-mail -------------------------------------------------------------------
 $euros = function ($n) {
     return is_numeric($n) ? number_format((float) $n, 0, ',', ' ') . ' €' : '—';

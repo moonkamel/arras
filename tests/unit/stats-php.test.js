@@ -82,3 +82,14 @@ test('sécurité : clé passée sous forme de tableau → accès refusé, sans m
   const html = await res.text();
   assert.doesNotMatch(html, /Warning|Notice|stats\.php on line/);
 });
+
+test('RGPD : une visite comptée déclenche aussi la purge des demandes de plus de 3 ans', opts, async () => {
+  const d = new Date(); d.setFullYear(d.getFullYear() - 4);
+  const old = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()} 10:00`;
+  writeFileSync(path.join(dir, 'leads.csv'), `﻿date;prenom\n"${old}";Ancien\n"01/01/2099 10:00";Futur\n`);
+  writeFileSync(path.join(dir, 'purge-jour.txt'), '');
+  await hit({ e: 'visite', src: 'autre' });
+  const csv = readFileSync(path.join(dir, 'leads.csv'), 'utf8');
+  assert.doesNotMatch(csv, /Ancien/);
+  assert.match(csv, /Futur/);
+});

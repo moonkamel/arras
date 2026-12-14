@@ -50,6 +50,9 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
         flock($fh, LOCK_UN);
         fclose($fh);
     }
+    // Durée de conservation des demandes (RGPD) : vérifiée une fois par jour.
+    require_once __DIR__ . '/retention.php';
+    purge_old_leads($dir);
     exit('ok');
 }
 

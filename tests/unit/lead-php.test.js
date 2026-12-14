@@ -219,3 +219,39 @@ test('sécurité : derrière un CDN, deux visiteurs distincts ne partagent pas l
   assert.equal(await res.text(), 'ok');
   assert.equal(mails().slice(before).filter((x) => x.to === 'contact@estimation-arras.fr').length, 4);
 });
+
+// --- Durée de conservation (3 ans) ------------------------------------------------
+
+const HEADER = '﻿date;prenom;telephone;email;type;commune;rue;surface;pieces;etat;mitoyennete;terrain;exterieur;annexe;dpe;projet;creneau;estimation_basse;estimation_haute;utm_source;utm_campaign;utm_content;fbclid;statut\n';
+const frDate = (yearsAgo, extraDays = 0) => {
+  const d = new Date(); d.setFullYear(d.getFullYear() - yearsAgo); d.setDate(d.getDate() - extraDays);
+  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()} 10:00`;
+};
+const row = (date, prenom) => `"${date}";${prenom};"06 12 34 56 78";;maison;Arras;;95;4;;;;;;;;;;;;;;;\n`;
+
+test('RGPD : les demandes de plus de 3 ans sont supprimées, les récentes gardées', opts, async () => {
+  writeFileSync(path.join(dir, 'leads.csv'), HEADER + row(frDate(3, 2), 'Ancien') + row(frDate(2), 'Recent') + row('date illisible', 'Douteux'));
+  writeFileSync(path.join(dir, 'leads-ancien-20240101-000000.csv'), '﻿date;prenom\n' + row(frDate(4), 'TresAncien') + row(frDate(1), 'Garde'));
+  writeFileSync(path.join(dir, 'purge-jour.txt'), '');
+  await post(lead({ prenom: 'Nouveau' }));
+  const rows = csvRows();
+  assert.match(rows[0], /date;prenom;telephone/, 'en-tête conservé');
+  assert.deepEqual([...readFileSync(path.join(dir, 'leads.csv')).subarray(0, 3)], [0xEF, 0xBB, 0xBF], 'BOM UTF-8 conservé');
+  const all = rows.join('\n');
+  assert.doesNotMatch(all, /Ancien/);
+  assert.match(all, /Recent/);
+  assert.match(all, /Douteux/, 'date illisible : on ne supprime pas');
+  assert.match(all, /Nouveau/);
+  const old = readFileSync(path.join(dir, 'leads-ancien-20240101-000000.csv'), 'utf8');
+  assert.doesNotMatch(old, /TresAncien/);
+  assert.match(old, /Garde/);
+});
+
+test('RGPD : la purge ne tourne qu\'une fois par jour', opts, async () => {
+  await post(lead());
+  writeFileSync(path.join(LIMITS()), '{}');
+  const content = readFileSync(path.join(dir, 'leads.csv'), 'utf8');
+  writeFileSync(path.join(dir, 'leads.csv'), content + row(frDate(5), 'AncienMemeJour'));
+  await post(lead());
+  assert.match(csvRows().join('\n'), /AncienMemeJour/, 'déjà purgé aujourd\'hui : rien ne bouge');
+});
