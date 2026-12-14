@@ -109,6 +109,132 @@ ${rows}
   return parts.join('\n');
 }
 
+// --- Contenu propre à chaque quartier -----------------------------------------
+
+const ordinal = (n) => (n === 1 ? '1er' : `${n}e`);
+const share = (x) => `${Math.round(100 * x)}${NBSP}%`;
+const andJoin = (items) => (items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0]);
+
+/** Rang du quartier au prix médian au m², parmi les quartiers où un prix est publié. */
+function priceRank(ctx, q, type) {
+  const list = ctx.quartiers.quartiers.filter((x) => info(x, type).kind === 'local')
+    .sort((a, b) => b[type].median_ppm - a[type].median_ppm);
+  const i = list.findIndex((x) => x.id === q.id);
+  if (i < 0) return null;
+  const n = list.length;
+  if (i === 0) return `le plus cher des ${n} quartiers où un prix est publié`;
+  if (i === n - 1) return `le moins cher des ${n} quartiers où un prix est publié`;
+  return `${ordinal(i + 1)} sur ${n} du plus cher au moins cher`;
+}
+
+/** « plus grande » / « plus petite » / « de taille comparable », avec les deux valeurs. */
+function versus(value, ref, unit, [more, less, same]) {
+  const d = value / ref - 1;
+  const word = Math.abs(d) < 0.05 ? same : d > 0 ? more : less;
+  return `${word} (${num(value)}${NBSP}${unit} contre ${num(ref)}${NBSP}${unit})`;
+}
+
+function trend(q, type) {
+  const years = Object.entries(q[type]?.years ?? {});
+  if (info(q, type).kind !== 'local' || years.length < 2) return null;
+  const [[y0, a], [y1, b]] = [years[0], years.at(-1)];
+  const d = b.median_ppm / a.median_ppm - 1;
+  const how = Math.abs(d) < 0.03 ? 'quasi stable' : `${d > 0 ? 'en hausse' : 'en baisse'} de ${pct(d)}`;
+  return `De ${y0} à ${y1}, la médiane des ${LABEL[type]} est passée de ${formatPpm(a.median_ppm)} à ${formatPpm(b.median_ppm)}, ${how} (années d'au moins 30 ventes).`;
+}
+
+/** Portrait chiffré : composition des ventes, rang de prix, bien typique, activité. */
+function portrait(ctx, q) {
+  const all = ctx.quartiers.quartiers;
+  const name = esc(inQ(q.name));
+  const houses = q.maison.n ?? 0;
+  const flats = q.appartement.n ?? 0;
+  const mix = houses / q.n;
+  const parts = [];
+  if (mix >= 0.75) parts.push(`Les ventes y sont surtout des maisons&nbsp;: ${share(mix)} des ${num(q.n)} logements vendus de ${esc(period(ctx))}.`);
+  else if (mix <= 1 / 3) parts.push(`Les appartements y dominent&nbsp;: ${share(1 - mix)} des ${num(q.n)} logements vendus de ${esc(period(ctx))}.`);
+  else parts.push(`Maisons et appartements s'y partagent le marché&nbsp;: ${num(houses)} maisons et ${num(flats)} appartements vendus de ${esc(period(ctx))}.`);
+  const busy = [...all].sort((a, b) => b.n - a.n).findIndex((x) => x.id === q.id) + 1;
+  if (busy === 1) parts.push(`C'est le quartier d'Arras qui compte le plus de ventes.`);
+  else if (busy === all.length) parts.push(`C'est le quartier qui en compte le moins sur les ${all.length} quartiers d'Arras.`);
+  else parts.push(`Il se classe ${ordinal(busy)} des ${all.length} quartiers pour le nombre de ventes.`);
+  const p1 = parts.join(' ');
+
+  const prices = [];
+  for (const type of ['maison', 'appartement']) {
+    const r = priceRank(ctx, q, type);
+    if (r) prices.push(`Pour les ${LABEL[type]}, avec ${formatPpm(q[type].median_ppm)}, le ${name} est ${r}.`);
+  }
+  const ref = ctx.quartiers.arras;
+  if (info(q, 'maison').kind === 'local') {
+    let t = `La maison typique vendue y est ${versus(q.maison.median_surface, ref.maison.median_surface, 'm²', ['plus grande que dans l\'ensemble d\'Arras', 'plus petite que dans l\'ensemble d\'Arras', 'de taille comparable à l\'ensemble d\'Arras'])}`;
+    if (q.maison.median_land && ref.maison.median_land) {
+      t += `, avec un terrain ${versus(q.maison.median_land, ref.maison.median_land, 'm²', ['plus grand', 'plus petit', 'comparable'])}`;
+    }
+    prices.push(`${t}.`);
+  }
+  if (info(q, 'appartement').kind === 'local' && ref.appartement?.median_surface) {
+    prices.push(`L'appartement typique y est ${versus(q.appartement.median_surface, ref.appartement.median_surface, 'm²', ['plus grand que dans l\'ensemble d\'Arras', 'plus petit que dans l\'ensemble d\'Arras', 'de taille comparable à l\'ensemble d\'Arras'])}.`);
+  }
+  const trends = ['maison', 'appartement'].map((t) => trend(q, t)).filter(Boolean);
+  return `    <h2>Le ${name} en bref</h2>
+    <p>${p1}</p>
+    <p>${prices.join(' ')}</p>${trends.length ? `\n    <p>${trends.join(' ')}</p>` : ''}`;
+}
+
+const RUBRICS = [
+  ['ecoles', 'Écoles, collèges et lycées'],
+  ['superieur', 'Enseignement supérieur'],
+  ['transport', 'Transports'],
+  ['sante', 'Santé'],
+  ['verts', 'Parcs et jardins'],
+  ['culture', 'Culture et patrimoine'],
+  ['sport', 'Sport'],
+];
+
+/** Équipements recensés par l'IGN dans le quartier. */
+function equipements(ctx, q) {
+  const c = ctx.contexte?.quartiers?.[q.id];
+  const rows = RUBRICS.filter(([k]) => c?.equipements?.[k]?.length)
+    .map(([k, label]) => `      <li><strong>${label}</strong>&nbsp;: ${andJoin(c.equipements[k].map((n) => esc(capFirst(n))))}</li>`);
+  if (!rows.length) return '';
+  return `    <h2>Vivre dans le ${esc(inQ(q.name))}</h2>
+    <p>Équipements nommés recensés par l'IGN dans le périmètre du quartier&nbsp;:</p>
+    <ul class="equip">
+${rows.join('\n')}
+    </ul>
+    <p class="small">Source&nbsp;: IGN, BD TOPO (Licence Ouverte), relevé de ${esc(frPeriod(ctx.contexte.date.slice(0, 7)))}. Liste non exhaustive&nbsp;; un équipement situé en limite peut être rattaché au quartier voisin.</p>`;
+}
+
+/** Quartiers voisins et écart de prix avec le quartier courant. */
+function voisins(ctx, q) {
+  const ids = ctx.contexte?.quartiers?.[q.id]?.voisins ?? [];
+  const byId = Object.fromEntries(ctx.quartiers.quartiers.map((x) => [x.id, x]));
+  const list = ids.map((id) => byId[id]).filter(Boolean);
+  if (!list.length) return '';
+  const gap = (v, type) => {
+    const a = info(q, type);
+    const b = info(v, type);
+    if (b.kind !== 'local') return null;
+    let s = `${LABEL[type]} ${formatPpm(b.price)}`;
+    if (a.kind === 'local') {
+      const d = b.price / a.price - 1;
+      s += Math.abs(d) < 0.03 ? ' (prix proche)' : ` (${pct(d)} ${d > 0 ? 'plus cher' : 'moins cher'})`;
+    }
+    return s;
+  };
+  const items = list.map((v) => {
+    const g = ['maison', 'appartement'].map((t) => gap(v, t)).filter(Boolean);
+    return `      <li>${qLink(v)}&nbsp;: ${g.length ? g.join(', ') : '<span class="muted">peu de ventes</span>'}</li>`;
+  });
+  const intro = list.length === 1 ? 'Le quartier ne touche qu\'un autre quartier d\'Arras' : `Le quartier touche ${list.length} autres quartiers d'Arras`;
+  return `    <h2>Quartiers voisins</h2>
+    <p>${intro}. Prix médians au m², et écart avec le ${esc(inQ(q.name))}&nbsp;:</p>
+    <ul>
+${items.join('\n')}
+    </ul>`;
+}
+
 const arras = (ctx) => ctx.config.communes.find((c) => c.id === 'arras');
 
 function quartierPage(ctx, q) {
@@ -133,11 +259,14 @@ ${q.streets.map((r) => `      <li>${esc(r.rue)} <span class="muted">(${num(r.n)}
       <div class="kpi"><span class="kpi-label">Maison</span><span class="kpi-value">${m.kind === 'local' ? formatPpm(m.price) : '—'}</span></div>
       <div class="kpi"><span class="kpi-label">Appartement</span><span class="kpi-value">${a.kind === 'local' ? formatPpm(a.price) : '—'}</span></div>
     </div>`,
+    portrait(ctx, q),
     plan(ctx, q.id),
     typeSection(ctx, q, 'maison'),
     cta(arras(ctx), `Votre bien dans le ${inQ(q.name)} vaut-il plus ou moins que la médiane ?`),
     typeSection(ctx, q, 'appartement'),
     streets,
+    equipements(ctx, q),
+    voisins(ctx, q),
     `    <h2>Prix dans les autres quartiers d'Arras</h2>
     <p>Maison avec jardin, petit budget, grand appartement&nbsp;: <a href="/${CHOISIR_PATH}">quel quartier choisir à Arras</a>.</p>`,
     quartiersTable(ctx, q.id),

@@ -235,10 +235,10 @@ ${urls}
  * @param {{config:object, stats:object, indexHtml:string}} input
  * @returns {Record<string,string>} chemin (relatif à site/) → contenu
  */
-export function buildSite({ config, stats, quartiers = null, tendance = null, indexHtml }) {
+export function buildSite({ config, stats, quartiers = null, tendance = null, contexte = null, indexHtml }) {
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
-  const ctx = { config, stats, quartiers, tendance, years, updated: config.contentUpdated.label };
+  const ctx = { config, stats, quartiers, tendance, contexte, years, updated: config.contentUpdated.label };
   const files = {};
   for (const c of config.communes) {
     const [p, html] = communePage(c, ctx);

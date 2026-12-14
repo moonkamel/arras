@@ -1,0 +1,308 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-14",
+ "quartiers": {
+  "blancs-monts-baudimont": {
+   "voisins": [
+    "faubourg-d-amiens",
+    "les-hochettes",
+    "prefecture",
+    "saint-pol"
+   ],
+   "equipements": {
+    "sport": [
+     "Hippodrome des Hauts Blancs-Monts",
+     "Piscine Georges Daullé",
+     "Salle Laura Flessel",
+     "Salle Molière"
+    ],
+    "sante": [
+     "Centre Hospitalier d'Arras",
+     "Clinique Aloïse Corbaz",
+     "Hopale Rééducation-Centre Arras"
+    ],
+    "ecoles": [
+     "École Maternelle Rouquié-Lacore",
+     "École Molière",
+     "École Thomas Pesquet"
+    ],
+    "superieur": [
+     "Centre d'Étude Supérieur Industriel d'Arras"
+    ],
+    "verts": [
+     "Square Majid Haddach"
+    ]
+   }
+  },
+  "faubourg-d-amiens": {
+   "voisins": [
+    "blancs-monts-baudimont",
+    "les-hochettes",
+    "prefecture",
+    "vauban"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Professionnel Alain Savary-Jules Ferry",
+     "Lycée Robespierre",
+     "École Pasteur-Hippodrome",
+     "École la Fontaine"
+    ],
+    "verts": [
+     "Jardin Floralpina",
+     "Jardin des Allées"
+    ],
+    "culture": [
+     "Mur des Fusillés",
+     "la Citadelle"
+    ],
+    "sport": [
+     "Halle des Sports R. Tetelin",
+     "Salle Kennedy",
+     "Salle Savary",
+     "Salle du Manège à Chevaux",
+     "Salle la Fontaine",
+     "Stade Degouve"
+    ]
+   }
+  },
+  "hyper-centre": {
+   "voisins": [
+    "meaulens-saint-gery",
+    "prefecture",
+    "saint-michel",
+    "saint-sauveur",
+    "vauban"
+   ],
+   "equipements": {
+    "culture": [
+     "Cathédrale Saint-Vaast",
+     "Hôtel de Guines",
+     "Musée des Beaux-Arts",
+     "Musée du Compagnonnage la Maison Robespierre",
+     "Médiathèque de l'Abbaye Saint-Vaast",
+     "Théâtre d'Arras",
+     "le Casino",
+     "les Boves"
+    ],
+    "ecoles": [
+     "Collège Gambetta",
+     "Collège Saint-Joseph",
+     "Lycée Gambetta Carnot",
+     "École Anatole France",
+     "École Primaire Sainte-Marie-de-la-Présentation",
+     "École Saint-Joseph",
+     "École Séverine",
+     "École du Second Degré Privée Terrade Arras"
+    ],
+    "verts": [
+     "Jardin de la Légion d'Honneur",
+     "Square Benoit Frachon",
+     "Square Oudenaarde",
+     "Square Pierre-Paquet",
+     "Square René Cassin",
+     "Square Saint-Nicaise"
+    ],
+    "sport": [
+     "Salle Leo Lagrange"
+    ]
+   }
+  },
+  "jean-jaures-cheminots": {
+   "voisins": [
+    "quartier-universitaire",
+    "ronville",
+    "vauban"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Herriot Viart",
+     "École Maternelle Jean Jaurès"
+    ],
+    "superieur": [
+     "Ifag d'Arras",
+     "École des Sciences Informatiques",
+     "Établissement d'Enseignement Technique Privé Web International School"
+    ],
+    "culture": [
+     "la Carrière Wellington"
+    ]
+   }
+  },
+  "les-hochettes": {
+   "voisins": [
+    "blancs-monts-baudimont",
+    "faubourg-d-amiens"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée des Métiers Jacques le Caron",
+     "École Fernand Derôme",
+     "École Sainte-Bernadette"
+    ]
+   }
+  },
+  "meaulens-saint-gery": {
+   "voisins": [
+    "hyper-centre",
+    "prefecture",
+    "saint-michel"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Baudimont Saint-Vincent",
+     "Lycée Polyvalent Privé des Métiers Baudimont Saint-Charles",
+     "École Paul Bert"
+    ],
+    "culture": [
+     "Cité Nature"
+    ]
+   }
+  },
+  "prefecture": {
+   "voisins": [
+    "blancs-monts-baudimont",
+    "faubourg-d-amiens",
+    "hyper-centre",
+    "meaulens-saint-gery",
+    "vauban"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Baudimont Saint-Charles",
+     "École Notre-Dame"
+    ],
+    "verts": [
+     "Jardin Minelle",
+     "Square Louise Weiss"
+    ],
+    "culture": [
+     "Site Archéologique Nemetacum"
+    ],
+    "superieur": [
+     "Pole Sup Baudimont-Hea Arras"
+    ]
+   }
+  },
+  "quartier-universitaire": {
+   "voisins": [
+    "jean-jaures-cheminots",
+    "saint-sauveur"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Grimaldi",
+     "Piscine Elie Desbin"
+    ],
+    "ecoles": [
+     "Collège François Mitterrand",
+     "Lycée Guy Mollet",
+     "École Pierre Baudel",
+     "École Raoul François"
+    ],
+    "verts": [
+     "Square Cousteau"
+    ],
+    "superieur": [
+     "Inspé Académie de Lille",
+     "Institut Régional du Travail Social Antenne du Pas-de-Calais",
+     "Université Artois"
+    ],
+    "culture": [
+     "Bâtiment des Arts Jacques Sys"
+    ]
+   }
+  },
+  "ronville": {
+   "voisins": [
+    "jean-jaures-cheminots",
+    "saint-sauveur",
+    "vauban"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Marie Curie",
+     "École Primaire Curie-Kergomard",
+     "École Saint-Jean-Baptiste Sainte-Croix"
+    ],
+    "verts": [
+     "Parc du Riez Saint-Sauveur"
+    ],
+    "culture": [
+     "Médiathèque de Quartier Ronville"
+    ]
+   }
+  },
+  "saint-michel": {
+   "voisins": [
+    "hyper-centre",
+    "meaulens-saint-gery",
+    "saint-sauveur"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Pôle Éducatif du Val de Scarpe"
+    ]
+   }
+  },
+  "saint-pol": {
+   "voisins": [
+    "blancs-monts-baudimont"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Charles Péguy",
+     "Groupe Scolaire Voltaire",
+     "École Charles Péguy",
+     "École Maternelle Voltaire"
+    ],
+    "sante": [
+     "Hôpital Privé Arras les Bonnettes"
+    ],
+    "sport": [
+     "Salle Voltaire"
+    ],
+    "culture": [
+     "Médiathèque Verlaine",
+     "le Pharos"
+    ],
+    "superieur": [
+     "Institut de Formation en Soins Infirmiers Croix Rouge Française"
+    ]
+   }
+  },
+  "saint-sauveur": {
+   "voisins": [
+    "hyper-centre",
+    "quartier-universitaire",
+    "ronville",
+    "saint-michel"
+   ],
+   "equipements": {
+    "sport": [
+     "Salle Giraudon"
+    ],
+    "transport": [
+     "Gare Routière d'Arras",
+     "Gare d'Arras"
+    ]
+   }
+  },
+  "vauban": {
+   "voisins": [
+    "faubourg-d-amiens",
+    "hyper-centre",
+    "jean-jaures-cheminots",
+    "prefecture",
+    "ronville"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jehan Bodel",
+     "École Oscar Cléret",
+     "École les Louez Dieu"
+    ]
+   }
+  }
+ }
+}

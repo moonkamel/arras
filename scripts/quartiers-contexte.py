@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Équipements et quartiers voisins de chaque quartier d'Arras, pour donner à
+chaque page quartier un contenu propre.
+
+Usage : python3 scripts/quartiers-contexte.py > data/seo-contexte.json
+Puis : node scripts/build-seo.js
+
+- Équipements : IGN BD TOPO (Géoplateforme, Licence Ouverte), couches
+  « zone d'activité ou d'intérêt » et « équipement de transport ». Un
+  équipement est rattaché au quartier (zone IRIS) qui contient son centre.
+  Seules quelques catégories utiles à un acheteur sont gardées (écoles,
+  enseignement supérieur, santé, sport, parcs, culture, gare), et seulement
+  les équipements nommés.
+- Voisins : deux quartiers sont voisins quand leurs contours se touchent
+  (sommets à moins de 25 m), d'après data/iris-arras.geojson.
+"""
+import json
+import math
+import sys
+import urllib.parse
+import urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+WFS = 'https://data.geopf.fr/wfs/ows'
+BBOX = '50.265,2.72,50.315,2.82,urn:ogc:def:crs:EPSG::4326'
+LAYERS = ['BDTOPO_V3:zone_d_activite_ou_d_interet', 'BDTOPO_V3:equipement_de_transport']
+
+# (nature, nature détaillée ou None) → rubrique de la page.
+SCHOOL = {'Enseignement primaire', 'Collège', 'Lycée'}
+HIGHER = {'Enseignement supérieur', 'Université'}
+HEALTH = {'Hôpital', 'Etablissement hospitalier'}
+SPORT = {'Piscine', 'Stade', 'Complexe sportif couvert', 'Hippodrome', 'Golf'}
+GREEN = {'Parc', 'Square', 'Jardin botanique'}
+CULTURE = {'Musée', 'Salle de spectacle ou conférence', 'Vestige archéologique'}
+CULTURE_DETAIL = {'Médiathèque', 'Cathédrale', 'Citadelle'}
+TRANSPORT = {'Gare voyageurs uniquement', 'Gare voyageurs et fret', 'Gare routière'}
+MONUMENTS = {'la Carrière Wellington', 'Mur des Fusillés'}
+
+
+def rubric(p):
+    nature, detail, name = p.get('nature'), p.get('nature_detaillee'), p.get('toponyme')
+    if not name:
+        return None
+    if nature in SCHOOL:
+        return 'ecoles'
+    if nature in HIGHER:
+        return 'superieur'
+    if nature in HEALTH:
+        return 'sante'
+    if nature in SPORT:
+        return 'sport'
+    if nature == 'Espace public' and detail in GREEN:
+        return 'verts'
+    if nature in CULTURE or detail in CULTURE_DETAIL or name in MONUMENTS:
+        return 'culture'
+    if nature in TRANSPORT:
+        return 'transport'
+    return None
+
+
+def fetch(layer):
+    q = urllib.parse.urlencode({
+        'SERVICE': 'WFS', 'VERSION': '2.0.0', 'REQUEST': 'GetFeature', 'TYPENAMES': layer,
+        'OUTPUTFORMAT': 'application/json', 'SRSNAME': 'EPSG:4326', 'BBOX': BBOX, 'COUNT': '5000',
+    })
+    with urllib.request.urlopen(f'{WFS}?{q}', timeout=120) as r:
+        return json.load(r)['features']
+
+
+def points(geom):
+    t, c = geom['type'], geom['coordinates']
+    if t == 'Point':
+        return [c]
+    if t == 'MultiPoint':
+        return c
+    if t == 'Polygon':
+        return c[0]
+    if t == 'MultiPolygon':
+        return [p for poly in c for p in poly[0]]
+    return []
+
+
+def centre(geom):
+    pts = [p[:2] for p in points(geom)]
+    return sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+
+
+def in_ring(x, y, ring):
+    inside = False
+    for i in range(len(ring)):
+        x1, y1 = ring[i][:2]
+        x2, y2 = ring[i - 1][:2]
+        if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+            inside = not inside
+    return inside
+
+
+def contains(geom, x, y):
+    return any(in_ring(x, y, poly[0]) and not any(in_ring(x, y, h) for h in poly[1:])
+               for poly in geom['coordinates'])
+
+
+def metres(a, b):
+    dx = (a[0] - b[0]) * 111320 * math.cos(math.radians(50.29))
+    dy = (a[1] - b[1]) * 110540
+    return math.hypot(dx, dy)
+
+
+def main():
+    iris = json.loads((ROOT / 'data/iris-arras.geojson').read_text())['features']
+    quartiers = json.loads((ROOT / 'data/seo-quartiers.json').read_text())['quartiers']
+    code_to_id = {code: q['id'] for q in quartiers for code in q['iris']}
+    zones = [(code_to_id[f['properties']['code_iris']], f['geometry']) for f in iris
+             if f['properties']['code_iris'] in code_to_id]
+
+    out = {q['id']: {'voisins': [], 'equipements': {}} for q in quartiers}
+
+    # Voisins : contours qui se touchent.
+    verts = {}
+    for qid, geom in zones:
+        verts.setdefault(qid, []).extend(p[:2] for p in points(geom))
+    ids = list(verts)
+    for i, a in enumerate(ids):
+        for b in ids[i + 1:]:
+            if any(metres(p, r) < 25 for p in verts[a][::2] for r in verts[b][::2]):
+                out[a]['voisins'].append(b)
+                out[b]['voisins'].append(a)
+
+    # Équipements.
+    for layer in LAYERS:
+        for f in fetch(layer):
+            p = f['properties']
+            if not f.get('geometry') or p.get('etat_de_l_objet', 'En service') != 'En service':
+                continue
+            key = rubric(p)
+            if not key:
+                continue
+            x, y = centre(f['geometry'])
+            qid = next((qid for qid, geom in zones if contains(geom, x, y)), None)
+            if qid:
+                names = out[qid]['equipements'].setdefault(key, [])
+                if p['toponyme'] not in names:
+                    names.append(p['toponyme'])
+    for v in out.values():
+        v['voisins'].sort()
+        eq = v['equipements']
+        # Un même lieu peut être à la fois jardin et musée (Cité Nature) : une seule rubrique.
+        if 'culture' in eq and 'verts' in eq:
+            eq['verts'] = [n for n in eq['verts'] if n not in eq['culture']]
+            if not eq['verts']:
+                del eq['verts']
+        for names in eq.values():
+            names.sort()
+
+    json.dump({'source': 'IGN BD TOPO (Géoplateforme), Licence Ouverte', 'date': date.today().isoformat(),
+               'quartiers': out}, sys.stdout, ensure_ascii=False, indent=1)
+    sys.stdout.write('\n')
+
+
+if __name__ == '__main__':
+    main()

@@ -8,7 +8,8 @@ const stats = JSON.parse(readFileSync(new URL('../../data/seo-stats.json', impor
 const quartiers = JSON.parse(readFileSync(new URL('../../data/seo-quartiers.json', import.meta.url), 'utf8'));
 const indexHtml = readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8');
 const tendance = JSON.parse(readFileSync(new URL('../../data/seo-tendance.json', import.meta.url), 'utf8'));
-const files = buildSite({ config: CONFIG, stats, quartiers, tendance, indexHtml });
+const contexte = JSON.parse(readFileSync(new URL('../../data/seo-contexte.json', import.meta.url), 'utf8'));
+const files = buildSite({ config: CONFIG, stats, quartiers, tendance, contexte, indexHtml });
 const SITE = new URL('../../site/', import.meta.url);
 
 const pick = (html, re) => html.match(re)?.[1];
@@ -273,4 +274,40 @@ test('page « quel quartier choisir » : classements calculés depuis les ventes
   // Honnêteté : pas de « meilleur quartier », limites rappelées.
   assert.ok(!/meilleur quartier/i.test(text.replace(/Quel est le meilleur quartier/g, '')));
   assert.match(text, /écoles|transports/);
+});
+
+const qPage = (id) => files[`prix-immobilier-arras-${id}.html`];
+
+test('contenu propre : équipements IGN du quartier listés, source citée', () => {
+  for (const q of quartiers.quartiers) {
+    const html = qPage(q.id);
+    for (const names of Object.values(contexte.quartiers[q.id].equipements)) {
+      for (const raw of names) {
+        const n = raw.charAt(0).toUpperCase() + raw.slice(1);
+        assert.ok(html.includes(n.replace(/'/g, '&#39;')) || html.includes(n), `${q.id} : ${n}`);
+      }
+    }
+    assert.match(html, /IGN/);
+  }
+  assert.ok(qPage('saint-sauveur').includes('Gare d&#39;Arras') || qPage('saint-sauveur').includes("Gare d'Arras"));
+});
+
+test('contenu propre : quartiers voisins liés avec leurs prix', () => {
+  for (const q of quartiers.quartiers) {
+    const html = qPage(q.id);
+    const at = html.indexOf('Quartiers voisins');
+    assert.ok(at > 0, q.id);
+    for (const v of contexte.quartiers[q.id].voisins) assert.ok(html.indexOf(`href="/prix-immobilier-arras-${v}.html"`, at) > 0, `${q.id} → ${v}`);
+  }
+});
+
+test('contenu propre : portrait chiffré avec le rang du quartier', () => {
+  const text = (id) => strip(qPage(id));
+  assert.match(text('saint-michel'), /appartements[^.]*le plus cher des \d+ quartiers/);
+  assert.match(text('blancs-monts-baudimont'), /maisons[^.]*le moins cher des \d+ quartiers/);
+  assert.match(text('hyper-centre'), /plus de ventes|le plus actif/);
+  // Sans données de contexte, les pages se construisent quand même.
+  const bare = buildSite({ config: CONFIG, stats, quartiers, tendance, indexHtml });
+  assert.ok(bare['prix-immobilier-arras-vauban.html'].includes('Prix des maisons'));
+  assert.ok(!bare['prix-immobilier-arras-vauban.html'].includes('Quartiers voisins'));
 });
