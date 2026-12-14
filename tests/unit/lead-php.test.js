@@ -1,4 +1,4 @@
-import { test, before, after } from 'node:test';
+import { test, before, after, beforeEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, existsSync, writeFileSync, readdirSync } from 'node:fs';
@@ -28,6 +28,10 @@ before(async () => {
 });
 
 after(() => server?.kill());
+
+// Limites d'envoi remises à zéro avant chaque test (fichier d'état dans LEADS_DIR).
+const LIMITS = () => path.join(dir, 'limits.json');
+beforeEach(() => { if (hasPhp && dir) writeFileSync(LIMITS(), '{}'); });
 
 const lead = (extra = {}) => ({
   prenom: 'Marie', telephone: '+33612345678', email: 'marie@exemple.fr', type: 'maison',
@@ -126,4 +130,92 @@ test('sans e-mail, ou e-mail invalide : seul l\'exploitant est prévenu', opts, 
     const m = mails().slice(before);
     assert.deepEqual(m.map((x) => x.to), ['contact@estimation-arras.fr']);
   }
+});
+
+// --- Sécurité ---------------------------------------------------------------------
+
+test('sécurité : téléphone invalide refusé par le serveur (ni e-mail ni ligne)', opts, async () => {
+  const before = mails().length; const rows = csvRows().length;
+  for (const telephone of ['n importe quoi', '12345', '+1 202 555 0100']) {
+    assert.equal(await (await post(lead({ telephone }))).text(), 'ok');
+  }
+  assert.equal(mails().length, before);
+  assert.equal(csvRows().length, rows);
+});
+
+test('sécurité : prénom publicitaire non repris dans la confirmation', opts, async () => {
+  const before = mails().length;
+  await post(lead({ prenom: 'GAGNEZ 1000 EUR sur http://arnaque.example cliquez vite' }));
+  const mine = mails().slice(before).find((x) => x.to === 'marie@exemple.fr');
+  assert.match(mine.body, /^Bonjour,/);
+  assert.doesNotMatch(mine.body, /arnaque/);
+  for (const prenom of ['Jean-Pierre', "Anne-Sophie d'Hondt", 'Léa']) {
+    writeFileSync(LIMITS(), '{}');
+    const b = mails().length;
+    await post(lead({ prenom }));
+    const m = mails().slice(b).find((x) => x.to === 'marie@exemple.fr');
+    assert.ok(m.body.startsWith(`Bonjour ${prenom},`), prenom);
+  }
+});
+
+test('sécurité : toute formule de tableur est neutralisée, y compris +chiffre', opts, async () => {
+  await post(lead({ commune: '+1+HYPERLINK("http://arnaque.example","Ouvrir")', rue: '-2+3', utm_campaign: '@SUM(1)' }));
+  const last = csvRows().at(-1);
+  assert.match(last, /"'\+1\+HYPERLINK/);
+  assert.match(last, /'-2\+3/);
+  assert.match(last, /'@SUM\(1\)/);
+  assert.match(last, /"06 12 34 56 78"/);
+});
+
+test('sécurité : montants invraisemblables → estimation personnalisée', opts, async () => {
+  for (const [estimation_basse, estimation_haute] of [[1, 999999999], [200000, 150000], ['abc', 180000]]) {
+    writeFileSync(LIMITS(), '{}');
+    const before = mails().length;
+    await post(lead({ estimation_basse, estimation_haute }));
+    const m = mails().slice(before);
+    assert.match(m.find((x) => x.to === 'marie@exemple.fr').body, /estimation personnalisée/);
+    assert.doesNotMatch(m.find((x) => x.to === 'contact@estimation-arras.fr').body, /999 999 999|1 €/);
+  }
+});
+
+test('sécurité : au plus 3 demandes par heure depuis une même adresse IP', opts, async () => {
+  const before = mails().length; const rows = csvRows().length;
+  for (let i = 0; i < 5; i++) await post(lead({ email: `p${i}@exemple.fr` }));
+  const owner = mails().slice(before).filter((x) => x.to === 'contact@estimation-arras.fr');
+  assert.equal(owner.length, 3);
+  assert.equal(csvRows().length, rows + 3);
+});
+
+test('sécurité : une seule confirmation par adresse e-mail en 24 h', opts, async () => {
+  const before = mails().length;
+  await post(lead()); await post(lead());
+  const m = mails().slice(before);
+  assert.equal(m.filter((x) => x.to === 'contact@estimation-arras.fr').length, 2, 'les deux demandes arrivent à l\'exploitant');
+  assert.equal(m.filter((x) => x.to === 'marie@exemple.fr').length, 1);
+});
+
+test('sécurité : au plus 30 confirmations par jour au total', opts, async () => {
+  const now = Math.floor(Date.now() / 1000);
+  writeFileSync(LIMITS(), JSON.stringify({ confirm: Array(30).fill(now - 60) }));
+  const before = mails().length;
+  await post(lead({ email: 'nouveau@exemple.fr' }));
+  const m = mails().slice(before);
+  assert.deepEqual(m.map((x) => x.to), ['contact@estimation-arras.fr']);
+});
+
+test('sécurité : le fichier d\'état ne contient ni IP ni e-mail en clair', opts, async () => {
+  await post(lead());
+  const state = readFileSync(LIMITS(), 'utf8');
+  assert.doesNotMatch(state, /127\.0\.0\.1|marie@exemple\.fr/);
+});
+
+test('sécurité : derrière un CDN, deux visiteurs distincts ne partagent pas la limite', opts, async () => {
+  const before = mails().length;
+  for (let i = 0; i < 3; i++) await post(lead({ email: `a${i}@exemple.fr` }));
+  const res = await fetch(`${base}/lead.php`, {
+    method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8', 'X-Forwarded-For': '203.0.113.7' },
+    body: JSON.stringify(lead({ email: 'autre@exemple.fr' })),
+  });
+  assert.equal(await res.text(), 'ok');
+  assert.equal(mails().slice(before).filter((x) => x.to === 'contact@estimation-arras.fr').length, 4);
 });

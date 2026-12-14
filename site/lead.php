@@ -11,6 +11,13 @@ const SENDER = 'contact@estimation-arras.fr';
 const SITE = 'estimation-arras.fr';
 const TOKEN = 'arras-W2yZdmZ'; // identique à lead.token dans config.js
 const MIN_ELAPSED_MS = 4000;
+// Limites anti-abus (le jeton et le délai sont visibles par tous : seule la
+// vérification côté serveur protège réellement l'adresse d'envoi).
+const MAX_PER_IP_HOUR = 3;        // demandes acceptées par adresse IP et par heure
+const MAX_CONFIRM_DAY = 30;       // e-mails de confirmation envoyés par jour, au total
+const CONFIRM_EMAIL_DELAY = 86400; // une confirmation par adresse e-mail toutes les 24 h
+const MIN_PRICE = 10000;
+const MAX_PRICE = 5000000;
 const ETATS = ['a_renover' => 'À rénover', 'bon_etat' => 'Bon état', 'refait_neuf' => 'Refait à neuf'];
 const PROJETS = [
     'vendre_3_mois' => 'Vendre dans les 3 mois',
@@ -32,6 +39,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     exit('');
 }
 
+/** "06 12 34 56 78", "+33 6…", "0033 6…" → "+33612345678", sinon null. */
+function normalize_phone($input) {
+    if (!is_string($input)) return null;
+    $d = preg_replace('/[\s.\-()]/', '', $input);
+    if (strncmp($d, '+33', 3) === 0) $d = '0' . substr($d, 3);
+    elseif (strncmp($d, '0033', 4) === 0) $d = '0' . substr($d, 4);
+    return preg_match('/^0[1-9]\d{8}$/', $d) ? '+33' . substr($d, 1) : null;
+}
+
 $raw = file_get_contents('php://input', false, null, 0, 20000);
 $lead = json_decode($raw === false ? '' : $raw, true);
 
@@ -40,8 +56,62 @@ if (!is_array($lead)
     || !empty($lead['hp'])
     || !is_numeric($lead['elapsed_ms'] ?? null) || $lead['elapsed_ms'] < MIN_ELAPSED_MS
     || ($lead['token'] ?? '') !== TOKEN
-    || trim((string) ($lead['telephone'] ?? '')) === '') {
+    || normalize_phone($lead['telephone'] ?? null) === null) {
     exit('ok');
+}
+$lead['telephone'] = normalize_phone($lead['telephone']);
+
+// Fourchette plausible uniquement, sinon « estimation personnalisée ».
+$low = $lead['estimation_basse'] ?? '';
+$high = $lead['estimation_haute'] ?? '';
+if (!(is_numeric($low) && is_numeric($high) && $low >= MIN_PRICE && $high <= MAX_PRICE && $low < $high)) {
+    $lead['estimation_basse'] = $lead['estimation_haute'] = '';
+}
+
+// --- Limites d'envoi (fichier d'état hors du dossier public, identifiants hachés) ---
+$dir = getenv('LEADS_DIR') ?: dirname(__DIR__) . '/leads';
+if (!is_dir($dir)) @mkdir($dir, 0700, true);
+$now = time();
+$hash = function ($v) { return substr(hash('sha256', 'estimation-arras|' . strtolower(trim($v))), 0, 24); };
+// Derrière un CDN, tous les visiteurs partagent l'IP du CDN : on tient aussi compte
+// de l'adresse d'origine transmise, pour ne jamais bloquer de vrais visiteurs.
+$ipKey = $hash(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))[0]));
+$emailRaw = is_string($lead['email'] ?? null) ? trim($lead['email']) : '';
+$emailKey = $emailRaw !== '' ? $hash($emailRaw) : '';
+$sendConfirm = false;
+$lh = @fopen($dir . '/limits.json', 'c+');
+if ($lh) {
+    flock($lh, LOCK_EX);
+    $state = json_decode(stream_get_contents($lh) ?: '{}', true);
+    if (!is_array($state)) $state = [];
+    $ips = is_array($state['ip'] ?? null) ? $state['ip'] : [];
+    $emails = is_array($state['email'] ?? null) ? $state['email'] : [];
+    $confirm = is_array($state['confirm'] ?? null) ? $state['confirm'] : [];
+    // Purge des entrées anciennes.
+    foreach ($ips as $k => $list) {
+        $ips[$k] = array_values(array_filter((array) $list, function ($t) use ($now) { return $t > $now - 3600; }));
+        if (!$ips[$k]) unset($ips[$k]);
+    }
+    $emails = array_filter($emails, function ($t) use ($now) { return $t > $now - CONFIRM_EMAIL_DELAY; });
+    $confirm = array_values(array_filter($confirm, function ($t) use ($now) { return $t > $now - 86400; }));
+
+    $blocked = count($ips[$ipKey] ?? []) >= MAX_PER_IP_HOUR;
+    if (!$blocked) {
+        $ips[$ipKey][] = $now;
+        if ($emailKey !== '' && filter_var($emailRaw, FILTER_VALIDATE_EMAIL)
+            && !isset($emails[$emailKey]) && count($confirm) < MAX_CONFIRM_DAY) {
+            $sendConfirm = true;
+            $emails[$emailKey] = $now;
+            $confirm[] = $now;
+        }
+    }
+    ftruncate($lh, 0);
+    rewind($lh);
+    fwrite($lh, json_encode(['ip' => $ips, 'email' => $emails, 'confirm' => $confirm]));
+    fflush($lh);
+    flock($lh, LOCK_UN);
+    fclose($lh);
+    if ($blocked) exit('ok');
 }
 
 $value = function ($key) use ($lead) {
@@ -65,12 +135,10 @@ foreach (COLUMNS as $key) {
     if ($key === 'etat') $v = ETATS[$v] ?? $v;
     if ($key === 'telephone') $v = $phone($v);
     // Empêche le tableur d'interpréter une saisie comme formule.
-    $row[] = preg_match('/^(=|@|[+\-]\D)/', $v) ? "'" . $v : $v;
+    $row[] = preg_match('/^[=+\-@]/', $v) ? "'" . $v : $v;
 }
 
 // --- Fichier tableur, hors du dossier public -----------------------------------
-$dir = getenv('LEADS_DIR') ?: dirname(__DIR__) . '/leads';
-if (!is_dir($dir)) @mkdir($dir, 0700, true);
 $file = $dir . '/leads.csv';
 // Colonnes changées depuis la création du fichier : on le met de côté et on en
 // commence un nouveau, pour que chaque colonne reste sous le bon titre.
@@ -144,7 +212,7 @@ $send(RECIPIENT, $subject, $body, $headers);
 
 // --- Confirmation au visiteur (s'il a laissé une adresse valide) ---------------
 // Pas de nom de conseiller : signature du service uniquement.
-if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+if ($sendConfirm && filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $tel = $phone($value('telephone'));
     $masked = preg_match('/^(\d{2}) \d{2} \d{2} \d{2} (\d{2})$/', $tel, $m) ? $m[1] . ' •• •• •• ' . $m[2] : $tel;
     $low = $lead['estimation_basse'] ?? '';
@@ -152,7 +220,8 @@ if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $range = is_numeric($low) && is_numeric($high)
         ? 'D\'après vos réponses, votre bien est estimé entre ' . $euros($low) . ' et ' . $euros($high) . '.'
         : 'Votre bien nécessite une estimation personnalisée.';
-    $hello = $value('prenom') !== '' && !preg_match('/^[=@+\-]/', $value('prenom')) ? 'Bonjour ' . $value('prenom') . ',' : 'Bonjour,';
+    // Prénom repris seulement s'il ressemble à un prénom (pas de lien ni de publicité).
+    $hello = preg_match("/^\\p{L}[\\p{L} '’\\-]{0,39}$/u", $value('prenom')) ? 'Bonjour ' . $value('prenom') . ',' : 'Bonjour,';
     $confirmation = [
         $hello,
         '',
