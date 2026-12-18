@@ -8,6 +8,12 @@ on:
   push:
     branches: [claude/zen-darwin-rkdu5x, main]
     paths: ['site/**', '.github/workflows/deploy.yml']
+  # Appelé par agents.yml après la publication d'un article.
+  workflow_call:
+    inputs:
+      ref:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       reset_stats:
@@ -26,10 +32,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Appel depuis agents.yml : dernier état de la branche (avec l'article du jour).
+          ref: ${{ inputs.ref || github.ref }}
 
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+
+      - run: npm ci
 
       - name: Vérifications (calcul, formulaire, réception PHP, marques, mentions légales)
         run: |
@@ -56,7 +68,7 @@ jobs:
           "
 
       - name: Remise à zéro du compteur de visites (sur demande)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_stats }}
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.reset_stats == true }}
         env:
           LFTP_PASSWORD: ${{ secrets.OVH_SFTP_PASSWORD }}
         run: |

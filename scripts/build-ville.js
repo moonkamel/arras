@@ -10,7 +10,7 @@
 // Usage : node scripts/build-ville.js <id> [--sortie <dossier>]
 //   sortie par défaut : dist/<id>/
 //   Arras, ville d'origine, se construit dans site/ : npm run build:seo
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildSite } from './seo/build.js';
@@ -96,6 +96,11 @@ export function phpWithConfig(php, config) {
 
 const readJson = (file) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null);
 
+// Articles du rédacteur (villes/<id>/articles/*.json), publiés ou non.
+const readArticles = (dir) => (existsSync(path.join(dir, 'articles'))
+  ? readdirSync(path.join(dir, 'articles')).filter((f) => f.endsWith('.json')).map((f) => readJson(path.join(dir, 'articles', f)))
+  : []);
+
 export async function buildVille(id, { sortie } = {}) {
   const dir = path.join(ROOT, 'villes', id);
   const configFile = path.join(dir, 'config.js');
@@ -132,7 +137,7 @@ export async function buildVille(id, { sortie } = {}) {
   for (const f of MODELES.filter((m) => m !== 'index.html')) write(f, rendered[f]);
 
   const files = buildSite({
-    config, stats, quartiers, tendance: data('seo-tendance.json'), contexte: data('seo-contexte.json'), indexHtml: rendered['index.html'],
+    config, stats, quartiers, tendance: data('seo-tendance.json'), contexte: data('seo-contexte.json'), actualites: readArticles(dir), indexHtml: rendered['index.html'],
   });
   for (const [p, content] of Object.entries(files)) write(p, content);
   return { out, written };

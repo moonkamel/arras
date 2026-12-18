@@ -1,0 +1,360 @@
+{
+ "ville": "valenciennes",
+ "genere": "2026-12-18",
+ "periode": "2022-12 – 2025-12",
+ "derniereVente": "2025-12-31",
+ "faits": [
+  {
+   "id": "prix-maison",
+   "sujet": "prix",
+   "texte": "Prix médian d'une maison à Valenciennes : 1 620 €/m², d'après 905 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 250 €/m² et 2 000 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-maison",
+   "sujet": "prix",
+   "texte": "Une maison à Valenciennes se vend en médiane 140 000 €, pour une surface médiane de 88 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 93 m² de maison à Valenciennes, au prix médian de 1 620 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 154 m² de maison à Valenciennes, au prix médian de 1 620 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-maison",
+   "sujet": "evolution",
+   "texte": "Le prix médian des maisons à Valenciennes est en hausse de 3 % en 2025 par rapport à 2024 : 1 630 €/m² contre 1 580 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-maison",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des maisons à Valenciennes est en baisse de 3 % (1 680 €/m² en 2021, 1 630 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-maison",
+   "sujet": "volume",
+   "texte": "319 maisons ont été vendues à Valenciennes en 2025, contre 263 en 2024 (+21 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-maison",
+   "sujet": "comparaison",
+   "texte": "Les maisons de Valenciennes se vendent 8 % plus cher que dans l'ensemble du secteur : 1 620 €/m² contre 1 500 €/m².",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-maison",
+   "sujet": "commune",
+   "texte": "Saint-Saulve est la commune la plus chère du secteur de Valenciennes pour une maison : 1 870 €/m² (250 ventes), contre 1 100 €/m² à Anzin, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59544"
+  },
+  {
+   "id": "commune-59544-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Saint-Saulve : 1 870 €/m², sur 250 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59544"
+  },
+  {
+   "id": "commune-59459-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Petite-Forêt : 1 620 €/m², sur 134 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59459"
+  },
+  {
+   "id": "commune-59606-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Valenciennes : 1 620 €/m², sur 907 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59606"
+  },
+  {
+   "id": "commune-59032-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Aulnoy-lez-Valenciennes : 1 550 €/m², sur 182 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59032"
+  },
+  {
+   "id": "commune-59383-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Marly : 1 500 €/m², sur 346 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59383"
+  },
+  {
+   "id": "commune-59564-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à La Sentinelle : 1 490 €/m², sur 71 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59564"
+  },
+  {
+   "id": "commune-59302-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Hérin : 1 470 €/m², sur 118 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59302"
+  },
+  {
+   "id": "commune-59079-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Beuvrages : 1 430 €/m², sur 140 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59079"
+  },
+  {
+   "id": "commune-59603-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Trith-Saint-Léger : 1 330 €/m², sur 164 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59603"
+  },
+  {
+   "id": "commune-59112-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Bruay-sur-l'Escaut : 1 310 €/m², sur 293 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59112"
+  },
+  {
+   "id": "commune-59014-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Anzin : 1 100 €/m², sur 317 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59014"
+  },
+  {
+   "id": "commune-hausse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte hausse du secteur pour les maisons : Anzin, en hausse de 12 % entre 2024 et 2025 (1 040 €/m² puis 1 160 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59014"
+  },
+  {
+   "id": "commune-baisse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte baisse du secteur pour les maisons : Petite-Forêt, en baisse de 5 % entre 2024 et 2025 (1 610 €/m² puis 1 530 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59459"
+  },
+  {
+   "id": "quartier-ecart-maison",
+   "sujet": "quartier",
+   "texte": "À Valenciennes, le quartier le plus cher pour une maison est Mons-Romainville (1 900 €/m²), le moins cher Faubourg de Lille (1 020 €/m²) : un écart de 86 %.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "rue-chere-maison",
+   "sujet": "rue",
+   "texte": "Parmi les rues de Valenciennes qui comptent au moins 8 ventes de maisons, la plus chère est Rue Pierre Loti (Vignoble) : 1 960 €/m² en médiane sur 11 ventes.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-maison",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Valenciennes se classe 2e pour le prix médian des maisons (Arras 1 960 €/m², Valenciennes 1 620 €/m², Boulogne-sur-Mer 1 600 €/m², Douai 1 550 €/m², Calais 1 530 €/m², Béthune 1 520 €/m², Saint-Omer 1 510 €/m², Cambrai 1 380 €/m², Lens 1 370 €/m², Saint-Quentin 1 100 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-appartement",
+   "sujet": "prix",
+   "texte": "Prix médian d'un appartement à Valenciennes : 2 000 €/m², d'après 946 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 730 €/m² et 2 360 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-appartement",
+   "sujet": "prix",
+   "texte": "Un appartement à Valenciennes se vend en médiane 106 000 €, pour une surface médiane de 54 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 75 m² d'appartement à Valenciennes, au prix médian de 2 000 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 125 m² d'appartement à Valenciennes, au prix médian de 2 000 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-appartement",
+   "sujet": "evolution",
+   "texte": "Le prix médian des appartements à Valenciennes est en hausse de 1 % en 2025 par rapport à 2024 : 1 960 €/m² contre 1 940 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-appartement",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des appartements à Valenciennes est en hausse de 4 % (1 890 €/m² en 2021, 1 960 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-appartement",
+   "sujet": "volume",
+   "texte": "334 appartements ont été vendus à Valenciennes en 2025, contre 228 en 2024 (+47 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-appartement",
+   "sujet": "comparaison",
+   "texte": "Les appartements de Valenciennes se vendent 2 % plus cher que dans l'ensemble du secteur : 2 000 €/m² contre 1 960 €/m².",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-appartement",
+   "sujet": "commune",
+   "texte": "Aulnoy-lez-Valenciennes est la commune la plus chère du secteur de Valenciennes pour un appartement : 2 830 €/m² (36 ventes), contre 1 260 €/m² à Petite-Forêt, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59032"
+  },
+  {
+   "id": "commune-59032-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Aulnoy-lez-Valenciennes : 2 830 €/m², sur 36 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59032"
+  },
+  {
+   "id": "commune-59544-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Saint-Saulve : 2 050 €/m², sur 86 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59544"
+  },
+  {
+   "id": "commune-59606-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Valenciennes : 2 000 €/m², sur 964 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59606"
+  },
+  {
+   "id": "commune-59383-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Marly : 1 680 €/m², sur 55 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59383"
+  },
+  {
+   "id": "commune-59014-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Anzin : 1 530 €/m², sur 88 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59014"
+  },
+  {
+   "id": "commune-59079-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Beuvrages : 1 500 €/m², sur 19 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59079"
+  },
+  {
+   "id": "commune-59459-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Petite-Forêt : 1 260 €/m², sur 17 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59459"
+  },
+  {
+   "id": "commune-hausse-appartement",
+   "sujet": "evolution",
+   "texte": "Plus forte hausse du secteur pour les appartements : Saint-Saulve, en hausse de 13 % entre 2024 et 2025 (1 870 €/m² puis 2 110 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59544"
+  },
+  {
+   "id": "quartier-ecart-appartement",
+   "sujet": "quartier",
+   "texte": "À Valenciennes, le quartier le plus cher pour un appartement est Faubourg de Paris-Faubourg Sainte-Catherine (2 290 €/m²), le moins cher Dampierre (1 450 €/m²) : un écart de 58 %.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "rue-chere-appartement",
+   "sujet": "rue",
+   "texte": "Parmi les rues de Valenciennes qui comptent au moins 8 ventes d'appartements, la plus chère est Rue Ernest Hiolle Res Posiere (Roleur) : 2 800 €/m² en médiane sur 10 ventes.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-appartement",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Valenciennes se classe 2e pour le prix médian des appartements (Arras 2 410 €/m², Valenciennes 2 000 €/m², Calais 1 950 €/m², Saint-Omer 1 700 €/m², Cambrai 1 680 €/m², Boulogne-sur-Mer 1 650 €/m², Béthune 1 630 €/m², Lens 1 600 €/m², Douai 1 560 €/m², Saint-Quentin 1 120 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "terrain-maison",
+   "sujet": "terrain",
+   "texte": "Dans le secteur de Valenciennes, une maison avec moins de 150 m² de terrain se vend en médiane 1 260 €/m², contre 1 790 €/m² avec plus de 800 m² de terrain.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "maison-appartement",
+   "sujet": "comparaison",
+   "texte": "À Valenciennes, le mètre carré d'appartement (2 000 €/m²) coûte 24 % de plus que celui d'une maison (1 620 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  }
+ ]
+}

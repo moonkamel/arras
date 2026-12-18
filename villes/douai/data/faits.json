@@ -1,0 +1,320 @@
+{
+ "ville": "douai",
+ "genere": "2026-12-18",
+ "periode": "2022-12 – 2025-12",
+ "derniereVente": "2025-12-31",
+ "faits": [
+  {
+   "id": "prix-maison",
+   "sujet": "prix",
+   "texte": "Prix médian d'une maison à Douai : 1 550 €/m², d'après 701 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 200 €/m² et 1 920 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-maison",
+   "sujet": "prix",
+   "texte": "Une maison à Douai se vend en médiane 141 000 €, pour une surface médiane de 89 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 97 m² de maison à Douai, au prix médian de 1 550 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 161 m² de maison à Douai, au prix médian de 1 550 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-maison",
+   "sujet": "evolution",
+   "texte": "Le prix médian des maisons à Douai est en baisse de 2 % en 2025 par rapport à 2024 : 1 530 €/m² contre 1 560 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-maison",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des maisons à Douai est en baisse de 4 % (1 590 €/m² en 2021, 1 530 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-maison",
+   "sujet": "volume",
+   "texte": "243 maisons ont été vendues à Douai en 2025, contre 197 en 2024 (+23 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-maison",
+   "sujet": "comparaison",
+   "texte": "Les maisons de Douai se vendent au même prix que dans les communes voisines : 1 550 €/m² contre 1 530 €/m² pour l'ensemble du secteur.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-maison",
+   "sujet": "commune",
+   "texte": "Lauwin-Planque est la commune la plus chère du secteur de Douai pour une maison : 1 860 €/m² (37 ventes), contre 1 250 €/m² à Waziers, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59334"
+  },
+  {
+   "id": "commune-59334-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Lauwin-Planque : 1 860 €/m², sur 37 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59334"
+  },
+  {
+   "id": "commune-59165-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Cuincy : 1 820 €/m², sur 195 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59165"
+  },
+  {
+   "id": "commune-59509-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Roost-Warendin : 1 740 €/m², sur 170 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59509"
+  },
+  {
+   "id": "commune-59329-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Lambres-lez-Douai : 1 630 €/m², sur 158 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59329"
+  },
+  {
+   "id": "commune-59156-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Courchelettes : 1 590 €/m², sur 70 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59156"
+  },
+  {
+   "id": "commune-59234-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Flers-en-Escrebieux : 1 570 €/m², sur 114 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59234"
+  },
+  {
+   "id": "commune-59178-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Douai : 1 550 €/m², sur 702 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59178"
+  },
+  {
+   "id": "commune-59569-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Sin-le-Noble : 1 420 €/m², sur 416 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59569"
+  },
+  {
+   "id": "commune-59028-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Auby : 1 360 €/m², sur 156 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59028"
+  },
+  {
+   "id": "commune-59170-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Dechy : 1 330 €/m², sur 135 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59170"
+  },
+  {
+   "id": "commune-59654-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Waziers : 1 250 €/m², sur 178 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59654"
+  },
+  {
+   "id": "commune-hausse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte hausse du secteur pour les maisons : Courchelettes, en hausse de 16 % entre 2024 et 2025 (1 460 €/m² puis 1 700 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59156"
+  },
+  {
+   "id": "commune-baisse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte baisse du secteur pour les maisons : Waziers, en baisse de 7 % entre 2024 et 2025 (1 380 €/m² puis 1 280 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59654"
+  },
+  {
+   "id": "quartier-ecart-maison",
+   "sujet": "quartier",
+   "texte": "À Douai, le quartier le plus cher pour une maison est Faubourg de Cambrai et de Paris (1 770 €/m²), le moins cher Hameau de Dorignies (1 230 €/m²) : un écart de 44 %.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "rue-chere-maison",
+   "sujet": "rue",
+   "texte": "Parmi les rues de Douai qui comptent au moins 8 ventes de maisons, la plus chère est Rue Jean de Bologne (Quartier Sous-Préfecture) : 1 720 €/m² en médiane sur 10 ventes.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-maison",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Douai se classe 4e pour le prix médian des maisons (Arras 1 960 €/m², Valenciennes 1 620 €/m², Boulogne-sur-Mer 1 600 €/m², Douai 1 550 €/m², Calais 1 530 €/m², Béthune 1 520 €/m², Saint-Omer 1 510 €/m², Cambrai 1 380 €/m², Lens 1 370 €/m², Saint-Quentin 1 100 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-appartement",
+   "sujet": "prix",
+   "texte": "Prix médian d'un appartement à Douai : 1 560 €/m², d'après 628 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 310 €/m² et 1 930 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-appartement",
+   "sujet": "prix",
+   "texte": "Un appartement à Douai se vend en médiane 95 000 €, pour une surface médiane de 64 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 96 m² d'appartement à Douai, au prix médian de 1 560 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 160 m² d'appartement à Douai, au prix médian de 1 560 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-appartement",
+   "sujet": "evolution",
+   "texte": "Le prix médian des appartements à Douai est en hausse de 11 % en 2025 par rapport à 2024 : 1 670 €/m² contre 1 500 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-appartement",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des appartements à Douai est en hausse de 13 % (1 480 €/m² en 2021, 1 670 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-appartement",
+   "sujet": "volume",
+   "texte": "208 appartements ont été vendus à Douai en 2025, contre 189 en 2024 (+10 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-appartement",
+   "sujet": "comparaison",
+   "texte": "Les appartements de Douai se vendent au même prix que dans les communes voisines : 1 560 €/m² contre 1 530 €/m² pour l'ensemble du secteur.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-appartement",
+   "sujet": "commune",
+   "texte": "Courchelettes est la commune la plus chère du secteur de Douai pour un appartement : 2 140 €/m² (17 ventes), contre 1 560 €/m² à Douai, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59156"
+  },
+  {
+   "id": "commune-59156-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Courchelettes : 2 140 €/m², sur 17 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59156"
+  },
+  {
+   "id": "commune-59329-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Lambres-lez-Douai : 1 750 €/m², sur 18 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59329"
+  },
+  {
+   "id": "commune-59178-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Douai : 1 560 €/m², sur 628 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59178"
+  },
+  {
+   "id": "quartier-ecart-appartement",
+   "sujet": "quartier",
+   "texte": "À Douai, le quartier le plus cher pour un appartement est Hameau de Frais Marais (2 120 €/m²), le moins cher Quartier Casernes Caux Corbineau (1 410 €/m²) : un écart de 50 %.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "rue-chere-appartement",
+   "sujet": "rue",
+   "texte": "Parmi les rues de Douai qui comptent au moins 8 ventes d'appartements, la plus chère est Rue Marguerite de Flandre (Hameau de Frais Marais) : 2 100 €/m² en médiane sur 21 ventes.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-appartement",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Douai se classe 9e pour le prix médian des appartements (Arras 2 410 €/m², Valenciennes 2 000 €/m², Calais 1 950 €/m², Saint-Omer 1 700 €/m², Cambrai 1 680 €/m², Boulogne-sur-Mer 1 650 €/m², Béthune 1 630 €/m², Lens 1 600 €/m², Douai 1 560 €/m², Saint-Quentin 1 120 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "terrain-maison",
+   "sujet": "terrain",
+   "texte": "Dans le secteur de Douai, une maison avec moins de 150 m² de terrain se vend en médiane 1 270 €/m², contre 1 740 €/m² avec plus de 800 m² de terrain.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "maison-appartement",
+   "sujet": "comparaison",
+   "texte": "À Douai, le mètre carré d'appartement (1 560 €/m²) coûte 1 % de plus que celui d'une maison (1 550 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  }
+ ]
+}

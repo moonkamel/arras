@@ -10,5 +10,10 @@
     "build:seo": "node scripts/build-seo.js",
     "build:ville": "node scripts/build-ville.js",
     "nouvelle-ville": "python3 scripts/nouvelle-ville.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
+    "imapflow": "^2.15.0",
+    "mailparser": "^3.15.5"
   }
 }

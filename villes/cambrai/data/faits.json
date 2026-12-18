@@ -1,0 +1,220 @@
+{
+ "ville": "cambrai",
+ "genere": "2026-12-18",
+ "periode": "2022-12 – 2025-12",
+ "derniereVente": "2025-12-31",
+ "faits": [
+  {
+   "id": "prix-maison",
+   "sujet": "prix",
+   "texte": "Prix médian d'une maison à Cambrai : 1 380 €/m², d'après 863 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 080 €/m² et 1 650 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-maison",
+   "sujet": "prix",
+   "texte": "Une maison à Cambrai se vend en médiane 120 000 €, pour une surface médiane de 87 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 109 m² de maison à Cambrai, au prix médian de 1 380 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 181 m² de maison à Cambrai, au prix médian de 1 380 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-maison",
+   "sujet": "evolution",
+   "texte": "Le prix médian des maisons à Cambrai est en baisse de 2 % en 2025 par rapport à 2024 : 1 350 €/m² contre 1 370 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-maison",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des maisons à Cambrai est en hausse de 8 % (1 250 €/m² en 2021, 1 350 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-maison",
+   "sujet": "volume",
+   "texte": "290 maisons ont été vendues à Cambrai en 2025, contre 290 en 2024 (+0 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-maison",
+   "sujet": "comparaison",
+   "texte": "Les maisons de Cambrai se vendent au même prix que dans les communes voisines : 1 380 €/m² contre 1 390 €/m² pour l'ensemble du secteur.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-maison",
+   "sujet": "commune",
+   "texte": "Proville est la commune la plus chère du secteur de Cambrai pour une maison : 1 720 €/m² (88 ventes), contre 1 290 €/m² à Neuville-Saint-Rémy, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59476"
+  },
+  {
+   "id": "commune-59476-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Proville : 1 720 €/m², sur 88 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59476"
+  },
+  {
+   "id": "commune-59244-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Fontaine-Notre-Dame : 1 490 €/m², sur 45 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59244"
+  },
+  {
+   "id": "commune-59488-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Raillencourt-Sainte-Olle : 1 400 €/m², sur 83 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59488"
+  },
+  {
+   "id": "commune-59122-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Cambrai : 1 380 €/m², sur 863 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59122"
+  },
+  {
+   "id": "commune-59206-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Escaudœuvres : 1 300 €/m², sur 114 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59206"
+  },
+  {
+   "id": "commune-59428-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Neuville-Saint-Rémy : 1 290 €/m², sur 140 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59428"
+  },
+  {
+   "id": "commune-hausse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte hausse du secteur pour les maisons : Escaudœuvres, en hausse de 25 % entre 2024 et 2025 (1 170 €/m² puis 1 460 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59206"
+  },
+  {
+   "id": "commune-baisse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte baisse du secteur pour les maisons : Cambrai, en baisse de 2 % entre 2024 et 2025 (1 370 €/m² puis 1 350 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "59122"
+  },
+  {
+   "id": "reseau-maison",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Cambrai se classe 8e pour le prix médian des maisons (Arras 1 960 €/m², Valenciennes 1 620 €/m², Boulogne-sur-Mer 1 600 €/m², Douai 1 550 €/m², Calais 1 530 €/m², Béthune 1 520 €/m², Saint-Omer 1 510 €/m², Cambrai 1 380 €/m², Lens 1 370 €/m², Saint-Quentin 1 100 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-appartement",
+   "sujet": "prix",
+   "texte": "Prix médian d'un appartement à Cambrai : 1 680 €/m², d'après 398 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 380 €/m² et 2 030 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-appartement",
+   "sujet": "prix",
+   "texte": "Un appartement à Cambrai se vend en médiane 85 000 €, pour une surface médiane de 55 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 89 m² d'appartement à Cambrai, au prix médian de 1 680 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 149 m² d'appartement à Cambrai, au prix médian de 1 680 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-appartement",
+   "sujet": "evolution",
+   "texte": "Le prix médian des appartements à Cambrai est en hausse de 1 % en 2025 par rapport à 2024 : 1 700 €/m² contre 1 690 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-appartement",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des appartements à Cambrai est en hausse de 11 % (1 530 €/m² en 2021, 1 700 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-appartement",
+   "sujet": "volume",
+   "texte": "142 appartements ont été vendus à Cambrai en 2025, contre 133 en 2024 (+7 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-appartement",
+   "sujet": "comparaison",
+   "texte": "Les appartements de Cambrai se vendent au même prix que dans les communes voisines : 1 680 €/m² contre 1 680 €/m² pour l'ensemble du secteur.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-appartement",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Cambrai se classe 5e pour le prix médian des appartements (Arras 2 410 €/m², Valenciennes 2 000 €/m², Calais 1 950 €/m², Saint-Omer 1 700 €/m², Cambrai 1 680 €/m², Boulogne-sur-Mer 1 650 €/m², Béthune 1 630 €/m², Lens 1 600 €/m², Douai 1 560 €/m², Saint-Quentin 1 120 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "terrain-maison",
+   "sujet": "terrain",
+   "texte": "Dans le secteur de Cambrai, une maison avec moins de 150 m² de terrain se vend en médiane 1 240 €/m², contre 1 620 €/m² avec plus de 800 m² de terrain.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "maison-appartement",
+   "sujet": "comparaison",
+   "texte": "À Cambrai, le mètre carré d'appartement (1 680 €/m²) coûte 22 % de plus que celui d'une maison (1 380 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  }
+ ]
+}

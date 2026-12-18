@@ -1,0 +1,360 @@
+{
+ "ville": "arras",
+ "genere": "2026-12-18",
+ "periode": "2022-12 – 2025-12",
+ "derniereVente": "2025-12-30",
+ "faits": [
+  {
+   "id": "prix-maison",
+   "sujet": "prix",
+   "texte": "Prix médian d'une maison à Arras : 1 960 €/m², d'après 679 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 1 590 €/m² et 2 320 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-maison",
+   "sujet": "prix",
+   "texte": "Une maison à Arras se vend en médiane 176 000 €, pour une surface médiane de 90 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 77 m² de maison à Arras, au prix médian de 1 960 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-maison-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 128 m² de maison à Arras, au prix médian de 1 960 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-maison",
+   "sujet": "evolution",
+   "texte": "Le prix médian des maisons à Arras est en hausse de 5 % en 2025 par rapport à 2024 : 1 970 €/m² contre 1 870 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-maison",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des maisons à Arras est en hausse de 13 % (1 740 €/m² en 2021, 1 970 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-maison",
+   "sujet": "volume",
+   "texte": "239 maisons ont été vendues à Arras en 2025, contre 208 en 2024 (+15 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-maison",
+   "sujet": "comparaison",
+   "texte": "Les maisons d'Arras se vendent au même prix que dans les communes voisines : 1 960 €/m² contre 1 980 €/m² pour l'ensemble du secteur.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-maison",
+   "sujet": "commune",
+   "texte": "Anzin-Saint-Aubin est la commune la plus chère du secteur d'Arras pour une maison : 2 430 €/m² (80 ventes), contre 1 770 €/m² à Saint-Nicolas, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62037"
+  },
+  {
+   "id": "commune-62037-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Anzin-Saint-Aubin : 2 430 €/m², sur 80 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62037"
+  },
+  {
+   "id": "commune-62744-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Sainte-Catherine : 2 230 €/m², sur 108 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62744"
+  },
+  {
+   "id": "commune-62263-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Dainville : 2 000 €/m², sur 159 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62263"
+  },
+  {
+   "id": "commune-62099-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Beaurains : 1 980 €/m², sur 135 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62099"
+  },
+  {
+   "id": "commune-62817-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Tilloy-lès-Mofflaines : 1 980 €/m², sur 24 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62817"
+  },
+  {
+   "id": "commune-62041-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Arras : 1 960 €/m², sur 681 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62041"
+  },
+  {
+   "id": "commune-62013-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Agny : 1 940 €/m², sur 46 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62013"
+  },
+  {
+   "id": "commune-62753-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Saint-Laurent-Blangy : 1 940 €/m², sur 170 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62753"
+  },
+  {
+   "id": "commune-62004-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Achicourt : 1 920 €/m², sur 201 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62004"
+  },
+  {
+   "id": "commune-62869-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Wailly : 1 870 €/m², sur 27 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62869"
+  },
+  {
+   "id": "commune-62764-maison",
+   "sujet": "commune",
+   "texte": "Prix médian d'une maison à Saint-Nicolas : 1 770 €/m², sur 114 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62764"
+  },
+  {
+   "id": "commune-hausse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte hausse du secteur pour les maisons : Dainville, en hausse de 9 % entre 2024 et 2025 (1 960 €/m² puis 2 140 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62263"
+  },
+  {
+   "id": "commune-baisse-maison",
+   "sujet": "evolution",
+   "texte": "Plus forte baisse du secteur pour les maisons : Sainte-Catherine, en baisse de 5 % entre 2024 et 2025 (2 320 €/m² puis 2 210 €/m²).",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62744"
+  },
+  {
+   "id": "quartier-ecart-maison",
+   "sujet": "quartier",
+   "texte": "À Arras, le quartier le plus cher pour une maison est Vauban (2 430 €/m²), le moins cher Blancs Monts Baudimont (1 700 €/m²) : un écart de 43 %.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "rue-chere-maison",
+   "sujet": "rue",
+   "texte": "Parmi les rues d'Arras qui comptent au moins 8 ventes de maisons, la plus chère est Avenue John F Kennedy (Faubourg d'Amiens) : 2 240 €/m² en médiane sur 14 ventes.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-maison",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Arras se classe 1re pour le prix médian des maisons (Arras 1 960 €/m², Valenciennes 1 620 €/m², Boulogne-sur-Mer 1 600 €/m², Douai 1 550 €/m², Calais 1 530 €/m², Béthune 1 520 €/m², Saint-Omer 1 510 €/m², Cambrai 1 380 €/m², Lens 1 370 €/m², Saint-Quentin 1 100 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-appartement",
+   "sujet": "prix",
+   "texte": "Prix médian d'un appartement à Arras : 2 410 €/m², d'après 904 ventes de décembre 2022 à décembre 2025. La moitié des ventes se situe entre 2 060 €/m² et 2 780 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "prix-median-appartement",
+   "sujet": "prix",
+   "texte": "Un appartement à Arras se vend en médiane 117 000 €, pour une surface médiane de 50 m² (de décembre 2022 à décembre 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-150000",
+   "sujet": "budget",
+   "texte": "Avec 150 000 €, on peut viser environ 62 m² d'appartement à Arras, au prix médian de 2 410 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "budget-appartement-250000",
+   "sujet": "budget",
+   "texte": "Avec 250 000 €, on peut viser environ 104 m² d'appartement à Arras, au prix médian de 2 410 €/m².",
+   "poids": 2,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-appartement",
+   "sujet": "evolution",
+   "texte": "Le prix médian des appartements à Arras est en baisse de 2 % en 2025 par rapport à 2024 : 2 400 €/m² contre 2 440 €/m².",
+   "poids": 5,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "evolution-longue-appartement",
+   "sujet": "evolution",
+   "texte": "Depuis 2021, le prix médian des appartements à Arras est en hausse de 10 % (2 190 €/m² en 2021, 2 400 €/m² en 2025).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "volume-appartement",
+   "sujet": "volume",
+   "texte": "271 appartements ont été vendus à Arras en 2025, contre 258 en 2024 (+5 %).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "ville-secteur-appartement",
+   "sujet": "comparaison",
+   "texte": "Les appartements d'Arras se vendent au même prix que dans les communes voisines : 2 410 €/m² contre 2 410 €/m² pour l'ensemble du secteur.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "commune-chere-appartement",
+   "sujet": "commune",
+   "texte": "Saint-Nicolas est la commune la plus chère du secteur d'Arras pour un appartement : 3 890 €/m² (24 ventes), contre 2 110 €/m² à Sainte-Catherine, la moins chère.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62764"
+  },
+  {
+   "id": "commune-62764-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Saint-Nicolas : 3 890 €/m², sur 24 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62764"
+  },
+  {
+   "id": "commune-62037-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Anzin-Saint-Aubin : 3 020 €/m², sur 16 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62037"
+  },
+  {
+   "id": "commune-62753-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Saint-Laurent-Blangy : 2 470 €/m², sur 49 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62753"
+  },
+  {
+   "id": "commune-62041-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Arras : 2 410 €/m², sur 904 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62041"
+  },
+  {
+   "id": "commune-62004-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Achicourt : 2 370 €/m², sur 58 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62004"
+  },
+  {
+   "id": "commune-62263-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Dainville : 2 230 €/m², sur 15 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62263"
+  },
+  {
+   "id": "commune-62099-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Beaurains : 2 170 €/m², sur 26 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62099"
+  },
+  {
+   "id": "commune-62744-appartement",
+   "sujet": "commune",
+   "texte": "Prix médian d'un appartement à Sainte-Catherine : 2 110 €/m², sur 29 ventes de décembre 2022 à décembre 2025.",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "commune": "62744"
+  },
+  {
+   "id": "quartier-ecart-appartement",
+   "sujet": "quartier",
+   "texte": "À Arras, le quartier le plus cher pour un appartement est Saint-Michel (2 810 €/m²), le moins cher Ronville (2 280 €/m²) : un écart de 23 %.",
+   "poids": 4,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "rue-chere-appartement",
+   "sujet": "rue",
+   "texte": "Parmi les rues d'Arras qui comptent au moins 8 ventes d'appartements, la plus chère est Boulevard Robert Schuman (Méaulens Saint-Géry) : 2 830 €/m² en médiane sur 10 ventes.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "reseau-appartement",
+   "sujet": "comparaison",
+   "texte": "Parmi les 10 villes des Hauts-de-France que nous suivons, Arras se classe 1re pour le prix médian des appartements (Arras 2 410 €/m², Valenciennes 2 000 €/m², Calais 1 950 €/m², Saint-Omer 1 700 €/m², Cambrai 1 680 €/m², Boulogne-sur-Mer 1 650 €/m², Béthune 1 630 €/m², Lens 1 600 €/m², Douai 1 560 €/m², Saint-Quentin 1 120 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "terrain-maison",
+   "sujet": "terrain",
+   "texte": "Dans le secteur d'Arras, une maison avec moins de 150 m² de terrain se vend en médiane 2 020 €/m², contre 2 250 €/m² avec plus de 800 m² de terrain.",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "maison-appartement",
+   "sujet": "comparaison",
+   "texte": "À Arras, le mètre carré d'appartement (2 410 €/m²) coûte 23 % de plus que celui d'une maison (1 960 €/m²).",
+   "poids": 3,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  }
+ ]
+}

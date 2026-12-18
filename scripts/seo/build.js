@@ -5,6 +5,7 @@
 import { articles } from './articles.js';
 import { quartierPages, quartiersSection } from './quartiers.js';
 import { communeContext } from './communes.js';
+import { pagesActualites } from './actualites.js';
 import { aVille, deVille, villePaths } from './ville.js';
 
 export const NBSP = ' ';
@@ -99,6 +100,7 @@ function footerLinks(config) {
     `    <a href="/${P.commune}">Prix par commune</a>\n`,
     has.quartiers ? `    <a href="/${P.rues}">Prix par quartier et par rue</a>\n` : '',
     has.tendance ? `    <a href="/${P.evolution}">Évolution des prix</a>\n` : '',
+    has.actualites ? '    <a href="/actualites.html">Actualités</a>\n' : '',
   ].join('');
 }
 
@@ -250,9 +252,11 @@ ${urls}
  * @param {{config:object, stats:object, indexHtml:string}} input
  * @returns {Record<string,string>} chemin (relatif à site/) → contenu
  */
-export function buildSite({ config: baseConfig, stats, quartiers = null, tendance = null, contexte = null, indexHtml }) {
-  // Pages facultatives : quartiers (zones IRIS) et évolution (données annuelles).
-  const config = { ...baseConfig, pages: { quartiers: Boolean(quartiers), tendance: Boolean(tendance) } };
+export function buildSite({ config: baseConfig, stats, quartiers = null, tendance = null, contexte = null, actualites = [], indexHtml }) {
+  // Pages facultatives : quartiers (zones IRIS), évolution (données annuelles),
+  // actualités (articles publiés par agents/redacteur.js).
+  const actus = actualites.length ? pagesActualites({ config: baseConfig }, actualites) : [];
+  const config = { ...baseConfig, pages: { quartiers: Boolean(quartiers), tendance: Boolean(tendance), actualites: actus.length > 0 } };
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
   const ctx = { config, stats, quartiers, tendance, contexte, years, updated: config.contentUpdated.label };
@@ -264,6 +268,9 @@ export function buildSite({ config: baseConfig, stats, quartiers = null, tendanc
   if (quartiers) Object.assign(files, quartierPages(ctx));
   for (const a of articles(ctx)) {
     files[a.path] = layout({ config, updated: ctx.updated, jsonld: [breadcrumb(config, a.path, a.h1)], ...a });
+  }
+  for (const a of pagesActualites({ config }, actualites)) {
+    files[a.path] = layout({ config, ...a, jsonld: [breadcrumb(config, a.path, a.h1), ...a.jsonld] });
   }
   const marker = /(<!-- seo:prix -->\n)[\s\S]*?(\s*<!-- \/seo:prix -->)/;
   if (!marker.test(indexHtml)) throw new Error('Marqueur <!-- seo:prix --> absent de index.html');
