@@ -116,6 +116,230 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-beau-marais-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Beau Marais à Calais : prix médian d'une maison de 1 580 €/m², sur 84 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 320 €/m² et 1 900 €/m² ; prix médian 147 000 € pour 88 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "beau-marais"
+  },
+  {
+   "id": "quartier-cailloux-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Cailloux à Calais : prix médian d'une maison de 1 480 €/m², sur 92 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 230 €/m² et 1 820 €/m² ; prix médian 114 000 € pour 77 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "cailloux"
+  },
+  {
+   "id": "quartier-calais-nord-esplanade-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Calais Nord Esplanade à Calais : prix médian d'une maison de 2 250 €/m², sur 25 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 930 €/m² et 2 620 €/m² ; prix médian 275 000 € pour 105 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "calais-nord-esplanade"
+  },
+  {
+   "id": "quartier-calais-nord-notre-dame-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Calais Nord Notre-Dame à Calais : prix médian d'une maison de 1 730 €/m², sur 54 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 540 €/m² et 2 290 €/m² ; prix médian 205 000 € pour 98 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "calais-nord-notre-dame"
+  },
+  {
+   "id": "quartier-crevecur-curie-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Crèvecœur Curie à Calais : prix médian d'une maison de 1 510 €/m², sur 106 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 280 €/m² et 1 830 €/m² ; prix médian 125 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "crevecur-curie"
+  },
+  {
+   "id": "quartier-crevecur-massena-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Crèvecœur Massena à Calais : prix médian d'une maison de 1 370 €/m², sur 71 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 220 €/m² et 1 630 €/m² ; prix médian 113 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "crevecur-massena"
+  },
+  {
+   "id": "quartier-fontinettes-einstein-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Fontinettes Einstein à Calais : prix médian d'une maison de 1 470 €/m², sur 100 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 190 €/m² et 1 770 €/m² ; prix médian 130 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "fontinettes-einstein"
+  },
+  {
+   "id": "quartier-fontinettes-fleurs-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Fontinettes Fleurs à Calais : prix médian d'une maison de 1 210 €/m², sur 102 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 000 €/m² et 1 470 €/m² ; prix médian 105 000 € pour 85 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "fontinettes-fleurs"
+  },
+  {
+   "id": "quartier-fort-nieulay-porte-de-paris-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Fort Nieulay-Porte de Paris à Calais : prix médian d'une maison de 1 240 €/m², sur 30 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 990 €/m² et 1 580 €/m² ; prix médian 96 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "fort-nieulay-porte-de-paris"
+  },
+  {
+   "id": "quartier-fort-nieulay-tunis-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Fort Nieulay-Tunis à Calais : prix médian d'une maison de 1 510 €/m², sur 52 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 300 €/m² et 1 800 €/m² ; prix médian 130 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "fort-nieulay-tunis"
+  },
+  {
+   "id": "quartier-fort-nieulay-vauban-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Fort Nieulay-Vauban à Calais : prix médian d'une maison de 1 240 €/m², sur 47 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 030 €/m² et 1 430 €/m² ; prix médian 93 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "fort-nieulay-vauban"
+  },
+  {
+   "id": "quartier-front-de-mer-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Front de Mer à Calais : prix médian d'une maison de 2 710 €/m², sur 22 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 320 €/m² et 3 080 €/m² ; prix médian 315 000 € pour 116 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "front-de-mer"
+  },
+  {
+   "id": "quartier-greuze-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Greuze à Calais : prix médian d'une maison de 1 520 €/m², sur 51 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 300 €/m² et 1 780 €/m² ; prix médian 123 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "greuze"
+  },
+  {
+   "id": "quartier-hotel-de-ville-lafayette-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Hôtel de Ville Lafayette à Calais : prix médian d'une maison de 1 500 €/m², sur 59 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 210 €/m² et 1 830 €/m² ; prix médian 138 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hotel-de-ville-lafayette"
+  },
+  {
+   "id": "quartier-matisse-toulouse-lautrec-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Matisse Toulouse-Lautrec à Calais : prix médian d'une maison de 1 730 €/m², sur 19 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 460 €/m² et 1 860 €/m² ; prix médian 143 000 € pour 79 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "matisse-toulouse-lautrec"
+  },
+  {
+   "id": "quartier-normandie-niemen-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Normandie-Niémen à Calais : prix médian d'une maison de 1 550 €/m², sur 34 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 370 €/m² et 1 630 €/m² ; prix médian 147 000 € pour 95 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "normandie-niemen"
+  },
+  {
+   "id": "quartier-nouvelle-france-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Nouvelle France à Calais : prix médian d'une maison de 1 450 €/m², sur 130 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 130 €/m² et 1 680 €/m² ; prix médian 114 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "nouvelle-france"
+  },
+  {
+   "id": "quartier-petit-courgain-anatole-france-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Courgain Anatole France à Calais : prix médian d'une maison de 1 670 €/m², sur 75 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 360 €/m² et 1 840 €/m² ; prix médian 140 000 € pour 86 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-courgain-anatole-france"
+  },
+  {
+   "id": "quartier-petit-courgain-mivoix-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Courgain Mivoix à Calais : prix médian d'une maison de 1 870 €/m², sur 77 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 690 €/m² et 2 300 €/m² ; prix médian 205 000 € pour 100 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-courgain-mivoix"
+  },
+  {
+   "id": "quartier-petit-courgain-mollien-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Courgain Mollien à Calais : prix médian d'une maison de 1 550 €/m², sur 36 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 260 €/m² et 1 710 €/m² ; prix médian 135 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-courgain-mollien"
+  },
+  {
+   "id": "quartier-petit-courgain-voltaire-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Courgain Voltaire à Calais : prix médian d'une maison de 1 540 €/m², sur 73 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 200 €/m² et 1 770 €/m² ; prix médian 122 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-courgain-voltaire"
+  },
+  {
+   "id": "quartier-petit-pays-delaroche-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Pays Delaroche à Calais : prix médian d'une maison de 1 540 €/m², sur 50 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 280 €/m² et 1 820 €/m² ; prix médian 133 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-pays-delaroche"
+  },
+  {
+   "id": "quartier-petit-pays-michel-ange-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Pays Michel Ange à Calais : prix médian d'une maison de 1 560 €/m², sur 72 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 340 €/m² et 1 980 €/m² ; prix médian 144 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-pays-michel-ange"
+  },
+  {
+   "id": "quartier-pont-du-leu-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Pont du Leu à Calais : prix médian d'une maison de 1 760 €/m², sur 77 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 500 €/m² et 2 060 €/m² ; prix médian 135 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "pont-du-leu"
+  },
+  {
+   "id": "quartier-quartier-vauxhall-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Vauxhall à Calais : prix médian d'une maison de 1 260 €/m², sur 108 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 020 €/m² et 1 650 €/m² ; prix médian 122 000 € pour 85 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-vauxhall"
+  },
+  {
+   "id": "quartier-tournesol-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Tournesol à Calais : prix médian d'une maison de 1 430 €/m², sur 29 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 200 €/m² et 1 700 €/m² ; prix médian 118 000 € pour 86 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "tournesol"
+  },
+  {
+   "id": "quartier-van-grutten-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Van Grutten à Calais : prix médian d'une maison de 1 430 €/m², sur 95 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 130 €/m² et 1 650 €/m² ; prix médian 110 000 € pour 77 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "van-grutten"
+  },
+  {
+   "id": "quartier-virval-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Virval à Calais : prix médian d'une maison de 1 820 €/m², sur 40 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 670 €/m² et 2 010 €/m² ; prix médian 152 000 € pour 82 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "virval"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Calais qui comptent au moins 8 ventes de maisons, la plus chère est Rue Pascal (Petit Courgain Voltaire) : 1 890 €/m² en médiane sur 11 ventes.",
@@ -191,6 +415,94 @@
    "texte": "À Calais, le quartier le plus cher pour un appartement est Front de Mer (2 830 €/m²), le moins cher Hôtel de Ville Lafayette (1 600 €/m²) : un écart de 77 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-calais-nord-esplanade-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Calais Nord Esplanade à Calais : prix médian d'un appartement de 1 990 €/m², sur 61 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 820 €/m² et 2 300 €/m² ; prix médian 150 000 € pour 77 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "calais-nord-esplanade"
+  },
+  {
+   "id": "quartier-calais-nord-notre-dame-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Calais Nord Notre-Dame à Calais : prix médian d'un appartement de 1 910 €/m², sur 106 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 670 €/m² et 2 210 €/m² ; prix médian 102 000 € pour 53 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "calais-nord-notre-dame"
+  },
+  {
+   "id": "quartier-crevecur-curie-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Crèvecœur Curie à Calais : prix médian d'un appartement de 1 780 €/m², sur 22 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 670 €/m² et 1 820 €/m² ; prix médian 138 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "crevecur-curie"
+  },
+  {
+   "id": "quartier-crevecur-massena-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Crèvecœur Massena à Calais : prix médian d'un appartement de 1 690 €/m², sur 32 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 460 €/m² et 2 020 €/m² ; prix médian 100 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "crevecur-massena"
+  },
+  {
+   "id": "quartier-fontinettes-fleurs-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Fontinettes Fleurs à Calais : prix médian d'un appartement de 1 900 €/m², sur 37 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 810 €/m² et 2 170 €/m² ; prix médian 100 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "fontinettes-fleurs"
+  },
+  {
+   "id": "quartier-front-de-mer-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Front de Mer à Calais : prix médian d'un appartement de 2 830 €/m², sur 141 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 180 €/m² et 3 280 €/m² ; prix médian 122 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "front-de-mer"
+  },
+  {
+   "id": "quartier-hotel-de-ville-lafayette-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Hôtel de Ville Lafayette à Calais : prix médian d'un appartement de 1 600 €/m², sur 72 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 360 €/m² et 1 790 €/m² ; prix médian 92 000 € pour 63 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hotel-de-ville-lafayette"
+  },
+  {
+   "id": "quartier-nouvelle-france-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Nouvelle France à Calais : prix médian d'un appartement de 1 950 €/m², sur 22 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 800 €/m² et 2 200 €/m² ; prix médian 112 000 € pour 58 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "nouvelle-france"
+  },
+  {
+   "id": "quartier-petit-pays-michel-ange-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Petit Pays Michel Ange à Calais : prix médian d'un appartement de 2 120 €/m², sur 25 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 880 €/m² et 2 370 €/m² ; prix médian 98 000 € pour 56 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "petit-pays-michel-ange"
+  },
+  {
+   "id": "quartier-quartier-vauxhall-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Vauxhall à Calais : prix médian d'un appartement de 1 840 €/m², sur 56 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 600 €/m² et 2 170 €/m² ; prix médian 104 000 € pour 57 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-vauxhall"
+  },
+  {
+   "id": "quartier-van-grutten-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Van Grutten à Calais : prix médian d'un appartement de 1 860 €/m², sur 31 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 460 €/m² et 2 100 €/m² ; prix médian 65 000 € pour 39 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "van-grutten"
   },
   {
    "id": "rue-chere-appartement",

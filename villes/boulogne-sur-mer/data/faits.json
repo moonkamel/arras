@@ -156,6 +156,94 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-aiglon-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Aiglon à Boulogne-sur-Mer : prix médian d'une maison de 1 660 €/m², sur 27 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 520 €/m² et 1 890 €/m² ; prix médian 148 000 € pour 86 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "aiglon"
+  },
+  {
+   "id": "quartier-ancien-rivage-mont-de-terre-nationale-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Ancien Rivage-Mont de Terre-Nationale à Boulogne-sur-Mer : prix médian d'une maison de 1 320 €/m², sur 44 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 100 €/m² et 1 590 €/m² ; prix médian 115 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "ancien-rivage-mont-de-terre-nationale"
+  },
+  {
+   "id": "quartier-beaurepaire-hors-zac-beaurepaire-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Beaurepaire Hors ZAC Beaurepaire à Boulogne-sur-Mer : prix médian d'une maison de 1 620 €/m², sur 41 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 290 €/m² et 1 780 €/m² ; prix médian 143 000 € pour 97 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "beaurepaire-hors-zac-beaurepaire"
+  },
+  {
+   "id": "quartier-branly-four-a-chaux-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Branly-Four à Chaux à Boulogne-sur-Mer : prix médian d'une maison de 1 510 €/m², sur 64 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 270 €/m² et 1 820 €/m² ; prix médian 124 000 € pour 88 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "branly-four-a-chaux"
+  },
+  {
+   "id": "quartier-brequerecque-village-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Bréquerecque Village à Boulogne-sur-Mer : prix médian d'une maison de 1 660 €/m², sur 93 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 360 €/m² et 2 080 €/m² ; prix médian 156 000 € pour 93 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "brequerecque-village"
+  },
+  {
+   "id": "quartier-gambetta-sainte-beuve-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Gambetta-Sainte-Beuve à Boulogne-sur-Mer : prix médian d'une maison de 2 180 €/m², sur 35 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 600 €/m² et 2 830 €/m² ; prix médian 206 000 € pour 104 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "gambetta-sainte-beuve"
+  },
+  {
+   "id": "quartier-langevin-charles-de-gaulle-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Langevin-Charles de Gaulle à Boulogne-sur-Mer : prix médian d'une maison de 1 910 €/m², sur 26 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 590 €/m² et 2 290 €/m² ; prix médian 202 000 € pour 100 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "langevin-charles-de-gaulle"
+  },
+  {
+   "id": "quartier-montplaisir-henriville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Montplaisir-Henriville à Boulogne-sur-Mer : prix médian d'une maison de 1 580 €/m², sur 32 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 380 €/m² et 1 770 €/m² ; prix médian 142 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "montplaisir-henriville"
+  },
+  {
+   "id": "quartier-saint-pierre-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Pierre à Boulogne-sur-Mer : prix médian d'une maison de 1 590 €/m², sur 95 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 250 €/m² et 1 990 €/m² ; prix médian 123 000 € pour 72 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-pierre"
+  },
+  {
+   "id": "quartier-tivolli-tintelleries-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Tivolli-Tintelleries à Boulogne-sur-Mer : prix médian d'une maison de 1 460 €/m², sur 33 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 170 €/m² et 1 720 €/m² ; prix médian 148 000 € pour 100 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "tivolli-tintelleries"
+  },
+  {
+   "id": "quartier-vieille-ville-dernier-sou-vieil-atre-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Vieille Ville-Dernier Sou-Vieil Âtre à Boulogne-sur-Mer : prix médian d'une maison de 1 700 €/m², sur 62 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 420 €/m² et 2 200 €/m² ; prix médian 142 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vieille-ville-dernier-sou-vieil-atre"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Boulogne-sur-Mer qui comptent au moins 8 ventes de maisons, la plus chère est Rue Panetie (Bréquerecque Village) : 1 840 €/m² en médiane sur 16 ventes.",
@@ -295,6 +383,102 @@
    "texte": "À Boulogne-sur-Mer, le quartier le plus cher pour un appartement est Gambetta-Sainte-Beuve (2 550 €/m²), le moins cher Saint-Pierre (1 320 €/m²) : un écart de 93 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-ancien-rivage-mont-de-terre-nationale-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Ancien Rivage-Mont de Terre-Nationale à Boulogne-sur-Mer : prix médian d'un appartement de 1 500 €/m², sur 66 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 300 €/m² et 2 050 €/m² ; prix médian 77 000 € pour 43 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "ancien-rivage-mont-de-terre-nationale"
+  },
+  {
+   "id": "quartier-beaurepaire-hors-zac-beaurepaire-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Beaurepaire Hors ZAC Beaurepaire à Boulogne-sur-Mer : prix médian d'un appartement de 1 630 €/m², sur 27 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 510 €/m² et 2 220 €/m² ; prix médian 89 000 € pour 55 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "beaurepaire-hors-zac-beaurepaire"
+  },
+  {
+   "id": "quartier-branly-four-a-chaux-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Branly-Four à Chaux à Boulogne-sur-Mer : prix médian d'un appartement de 1 680 €/m², sur 43 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 470 €/m² et 1 950 €/m² ; prix médian 80 000 € pour 49 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "branly-four-a-chaux"
+  },
+  {
+   "id": "quartier-brequerecque-village-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Bréquerecque Village à Boulogne-sur-Mer : prix médian d'un appartement de 1 770 €/m², sur 37 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 420 €/m² et 2 000 €/m² ; prix médian 92 000 € pour 49 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "brequerecque-village"
+  },
+  {
+   "id": "quartier-centre-ville-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Boulogne-sur-Mer : prix médian d'un appartement de 1 580 €/m², sur 179 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 310 €/m² et 1 840 €/m² ; prix médian 78 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-gambetta-sainte-beuve-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Gambetta-Sainte-Beuve à Boulogne-sur-Mer : prix médian d'un appartement de 2 550 €/m², sur 89 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 020 €/m² et 3 180 €/m² ; prix médian 150 000 € pour 66 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "gambetta-sainte-beuve"
+  },
+  {
+   "id": "quartier-langevin-charles-de-gaulle-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Langevin-Charles de Gaulle à Boulogne-sur-Mer : prix médian d'un appartement de 1 670 €/m², sur 49 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 290 €/m² et 2 080 €/m² ; prix médian 108 000 € pour 78 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "langevin-charles-de-gaulle"
+  },
+  {
+   "id": "quartier-liane-daunou-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Liane-Daunou à Boulogne-sur-Mer : prix médian d'un appartement de 1 420 €/m², sur 37 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 270 €/m² et 1 550 €/m² ; prix médian 120 000 € pour 86 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "liane-daunou"
+  },
+  {
+   "id": "quartier-saint-pierre-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Pierre à Boulogne-sur-Mer : prix médian d'un appartement de 1 320 €/m², sur 40 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 140 €/m² et 1 770 €/m² ; prix médian 103 000 € pour 62 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-pierre"
+  },
+  {
+   "id": "quartier-tivolli-tintelleries-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Tivolli-Tintelleries à Boulogne-sur-Mer : prix médian d'un appartement de 1 610 €/m², sur 80 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 340 €/m² et 1 950 €/m² ; prix médian 74 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "tivolli-tintelleries"
+  },
+  {
+   "id": "quartier-vieille-ville-dernier-sou-vieil-atre-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Vieille Ville-Dernier Sou-Vieil Âtre à Boulogne-sur-Mer : prix médian d'un appartement de 1 850 €/m², sur 93 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 560 €/m² et 2 200 €/m² ; prix médian 105 000 € pour 55 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vieille-ville-dernier-sou-vieil-atre"
+  },
+  {
+   "id": "quartier-zac-beaurepaire-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier ZAC Beaurepaire à Boulogne-sur-Mer : prix médian d'un appartement de 1 410 €/m², sur 16 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 300 €/m² et 1 570 €/m² ; prix médian 98 000 € pour 71 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "zac-beaurepaire"
   },
   {
    "id": "rue-chere-appartement",

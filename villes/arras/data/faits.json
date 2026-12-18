@@ -180,6 +180,110 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-blancs-monts-baudimont-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Blancs Monts Baudimont à Arras : prix médian d'une maison de 1 700 €/m², sur 118 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 470 €/m² et 1 950 €/m² ; prix médian 138 000 € pour 81 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "blancs-monts-baudimont"
+  },
+  {
+   "id": "quartier-faubourg-d-amiens-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Faubourg d'Amiens à Arras : prix médian d'une maison de 2 150 €/m², sur 50 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 580 €/m² et 2 510 €/m² ; prix médian 234 000 € pour 108 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "faubourg-d-amiens"
+  },
+  {
+   "id": "quartier-hyper-centre-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Hyper Centre à Arras : prix médian d'une maison de 2 020 €/m², sur 25 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 710 €/m² et 2 310 €/m² ; prix médian 270 000 € pour 140 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hyper-centre"
+  },
+  {
+   "id": "quartier-jean-jaures-cheminots-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Jean Jaurès Cheminots à Arras : prix médian d'une maison de 1 820 €/m², sur 90 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 370 €/m² et 2 130 €/m² ; prix médian 145 000 € pour 82 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "jean-jaures-cheminots"
+  },
+  {
+   "id": "quartier-les-hochettes-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Les Hochettes à Arras : prix médian d'une maison de 1 780 €/m², sur 39 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 640 €/m² et 1 860 €/m² ; prix médian 145 000 € pour 78 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "les-hochettes"
+  },
+  {
+   "id": "quartier-meaulens-saint-gery-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Méaulens Saint-Géry à Arras : prix médian d'une maison de 2 290 €/m², sur 51 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 820 €/m² et 2 850 €/m² ; prix médian 215 000 € pour 105 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "meaulens-saint-gery"
+  },
+  {
+   "id": "quartier-prefecture-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Préfecture à Arras : prix médian d'une maison de 2 080 €/m², sur 37 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 920 €/m² et 2 690 €/m² ; prix médian 260 000 € pour 106 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "prefecture"
+  },
+  {
+   "id": "quartier-quartier-universitaire-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Universitaire à Arras : prix médian d'une maison de 2 000 €/m², sur 42 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 630 €/m² et 2 300 €/m² ; prix médian 192 000 € pour 100 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-universitaire"
+  },
+  {
+   "id": "quartier-ronville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Ronville à Arras : prix médian d'une maison de 2 240 €/m², sur 59 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 760 €/m² et 2 790 €/m² ; prix médian 227 000 € pour 104 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "ronville"
+  },
+  {
+   "id": "quartier-saint-michel-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Michel à Arras : prix médian d'une maison de 2 400 €/m², sur 18 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 080 €/m² et 2 860 €/m² ; prix médian 300 000 € pour 126 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-michel"
+  },
+  {
+   "id": "quartier-saint-pol-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Pol à Arras : prix médian d'une maison de 1 890 €/m², sur 64 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 630 €/m² et 2 200 €/m² ; prix médian 158 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-pol"
+  },
+  {
+   "id": "quartier-saint-sauveur-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Sauveur à Arras : prix médian d'une maison de 2 140 €/m², sur 40 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 580 €/m² et 2 380 €/m² ; prix médian 183 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-sauveur"
+  },
+  {
+   "id": "quartier-vauban-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Vauban à Arras : prix médian d'une maison de 2 430 €/m², sur 46 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 180 €/m² et 2 940 €/m² ; prix médian 400 000 € pour 145 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vauban"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues d'Arras qui comptent au moins 8 ventes de maisons, la plus chère est Avenue John F Kennedy (Faubourg d'Amiens) : 2 240 €/m² en médiane sur 14 ventes.",
@@ -327,6 +431,78 @@
    "texte": "À Arras, le quartier le plus cher pour un appartement est Saint-Michel (2 810 €/m²), le moins cher Ronville (2 280 €/m²) : un écart de 23 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-hyper-centre-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Hyper Centre à Arras : prix médian d'un appartement de 2 290 €/m², sur 249 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 870 €/m² et 2 740 €/m² ; prix médian 137 000 € pour 64 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hyper-centre"
+  },
+  {
+   "id": "quartier-jean-jaures-cheminots-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Jean Jaurès Cheminots à Arras : prix médian d'un appartement de 2 400 €/m², sur 22 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 190 €/m² et 2 630 €/m² ; prix médian 50 000 € pour 20 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "jean-jaures-cheminots"
+  },
+  {
+   "id": "quartier-meaulens-saint-gery-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Méaulens Saint-Géry à Arras : prix médian d'un appartement de 2 460 €/m², sur 89 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 100 €/m² et 2 730 €/m² ; prix médian 134 000 € pour 52 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "meaulens-saint-gery"
+  },
+  {
+   "id": "quartier-prefecture-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Préfecture à Arras : prix médian d'un appartement de 2 320 €/m², sur 102 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 070 €/m² et 2 590 €/m² ; prix médian 133 000 € pour 60 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "prefecture"
+  },
+  {
+   "id": "quartier-quartier-universitaire-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Universitaire à Arras : prix médian d'un appartement de 2 500 €/m², sur 88 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 300 €/m² et 2 790 €/m² ; prix médian 70 000 € pour 30 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-universitaire"
+  },
+  {
+   "id": "quartier-ronville-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Ronville à Arras : prix médian d'un appartement de 2 280 €/m², sur 54 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 920 €/m² et 2 590 €/m² ; prix médian 103 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "ronville"
+  },
+  {
+   "id": "quartier-saint-michel-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Michel à Arras : prix médian d'un appartement de 2 810 €/m², sur 54 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 530 €/m² et 3 120 €/m² ; prix médian 151 000 € pour 57 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-michel"
+  },
+  {
+   "id": "quartier-saint-sauveur-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Sauveur à Arras : prix médian d'un appartement de 2 520 €/m², sur 120 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 210 €/m² et 2 800 €/m² ; prix médian 68 000 € pour 28 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-sauveur"
+  },
+  {
+   "id": "quartier-vauban-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Vauban à Arras : prix médian d'un appartement de 2 500 €/m², sur 56 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 270 €/m² et 2 830 €/m² ; prix médian 173 000 € pour 72 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vauban"
   },
   {
    "id": "rue-chere-appartement",

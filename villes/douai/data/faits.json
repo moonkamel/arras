@@ -180,6 +180,110 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-faubourg-de-cambrai-et-de-paris-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Faubourg de Cambrai et de Paris à Douai : prix médian d'une maison de 1 770 €/m², sur 86 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 520 €/m² et 2 040 €/m² ; prix médian 170 000 € pour 92 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "faubourg-de-cambrai-et-de-paris"
+  },
+  {
+   "id": "quartier-hameau-de-dorignies-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Hameau de Dorignies à Douai : prix médian d'une maison de 1 230 €/m², sur 73 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 980 €/m² et 1 460 €/m² ; prix médian 90 000 € pour 74 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hameau-de-dorignies"
+  },
+  {
+   "id": "quartier-hameau-de-frais-marais-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Hameau de Frais Marais à Douai : prix médian d'une maison de 1 520 €/m², sur 54 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 270 €/m² et 2 060 €/m² ; prix médian 139 000 € pour 86 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hameau-de-frais-marais"
+  },
+  {
+   "id": "quartier-polygone-hameau-de-wagnonville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Polygone Hameau de Wagnonville à Douai : prix médian d'une maison de 1 590 €/m², sur 76 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 270 €/m² et 2 050 €/m² ; prix médian 137 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "polygone-hameau-de-wagnonville"
+  },
+  {
+   "id": "quartier-quartier-casernes-caux-corbineau-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Casernes Caux Corbineau à Douai : prix médian d'une maison de 1 560 €/m², sur 49 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 190 €/m² et 1 900 €/m² ; prix médian 150 000 € pour 99 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-casernes-caux-corbineau"
+  },
+  {
+   "id": "quartier-quartier-charles-bourseul-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Charles Bourseul à Douai : prix médian d'une maison de 1 520 €/m², sur 59 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 280 €/m² et 1 750 €/m² ; prix médian 126 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-charles-bourseul"
+  },
+  {
+   "id": "quartier-quartier-faubourg-d-esquerchin-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Faubourg d'Esquerchin à Douai : prix médian d'une maison de 1 620 €/m², sur 41 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 320 €/m² et 2 050 €/m² ; prix médian 154 000 € pour 88 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-faubourg-d-esquerchin"
+  },
+  {
+   "id": "quartier-quartier-faubourg-de-bethune-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Faubourg de Béthune à Douai : prix médian d'une maison de 1 710 €/m², sur 42 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 320 €/m² et 1 930 €/m² ; prix médian 135 000 € pour 82 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-faubourg-de-bethune"
+  },
+  {
+   "id": "quartier-quartier-nord-est-scarpe-et-derivation-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Nord-Est Scarpe et Dérivation à Douai : prix médian d'une maison de 1 480 €/m², sur 42 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 160 €/m² et 1 760 €/m² ; prix médian 127 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-nord-est-scarpe-et-derivation"
+  },
+  {
+   "id": "quartier-quartier-place-carnot-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Place Carnot à Douai : prix médian d'une maison de 1 600 €/m², sur 35 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 280 €/m² et 2 190 €/m² ; prix médian 195 000 € pour 109 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-place-carnot"
+  },
+  {
+   "id": "quartier-quartier-place-d-armes-et-du-barlet-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Place d'Armes et du Barlet à Douai : prix médian d'une maison de 1 500 €/m², sur 36 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 260 €/m² et 1 760 €/m² ; prix médian 170 000 € pour 120 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-place-d-armes-et-du-barlet"
+  },
+  {
+   "id": "quartier-quartier-residence-gayant-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Résidence Gayant à Douai : prix médian d'une maison de 1 580 €/m², sur 58 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 200 €/m² et 1 980 €/m² ; prix médian 166 000 € pour 100 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-residence-gayant"
+  },
+  {
+   "id": "quartier-quartier-sous-prefecture-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Sous-Préfecture à Douai : prix médian d'une maison de 1 480 €/m², sur 44 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 100 €/m² et 1 870 €/m² ; prix médian 138 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-sous-prefecture"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Douai qui comptent au moins 8 ventes de maisons, la plus chère est Rue Jean de Bologne (Quartier Sous-Préfecture) : 1 720 €/m² en médiane sur 10 ventes.",
@@ -287,6 +391,78 @@
    "texte": "À Douai, le quartier le plus cher pour un appartement est Hameau de Frais Marais (2 120 €/m²), le moins cher Quartier Casernes Caux Corbineau (1 410 €/m²) : un écart de 50 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-hameau-de-frais-marais-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Hameau de Frais Marais à Douai : prix médian d'un appartement de 2 120 €/m², sur 22 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 990 €/m² et 2 330 €/m² ; prix médian 79 000 € pour 38 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "hameau-de-frais-marais"
+  },
+  {
+   "id": "quartier-quartier-casernes-caux-corbineau-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Casernes Caux Corbineau à Douai : prix médian d'un appartement de 1 410 €/m², sur 70 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 140 €/m² et 1 660 €/m² ; prix médian 85 000 € pour 70 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-casernes-caux-corbineau"
+  },
+  {
+   "id": "quartier-quartier-de-la-gare-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier de la Gare à Douai : prix médian d'un appartement de 1 610 €/m², sur 58 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 300 €/m² et 2 060 €/m² ; prix médian 95 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-de-la-gare"
+  },
+  {
+   "id": "quartier-quartier-faubourg-d-esquerchin-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Faubourg d'Esquerchin à Douai : prix médian d'un appartement de 1 700 €/m², sur 21 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 550 €/m² et 2 020 €/m² ; prix médian 96 000 € pour 58 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-faubourg-d-esquerchin"
+  },
+  {
+   "id": "quartier-quartier-nord-est-scarpe-et-derivation-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Nord-Est Scarpe et Dérivation à Douai : prix médian d'un appartement de 1 720 €/m², sur 68 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 320 €/m² et 2 080 €/m² ; prix médian 80 000 € pour 46 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-nord-est-scarpe-et-derivation"
+  },
+  {
+   "id": "quartier-quartier-place-carnot-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Place Carnot à Douai : prix médian d'un appartement de 1 490 €/m², sur 102 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 230 €/m² et 1 730 €/m² ; prix médian 100 000 € pour 73 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-place-carnot"
+  },
+  {
+   "id": "quartier-quartier-place-d-armes-et-du-barlet-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Place d'Armes et du Barlet à Douai : prix médian d'un appartement de 1 540 €/m², sur 121 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 190 €/m² et 1 930 €/m² ; prix médian 90 000 € pour 60 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-place-d-armes-et-du-barlet"
+  },
+  {
+   "id": "quartier-quartier-residence-gayant-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Résidence Gayant à Douai : prix médian d'un appartement de 1 530 €/m², sur 50 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 340 €/m² et 1 720 €/m² ; prix médian 128 000 € pour 88 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-residence-gayant"
+  },
+  {
+   "id": "quartier-quartier-sous-prefecture-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quartier Sous-Préfecture à Douai : prix médian d'un appartement de 1 560 €/m², sur 86 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 390 €/m² et 1 910 €/m² ; prix médian 105 000 € pour 70 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quartier-sous-prefecture"
   },
   {
    "id": "rue-chere-appartement",

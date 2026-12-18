@@ -180,6 +180,134 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-acacias-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Acacias à Valenciennes : prix médian d'une maison de 1 660 €/m², sur 93 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 210 €/m² et 2 110 €/m² ; prix médian 150 000 € pour 99 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "acacias"
+  },
+  {
+   "id": "quartier-chasse-royale-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Chasse Royale à Valenciennes : prix médian d'une maison de 1 440 €/m², sur 31 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 190 €/m² et 1 630 €/m² ; prix médian 130 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "chasse-royale"
+  },
+  {
+   "id": "quartier-dampierre-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Dampierre à Valenciennes : prix médian d'une maison de 1 500 €/m², sur 70 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 160 €/m² et 1 770 €/m² ; prix médian 130 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "dampierre"
+  },
+  {
+   "id": "quartier-dutemple-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Dutemple à Valenciennes : prix médian d'une maison de 1 480 €/m², sur 19 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 180 €/m² et 2 060 €/m² ; prix médian 95 000 € pour 73 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "dutemple"
+  },
+  {
+   "id": "quartier-faubourg-de-lille-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Faubourg de Lille à Valenciennes : prix médian d'une maison de 1 020 €/m², sur 43 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 880 €/m² et 1 320 €/m² ; prix médian 96 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "faubourg-de-lille"
+  },
+  {
+   "id": "quartier-faubourg-de-paris-faubourg-sainte-catherine-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Faubourg de Paris-Faubourg Sainte-Catherine à Valenciennes : prix médian d'une maison de 1 340 €/m², sur 76 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 080 €/m² et 1 720 €/m² ; prix médian 114 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "faubourg-de-paris-faubourg-sainte-catherine"
+  },
+  {
+   "id": "quartier-gare-cannoniers-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Gare-Cannoniers à Valenciennes : prix médian d'une maison de 1 490 €/m², sur 20 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 210 €/m² et 1 850 €/m² ; prix médian 163 000 € pour 124 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "gare-cannoniers"
+  },
+  {
+   "id": "quartier-la-briquette-maison",
+   "sujet": "quartier",
+   "texte": "Quartier La Briquette à Valenciennes : prix médian d'une maison de 1 580 €/m², sur 69 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 390 €/m² et 1 800 €/m² ; prix médian 120 000 € pour 69 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "la-briquette"
+  },
+  {
+   "id": "quartier-mons-romainville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Mons-Romainville à Valenciennes : prix médian d'une maison de 1 900 €/m², sur 73 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 560 €/m² et 2 210 €/m² ; prix médian 182 000 € pour 100 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "mons-romainville"
+  },
+  {
+   "id": "quartier-neuf-bourg-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Neuf-Bourg à Valenciennes : prix médian d'une maison de 1 420 €/m², sur 17 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 340 €/m² et 1 990 €/m² ; prix médian 106 000 € pour 64 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "neuf-bourg"
+  },
+  {
+   "id": "quartier-nungesser-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Nungesser à Valenciennes : prix médian d'une maison de 1 750 €/m², sur 90 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 490 €/m² et 2 160 €/m² ; prix médian 159 000 € pour 93 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "nungesser"
+  },
+  {
+   "id": "quartier-quesnoy-delsaux-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Quesnoy-Delsaux à Valenciennes : prix médian d'une maison de 1 640 €/m², sur 36 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 250 €/m² et 2 130 €/m² ; prix médian 128 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quesnoy-delsaux"
+  },
+  {
+   "id": "quartier-roleur-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Roleur à Valenciennes : prix médian d'une maison de 1 640 €/m², sur 33 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 300 €/m² et 1 900 €/m² ; prix médian 175 000 € pour 106 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "roleur"
+  },
+  {
+   "id": "quartier-saint-michel-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Michel à Valenciennes : prix médian d'une maison de 1 750 €/m², sur 59 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 450 €/m² et 2 080 €/m² ; prix médian 160 000 € pour 93 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-michel"
+  },
+  {
+   "id": "quartier-saint-waast-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Waast à Valenciennes : prix médian d'une maison de 1 490 €/m², sur 95 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 260 €/m² et 1 770 €/m² ; prix médian 130 000 € pour 82 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-waast"
+  },
+  {
+   "id": "quartier-vignoble-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Vignoble à Valenciennes : prix médian d'une maison de 1 900 €/m², sur 81 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 600 €/m² et 2 210 €/m² ; prix médian 182 000 € pour 94 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vignoble"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Valenciennes qui comptent au moins 8 ventes de maisons, la plus chère est Rue Pierre Loti (Vignoble) : 1 960 €/m² en médiane sur 11 ventes.",
@@ -327,6 +455,94 @@
    "texte": "À Valenciennes, le quartier le plus cher pour un appartement est Faubourg de Paris-Faubourg Sainte-Catherine (2 290 €/m²), le moins cher Dampierre (1 450 €/m²) : un écart de 58 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-acacias-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Acacias à Valenciennes : prix médian d'un appartement de 1 870 €/m², sur 24 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 580 €/m² et 2 020 €/m² ; prix médian 95 000 € pour 52 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "acacias"
+  },
+  {
+   "id": "quartier-dampierre-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Dampierre à Valenciennes : prix médian d'un appartement de 1 450 €/m², sur 24 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 360 €/m² et 1 640 €/m² ; prix médian 75 000 € pour 50 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "dampierre"
+  },
+  {
+   "id": "quartier-faubourg-de-paris-faubourg-sainte-catherine-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Faubourg de Paris-Faubourg Sainte-Catherine à Valenciennes : prix médian d'un appartement de 2 290 €/m², sur 86 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 2 060 €/m² et 2 520 €/m² ; prix médian 107 000 € pour 48 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "faubourg-de-paris-faubourg-sainte-catherine"
+  },
+  {
+   "id": "quartier-gare-cannoniers-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Gare-Cannoniers à Valenciennes : prix médian d'un appartement de 2 000 €/m², sur 242 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 750 €/m² et 2 390 €/m² ; prix médian 104 000 € pour 53 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "gare-cannoniers"
+  },
+  {
+   "id": "quartier-mons-romainville-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Mons-Romainville à Valenciennes : prix médian d'un appartement de 2 110 €/m², sur 75 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 820 €/m² et 2 460 €/m² ; prix médian 118 000 € pour 57 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "mons-romainville"
+  },
+  {
+   "id": "quartier-neuf-bourg-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Neuf-Bourg à Valenciennes : prix médian d'un appartement de 1 780 €/m², sur 123 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 580 €/m² et 2 110 €/m² ; prix médian 111 000 € pour 64 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "neuf-bourg"
+  },
+  {
+   "id": "quartier-nungesser-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Nungesser à Valenciennes : prix médian d'un appartement de 2 280 €/m², sur 78 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 980 €/m² et 2 490 €/m² ; prix médian 126 000 € pour 59 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "nungesser"
+  },
+  {
+   "id": "quartier-quesnoy-delsaux-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Quesnoy-Delsaux à Valenciennes : prix médian d'un appartement de 1 850 €/m², sur 81 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 540 €/m² et 2 150 €/m² ; prix médian 120 000 € pour 70 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "quesnoy-delsaux"
+  },
+  {
+   "id": "quartier-roleur-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Roleur à Valenciennes : prix médian d'un appartement de 2 060 €/m², sur 79 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 680 €/m² et 2 530 €/m² ; prix médian 94 000 € pour 53 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "roleur"
+  },
+  {
+   "id": "quartier-saint-michel-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Michel à Valenciennes : prix médian d'un appartement de 1 860 €/m², sur 59 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 740 €/m² et 2 370 €/m² ; prix médian 115 000 € pour 48 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-michel"
+  },
+  {
+   "id": "quartier-vignoble-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Vignoble à Valenciennes : prix médian d'un appartement de 2 030 €/m², sur 53 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 890 €/m² et 2 180 €/m² ; prix médian 97 000 € pour 48 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vignoble"
   },
   {
    "id": "rue-chere-appartement",

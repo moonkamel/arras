@@ -19,7 +19,7 @@ import { creerMessagerie } from '../../agents/lib/email.js';
 import { chargerEtat, chiffrer, dechiffrer, etatVide, sauverEtat } from '../../agents/lib/etat.js';
 import { Page, pdf } from '../../agents/lib/pdf.js';
 import { chargerVille, listeVilles } from '../../agents/lib/villes.js';
-import { choisirFaits, pagesInternes, redigerArticle, slugifier, verifierArticle } from '../../agents/redacteur.js';
+import { choisirFaits, lireVeille, pagesInternes, redigerArticle, slugifier, verifierArticle, veille } from '../../agents/redacteur.js';
 import { buildSite } from '../../scripts/seo/build.js';
 import { markdownEnHtml } from '../../scripts/seo/markdown.js';
 
@@ -189,8 +189,8 @@ test('rédacteur : article publié puis rendu dans le site', async () => {
   const index = '<!-- seo:prix -->\n<!-- /seo:prix --><!-- seo:preuve --><!-- /seo:preuve -->';
   const files = buildSite({ config: arras.config, stats: arras.stats, tendance: arras.tendance, actualites: [a, { ...a, slug: 'brouillon', statut: 'brouillon' }], indexHtml: index });
   const html = files['actualites/prix-maisons-arras-decembre.html'];
-  assert.match(html, /"@type":"Article"/);
-  assert.match(html, /<h2>Les taux<\/h2>/);
+  assert.match(html, /"@type":"NewsArticle"/);
+  assert.match(html, /<h2 id="les-taux">Les taux<\/h2>/);
   assert.match(html, /rel="noopener nofollow">Taux de novembre<\/a>/);
   assert.match(files['actualites.html'], /Prix des maisons à Arras/);
   assert.equal(files['actualites/brouillon.html'], undefined);
@@ -347,4 +347,14 @@ test('relation : bulletin mensuel une fois par mois, clientes seulement', async 
   assert.equal((await envoyerBulletins({ etat, villes, messagerie: reel, date: '2027-01-02' })).envoyes, 1);
   assert.equal((await envoyerBulletins({ etat, villes, messagerie: reel, date: '2027-01-03' })).envoyes, 0);
   assert.equal((await envoyerBulletins({ etat, villes, messagerie: reel, date: '2027-01-15' })).envoyes, 0);
+});
+
+test('rédacteur : veille récente, sources consultées et actualités déjà traitées écartées', async () => {
+  const bloc = (t, d, u) => `TITRE: ${t}\nDATE: ${d}\nURL: ${u}\nRESUME: Résumé.\nCHIFFRES: AUCUN`;
+  const reponse = [bloc('Taux en baisse', '2026-12-17', 'https://a.fr/taux'), bloc('Vieille info', '2026-10-01', 'https://a.fr/vieux'), bloc('Non lue', '2026-12-17', 'https://b.fr/x'), bloc('Déjà vue', '2026-12-18', 'https://a.fr/deja')].join('\n\n');
+  assert.equal(lireVeille(reponse).length, 4);
+  const fc = fauxClient([texte(reponse, { content: [{ type: 'web_search_tool_result', content: ['https://a.fr/taux', 'https://a.fr/vieux', 'https://a.fr/deja'].map((url) => ({ type: 'web_search_result', url, title: url })) }, { type: 'text', text: reponse }] })]);
+  const claude = creerClaude({ client: fc, modele: 'claude-opus-5-5' });
+  const v = await veille({ claude, date: '2026-12-18', ville: arras, theme: { rubrique: 'credit', consigne: () => 'les taux', recul: 4 }, dejaTraitees: ['https://a.fr/deja'] });
+  assert.deepEqual(v.items.map((x) => x.url), ['https://a.fr/taux']);
 });

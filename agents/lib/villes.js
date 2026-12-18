@@ -31,5 +31,5 @@ export function articlesVille(id, racine = RACINE) {
   if (!existsSync(dir)) return [];
   return readdirSync(dir).filter((f) => f.endsWith('.json'))
     .map((f) => JSON.parse(readFileSync(path.join(dir, f), 'utf8')))
-    .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+    .sort((a, b) => (b.publieLe ?? b.date).localeCompare(a.publieLe ?? a.date) || b.slug.localeCompare(a.slug));
 }

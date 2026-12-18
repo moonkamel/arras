@@ -100,6 +100,54 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-centre-ville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Saint-Quentin : prix médian d'une maison de 1 050 €/m², sur 165 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 770 €/m² et 1 420 €/m² ; prix médian 116 000 € pour 97 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-europe-remicourt-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Europe-Remicourt à Saint-Quentin : prix médian d'une maison de 1 290 €/m², sur 304 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 020 €/m² et 1 540 €/m² ; prix médian 117 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "europe-remicourt"
+  },
+  {
+   "id": "quartier-isle-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Isle à Saint-Quentin : prix médian d'une maison de 1 000 €/m², sur 370 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 780 €/m² et 1 220 €/m² ; prix médian 80 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "isle"
+  },
+  {
+   "id": "quartier-saint-jean-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Jean à Saint-Quentin : prix médian d'une maison de 1 030 €/m², sur 163 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 780 €/m² et 1 390 €/m² ; prix médian 75 000 € pour 80 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-jean"
+  },
+  {
+   "id": "quartier-saint-martin-oestres-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Martin-Oestres à Saint-Quentin : prix médian d'une maison de 1 080 €/m², sur 230 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 810 €/m² et 1 450 €/m² ; prix médian 87 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-martin-oestres"
+  },
+  {
+   "id": "quartier-vermandois-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Vermandois à Saint-Quentin : prix médian d'une maison de 1 090 €/m², sur 315 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 780 €/m² et 1 310 €/m² ; prix médian 84 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vermandois"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Saint-Quentin qui comptent au moins 8 ventes de maisons, la plus chère est Avenue Aristide Briand (Europe-Remicourt) : 1 360 €/m² en médiane sur 12 ventes.",
@@ -175,6 +223,38 @@
    "texte": "À Saint-Quentin, le quartier le plus cher pour un appartement est Isle (1 210 €/m²), le moins cher Saint-Martin-Oestres (990 €/m²) : un écart de 22 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-centre-ville-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Saint-Quentin : prix médian d'un appartement de 1 130 €/m², sur 275 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 940 €/m² et 1 370 €/m² ; prix médian 65 000 € pour 59 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-europe-remicourt-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Europe-Remicourt à Saint-Quentin : prix médian d'un appartement de 1 130 €/m², sur 79 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 020 €/m² et 1 320 €/m² ; prix médian 64 000 € pour 51 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "europe-remicourt"
+  },
+  {
+   "id": "quartier-isle-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Isle à Saint-Quentin : prix médian d'un appartement de 1 210 €/m², sur 30 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 960 €/m² et 1 420 €/m² ; prix médian 52 000 € pour 41 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "isle"
+  },
+  {
+   "id": "quartier-saint-martin-oestres-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Martin-Oestres à Saint-Quentin : prix médian d'un appartement de 990 €/m², sur 21 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 860 €/m² et 1 110 €/m² ; prix médian 50 000 € pour 47 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-martin-oestres"
   },
   {
    "id": "rue-chere-appartement",

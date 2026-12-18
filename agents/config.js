@@ -14,10 +14,11 @@ export default {
   villesActives: (env.AGENTS_VILLES || 'arras').split(',').map((s) => s.trim()).filter(Boolean),
 
   redacteur: {
-    articlesParVilleParJour: 1,
+    // Un article par ville à chaque passage (5 passages par jour, voir agents.yml).
+    articlesParVilleParJour: Number(process.env.AGENTS_ARTICLES_PAR_JOUR || 5),
     // Recherche web des actualités du jour (une seule fois par jour, partagée entre villes).
     actualites: true,
-    maxRecherches: 4,
+    maxRecherches: 3,
   },
 
   commercial: {

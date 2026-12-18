@@ -108,6 +108,11 @@ export function genererFaits({ config, stats, tendance, quartiers }, reseau = []
       const [h, b] = [qs[0], qs.at(-1)];
       ajoute(`quartier-ecart-${type}`, 'quartier', `${majuscule(aVille(v))}, le quartier le plus cher pour ${un} est ${h.name} (${formatPpm(h[type].median_ppm)}), le moins cher ${b.name} (${formatPpm(b[type].median_ppm)}) : un écart de ${pctTexte(h[type].median_ppm / b[type].median_ppm - 1)}.`, 4);
     }
+    // Fiche de chaque quartier (sert aux articles « quartier » du plan éditorial).
+    for (const q of (quartiers?.quartiers ?? []).filter((x) => x[type]?.n >= MIN_VENTES && x[type].median_ppm && plausible(x[type].median_ppm, c?.median_ppm))) {
+      const x = q[type];
+      ajoute(`quartier-${q.id}-${type}`, 'quartier', `Quartier ${q.name} ${aVille(v)} : prix médian ${type === 'maison' ? "d'une maison" : "d'un appartement"} de ${formatPpm(x.median_ppm)}, sur ${num(x.n)} ventes ${periode}${x.p25_ppm && x.p75_ppm ? ` ; la moitié des ventes entre ${formatPpm(x.p25_ppm)} et ${formatPpm(x.p75_ppm)}` : ''}${x.median_price && x.median_surface ? ` ; prix médian ${formatEur(x.median_price)} pour ${num(x.median_surface)}${NBSP}m²` : ''}.`, 1, { quartier: q.id });
+    }
     const rues = (quartiers?.rues?.[type] ?? []).filter((r) => r.n >= 8 && plausible(r.median_ppm, c?.median_ppm)).sort((a, b) => b.median_ppm - a.median_ppm);
     if (rues.length >= 3) {
       const r = rues[0];

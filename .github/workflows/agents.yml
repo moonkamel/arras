@@ -1,4 +1,4 @@
-# Tournée quotidienne des agents (analyste, rédacteur, commercial) : voir agents/README.md.
+# Passages des agents (analyste, rédacteur ; commercial à la demande) : voir agents/README.md.
 # L'état (agences, échanges, factures) est chiffré avec le secret AGENTS_ETAT_CLE
 # et rangé sur la branche « agents-etat » : rien de lisible dans ce dépôt public.
 # Les articles publiés sont versionnés puis mis en ligne (workflow deploy.yml).
@@ -6,11 +6,14 @@ name: Agents quotidiens
 
 on:
   schedule:
-    - cron: '23 5 * * *' # chaque jour vers 6 h 23 (heure de Paris en hiver)
+    # Cinq passages par jour, un article par passage. Heures UTC : en hiver
+    # 7 h 07, 10 h 07, 13 h 07, 16 h 07 et 19 h 07 à Paris (une heure plus tard en été).
+    # GitHub peut décaler un passage de quelques minutes aux heures chargées.
+    - cron: '7 6,9,12,15,18 * * *'
   workflow_dispatch:
     inputs:
       seulement:
-        description: "Étapes à lancer (vide = toutes) : analyste,redacteur,commercial"
+        description: "Étapes à lancer (vide = analyste,redacteur) ; ajouter commercial pour la prospection"
         type: string
         default: ''
 
@@ -55,6 +58,7 @@ jobs:
           AGENTS_MODELE: ${{ vars.AGENTS_MODELE }}
           AGENTS_VILLES: ${{ vars.AGENTS_VILLES }}
           AGENTS_RECHERCHES_EMAIL_PAR_JOUR: ${{ vars.AGENTS_RECHERCHES_EMAIL_PAR_JOUR }}
+          AGENTS_ARTICLES_PAR_JOUR: ${{ vars.AGENTS_ARTICLES_PAR_JOUR }}
           AGENTS_ENVOI: ${{ vars.AGENTS_ENVOI }}
           AGENTS_REPONSE_AUTO: ${{ vars.AGENTS_REPONSE_AUTO }}
           AGENTS_EXPEDITEUR_NOM: ${{ vars.AGENTS_EXPEDITEUR_NOM }}
@@ -105,7 +109,7 @@ jobs:
           [ -d villes ] && git add villes/*/articles 2>/dev/null || true
           if git diff --cached --quiet; then echo "Rien de nouveau."; exit 0; fi
           git -c user.name="agents" -c user.email="agents@users.noreply.github.com" commit -qm "Agents : articles et faits du $(date -u +%F)"
-          git push -q
+          git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q
 
   # Les envois faits avec le jeton du workflow ne relancent pas deploy.yml :
   # on l'appelle donc ici quand un article a été publié.

@@ -48,7 +48,7 @@ function compare(price, zone) {
 
 // --- Gabarit ---------------------------------------------------------------
 
-export function layout({ config, path, title, description, h1, body, jsonld = [], updated }) {
+export function layout({ config, path, title, description, h1, body, jsonld = [], updated, bare = false, ogType = 'article' }) {
   const url = path === 'index.html' ? `${config.siteUrl}/` : `${config.siteUrl}/${path}`;
   const ld = jsonld.map((o) => `  <script type="application/ld+json">${JSON.stringify(o)}</script>\n`).join('');
   return `<!doctype html>
@@ -59,7 +59,7 @@ export function layout({ config, path, title, description, h1, body, jsonld = []
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${url}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="${ogType}">
   <meta property="og:url" content="${url}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -67,8 +67,8 @@ export function layout({ config, path, title, description, h1, body, jsonld = []
   <meta name="theme-color" content="${config.brand.primaryColor}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/css/style.css?v=14">
-${ld}</head>
+  <link rel="stylesheet" href="/css/style.css?v=15">
+${config.pages?.actualites ? `  <link rel="alternate" type="application/rss+xml" title="Actualités immobilières ${esc(config.ville.label)}" href="/actualites.xml">\n` : ''}${ld}</head>
 <body>
   <header class="site-header">
     <a class="brand" href="/">
@@ -77,12 +77,12 @@ ${ld}</head>
     </a>
     <a class="header-cta" href="/">Estimer mon bien</a>
   </header>
-  <main class="article">
+${bare ? `  <main class="magazine">\n${body}\n  </main>` : `  <main class="article">
     <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="/">Accueil</a> › <span>${esc(h1)}</span></nav>
     <h1>${esc(h1)}</h1>
     <p class="updated">Mis à jour en ${esc(updated)}</p>
 ${body}
-  </main>
+  </main>`}
   <footer class="site-footer">
 ${footerLinks(config)}    <a href="/mentions-legales.html">Mentions légales</a>
     <a href="/confidentialite.html">Confidentialité</a>
@@ -111,6 +111,13 @@ export const breadcrumb = (config, path, name) => ({
     { '@type': 'ListItem', position: 1, name: 'Accueil', item: `${config.siteUrl}/` },
     { '@type': 'ListItem', position: 2, name, item: `${config.siteUrl}/${path}` },
   ],
+});
+
+/** Fil d'Ariane à plusieurs niveaux : [[href, nom], …], le dernier sans href (page courante). */
+const filAriane = (config, path, crumbs) => ({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: crumbs.map(([href, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${config.siteUrl}${i === crumbs.length - 1 ? `/${path}` : href}` })),
 });
 
 export const cta = (c, text) => `    <div class="cta">
@@ -239,8 +246,11 @@ function proof({ config, stats }) {
 
 // --- Assemblage --------------------------------------------------------------
 
-function sitemap(config, paths, updated) {
-  const urls = paths.map((p) => `  <url><loc>${p === 'index.html' ? `${config.siteUrl}/` : `${config.siteUrl}/${p}`}</loc><lastmod>${updated}</lastmod></url>`).join('\n');
+function sitemap(config, paths, updated, lastmod = {}) {
+  // Les pages d'actualités portent leur propre date ; l'accueil et l'index suivent la dernière publication.
+  const plusRecent = Object.values(lastmod).sort().at(-1);
+  const date = (p) => lastmod[p] ?? (p === 'index.html' && plusRecent > updated ? plusRecent : updated);
+  const urls = paths.map((p) => `  <url><loc>${p === 'index.html' ? `${config.siteUrl}/` : `${config.siteUrl}/${p}`}</loc><lastmod>${date(p)}</lastmod></url>`).join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
@@ -255,8 +265,8 @@ ${urls}
 export function buildSite({ config: baseConfig, stats, quartiers = null, tendance = null, contexte = null, actualites = [], indexHtml }) {
   // Pages facultatives : quartiers (zones IRIS), évolution (données annuelles),
   // actualités (articles publiés par agents/redacteur.js).
-  const actus = actualites.length ? pagesActualites({ config: baseConfig }, actualites) : [];
-  const config = { ...baseConfig, pages: { quartiers: Boolean(quartiers), tendance: Boolean(tendance), actualites: actus.length > 0 } };
+  const actus = pagesActualites({ config: baseConfig, stats }, actualites);
+  const config = { ...baseConfig, pages: { quartiers: Boolean(quartiers), tendance: Boolean(tendance), actualites: actus.pages.length > 0 } };
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
   const ctx = { config, stats, quartiers, tendance, contexte, years, updated: config.contentUpdated.label };
@@ -269,9 +279,12 @@ export function buildSite({ config: baseConfig, stats, quartiers = null, tendanc
   for (const a of articles(ctx)) {
     files[a.path] = layout({ config, updated: ctx.updated, jsonld: [breadcrumb(config, a.path, a.h1)], ...a });
   }
-  for (const a of pagesActualites({ config }, actualites)) {
-    files[a.path] = layout({ config, ...a, jsonld: [breadcrumb(config, a.path, a.h1), ...a.jsonld] });
+  const lastmod = {};
+  for (const a of pagesActualites({ config, stats }, actualites).pages) {
+    files[a.path] = layout({ config, ...a, jsonld: [filAriane(config, a.path, a.crumbs), ...a.jsonld] });
+    lastmod[a.path] = a.lastmod;
   }
+  Object.assign(files, actus.fichiers);
   const marker = /(<!-- seo:prix -->\n)[\s\S]*?(\s*<!-- \/seo:prix -->)/;
   if (!marker.test(indexHtml)) throw new Error('Marqueur <!-- seo:prix --> absent de index.html');
   const proofMarker = /(<!-- seo:preuve -->)[\s\S]*?(<!-- \/seo:preuve -->)/;
@@ -284,12 +297,12 @@ export function buildSite({ config: baseConfig, stats, quartiers = null, tendanc
   files['index.html'] = files['index.html']
     .replace(/\n<!-- seo:actualites -->[\s\S]*?<!-- \/seo:actualites -->/, '')
     .replace(/\n {4}<a href="\/actualites\.html">Actualités<\/a>(?=\n {4}<a href="\/mentions-legales)/, '');
-  if (actus.length) {
+  if (actus.pages.length) {
     files['index.html'] = files['index.html']
-      .replace(/\n(\s*<h2>Questions fréquentes<\/h2>)/, (_, faq) => `${encartAccueil(actualites)}\n${faq}`)
+      .replace(/\n(\s*<h2>Questions fréquentes<\/h2>)/, (_, faq) => `${encartAccueil(actualites, config)}\n${faq}`)
       .replace(/(<footer class="site-footer">\n)/, '$1    <a href="/actualites.html">Actualités</a>\n');
   }
-  files['sitemap.xml'] = sitemap(config, ['index.html', ...Object.keys(files).filter((p) => p.endsWith('.html') && p !== 'index.html')], config.contentUpdated.iso);
+  files['sitemap.xml'] = sitemap(config, ['index.html', ...Object.keys(files).filter((p) => p.endsWith('.html') && p !== 'index.html')], config.contentUpdated.iso, lastmod);
   files['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /stats.php\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`;
   return files;
 }

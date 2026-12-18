@@ -180,6 +180,70 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-beau-marais-gare-d-eau-espace-lafayette-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Beau Marais-Gare d'Eau-Espace Lafayette à Béthune : prix médian d'une maison de 1 550 €/m², sur 98 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 150 €/m² et 1 840 €/m² ; prix médian 136 000 € pour 90 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "beau-marais-gare-d-eau-espace-lafayette"
+  },
+  {
+   "id": "quartier-catorive-mont-sorel-rabat-espace-industriel-fleming-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Catorive Mont Sorel Rabat Espace Industriel Fleming à Béthune : prix médian d'une maison de 1 690 €/m², sur 98 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 230 €/m² et 1 990 €/m² ; prix médian 148 000 € pour 86 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "catorive-mont-sorel-rabat-espace-industriel-fleming"
+  },
+  {
+   "id": "quartier-centre-ville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Béthune : prix médian d'une maison de 1 740 €/m², sur 53 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 560 €/m² et 2 120 €/m² ; prix médian 200 000 € pour 110 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-cheminots-huit-ter-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Cheminots Huit Ter à Béthune : prix médian d'une maison de 1 210 €/m², sur 50 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 070 €/m² et 1 470 €/m² ; prix médian 98 000 € pour 82 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "cheminots-huit-ter"
+  },
+  {
+   "id": "quartier-gare-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Gare à Béthune : prix médian d'une maison de 1 370 €/m², sur 126 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 120 €/m² et 1 720 €/m² ; prix médian 120 000 € pour 88 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "gare"
+  },
+  {
+   "id": "quartier-mont-liebaut-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Mont Liebaut à Béthune : prix médian d'une maison de 1 230 €/m², sur 39 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 100 €/m² et 1 520 €/m² ; prix médian 107 000 € pour 83 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "mont-liebaut"
+  },
+  {
+   "id": "quartier-pierrette-jardin-public-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Pierrette Jardin Public à Béthune : prix médian d'une maison de 1 730 €/m², sur 92 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 350 €/m² et 2 090 €/m² ; prix médian 161 000 € pour 95 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "pierrette-jardin-public"
+  },
+  {
+   "id": "quartier-rue-de-lille-faubourg-d-arras-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Rue de Lille-Faubourg d'Arras à Béthune : prix médian d'une maison de 1 430 €/m², sur 90 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 040 €/m² et 1 770 €/m² ; prix médian 115 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "rue-de-lille-faubourg-d-arras"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Béthune qui comptent au moins 8 ventes de maisons, la plus chère est Avenue Sully (Pierrette Jardin Public) : 1 540 €/m² en médiane sur 14 ventes.",
@@ -287,6 +351,62 @@
    "texte": "À Béthune, le quartier le plus cher pour un appartement est Rue de Lille-Faubourg d'Arras (1 850 €/m²), le moins cher Beau Marais-Gare d'Eau-Espace Lafayette (1 450 €/m²) : un écart de 28 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-beau-marais-gare-d-eau-espace-lafayette-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Beau Marais-Gare d'Eau-Espace Lafayette à Béthune : prix médian d'un appartement de 1 450 €/m², sur 27 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 310 €/m² et 1 650 €/m² ; prix médian 78 000 € pour 53 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "beau-marais-gare-d-eau-espace-lafayette"
+  },
+  {
+   "id": "quartier-catorive-mont-sorel-rabat-espace-industriel-fleming-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Catorive Mont Sorel Rabat Espace Industriel Fleming à Béthune : prix médian d'un appartement de 1 770 €/m², sur 29 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 530 €/m² et 1 950 €/m² ; prix médian 83 000 € pour 51 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "catorive-mont-sorel-rabat-espace-industriel-fleming"
+  },
+  {
+   "id": "quartier-centre-ville-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Béthune : prix médian d'un appartement de 1 690 €/m², sur 107 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 350 €/m² et 2 090 €/m² ; prix médian 84 000 € pour 54 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-cheminots-huit-ter-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Cheminots Huit Ter à Béthune : prix médian d'un appartement de 1 460 €/m², sur 24 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 350 €/m² et 1 610 €/m² ; prix médian 72 000 € pour 48 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "cheminots-huit-ter"
+  },
+  {
+   "id": "quartier-gare-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Gare à Béthune : prix médian d'un appartement de 1 560 €/m², sur 64 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 900 €/m² et 1 780 €/m² ; prix médian 73 000 € pour 60 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "gare"
+  },
+  {
+   "id": "quartier-pierrette-jardin-public-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Pierrette Jardin Public à Béthune : prix médian d'un appartement de 1 780 €/m², sur 62 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 510 €/m² et 2 010 €/m² ; prix médian 84 000 € pour 48 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "pierrette-jardin-public"
+  },
+  {
+   "id": "quartier-rue-de-lille-faubourg-d-arras-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Rue de Lille-Faubourg d'Arras à Béthune : prix médian d'un appartement de 1 850 €/m², sur 34 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 440 €/m² et 1 900 €/m² ; prix médian 29 000 € pour 16 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "rue-de-lille-faubourg-d-arras"
   },
   {
    "id": "rue-chere-appartement",

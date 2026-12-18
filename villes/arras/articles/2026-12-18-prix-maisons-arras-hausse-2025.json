@@ -16,6 +16,8 @@
  ],
  "sources": [],
  "modele": "claude-opus-5-5",
- "statut": "publie",
- "problemes": []
+ "statut": "retire",
+ "problemes": [
+  "retiré : article de données sans actualité"
+ ]
 }

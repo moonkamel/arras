@@ -27,7 +27,7 @@ import { redigerDuJour } from './redacteur.js';
 
 const args = process.argv.slice(2);
 const i = args.indexOf('--seulement');
-const etapes = new Set(i >= 0 ? args[i + 1].split(',') : ['analyste', 'redacteur', 'commercial']);
+const etapes = new Set(i >= 0 ? args[i + 1].split(',') : ['analyste', 'redacteur']);
 const date = process.env.AGENTS_DATE || new Date().toISOString().slice(0, 10);
 const rapport = [];
 const alertes = [];
@@ -63,10 +63,10 @@ if (etapes.has('analyste')) {
 
 if (etapes.has('redacteur') && claude) {
   await etape('rédacteur', async () => {
-    const b = await redigerDuJour({ claude, etat, villes: conf.villesActives, date, actualites: conf.redacteur.actualites, maxRecherches: conf.redacteur.maxRecherches });
+    const b = await redigerDuJour({ claude, etat, villes: conf.villesActives, date, actualites: conf.redacteur.actualites, maxRecherches: conf.redacteur.maxRecherches, parJour: conf.redacteur.articlesParVilleParJour });
     for (const x of b) {
       if (x.statut === 'publie') publie = true;
-      rapport.push(`Rédacteur ${x.ville} : ${x.statut}${x.titre ? ` — « ${x.titre} »` : ''}${x.problemes?.length ? ` (${x.problemes.join(' ; ')})` : ''}`);
+      rapport.push(`Rédacteur ${x.ville} : ${x.statut}${x.rubrique ? ` [${x.rubrique}]` : ''}${x.titre ? ` — « ${x.titre} »` : ''}${x.problemes?.length ? ` (${x.problemes.join(' ; ')})` : ''}`);
     }
     if (publie) {
       for (const id of conf.villesActives) await buildVille(id, id === 'arras' ? { sortie: 'site' } : {});

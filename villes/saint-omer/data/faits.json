@@ -140,6 +140,46 @@
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
   },
   {
+   "id": "quartier-centre-ville-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Saint-Omer : prix médian d'une maison de 1 310 €/m², sur 61 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 080 €/m² et 1 790 €/m² ; prix médian 139 000 € pour 103 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-faubourgs-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Faubourgs à Saint-Omer : prix médian d'une maison de 1 500 €/m², sur 106 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 170 €/m² et 1 820 €/m² ; prix médian 122 000 € pour 87 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "faubourgs"
+  },
+  {
+   "id": "quartier-les-castors-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Les Castors à Saint-Omer : prix médian d'une maison de 1 700 €/m², sur 30 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 350 €/m² et 2 190 €/m² ; prix médian 149 000 € pour 84 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "les-castors"
+  },
+  {
+   "id": "quartier-saint-exupery-saint-michel-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Exupéry Saint-Michel à Saint-Omer : prix médian d'une maison de 1 600 €/m², sur 71 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 330 €/m² et 1 920 €/m² ; prix médian 152 000 € pour 96 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-exupery-saint-michel"
+  },
+  {
+   "id": "quartier-vauban-canal-maison",
+   "sujet": "quartier",
+   "texte": "Quartier Vauban Canal à Saint-Omer : prix médian d'une maison de 1 560 €/m², sur 56 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 210 €/m² et 1 980 €/m² ; prix médian 129 000 € pour 92 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vauban-canal"
+  },
+  {
    "id": "rue-chere-maison",
    "sujet": "rue",
    "texte": "Parmi les rues de Saint-Omer qui comptent au moins 8 ventes de maisons, la plus chère est Boulevard Clemenceau (Saint-Exupéry Saint-Michel) : 1 620 €/m² en médiane sur 10 ventes.",
@@ -215,6 +255,38 @@
    "texte": "À Saint-Omer, le quartier le plus cher pour un appartement est Les Castors (1 800 €/m²), le moins cher Vauban Canal (1 680 €/m²) : un écart de 7 %.",
    "poids": 4,
    "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr"
+  },
+  {
+   "id": "quartier-centre-ville-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Centre Ville à Saint-Omer : prix médian d'un appartement de 1 690 €/m², sur 68 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 470 €/m² et 1 900 €/m² ; prix médian 112 000 € pour 71 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "centre-ville"
+  },
+  {
+   "id": "quartier-les-castors-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Les Castors à Saint-Omer : prix médian d'un appartement de 1 800 €/m², sur 29 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 260 €/m² et 2 100 €/m² ; prix médian 115 000 € pour 74 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "les-castors"
+  },
+  {
+   "id": "quartier-saint-exupery-saint-michel-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Saint-Exupéry Saint-Michel à Saint-Omer : prix médian d'un appartement de 1 770 €/m², sur 20 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 410 €/m² et 2 030 €/m² ; prix médian 101 000 € pour 65 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "saint-exupery-saint-michel"
+  },
+  {
+   "id": "quartier-vauban-canal-appartement",
+   "sujet": "quartier",
+   "texte": "Quartier Vauban Canal à Saint-Omer : prix médian d'un appartement de 1 680 €/m², sur 48 ventes de décembre 2022 à décembre 2025 ; la moitié des ventes entre 1 450 €/m² et 1 960 €/m² ; prix médian 104 000 € pour 64 m².",
+   "poids": 1,
+   "source": "Demandes de valeurs foncières (DVF), DGFiP, data.gouv.fr",
+   "quartier": "vauban-canal"
   },
   {
    "id": "reseau-appartement",
