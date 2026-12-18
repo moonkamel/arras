@@ -70,7 +70,9 @@ export async function trouverEmail(prospect, { fetch = globalThis.fetch, claude 
   const r = await claude.recherche({
     system: SYSTEME,
     prompt: `Agence : ${prospect.nom}${prospect.raisonSociale && prospect.raisonSociale !== prospect.nom ? ` (société ${prospect.raisonSociale})` : ''}, ${prospect.adresse || prospect.commune || ''}. SIRET ${prospect.siret ?? 'inconnu'}.`,
-    maxRecherches: 3,
+    maxRecherches: 2,
+    maxPages: 2,
+    maxContenu: 4000,
     effort: 'low',
     maxTokens: 3000,
   });

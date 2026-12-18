@@ -19,13 +19,15 @@ export function creerClaude({ client, modele }) {
     if (!process.env.ANTHROPIC_API_KEY && !process.env.ANTHROPIC_AUTH_TOKEN) return null;
     client = new Anthropic();
   }
-  const usage = { appels: 0, entree: 0, sortie: 0, recherches: 0 };
+  const usage = { appels: 0, entree: 0, cacheLu: 0, cacheEcrit: 0, sortie: 0, recherches: 0 };
   const repli = AVEC_REPLI.test(modele) ? { betas: ['server-side-fallback-2026-07-01'], fallbacks: 'default' } : {};
 
   async function appel(params) {
     const r = await client.beta.messages.create({ model: modele, ...repli, ...params });
     usage.appels += 1;
     usage.entree += r.usage?.input_tokens ?? 0;
+    usage.cacheLu += r.usage?.cache_read_input_tokens ?? 0;
+    usage.cacheEcrit += r.usage?.cache_creation_input_tokens ?? 0;
     usage.sortie += r.usage?.output_tokens ?? 0;
     usage.recherches += r.usage?.server_tool_use?.web_search_requests ?? 0;
     if (r.stop_reason === 'refusal') throw new ErreurClaude(`Refus du modèle (${r.stop_details?.category ?? 'sans catégorie'})`);
@@ -57,11 +59,14 @@ export function creerClaude({ client, modele }) {
     /**
      * Recherche web : renvoie le texte final et la liste des pages réellement
      * consultées par l'outil (sert à vérifier les sources citées).
+     * Chaque page lue est facturée en tokens d'entrée, et relue à chaque tour :
+     * maxPages et maxContenu (tokens par page) bornent ce coût.
      */
-    async recherche({ system, prompt, maxRecherches = 4, maxTokens = 8000, effort = 'medium', domainesBloques }) {
+    async recherche({ system, prompt, maxRecherches = 4, maxPages = maxRecherches, maxContenu = 6000, maxTokens = 8000, effort = 'medium', domainesBloques }) {
       const outil = { type: 'web_search_20260318', name: 'web_search', max_uses: maxRecherches };
       if (domainesBloques?.length) outil.blocked_domains = domainesBloques;
-      const outils = [outil, { type: 'web_fetch_20260318', name: 'web_fetch', max_uses: maxRecherches }];
+      const outils = [outil];
+      if (maxPages > 0) outils.push({ type: 'web_fetch_20260318', name: 'web_fetch', max_uses: maxPages, max_content_tokens: maxContenu });
       const messages = [{ role: 'user', content: prompt }];
       const pages = new Map();
       for (let tour = 0; tour < 6; tour++) {
@@ -80,9 +85,15 @@ export function creerClaude({ client, modele }) {
   };
 }
 
-/** Coût approximatif en dollars (tarifs publics au 2026-11). */
+/** Coût approximatif en dollars (tarifs publics au 2026-11 ; cache : lecture ×0,1, écriture ×1,25). */
 export function coutEstime(usage, modele) {
   const tarifs = { 'claude-opus-5-5': [4, 20], 'claude-sonnet-5-5': [2, 10], 'claude-haiku-5-5': [0.1, 0.5] };
   const [e, s] = tarifs[modele] ?? [4, 20];
-  return (usage.entree * e + usage.sortie * s) / 1e6 + usage.recherches * 0.01;
+  const entree = usage.entree + 0.1 * (usage.cacheLu ?? 0) + 1.25 * (usage.cacheEcrit ?? 0);
+  return (entree * e + usage.sortie * s) / 1e6 + usage.recherches * 0.01;
+}
+
+/** Différence entre deux relevés d'usage (coût d'une étape). */
+export function ecartUsage(apres, avant) {
+  return Object.fromEntries(Object.keys(apres).map((k) => [k, apres[k] - (avant[k] ?? 0)]));
 }

@@ -19,7 +19,7 @@ import { prospecter } from './commercial/prospection.js';
 import { envoyerBulletins } from './commercial/relation.js';
 import { lireImap, traiterReponses } from './commercial/reponses.js';
 import conf from './config.js';
-import { coutEstime, creerClaude } from './lib/claude.js';
+import { coutEstime, creerClaude, ecartUsage } from './lib/claude.js';
 import { creerMessagerie } from './lib/email.js';
 import { chargerEtat, sauverEtat } from './lib/etat.js';
 import { chargerVille } from './lib/villes.js';
@@ -32,13 +32,19 @@ const date = process.env.AGENTS_DATE || new Date().toISOString().slice(0, 10);
 const rapport = [];
 const alertes = [];
 let publie = false;
+const coutsEtapes = [];
 
 async function etape(nom, f) {
+  const avant = claude ? { ...claude.usage } : null;
   try {
     await f();
   } catch (e) {
     alertes.push(`Étape « ${nom} » en échec : ${e.message}`);
     console.error(`[${nom}]`, e);
+  }
+  if (avant) {
+    const u = ecartUsage(claude.usage, avant);
+    if (u.appels) coutsEtapes.push(`${nom} ${coutEstime(u, claude.modele).toFixed(2)} $ (${u.appels} appels, ${u.recherches} rech., ${Math.round((u.entree + u.cacheLu + u.cacheEcrit) / 1000)}k tokens lus)`);
   }
 }
 
@@ -115,7 +121,7 @@ if (etapes.has('commercial')) {
   rapport.push(`Fichier agences : ${ps.length} (${Object.entries(parStatut).map(([k, v]) => `${v} ${k}`).join(', ') || 'vide'}).`);
 }
 
-if (claude) rapport.push(`Coût Claude du jour : ~${coutEstime(claude.usage, claude.modele).toFixed(2)} $ (${claude.usage.appels} appels, ${claude.usage.recherches} recherches web).`);
+if (claude) rapport.push(`Coût Claude du jour : ~${coutEstime(claude.usage, claude.modele).toFixed(2)} $ (${claude.usage.appels} appels, ${claude.usage.recherches} recherches web)${coutsEtapes.length ? ` — ${coutsEtapes.join(' ; ')}` : ''}.`);
 const texte = `Rapport des agents — ${date}\n\n${rapport.map((l) => `- ${l}`).join('\n')}${alertes.length ? `\n\nÀ TRAITER :\n${alertes.map((l) => `- ${l}`).join('\n')}` : ''}\n`;
 console.log(texte);
 etat.journal.push({ date, rapport, alertes });

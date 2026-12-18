@@ -13,7 +13,7 @@ import { facturer, factureEnPdf, moisAFacturer, relancerFactures, vendeurIncompl
 import { planifier, prospecter, redigerEmail } from '../../agents/commercial/prospection.js';
 import { classerSimple, traiterReponses } from '../../agents/commercial/reponses.js';
 import { envoyerBulletins } from '../../agents/commercial/relation.js';
-import { creerClaude } from '../../agents/lib/claude.js';
+import { coutEstime, creerClaude, ecartUsage } from '../../agents/lib/claude.js';
 import { chiffresNonSources, nombres } from '../../agents/lib/chiffres.js';
 import { creerMessagerie } from '../../agents/lib/email.js';
 import { chargerEtat, chiffrer, dechiffrer, etatVide, sauverEtat } from '../../agents/lib/etat.js';
@@ -113,6 +113,17 @@ test('Claude : recherche web, reprise après pause, pages consultées', async ()
   assert.equal(r.texte, 'Résumé');
   assert.deepEqual(r.pages.map((x) => x.url), ['https://a.fr/1', 'https://b.fr/2']);
   assert.equal(fc.appels[1].messages.at(-1).role, 'assistant');
+  const fetchOutil = fc.appels[0].tools.find((t) => t.name === 'web_fetch');
+  assert.equal(fetchOutil.max_content_tokens, 6000);
+  const fs = fauxClient([texte('ok')]);
+  await creerClaude({ client: fs, modele: 'claude-opus-5-5' }).recherche({ system: 's', prompt: 'p', maxPages: 0 });
+  assert.equal(fs.appels[0].tools.length, 1);
+});
+
+test('Claude : coût estimé, cache compris, et écart par étape', () => {
+  const u = { appels: 2, entree: 1e6, cacheLu: 1e6, cacheEcrit: 0, sortie: 0, recherches: 10 };
+  assert.equal(coutEstime(u, 'claude-opus-5-5').toFixed(2), '4.50');
+  assert.deepEqual(ecartUsage(u, { ...u, appels: 1, recherches: 4 }), { appels: 1, entree: 0, cacheLu: 0, cacheEcrit: 0, sortie: 0, recherches: 6 });
 });
 
 test('messagerie : simulation, opposition, appel Brevo', async () => {

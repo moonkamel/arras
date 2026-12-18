@@ -26,7 +26,7 @@ export default {
     premiersContactsParJour: 10,
     relanceApresJours: 7,
     maxRelances: 1,
-    recherchesEmailParJour: 15,
+    recherchesEmailParJour: Number(process.env.AGENTS_RECHERCHES_EMAIL_PAR_JOUR || 15),
     // Réponse automatique aux questions simples ; sinon le brouillon vous est transmis.
     reponseAutomatique: env.AGENTS_REPONSE_AUTO === '1',
     expediteur: {

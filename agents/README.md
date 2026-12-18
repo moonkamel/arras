@@ -47,6 +47,7 @@ Dans **GitHub › Settings › Secrets and variables › Actions** :
 | `AGENTS_PROPRIETAIRE_EMAIL` | Votre adresse, qui reçoit le rapport quotidien. |
 | `IMAP_HOTE`, `IMAP_UTILISATEUR` (`IMAP_PORT`, 993 par défaut) | `ssl0.ovh.net`, `contact@estimation-arras.fr` |
 | `AGENTS_VILLES` | `arras` (villes en ligne, séparées par des virgules) |
+| `AGENTS_RECHERCHES_EMAIL_PAR_JOUR` | `15` par défaut (agences dont on cherche l'adresse chaque jour ; c'est le poste le plus coûteux) |
 | `AGENTS_ENVOI` | `reel`, quand vous avez relu les e-mails simulés |
 | `AGENTS_PRIX_MENSUEL_HT`, `AGENTS_FACTURATION` | `49`, `1`, après la validation juridique |
 | `AGENTS_VENDEUR_NOM`, `_STRUCTURE`, `_SIRET`, `_ADRESSE`, `_EMAIL` | Mentions de vos factures. |
@@ -55,14 +56,18 @@ Dans **GitHub › Settings › Secrets and variables › Actions** :
 
 La planification (`schedule`) ne se déclenche que depuis la branche par défaut du dépôt. On peut aussi lancer la tournée à la main : onglet **Actions › Agents quotidiens › Run workflow**.
 
-## Coûts estimés (par jour, une ville active)
+## Coûts (une ville active)
+
+Le rapport quotidien donne le coût réel de chaque étape (tokens comptés par l'API).
 
 | Poste | Opus 5.5 (par défaut) | Haiku 5.5 |
 |---|---|---|
-| Actualités (recherche web) | ~0,15 $ | ~0,05 $ |
-| Article | ~0,08 $ | < 0,01 $ |
-| E-mails, tri des réponses, recherche d'adresses | ~0,10 $ | < 0,02 $ |
-| **Total mensuel** | **~10 €** | **~2 €** |
+| Actualités (recherche web) | ~0,15 $ / jour | ~0,05 $ |
+| Article | ~0,10 $ / jour | < 0,01 $ |
+| Recherche d'adresses e-mail | ~0,10 à 0,20 $ **par agence**, une seule fois | ~0,03 $ |
+| Rédaction des e-mails, tri des réponses | ~0,05 $ / jour | < 0,01 $ |
+
+La recherche d'adresses domine les premiers jours : la première tournée (15 agences cherchées) a coûté 3,22 $. Une fois le fichier d'agences complété, il reste ~0,30 $ par jour, soit **~9 € par mois** sur Opus (~1 € sur Haiku). Pour limiter la phase de démarrage, baissez `AGENTS_RECHERCHES_EMAIL_PAR_JOUR`.
 
 GitHub Actions est gratuit pour un dépôt public. Brevo est gratuit jusqu'à 300 e-mails par jour.
 

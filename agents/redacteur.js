@@ -49,7 +49,7 @@ Règles impératives :
 export async function actualitesDuJour({ claude, date, villes, maxRecherches = 4 }) {
   const prompt = `Nous sommes le ${date}. Villes suivies : ${villes.join(', ')}.
 Trouve 3 à 6 actualités du logement publiées ces 7 derniers jours, utiles à un propriétaire vendeur dans ces villes ou en France.`;
-  return claude.recherche({ system: SYSTEME_ACTUALITES, prompt, maxRecherches, effort: 'low' });
+  return claude.recherche({ system: SYSTEME_ACTUALITES, prompt, maxRecherches, maxPages: 3, maxContenu: 6000, effort: 'low' });
 }
 
 /** Faits à proposer : les plus forts, en écartant ceux utilisés ces 45 derniers jours. */
