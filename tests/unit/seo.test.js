@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import CONFIG from '../../site/config.js';
 import { buildSite, communePath, formatPpm } from '../../scripts/seo/build.js';
 
@@ -9,7 +9,10 @@ const quartiers = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-q
 const indexHtml = readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8');
 const tendance = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-tendance.json', import.meta.url), 'utf8'));
 const contexte = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-contexte.json', import.meta.url), 'utf8'));
-const files = buildSite({ config: CONFIG, stats, quartiers, tendance, contexte, indexHtml });
+// Articles publiés par le rédacteur (agents/redacteur.js), comme dans scripts/build-ville.js.
+const ART = new URL('../../villes/arras/articles/', import.meta.url);
+const actualites = existsSync(ART) ? readdirSync(ART).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(new URL(f, ART), 'utf8'))) : [];
+const files = buildSite({ config: CONFIG, stats, quartiers, tendance, contexte, actualites, indexHtml });
 const SITE = new URL('../../site/', import.meta.url);
 
 const pick = (html, re) => html.match(re)?.[1];
@@ -229,7 +232,8 @@ test('SEO quartiers : pas de « quartier Quartier », dates en toutes lettres, a
   for (const [p, html] of Object.entries(files)) {
     if (!p.endsWith('.html')) continue;
     assert.doesNotMatch(html, /quartier Quartier/i, p);
-    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, ''), /\b20\d\d-(0[1-9]|1[0-2])\b/, `${p} : date au format AAAA-MM`);
+    // Texte visible seulement (les attributs datetime="AAAA-MM-JJ" sont voulus).
+    assert.doesNotMatch(html.replace(/<script[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, '').replace(/<[^>]+>/g, ' '), /\b20\d\d-(0[1-9]|1[0-2])\b/, `${p} : date au format AAAA-MM`);
     assert.doesNotMatch(html, /maisons se sont vendus/, p);
   }
   assert.match(files['prix-immobilier-arras-saint-michel.html'], /de décembre 2022 à décembre 2025/);
