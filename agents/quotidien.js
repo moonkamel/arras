@@ -75,10 +75,12 @@ if (etapes.has('commercial')) {
 
   await etape('collecte', async () => {
     for (const id of conf.villesActives) {
+      etat.collecteIncomplete ??= {};
       const connus = Object.values(etat.prospects).some((p) => p.ville === id);
-      if (connus && !lundi) continue;
+      if (connus && !lundi && !etat.collecteIncomplete[id]) continue;
       const r = await collecter({ etat, ville: villes[id], date });
-      rapport.push(`Collecte ${id} : ${r.trouvees} agences, dont ${r.nouvelles} nouvelles.`);
+      etat.collecteIncomplete[id] = r.echecs.length > 0; // reprise le lendemain
+      rapport.push(`Collecte ${id} : ${r.trouvees} agences, dont ${r.nouvelles} nouvelles${r.echecs.length ? ` (communes à reprendre : ${r.echecs.join(', ')})` : ''}.`);
     }
   });
   await etape('e-mails', async () => {

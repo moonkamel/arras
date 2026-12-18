@@ -192,11 +192,17 @@ test('rédacteur : article publié puis rendu dans le site', async () => {
 // --- Commercial --------------------------------------------------------------
 
 test('collecte : annuaire officiel, OSM, fusion, enregistrement', async () => {
-  const api = { total_pages: 1, results: [{ siren: '111', nom_complet: 'SARL IMMO DU BEFFROI', nom_raison_sociale: 'IMMO DU BEFFROI', matching_etablissements: [{ siret: '11100000000011', adresse: '1 PLACE DES HEROS 62000 ARRAS', code_postal: '62000', commune: '62041', etat_administratif: 'A', liste_enseignes: ['AGENCE DU BEFFROI'] }] }] };
+  const etab = { siret: '11100000000011', adresse: '1 PLACE DES HEROS 62000 ARRAS', code_postal: '62000', commune: '62041', etat_administratif: 'A', activite_principale: '68.31Z', liste_enseignes: ['AGENCE DU BEFFROI'] };
+  const api = { total_pages: 1, results: [
+    { siren: '111', nature_juridique: '5499', nom_complet: 'SARL IMMO DU BEFFROI', nom_raison_sociale: 'IMMO DU BEFFROI', matching_etablissements: [etab, { ...etab, siret: '11100000000029' }, { ...etab, siret: '11100000000037', adresse: '2 RUE X', activite_principale: '68.32A' }] },
+    { siren: '222', nature_juridique: '1000', complements: { est_entrepreneur_individuel: true }, nom_complet: 'JEANNE MARTIN', matching_etablissements: [{ ...etab, siret: '22200000000011', adresse: '3 RUE Y' }] },
+    { siren: '333', nature_juridique: '9220', nom_complet: 'HABITAT SOCIAL', matching_etablissements: [{ ...etab, siret: '33300000000011', adresse: '4 RUE Z' }] },
+  ] };
   let url;
   const ag = await agencesSirene('62041', { fetch: async (u) => { url = u; return reponse(api); } });
   assert.match(url, /activite_principale=68\.31Z&code_commune=62041&etat_administratif=A/);
   assert.equal(ag[0].nom, 'Agence Du Beffroi');
+  assert.equal(ag.length, 1); // doublon, syndic, entrepreneur individuel et association écartés
   const f = fusionner(ag, [{ cle: 'osm:node/1', nom: 'Agence du Beffroi', email: 'contact@beffroi.fr', site: 'https://beffroi.fr', codePostal: '62000' }, { cle: 'osm:node/2', nom: 'Autre Immo', email: '', site: '' }]);
   assert.equal(f.length, 1);
   assert.equal(f[0].email, 'contact@beffroi.fr');
