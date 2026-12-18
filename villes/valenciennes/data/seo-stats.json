@@ -1,0 +1,715 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-31",
+ "zone": {
+  "maison": {
+   "n": 2922,
+   "dominated": false,
+   "median_ppm": 1500,
+   "p25_ppm": 1150,
+   "p75_ppm": 1870,
+   "median_price": 131000,
+   "median_surface": 88,
+   "years": {
+    "2022": {
+     "n": 91,
+     "median_ppm": 1610
+    },
+    "2023": {
+     "n": 927,
+     "median_ppm": 1540
+    },
+    "2024": {
+     "n": 882,
+     "median_ppm": 1450
+    },
+    "2025": {
+     "n": 1022,
+     "median_ppm": 1500
+    }
+   },
+   "median_land": 300,
+   "terrain": {
+    "moins_150": {
+     "n": 418,
+     "median_ppm": 1260,
+     "median_price": 90000
+    },
+    "150_400": {
+     "n": 1315,
+     "median_ppm": 1490,
+     "median_price": 130000
+    },
+    "400_800": {
+     "n": 598,
+     "median_ppm": 1560,
+     "median_price": 147000
+    },
+    "plus_800": {
+     "n": 297,
+     "median_ppm": 1790,
+     "median_price": 187000
+    }
+   }
+  },
+  "appartement": {
+   "n": 1287,
+   "dominated": false,
+   "median_ppm": 1960,
+   "p25_ppm": 1670,
+   "p75_ppm": 2330,
+   "median_price": 99000,
+   "median_surface": 52,
+   "years": {
+    "2022": {
+     "n": 66,
+     "median_ppm": 2210
+    },
+    "2023": {
+     "n": 452,
+     "median_ppm": 1980
+    },
+    "2024": {
+     "n": 321,
+     "median_ppm": 1910
+    },
+    "2025": {
+     "n": 448,
+     "median_ppm": 1940
+    }
+   },
+   "share_annexe": 0.76
+  }
+ },
+ "communes": {
+  "59014": {
+   "name": "Anzin",
+   "maison": {
+    "n": 317,
+    "dominated": false,
+    "median_ppm": 1100,
+    "p25_ppm": 860,
+    "p75_ppm": 1410,
+    "median_price": 95000,
+    "median_surface": 84,
+    "years": {
+     "2023": {
+      "n": 101,
+      "median_ppm": 1080
+     },
+     "2024": {
+      "n": 104,
+      "median_ppm": 1040
+     },
+     "2025": {
+      "n": 111,
+      "median_ppm": 1160
+     }
+    },
+    "median_land": 200,
+    "terrain": {
+     "moins_150": {
+      "n": 92,
+      "median_ppm": 1010,
+      "median_price": 67000
+     },
+     "150_400": {
+      "n": 159,
+      "median_ppm": 1180,
+      "median_price": 105000
+     },
+     "400_800": {
+      "n": 28,
+      "median_ppm": 1320,
+      "median_price": 122000
+     }
+    }
+   },
+   "appartement": {
+    "n": 88,
+    "dominated": false,
+    "median_ppm": 1530,
+    "p25_ppm": 1330,
+    "p75_ppm": 1790,
+    "median_price": 82000,
+    "median_surface": 50,
+    "years": {
+     "2023": {
+      "n": 32,
+      "median_ppm": 1460
+     },
+     "2024": {
+      "n": 19,
+      "median_ppm": 1570
+     },
+     "2025": {
+      "n": 33,
+      "median_ppm": 1550
+     }
+    },
+    "share_annexe": 0.82
+   }
+  },
+  "59032": {
+   "name": "Aulnoy-lez-Valenciennes",
+   "maison": {
+    "n": 182,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1330,
+    "p75_ppm": 1850,
+    "median_price": 146000,
+    "median_surface": 92,
+    "years": {
+     "2023": {
+      "n": 59,
+      "median_ppm": 1580
+     },
+     "2024": {
+      "n": 57,
+      "median_ppm": 1550
+     },
+     "2025": {
+      "n": 60,
+      "median_ppm": 1540
+     }
+    },
+    "median_land": 310,
+    "terrain": {
+     "150_400": {
+      "n": 98,
+      "median_ppm": 1550,
+      "median_price": 145000
+     },
+     "400_800": {
+      "n": 43,
+      "median_ppm": 1560,
+      "median_price": 154000
+     }
+    }
+   },
+   "appartement": {
+    "n": 36,
+    "dominated": true,
+    "median_ppm": 2830,
+    "p25_ppm": 2750,
+    "p75_ppm": 2950,
+    "median_price": 54000,
+    "median_surface": 19,
+    "years": {
+     "2024": {
+      "n": 17,
+      "median_ppm": 2800
+     }
+    },
+    "share_annexe": 0.38
+   }
+  },
+  "59079": {
+   "name": "Beuvrages",
+   "maison": {
+    "n": 140,
+    "dominated": false,
+    "median_ppm": 1430,
+    "p25_ppm": 1140,
+    "p75_ppm": 1720,
+    "median_price": 123000,
+    "median_surface": 84,
+    "years": {
+     "2023": {
+      "n": 39,
+      "median_ppm": 1610
+     },
+     "2024": {
+      "n": 43,
+      "median_ppm": 1340
+     },
+     "2025": {
+      "n": 55,
+      "median_ppm": 1420
+     }
+    },
+    "median_land": 330,
+    "terrain": {
+     "150_400": {
+      "n": 74,
+      "median_ppm": 1420,
+      "median_price": 119000
+     },
+     "400_800": {
+      "n": 25,
+      "median_ppm": 1370,
+      "median_price": 142000
+     },
+     "plus_800": {
+      "n": 21,
+      "median_ppm": 1570,
+      "median_price": 152000
+     }
+    }
+   },
+   "appartement": {
+    "n": 19,
+    "dominated": true,
+    "median_ppm": 1500,
+    "p25_ppm": 1310,
+    "p75_ppm": 1680,
+    "median_price": 78000,
+    "median_surface": 51,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "59112": {
+   "name": "Bruay-sur-l'Escaut",
+   "maison": {
+    "n": 293,
+    "dominated": false,
+    "median_ppm": 1310,
+    "p25_ppm": 990,
+    "p75_ppm": 1670,
+    "median_price": 120000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 97,
+      "median_ppm": 1390
+     },
+     "2024": {
+      "n": 86,
+      "median_ppm": 1300
+     },
+     "2025": {
+      "n": 99,
+      "median_ppm": 1280
+     }
+    },
+    "median_land": 450,
+    "terrain": {
+     "moins_150": {
+      "n": 20,
+      "median_ppm": 1270,
+      "median_price": 86000
+     },
+     "150_400": {
+      "n": 98,
+      "median_ppm": 1180,
+      "median_price": 107000
+     },
+     "400_800": {
+      "n": 89,
+      "median_ppm": 1390,
+      "median_price": 129000
+     },
+     "plus_800": {
+      "n": 56,
+      "median_ppm": 1380,
+      "median_price": 142000
+     }
+    }
+   },
+   "appartement": {
+    "n": 2
+   }
+  },
+  "59302": {
+   "name": "Hérin",
+   "maison": {
+    "n": 118,
+    "dominated": false,
+    "median_ppm": 1470,
+    "p25_ppm": 1110,
+    "p75_ppm": 1850,
+    "median_price": 139000,
+    "median_surface": 94,
+    "years": {
+     "2023": {
+      "n": 27,
+      "median_ppm": 1710
+     },
+     "2024": {
+      "n": 44,
+      "median_ppm": 1310
+     },
+     "2025": {
+      "n": 39,
+      "median_ppm": 1340
+     }
+    },
+    "median_land": 370,
+    "terrain": {
+     "150_400": {
+      "n": 52,
+      "median_ppm": 1470,
+      "median_price": 123000
+     },
+     "400_800": {
+      "n": 26,
+      "median_ppm": 1380,
+      "median_price": 161000
+     },
+     "plus_800": {
+      "n": 19,
+      "median_ppm": 1670,
+      "median_price": 168000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1
+   }
+  },
+  "59383": {
+   "name": "Marly",
+   "maison": {
+    "n": 346,
+    "dominated": false,
+    "median_ppm": 1500,
+    "p25_ppm": 1220,
+    "p75_ppm": 1860,
+    "median_price": 124000,
+    "median_surface": 82,
+    "years": {
+     "2023": {
+      "n": 122,
+      "median_ppm": 1600
+     },
+     "2024": {
+      "n": 107,
+      "median_ppm": 1440
+     },
+     "2025": {
+      "n": 107,
+      "median_ppm": 1460
+     }
+    },
+    "median_land": 250,
+    "terrain": {
+     "moins_150": {
+      "n": 77,
+      "median_ppm": 1250,
+      "median_price": 82000
+     },
+     "150_400": {
+      "n": 152,
+      "median_ppm": 1520,
+      "median_price": 130000
+     },
+     "400_800": {
+      "n": 67,
+      "median_ppm": 1750,
+      "median_price": 150000
+     }
+    }
+   },
+   "appartement": {
+    "n": 55,
+    "dominated": false,
+    "median_ppm": 1680,
+    "p25_ppm": 1350,
+    "p75_ppm": 2120,
+    "median_price": 99000,
+    "median_surface": 58,
+    "years": {
+     "2023": {
+      "n": 23,
+      "median_ppm": 1590
+     },
+     "2025": {
+      "n": 19,
+      "median_ppm": 1720
+     }
+    },
+    "share_annexe": 0.96
+   }
+  },
+  "59459": {
+   "name": "Petite-Forêt",
+   "maison": {
+    "n": 134,
+    "dominated": false,
+    "median_ppm": 1620,
+    "p25_ppm": 1130,
+    "p75_ppm": 2000,
+    "median_price": 146000,
+    "median_surface": 94,
+    "years": {
+     "2023": {
+      "n": 54,
+      "median_ppm": 1750
+     },
+     "2024": {
+      "n": 29,
+      "median_ppm": 1610
+     },
+     "2025": {
+      "n": 47,
+      "median_ppm": 1530
+     }
+    },
+    "median_land": 380,
+    "terrain": {
+     "150_400": {
+      "n": 57,
+      "median_ppm": 1560,
+      "median_price": 135000
+     },
+     "400_800": {
+      "n": 31,
+      "median_ppm": 1800,
+      "median_price": 165000
+     },
+     "plus_800": {
+      "n": 26,
+      "median_ppm": 1670,
+      "median_price": 175000
+     }
+    }
+   },
+   "appartement": {
+    "n": 17,
+    "dominated": false,
+    "median_ppm": 1260,
+    "p25_ppm": 1210,
+    "p75_ppm": 1330,
+    "median_price": 87000,
+    "median_surface": 67,
+    "years": {},
+    "share_annexe": 0.4
+   }
+  },
+  "59544": {
+   "name": "Saint-Saulve",
+   "maison": {
+    "n": 250,
+    "dominated": false,
+    "median_ppm": 1870,
+    "p25_ppm": 1550,
+    "p75_ppm": 2250,
+    "median_price": 179000,
+    "median_surface": 93,
+    "years": {
+     "2023": {
+      "n": 71,
+      "median_ppm": 1840
+     },
+     "2024": {
+      "n": 71,
+      "median_ppm": 1870
+     },
+     "2025": {
+      "n": 100,
+      "median_ppm": 1920
+     }
+    },
+    "median_land": 380,
+    "terrain": {
+     "150_400": {
+      "n": 109,
+      "median_ppm": 1740,
+      "median_price": 158000
+     },
+     "400_800": {
+      "n": 58,
+      "median_ppm": 1930,
+      "median_price": 214000
+     },
+     "plus_800": {
+      "n": 52,
+      "median_ppm": 2130,
+      "median_price": 238000
+     }
+    }
+   },
+   "appartement": {
+    "n": 86,
+    "dominated": false,
+    "median_ppm": 2050,
+    "p25_ppm": 1790,
+    "p75_ppm": 2170,
+    "median_price": 100000,
+    "median_surface": 49,
+    "years": {
+     "2023": {
+      "n": 26,
+      "median_ppm": 2050
+     },
+     "2024": {
+      "n": 27,
+      "median_ppm": 1870
+     },
+     "2025": {
+      "n": 28,
+      "median_ppm": 2110
+     }
+    },
+    "share_annexe": 0.95
+   }
+  },
+  "59564": {
+   "name": "La Sentinelle",
+   "maison": {
+    "n": 71,
+    "dominated": false,
+    "median_ppm": 1490,
+    "p25_ppm": 1220,
+    "p75_ppm": 1780,
+    "median_price": 140000,
+    "median_surface": 92,
+    "years": {
+     "2023": {
+      "n": 17,
+      "median_ppm": 1270
+     },
+     "2024": {
+      "n": 18,
+      "median_ppm": 1510
+     },
+     "2025": {
+      "n": 33,
+      "median_ppm": 1490
+     }
+    },
+    "median_land": 380,
+    "terrain": {
+     "150_400": {
+      "n": 32,
+      "median_ppm": 1480,
+      "median_price": 135000
+     },
+     "400_800": {
+      "n": 25,
+      "median_ppm": 1500,
+      "median_price": 144000
+     }
+    }
+   },
+   "appartement": {
+    "n": 7
+   }
+  },
+  "59603": {
+   "name": "Trith-Saint-Léger",
+   "maison": {
+    "n": 164,
+    "dominated": false,
+    "median_ppm": 1330,
+    "p25_ppm": 1070,
+    "p75_ppm": 1620,
+    "median_price": 120000,
+    "median_surface": 83,
+    "years": {
+     "2023": {
+      "n": 43,
+      "median_ppm": 1460
+     },
+     "2024": {
+      "n": 60,
+      "median_ppm": 1250
+     },
+     "2025": {
+      "n": 52,
+      "median_ppm": 1370
+     }
+    },
+    "median_land": 360,
+    "terrain": {
+     "150_400": {
+      "n": 76,
+      "median_ppm": 1350,
+      "median_price": 121000
+     },
+     "400_800": {
+      "n": 51,
+      "median_ppm": 1270,
+      "median_price": 115000
+     }
+    }
+   },
+   "appartement": {
+    "n": 12
+   }
+  },
+  "59606": {
+   "name": "Valenciennes",
+   "maison": {
+    "n": 907,
+    "dominated": false,
+    "median_ppm": 1620,
+    "p25_ppm": 1250,
+    "p75_ppm": 2000,
+    "median_price": 140000,
+    "median_surface": 88,
+    "years": {
+     "2022": {
+      "n": 28,
+      "median_ppm": 1690
+     },
+     "2023": {
+      "n": 297,
+      "median_ppm": 1640
+     },
+     "2024": {
+      "n": 263,
+      "median_ppm": 1580
+     },
+     "2025": {
+      "n": 319,
+      "median_ppm": 1630
+     }
+    },
+    "median_land": 260,
+    "terrain": {
+     "moins_150": {
+      "n": 177,
+      "median_ppm": 1440,
+      "median_price": 105000
+     },
+     "150_400": {
+      "n": 403,
+      "median_ppm": 1620,
+      "median_price": 140000
+     },
+     "400_800": {
+      "n": 149,
+      "median_ppm": 1630,
+      "median_price": 150000
+     },
+     "plus_800": {
+      "n": 86,
+      "median_ppm": 1960,
+      "median_price": 204000
+     }
+    }
+   },
+   "appartement": {
+    "n": 964,
+    "dominated": false,
+    "median_ppm": 2000,
+    "p25_ppm": 1730,
+    "p75_ppm": 2360,
+    "median_price": 105000,
+    "median_surface": 53,
+    "years": {
+     "2022": {
+      "n": 53,
+      "median_ppm": 2210
+     },
+     "2023": {
+      "n": 349,
+      "median_ppm": 2060
+     },
+     "2024": {
+      "n": 228,
+      "median_ppm": 1940
+     },
+     "2025": {
+      "n": 334,
+      "median_ppm": 1960
+     }
+    },
+    "share_annexe": 0.75
+   }
+  }
+ }
+}

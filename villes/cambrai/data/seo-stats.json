@@ -1,0 +1,371 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-31",
+ "zone": {
+  "maison": {
+   "n": 1333,
+   "dominated": false,
+   "median_ppm": 1390,
+   "p25_ppm": 1080,
+   "p75_ppm": 1690,
+   "median_price": 123000,
+   "median_surface": 88,
+   "years": {
+    "2022": {
+     "n": 46,
+     "median_ppm": 1580
+    },
+    "2023": {
+     "n": 393,
+     "median_ppm": 1370
+    },
+    "2024": {
+     "n": 437,
+     "median_ppm": 1370
+    },
+    "2025": {
+     "n": 457,
+     "median_ppm": 1400
+    }
+   },
+   "median_land": 320,
+   "terrain": {
+    "moins_150": {
+     "n": 168,
+     "median_ppm": 1240,
+     "median_price": 92000
+    },
+    "150_400": {
+     "n": 563,
+     "median_ppm": 1370,
+     "median_price": 118000
+    },
+    "400_800": {
+     "n": 297,
+     "median_ppm": 1410,
+     "median_price": 135000
+    },
+    "plus_800": {
+     "n": 172,
+     "median_ppm": 1620,
+     "median_price": 178000
+    }
+   }
+  },
+  "appartement": {
+   "n": 409,
+   "dominated": false,
+   "median_ppm": 1680,
+   "p25_ppm": 1380,
+   "p75_ppm": 2010,
+   "median_price": 85000,
+   "median_surface": 55,
+   "years": {
+    "2023": {
+     "n": 118,
+     "median_ppm": 1670
+    },
+    "2024": {
+     "n": 135,
+     "median_ppm": 1680
+    },
+    "2025": {
+     "n": 145,
+     "median_ppm": 1690
+    }
+   },
+   "share_annexe": 0.92
+  }
+ },
+ "communes": {
+  "59122": {
+   "name": "Cambrai",
+   "maison": {
+    "n": 863,
+    "dominated": false,
+    "median_ppm": 1380,
+    "p25_ppm": 1080,
+    "p75_ppm": 1650,
+    "median_price": 120000,
+    "median_surface": 87,
+    "years": {
+     "2022": {
+      "n": 32,
+      "median_ppm": 1580
+     },
+     "2023": {
+      "n": 251,
+      "median_ppm": 1400
+     },
+     "2024": {
+      "n": 290,
+      "median_ppm": 1370
+     },
+     "2025": {
+      "n": 290,
+      "median_ppm": 1350
+     }
+    },
+    "median_land": 300,
+    "terrain": {
+     "moins_150": {
+      "n": 140,
+      "median_ppm": 1260,
+      "median_price": 95000
+     },
+     "150_400": {
+      "n": 377,
+      "median_ppm": 1390,
+      "median_price": 119000
+     },
+     "400_800": {
+      "n": 182,
+      "median_ppm": 1410,
+      "median_price": 131000
+     },
+     "plus_800": {
+      "n": 76,
+      "median_ppm": 1500,
+      "median_price": 173000
+     }
+    }
+   },
+   "appartement": {
+    "n": 398,
+    "dominated": false,
+    "median_ppm": 1680,
+    "p25_ppm": 1380,
+    "p75_ppm": 2030,
+    "median_price": 85000,
+    "median_surface": 55,
+    "years": {
+     "2023": {
+      "n": 112,
+      "median_ppm": 1690
+     },
+     "2024": {
+      "n": 133,
+      "median_ppm": 1690
+     },
+     "2025": {
+      "n": 142,
+      "median_ppm": 1700
+     }
+    },
+    "share_annexe": 0.92
+   }
+  },
+  "59206": {
+   "name": "Escaudœuvres",
+   "maison": {
+    "n": 114,
+    "dominated": false,
+    "median_ppm": 1300,
+    "p25_ppm": 910,
+    "p75_ppm": 1650,
+    "median_price": 116000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 35,
+      "median_ppm": 1360
+     },
+     "2024": {
+      "n": 41,
+      "median_ppm": 1170
+     },
+     "2025": {
+      "n": 37,
+      "median_ppm": 1460
+     }
+    },
+    "median_land": 360,
+    "terrain": {
+     "150_400": {
+      "n": 51,
+      "median_ppm": 1370,
+      "median_price": 115000
+     },
+     "400_800": {
+      "n": 29,
+      "median_ppm": 1080,
+      "median_price": 100000
+     },
+     "plus_800": {
+      "n": 16,
+      "median_ppm": 1610,
+      "median_price": 208000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1
+   }
+  },
+  "59244": {
+   "name": "Fontaine-Notre-Dame",
+   "maison": {
+    "n": 45,
+    "dominated": false,
+    "median_ppm": 1490,
+    "p25_ppm": 1090,
+    "p75_ppm": 1910,
+    "median_price": 155000,
+    "median_surface": 100,
+    "years": {
+     "2025": {
+      "n": 21,
+      "median_ppm": 1400
+     }
+    },
+    "median_land": 770,
+    "terrain": {
+     "plus_800": {
+      "n": 19,
+      "median_ppm": 1740,
+      "median_price": 203000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "59428": {
+   "name": "Neuville-Saint-Rémy",
+   "maison": {
+    "n": 140,
+    "dominated": false,
+    "median_ppm": 1290,
+    "p25_ppm": 970,
+    "p75_ppm": 1590,
+    "median_price": 119000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 43,
+      "median_ppm": 1100
+     },
+     "2024": {
+      "n": 48,
+      "median_ppm": 1350
+     },
+     "2025": {
+      "n": 43,
+      "median_ppm": 1500
+     }
+    },
+    "median_land": 330,
+    "terrain": {
+     "150_400": {
+      "n": 75,
+      "median_ppm": 1340,
+      "median_price": 111000
+     },
+     "400_800": {
+      "n": 33,
+      "median_ppm": 1310,
+      "median_price": 139000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1
+   }
+  },
+  "59476": {
+   "name": "Proville",
+   "maison": {
+    "n": 88,
+    "dominated": false,
+    "median_ppm": 1720,
+    "p25_ppm": 1320,
+    "p75_ppm": 2070,
+    "median_price": 156000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 24,
+      "median_ppm": 1760
+     },
+     "2024": {
+      "n": 27,
+      "median_ppm": 1580
+     },
+     "2025": {
+      "n": 32,
+      "median_ppm": 1810
+     }
+    },
+    "median_land": 500,
+    "terrain": {
+     "150_400": {
+      "n": 27,
+      "median_ppm": 1450,
+      "median_price": 134000
+     },
+     "400_800": {
+      "n": 22,
+      "median_ppm": 1690,
+      "median_price": 156000
+     },
+     "plus_800": {
+      "n": 28,
+      "median_ppm": 1970,
+      "median_price": 193000
+     }
+    }
+   },
+   "appartement": {
+    "n": 5
+   }
+  },
+  "59488": {
+   "name": "Raillencourt-Sainte-Olle",
+   "maison": {
+    "n": 83,
+    "dominated": false,
+    "median_ppm": 1400,
+    "p25_ppm": 1100,
+    "p75_ppm": 1760,
+    "median_price": 125000,
+    "median_surface": 87,
+    "years": {
+     "2023": {
+      "n": 28,
+      "median_ppm": 1370
+     },
+     "2024": {
+      "n": 20,
+      "median_ppm": 1420
+     },
+     "2025": {
+      "n": 34,
+      "median_ppm": 1430
+     }
+    },
+    "median_land": 560,
+    "terrain": {
+     "150_400": {
+      "n": 20,
+      "median_ppm": 1210,
+      "median_price": 101000
+     },
+     "400_800": {
+      "n": 23,
+      "median_ppm": 1370,
+      "median_price": 118000
+     },
+     "plus_800": {
+      "n": 25,
+      "median_ppm": 1600,
+      "median_price": 190000
+     }
+    }
+   },
+   "appartement": {
+    "n": 4
+   }
+  }
+ }
+}

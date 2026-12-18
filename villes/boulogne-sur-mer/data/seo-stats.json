@@ -1,0 +1,631 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-30",
+ "zone": {
+  "maison": {
+   "n": 2173,
+   "dominated": false,
+   "median_ppm": 1880,
+   "p25_ppm": 1520,
+   "p75_ppm": 2280,
+   "median_price": 170000,
+   "median_surface": 90,
+   "years": {
+    "2022": {
+     "n": 90,
+     "median_ppm": 1830
+    },
+    "2023": {
+     "n": 717,
+     "median_ppm": 1850
+    },
+    "2024": {
+     "n": 671,
+     "median_ppm": 1920
+    },
+    "2025": {
+     "n": 695,
+     "median_ppm": 1880
+    }
+   },
+   "median_land": 240,
+   "terrain": {
+    "moins_150": {
+     "n": 497,
+     "median_ppm": 1670,
+     "median_price": 134000
+    },
+    "150_400": {
+     "n": 959,
+     "median_ppm": 1850,
+     "median_price": 170000
+    },
+    "400_800": {
+     "n": 330,
+     "median_ppm": 2080,
+     "median_price": 205000
+    },
+    "plus_800": {
+     "n": 169,
+     "median_ppm": 2250,
+     "median_price": 286000
+    }
+   }
+  },
+  "appartement": {
+   "n": 1224,
+   "dominated": false,
+   "median_ppm": 1900,
+   "p25_ppm": 1490,
+   "p75_ppm": 2610,
+   "median_price": 110000,
+   "median_surface": 54,
+   "years": {
+    "2022": {
+     "n": 44,
+     "median_ppm": 1720
+    },
+    "2023": {
+     "n": 402,
+     "median_ppm": 1850
+    },
+    "2024": {
+     "n": 387,
+     "median_ppm": 1980
+    },
+    "2025": {
+     "n": 391,
+     "median_ppm": 1940
+    }
+   },
+   "share_annexe": 0.71
+  }
+ },
+ "communes": {
+  "62160": {
+   "name": "Boulogne-sur-Mer",
+   "maison": {
+    "n": 578,
+    "dominated": false,
+    "median_ppm": 1600,
+    "p25_ppm": 1300,
+    "p75_ppm": 1990,
+    "median_price": 140000,
+    "median_surface": 87,
+    "years": {
+     "2022": {
+      "n": 27,
+      "median_ppm": 1610
+     },
+     "2023": {
+      "n": 211,
+      "median_ppm": 1580
+     },
+     "2024": {
+      "n": 162,
+      "median_ppm": 1560
+     },
+     "2025": {
+      "n": 178,
+      "median_ppm": 1710
+     }
+    },
+    "median_land": 150,
+    "terrain": {
+     "moins_150": {
+      "n": 265,
+      "median_ppm": 1530,
+      "median_price": 123000
+     },
+     "150_400": {
+      "n": 219,
+      "median_ppm": 1650,
+      "median_price": 159000
+     },
+     "400_800": {
+      "n": 26,
+      "median_ppm": 1750,
+      "median_price": 196000
+     }
+    }
+   },
+   "appartement": {
+    "n": 768,
+    "dominated": false,
+    "median_ppm": 1650,
+    "p25_ppm": 1360,
+    "p75_ppm": 2010,
+    "median_price": 92000,
+    "median_surface": 56,
+    "years": {
+     "2022": {
+      "n": 33,
+      "median_ppm": 1440
+     },
+     "2023": {
+      "n": 261,
+      "median_ppm": 1690
+     },
+     "2024": {
+      "n": 235,
+      "median_ppm": 1630
+     },
+     "2025": {
+      "n": 239,
+      "median_ppm": 1670
+     }
+    },
+    "share_annexe": 0.69
+   }
+  },
+  "62300": {
+   "name": "Équihen-Plage",
+   "maison": {
+    "n": 64,
+    "dominated": false,
+    "median_ppm": 2340,
+    "p25_ppm": 2100,
+    "p75_ppm": 3280,
+    "median_price": 230000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 24,
+      "median_ppm": 2090
+     },
+     "2024": {
+      "n": 16,
+      "median_ppm": 3070
+     },
+     "2025": {
+      "n": 21,
+      "median_ppm": 2570
+     }
+    },
+    "median_land": 380,
+    "terrain": {
+     "150_400": {
+      "n": 28,
+      "median_ppm": 2210,
+      "median_price": 205000
+     },
+     "400_800": {
+      "n": 17,
+      "median_ppm": 2470,
+      "median_price": 250000
+     }
+    }
+   },
+   "appartement": {
+    "n": 9
+   }
+  },
+  "62643": {
+   "name": "Outreau",
+   "maison": {
+    "n": 377,
+    "dominated": false,
+    "median_ppm": 1730,
+    "p25_ppm": 1480,
+    "p75_ppm": 1990,
+    "median_price": 150000,
+    "median_surface": 89,
+    "years": {
+     "2022": {
+      "n": 15,
+      "median_ppm": 1510
+     },
+     "2023": {
+      "n": 115,
+      "median_ppm": 1740
+     },
+     "2024": {
+      "n": 121,
+      "median_ppm": 1700
+     },
+     "2025": {
+      "n": 126,
+      "median_ppm": 1740
+     }
+    },
+    "median_land": 260,
+    "terrain": {
+     "moins_150": {
+      "n": 65,
+      "median_ppm": 1500,
+      "median_price": 124000
+     },
+     "150_400": {
+      "n": 202,
+      "median_ppm": 1740,
+      "median_price": 152000
+     },
+     "400_800": {
+      "n": 52,
+      "median_ppm": 1830,
+      "median_price": 192000
+     },
+     "plus_800": {
+      "n": 20,
+      "median_ppm": 1890,
+      "median_price": 286000
+     }
+    }
+   },
+   "appartement": {
+    "n": 21,
+    "dominated": false,
+    "median_ppm": 1500,
+    "p25_ppm": 1320,
+    "p75_ppm": 1610,
+    "median_price": 80000,
+    "median_surface": 54,
+    "years": {},
+    "share_annexe": 0.95
+   }
+  },
+  "62667": {
+   "name": "Le Portel",
+   "maison": {
+    "n": 205,
+    "dominated": false,
+    "median_ppm": 1830,
+    "p25_ppm": 1470,
+    "p75_ppm": 2110,
+    "median_price": 161000,
+    "median_surface": 91,
+    "years": {
+     "2023": {
+      "n": 74,
+      "median_ppm": 1840
+     },
+     "2024": {
+      "n": 63,
+      "median_ppm": 1760
+     },
+     "2025": {
+      "n": 63,
+      "median_ppm": 1800
+     }
+    },
+    "median_land": 170,
+    "terrain": {
+     "moins_150": {
+      "n": 74,
+      "median_ppm": 1810,
+      "median_price": 149000
+     },
+     "150_400": {
+      "n": 91,
+      "median_ppm": 1830,
+      "median_price": 170000
+     },
+     "400_800": {
+      "n": 15,
+      "median_ppm": 1840,
+      "median_price": 170000
+     }
+    }
+   },
+   "appartement": {
+    "n": 106,
+    "dominated": false,
+    "median_ppm": 1980,
+    "p25_ppm": 1700,
+    "p75_ppm": 2590,
+    "median_price": 102000,
+    "median_surface": 50,
+    "years": {
+     "2023": {
+      "n": 33,
+      "median_ppm": 2250
+     },
+     "2024": {
+      "n": 32,
+      "median_ppm": 1990
+     },
+     "2025": {
+      "n": 38,
+      "median_ppm": 1900
+     }
+    },
+    "share_annexe": 0.57
+   }
+  },
+  "62746": {
+   "name": "Saint-Étienne-au-Mont",
+   "maison": {
+    "n": 159,
+    "dominated": false,
+    "median_ppm": 2000,
+    "p25_ppm": 1560,
+    "p75_ppm": 2300,
+    "median_price": 178000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 47,
+      "median_ppm": 2010
+     },
+     "2024": {
+      "n": 55,
+      "median_ppm": 2110
+     },
+     "2025": {
+      "n": 51,
+      "median_ppm": 1950
+     }
+    },
+    "median_land": 340,
+    "terrain": {
+     "150_400": {
+      "n": 82,
+      "median_ppm": 1960,
+      "median_price": 161000
+     },
+     "400_800": {
+      "n": 38,
+      "median_ppm": 2010,
+      "median_price": 186000
+     },
+     "plus_800": {
+      "n": 18,
+      "median_ppm": 2040,
+      "median_price": 256000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1
+   }
+  },
+  "62755": {
+   "name": "Saint-Léonard",
+   "maison": {
+    "n": 94,
+    "dominated": false,
+    "median_ppm": 1990,
+    "p25_ppm": 1730,
+    "p75_ppm": 2270,
+    "median_price": 180000,
+    "median_surface": 92,
+    "years": {
+     "2023": {
+      "n": 31,
+      "median_ppm": 2240
+     },
+     "2024": {
+      "n": 28,
+      "median_ppm": 1930
+     },
+     "2025": {
+      "n": 33,
+      "median_ppm": 1850
+     }
+    },
+    "median_land": 410,
+    "terrain": {
+     "150_400": {
+      "n": 39,
+      "median_ppm": 1980,
+      "median_price": 184000
+     },
+     "400_800": {
+      "n": 39,
+      "median_ppm": 2040,
+      "median_price": 180000
+     }
+    }
+   },
+   "appartement": {
+    "n": 4
+   }
+  },
+  "62758": {
+   "name": "Saint-Martin-Boulogne",
+   "maison": {
+    "n": 363,
+    "dominated": false,
+    "median_ppm": 1900,
+    "p25_ppm": 1580,
+    "p75_ppm": 2190,
+    "median_price": 176000,
+    "median_surface": 93,
+    "years": {
+     "2023": {
+      "n": 120,
+      "median_ppm": 1910
+     },
+     "2024": {
+      "n": 105,
+      "median_ppm": 1940
+     },
+     "2025": {
+      "n": 124,
+      "median_ppm": 1880
+     }
+    },
+    "median_land": 300,
+    "terrain": {
+     "moins_150": {
+      "n": 48,
+      "median_ppm": 1830,
+      "median_price": 137000
+     },
+     "150_400": {
+      "n": 171,
+      "median_ppm": 1850,
+      "median_price": 176000
+     },
+     "400_800": {
+      "n": 53,
+      "median_ppm": 1900,
+      "median_price": 202000
+     },
+     "plus_800": {
+      "n": 53,
+      "median_ppm": 2120,
+      "median_price": 247000
+     }
+    }
+   },
+   "appartement": {
+    "n": 116,
+    "dominated": false,
+    "median_ppm": 2290,
+    "p25_ppm": 2040,
+    "p75_ppm": 2580,
+    "median_price": 131000,
+    "median_surface": 57,
+    "years": {
+     "2023": {
+      "n": 32,
+      "median_ppm": 2310
+     },
+     "2024": {
+      "n": 42,
+      "median_ppm": 2280
+     },
+     "2025": {
+      "n": 40,
+      "median_ppm": 2240
+     }
+    },
+    "share_annexe": 0.9
+   }
+  },
+  "62893": {
+   "name": "Wimereux",
+   "maison": {
+    "n": 191,
+    "dominated": false,
+    "median_ppm": 3790,
+    "p25_ppm": 3020,
+    "p75_ppm": 4450,
+    "median_price": 345000,
+    "median_surface": 94,
+    "years": {
+     "2023": {
+      "n": 54,
+      "median_ppm": 3760
+     },
+     "2024": {
+      "n": 74,
+      "median_ppm": 3950
+     },
+     "2025": {
+      "n": 49,
+      "median_ppm": 3610
+     }
+    },
+    "median_land": 320,
+    "terrain": {
+     "moins_150": {
+      "n": 36,
+      "median_ppm": 4150,
+      "median_price": 339000
+     },
+     "150_400": {
+      "n": 63,
+      "median_ppm": 3440,
+      "median_price": 302000
+     },
+     "400_800": {
+      "n": 51,
+      "median_ppm": 3580,
+      "median_price": 370000
+     },
+     "plus_800": {
+      "n": 21,
+      "median_ppm": 4170,
+      "median_price": 500000
+     }
+    }
+   },
+   "appartement": {
+    "n": 179,
+    "dominated": false,
+    "median_ppm": 5250,
+    "p25_ppm": 4410,
+    "p75_ppm": 6300,
+    "median_price": 245000,
+    "median_surface": 46,
+    "years": {
+     "2023": {
+      "n": 59,
+      "median_ppm": 5510
+     },
+     "2024": {
+      "n": 59,
+      "median_ppm": 5610
+     },
+     "2025": {
+      "n": 56,
+      "median_ppm": 4990
+     }
+    },
+    "share_annexe": 0.76
+   }
+  },
+  "62894": {
+   "name": "Wimille",
+   "maison": {
+    "n": 142,
+    "dominated": false,
+    "median_ppm": 2230,
+    "p25_ppm": 1990,
+    "p75_ppm": 2920,
+    "median_price": 205000,
+    "median_surface": 91,
+    "years": {
+     "2023": {
+      "n": 41,
+      "median_ppm": 2420
+     },
+     "2024": {
+      "n": 47,
+      "median_ppm": 2160
+     },
+     "2025": {
+      "n": 50,
+      "median_ppm": 2170
+     }
+    },
+    "median_land": 300,
+    "terrain": {
+     "moins_150": {
+      "n": 18,
+      "median_ppm": 2080,
+      "median_price": 188000
+     },
+     "150_400": {
+      "n": 64,
+      "median_ppm": 2160,
+      "median_price": 194000
+     },
+     "400_800": {
+      "n": 21,
+      "median_ppm": 2640,
+      "median_price": 220000
+     },
+     "plus_800": {
+      "n": 23,
+      "median_ppm": 2930,
+      "median_price": 406000
+     }
+    }
+   },
+   "appartement": {
+    "n": 20,
+    "dominated": false,
+    "median_ppm": 2500,
+    "p25_ppm": 1840,
+    "p75_ppm": 3490,
+    "median_price": 132000,
+    "median_surface": 68,
+    "years": {},
+    "share_annexe": 0.5
+   }
+  }
+ }
+}

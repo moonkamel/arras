@@ -70,30 +70,49 @@ test('Arras reconstruit à l\'identique (site/ est à jour)', async () => {
   }
 });
 
-test('Douai : site complet, sans Arras, sans lien cassé', async () => {
+// Toutes les villes créées par scripts/nouvelle-ville.py.
+const VILLES = readdirSync(path.join(ROOT, 'villes')).filter((id) => id !== 'arras').sort();
+// Traces d'Arras qui trahiraient un texte resté en dur (les noms de lieux comme
+// « rue d'Arras » sont légitimes ailleurs).
+const FUITE = /estimation-arras|Estimation Arras|62041|arras-grand-place|Saint-Aubert/i;
+
+for (const id of VILLES) {
+  test(`${id} : configuration complète, site sans lien cassé ni trace d'Arras`, async () => {
+    const { default: config } = await import(`../../villes/${id}/config.js`);
+    assert.deepEqual(checkConfig(config), []);
+    const out = tmp();
+    await buildVille(id, { sortie: out });
+    const all = files(out);
+    const P = `prix-immobilier-${id}.html`;
+    for (const f of ['index.html', 'config.js', 'lead.php', 'stats.php', 'retention.php', '.htaccess', 'sitemap.xml',
+      'js/main.js', 'css/style.css', 'data/voisinage.json', 'data/ventes.json', P]) {
+      assert.ok(all.includes(f), f);
+    }
+    for (const c of config.communes) assert.ok(all.includes(`prix-immobilier-${c.id}.html`), c.id);
+    // Pages propres au site d'Arras (un quartier « Faubourg d'Arras » ailleurs est légitime).
+    assert.ok(!all.some((f) => /^(prix-immobilier|prix-m2-rues|evolution-prix-immobilier|quel-quartier-choisir|vendre-maison|vendre-maison-dpe-f-g)-arras\b/.test(f)), 'aucune page d\'Arras');
+    for (const f of all.filter((x) => /\.(html|php|xml|txt|js)$/.test(x) || x === '.htaccess')) {
+      if (f.startsWith('js/') || f === 'config.js') continue;
+      const text = readFileSync(path.join(out, f), 'utf8');
+      assert.doesNotMatch(text, FUITE, f);
+      for (const m of text.matchAll(/(?:href|src)="\/([^"?#]*)/g)) {
+        const target = m[1] || 'index.html';
+        assert.ok(existsSync(path.join(out, target)), `${f} → /${target}`);
+      }
+    }
+    const index = readFileSync(path.join(out, 'index.html'), 'utf8');
+    assert.ok(index.includes(`<link rel="canonical" href="${config.siteUrl}/">`));
+    assert.ok(index.includes(config.ville.label));
+    assert.match(readFileSync(path.join(out, 'lead.php'), 'utf8'), new RegExp(`const TOKEN = '${config.lead.token}';`));
+  });
+}
+
+test('Douai : formulations propres à la ville', async () => {
   const out = tmp();
   await buildVille('douai', { sortie: out });
-  const all = files(out);
-  for (const f of ['index.html', 'config.js', 'lead.php', 'stats.php', 'retention.php', '.htaccess', 'sitemap.xml',
-    'js/main.js', 'css/style.css', 'data/voisinage.json', 'data/ventes.json', 'prix-immobilier-douai.html',
-    'prix-m2-rues-douai.html', 'quel-quartier-choisir-douai.html', 'evolution-prix-immobilier-douai.html']) {
-    assert.ok(all.includes(f), f);
-  }
-  assert.ok(!all.some((f) => /arras/.test(f)), 'aucune page d\'Arras');
-  for (const f of all.filter((x) => /\.(html|php|htaccess|xml|txt)$/.test(x) || x === '.htaccess')) {
-    const text = readFileSync(path.join(out, f), 'utf8')
-      // Noms de lieux réels de Douai qui contiennent « Arras ».
-      .replace(/Rue d'Arras|Porte d'Arras|Route d'Arras/g, '');
-    assert.doesNotMatch(text, /arras/i, f);
-    for (const m of text.matchAll(/(?:href|src)="\/([^"?#]*)/g)) {
-      const target = m[1] || 'index.html';
-      assert.ok(existsSync(path.join(out, target)), `${f} → /${target}`);
-    }
-  }
   const index = readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(index, /<span class="h1-accent">à Douai<\/span>/);
   assert.match(index, /du secteur de Douai, me rappelle/);
-  assert.match(index, /<link rel="canonical" href="https:\/\/estimation-douai\.fr\/">/);
   assert.doesNotMatch(index, /hero-illu/, 'pas d\'illustration sans image propre à la ville');
   assert.match(readFileSync(path.join(out, '.htaccess'), 'utf8'), /RewriteRule \^ https:\/\/estimation-douai\.fr%\{REQUEST_URI\}/);
 });

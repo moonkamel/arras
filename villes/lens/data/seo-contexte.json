@@ -1,0 +1,434 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {},
+ "communes": {
+  "eleu-dit-leauwette": {
+   "population": 2805,
+   "recensement": "2023",
+   "voisins": [
+    "avion",
+    "lens",
+    "lievin"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Henri Somville",
+     "Salle Victor Derichebourg"
+    ],
+    "ecoles": [
+     "École Maternelle Hélène Boucher",
+     "École Primaire Jules Fassiaux",
+     "École Primaire Jules Verne",
+     "École Primaire Notre-Dame"
+    ],
+    "culture": [
+     "Complexe Culturel et Sportif Michel Darras",
+     "Espace Culturel et Sportif Michel Darras"
+    ]
+   },
+   "mairie_km": 1.8
+  },
+  "loison-sous-lens": {
+   "population": 5169,
+   "recensement": "2023",
+   "voisins": [
+    "annay",
+    "lens",
+    "noyelles-sous-lens",
+    "sallaumines",
+    "vendin-le-vieil"
+   ],
+   "autres_voisins": [
+    "Harnes"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Lino Ventura",
+     "École Maternelle Henri Matisse",
+     "École Primaire Françoise Dolto",
+     "École le Marronnier"
+    ],
+    "verts": [
+     "Square Abbé Merveille"
+    ],
+    "sport": [
+     "Stade Louis Berro"
+    ]
+   },
+   "mairie_km": 2.8
+  },
+  "loos-en-gohelle": {
+   "population": 6799,
+   "recensement": "2023",
+   "voisins": [
+    "hulluch",
+    "lens",
+    "lievin",
+    "vendin-le-vieil"
+   ],
+   "autres_voisins": [
+    "Bénifontaine",
+    "Grenay",
+    "Haisnes",
+    "Mazingarbe",
+    "Vermelles"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège René Cassin",
+     "École Arthur Lamendin",
+     "École Maternelle Émilienne Moreau",
+     "École Ovide Leroy",
+     "École Samuel Merlin",
+     "École Victor Hugo",
+     "École Émile Basly"
+    ],
+    "culture": [
+     "Espace Culturel Culture Commune",
+     "Musée 14/18 Alexandre Villedieu"
+    ],
+    "sport": [
+     "Salle Dubois André",
+     "Salle Duvauchelle",
+     "Salle Varet"
+    ],
+    "verts": [
+     "Parc Commémoratif Hill 70",
+     "Site du 11/19",
+     "Square de la Paix"
+    ]
+   },
+   "mairie_km": 4.3
+  },
+  "sallaumines": {
+   "population": 9414,
+   "recensement": "2023",
+   "voisins": [
+    "avion",
+    "lens",
+    "loison-sous-lens",
+    "noyelles-sous-lens"
+   ],
+   "autres_voisins": [
+    "Fouquières-lès-Lens",
+    "Méricourt"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Paul Langevin",
+     "Lp Lycée des Métiers la Peupleraie",
+     "École Jean Jaurès",
+     "École Maternelle Gisèle Foucart",
+     "École Maternelle Publique Jeanne Lhommet",
+     "École Primaire Barbusse-Épinette",
+     "École Émile Basly",
+     "École Émile Zola"
+    ],
+    "verts": [
+     "Espace Moreels",
+     "Parc Jean Guimier",
+     "Parc Jules Renard",
+     "Parc Louis Deleury",
+     "Parc Louis Pergaud"
+    ],
+    "sport": [
+     "Centre Anatole France",
+     "Complexe Sportif Maurice Baquet",
+     "Complexe Sportif Vaillant Couturier"
+    ],
+    "culture": [
+     "Maison de l'Art et de la Communication"
+    ]
+   },
+   "mairie_km": 2.1
+  },
+  "lievin": {
+   "population": 30063,
+   "recensement": "2023",
+   "voisins": [
+    "avion",
+    "eleu-dit-leauwette",
+    "lens",
+    "loos-en-gohelle"
+   ],
+   "autres_voisins": [
+    "Aix-Noulette",
+    "Angres",
+    "Bully-les-Mines",
+    "Givenchy-en-Gohelle",
+    "Grenay"
+   ],
+   "equipements": {
+    "sport": [
+     "Arena Stade Couvert de Liévin",
+     "Collège Descartes Espace Sportif",
+     "Complexe Lycée Henri Darras",
+     "Complexe Sportif Jean Frère Domaine de Rollencourt",
+     "Complexe Sportif Noël Josèphe",
+     "Espace Aquatique Nauticaa",
+     "Espace Michel Bondeaux",
+     "Halle Marcel Bernard",
+     "Salle Curie",
+     "Salle Lagouge",
+     "Salle UFR Staps",
+     "Stade Lelong Voisin",
+     "Stade Louis Duflot"
+    ],
+    "sante": [
+     "Foyer d'Accueil Médicalisé la Marelle",
+     "Foyer d'Accueil Médicalisé le Terril Vert",
+     "Hôpital de Jour les Marronniers",
+     "Polyclinique de Riaumont de Liévin"
+    ],
+    "ecoles": [
+     "Collège Danielle Darras Riaumont",
+     "Collège Montaigne-Descartes",
+     "Collège Pierre et Marie Curie",
+     "Groupe Scolaire Jean Jaurès",
+     "Groupe Scolaire Pierre Brossolette",
+     "Lycée Général et Technologique Henri Darras",
+     "Lycée Professionnel François Hennebique",
+     "Lycée Professionnel des Métiers",
+     "École Alphonse de Lamartine",
+     "École Arthur Lamendin",
+     "École Condorcet-Germinal",
+     "École Floréal-Prairial",
+     "École Frédéric Chopin",
+     "École George Sand",
+     "École Jean de La Fontaine",
+     "École Léo Lagrange",
+     "École Marie Liétard",
+     "École Maternelle Célestin Freinet",
+     "École Maternelle Jacques Brel",
+     "École Maternelle Jean Jaurès",
+     "École Maternelle Pape Carpantier",
+     "École Maternelle Veronese",
+     "École Paul Bert-Émile Littré",
+     "École Primaire Edmond Goguillon",
+     "École Primaire Jacques Prévert",
+     "École Élémentaire Spécialisée Adrienne Berteloot Mixte"
+    ],
+    "superieur": [
+     "U.F.R. Staps Lens-Liévin"
+    ],
+    "verts": [
+     "Espace François Villon",
+     "Espace Guy Dheruelle",
+     "Jardin Public de Liévin",
+     "Kiosque Honeste Citras",
+     "Parc Mazarin",
+     "Parc Urbain Françoise Kucheida",
+     "Parc de l'Oiselet",
+     "Parc des Équipages",
+     "Parc du Transvaal",
+     "Square Barbusse",
+     "Square Waldo Patzer",
+     "Square du Commandant Louchard"
+    ],
+    "culture": [
+     "Centre Culturel Georges Carpentier",
+     "Centre Culturel Paul Baras",
+     "Maison de la Mémoire",
+     "Salle Gilbert Regnier"
+    ]
+   },
+   "mairie_km": 3.5
+  },
+  "avion": {
+   "population": 17435,
+   "recensement": "2023",
+   "voisins": [
+    "eleu-dit-leauwette",
+    "lens",
+    "lievin",
+    "sallaumines"
+   ],
+   "autres_voisins": [
+    "Givenchy-en-Gohelle",
+    "Méricourt",
+    "Vimy"
+   ],
+   "equipements": {
+    "sport": [
+     "COSEC Amédée Capron",
+     "Centre Sportif et Technique de la Gaillette",
+     "Complexe Sportif Robitail",
+     "Piscine Municipale Avion",
+     "Salle Daniel et Stéphanie Toussay",
+     "Salle Gagarine",
+     "Salle Lucien Thavaud",
+     "Salle Marcel Jorion",
+     "Salle Roger Blezel",
+     "Stade Paul-Émile Javary"
+    ],
+    "ecoles": [
+     "Collège Jean-Jacques Rousseau",
+     "Collège Paul Langevin",
+     "Lycée Pablo Picasso",
+     "École André Parent",
+     "École Danièle Casanova",
+     "École Félix Cadras",
+     "École Mandela-Rolland",
+     "École Maternelle Frank-Michel",
+     "École Maternelle Irène et Frédéric Joliot-Curie",
+     "École Maternelle Jean Lurcat",
+     "École Maternelle Prin-Cotton",
+     "École Primaire Henri Wallon",
+     "École Primaire Joliot-Curie",
+     "École Primaire Louis Aragon-Elsa Triolet",
+     "École Primaire Marcel Cachin",
+     "École Suzanne Lanoy"
+    ],
+    "verts": [
+     "Square Noguères",
+     "Square Victor Foulon"
+    ],
+    "sante": [
+     "Centre Montgré",
+     "Hôpital Psychiatrique de Jour d'Avion"
+    ],
+    "culture": [
+     "Centre Culturel Fernand Léger",
+     "Médiathèque Émile Zola"
+    ],
+    "superieur": [
+     "École Européenne Supérieure en Travail Social"
+    ],
+    "transport": [
+     "Gare d'Avion"
+    ]
+   },
+   "mairie_km": 1.7
+  },
+  "noyelles-sous-lens": {
+   "population": 6854,
+   "recensement": "2023",
+   "voisins": [
+    "lens",
+    "loison-sous-lens",
+    "sallaumines"
+   ],
+   "autres_voisins": [
+    "Fouquières-lès-Lens",
+    "Harnes"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Leo Lagrange",
+     "Stade Auguste Gallet"
+    ],
+    "ecoles": [
+     "Collège Pierre Brossolette",
+     "École Maternelle Victoire Cerf-Hanotel",
+     "École Maternelle Émile Basly",
+     "École Primaire Jean Moulin",
+     "École Primaire Jean Rostand"
+    ],
+    "verts": [
+     "Parc de la Galance",
+     "Parc des Boclets",
+     "Parc du 14 Juillet",
+     "Square de Roundstone",
+     "Square de Szczecinek"
+    ],
+    "culture": [
+     "Médiathèque François Mitterrand"
+    ]
+   },
+   "mairie_km": 3.0
+  },
+  "vendin-le-vieil": {
+   "population": 8536,
+   "recensement": "2023",
+   "voisins": [
+    "annay",
+    "lens",
+    "loison-sous-lens",
+    "loos-en-gohelle"
+   ],
+   "autres_voisins": [
+    "Bénifontaine",
+    "Meurchin",
+    "Pont-à-Vendin",
+    "Wingles"
+   ],
+   "equipements": {
+    "sante": [
+     "Centre Antoine de Saint-Exupéry"
+    ],
+    "ecoles": [
+     "Collège Bracke Desrousseaux",
+     "École Jean Jaurès",
+     "École Jules Ferry",
+     "École Suzanne Lacore"
+    ],
+    "sport": [
+     "Salle Omnisports Salle Roland Hugot",
+     "Salle de Sport Guy Mollet"
+    ],
+    "culture": [
+     "Médiathèque le Trait d'Union",
+     "Salle de Sport Jules Ferry"
+    ]
+   },
+   "mairie_km": 5.8
+  },
+  "annay": {
+   "population": 4571,
+   "recensement": "2023",
+   "voisins": [
+    "loison-sous-lens",
+    "vendin-le-vieil"
+   ],
+   "autres_voisins": [
+    "Carvin",
+    "Estevelles",
+    "Harnes",
+    "Pont-à-Vendin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École André Pantigny",
+     "École Primaire Joliot-Curie",
+     "École Primaire Juliette Wantiez"
+    ],
+    "verts": [
+     "Parc Communal d'Annay"
+    ],
+    "culture": [
+     "Centre Social Daniel Bergerand"
+    ],
+    "sport": [
+     "Complexe Sportif Michel Obert"
+    ]
+   },
+   "mairie_km": 4.9
+  },
+  "hulluch": {
+   "population": 3371,
+   "recensement": "2023",
+   "voisins": [
+    "loos-en-gohelle"
+   ],
+   "autres_voisins": [
+    "Bénifontaine",
+    "Douvrin",
+    "Haisnes",
+    "Wingles"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jean-Claude Casadesus",
+     "École Paul Thellier",
+     "École Primaire Yves Cousteau"
+    ],
+    "verts": [
+     "Base de Loisirs de la Fosse 13"
+    ]
+   },
+   "mairie_km": 6.1
+  }
+ }
+}

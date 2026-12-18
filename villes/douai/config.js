@@ -18,7 +18,7 @@ const CONFIG = {
     insee: '59178',
     departement: '59',
     centre: { lat: '50.38', lon: '3.09' },
-    rueExemple: 'rue Giroud',
+    rueExemple: 'rue d’Esquerchin',
     bbox: [50.31, 2.99, 50.44, 3.17],
   },
 

@@ -1,0 +1,1337 @@
+{
+ "period": "2022-12 – 2025-12",
+ "ville": {
+  "maison": {
+   "n": 577,
+   "dominated": false,
+   "median_ppm": 1600,
+   "p25_ppm": 1300,
+   "p75_ppm": 1990,
+   "median_price": 140000,
+   "median_surface": 87,
+   "years": {
+    "2022": {
+     "n": 27,
+     "median_ppm": 1610
+    },
+    "2023": {
+     "n": 210,
+     "median_ppm": 1580
+    },
+    "2024": {
+     "n": 162,
+     "median_ppm": 1560
+    },
+    "2025": {
+     "n": 178,
+     "median_ppm": 1710
+    }
+   },
+   "median_land": 150,
+   "terrain": {
+    "moins_150": {
+     "n": 265,
+     "median_ppm": 1530,
+     "median_price": 123000
+    },
+    "150_400": {
+     "n": 219,
+     "median_ppm": 1650,
+     "median_price": 159000
+    },
+    "400_800": {
+     "n": 25,
+     "median_ppm": 1750,
+     "median_price": 192000
+    }
+   }
+  },
+  "appartement": {
+   "n": 768,
+   "dominated": false,
+   "median_ppm": 1650,
+   "p25_ppm": 1360,
+   "p75_ppm": 2010,
+   "median_price": 92000,
+   "median_surface": 56,
+   "years": {
+    "2022": {
+     "n": 33,
+     "median_ppm": 1440
+    },
+    "2023": {
+     "n": 261,
+     "median_ppm": 1690
+    },
+    "2024": {
+     "n": 235,
+     "median_ppm": 1630
+    },
+    "2025": {
+     "n": 239,
+     "median_ppm": 1670
+    }
+   },
+   "share_annexe": 0.69
+  }
+ },
+ "quartiers": [
+  {
+   "id": "aiglon",
+   "name": "Aiglon",
+   "iris": [
+    "621600303"
+   ],
+   "n": 29,
+   "maison": {
+    "n": 27,
+    "dominated": false,
+    "median_ppm": 1660,
+    "p25_ppm": 1520,
+    "p75_ppm": 1890,
+    "median_price": 148000,
+    "median_surface": 86,
+    "years": {},
+    "median_land": 220,
+    "terrain": {
+     "150_400": {
+      "n": 16,
+      "median_ppm": 1650,
+      "median_price": 146000
+     }
+    }
+   },
+   "appartement": {
+    "n": 2,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Avenue Percier et Fontaine",
+     "n": 8
+    },
+    {
+     "rue": "Rue Charles Gounod",
+     "n": 7
+    },
+    {
+     "rue": "Rue Condorcet",
+     "n": 6
+    },
+    {
+     "rue": "Rue de l'Aiglon",
+     "n": 3
+    },
+    {
+     "rue": "Rue du Chemin Vert",
+     "n": 2
+    },
+    {
+     "rue": "Rue Claude Chappe",
+     "n": 2
+    },
+    {
+     "rue": "Rue Chaptal",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "ancien-rivage-mont-de-terre-nationale",
+   "name": "Ancien Rivage-Mont de Terre-Nationale",
+   "iris": [
+    "621600902"
+   ],
+   "n": 110,
+   "maison": {
+    "n": 44,
+    "dominated": false,
+    "median_ppm": 1320,
+    "p25_ppm": 1100,
+    "p75_ppm": 1590,
+    "median_price": 115000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 100,
+    "terrain": {
+     "moins_150": {
+      "n": 25,
+      "median_ppm": 1370,
+      "median_price": 100000
+     }
+    }
+   },
+   "appartement": {
+    "n": 66,
+    "dominated": false,
+    "median_ppm": 1500,
+    "p25_ppm": 1300,
+    "p75_ppm": 2050,
+    "median_price": 77000,
+    "median_surface": 43,
+    "years": {},
+    "share_annexe": 0.71
+   },
+   "streets": [
+    {
+     "rue": "Boulevard du Prince Albert",
+     "n": 12
+    },
+    {
+     "rue": "Rue Nationale",
+     "n": 11
+    },
+    {
+     "rue": "Rue des Pipots",
+     "n": 8
+    },
+    {
+     "rue": "Rue Henri Martin",
+     "n": 7
+    },
+    {
+     "rue": "Rue Farinette",
+     "n": 6
+    },
+    {
+     "rue": "Rue de l'Ancien Rivage",
+     "n": 6
+    },
+    {
+     "rue": "Rue Hippolyte Darre",
+     "n": 5
+    },
+    {
+     "rue": "Boulevard Daunou",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "beaurepaire-hors-zac-beaurepaire",
+   "name": "Beaurepaire Hors ZAC Beaurepaire",
+   "iris": [
+    "621600501"
+   ],
+   "n": 68,
+   "maison": {
+    "n": 41,
+    "dominated": false,
+    "median_ppm": 1620,
+    "p25_ppm": 1290,
+    "p75_ppm": 1780,
+    "median_price": 143000,
+    "median_surface": 97,
+    "years": {},
+    "median_land": 150,
+    "terrain": {
+     "moins_150": {
+      "n": 17,
+      "median_ppm": 1560,
+      "median_price": 140000
+     },
+     "150_400": {
+      "n": 18,
+      "median_ppm": 1610,
+      "median_price": 141000
+     }
+    }
+   },
+   "appartement": {
+    "n": 27,
+    "dominated": false,
+    "median_ppm": 1630,
+    "p25_ppm": 1510,
+    "p75_ppm": 2220,
+    "median_price": 89000,
+    "median_surface": 55,
+    "years": {},
+    "share_annexe": 0.83
+   },
+   "streets": [
+    {
+     "rue": "Rue de Beaurepaire",
+     "n": 11
+    },
+    {
+     "rue": "Rue Louis Duflos",
+     "n": 10
+    },
+    {
+     "rue": "Rue Charles Dickens",
+     "n": 10
+    },
+    {
+     "rue": "Rue Mgr Haffreingue",
+     "n": 7
+    },
+    {
+     "rue": "Rue Eugène Livois",
+     "n": 6
+    },
+    {
+     "rue": "Rue Pierre et Marie Curie",
+     "n": 5
+    },
+    {
+     "rue": "Rue de la Paix",
+     "n": 4
+    },
+    {
+     "rue": "Rue Claude Bernard",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "branly-four-a-chaux",
+   "name": "Branly-Four à Chaux",
+   "iris": [
+    "621601101"
+   ],
+   "n": 107,
+   "maison": {
+    "n": 64,
+    "dominated": false,
+    "median_ppm": 1510,
+    "p25_ppm": 1270,
+    "p75_ppm": 1820,
+    "median_price": 124000,
+    "median_surface": 88,
+    "years": {},
+    "median_land": 130,
+    "terrain": {
+     "moins_150": {
+      "n": 36,
+      "median_ppm": 1470,
+      "median_price": 116000
+     },
+     "150_400": {
+      "n": 17,
+      "median_ppm": 1710,
+      "median_price": 158000
+     }
+    }
+   },
+   "appartement": {
+    "n": 43,
+    "dominated": false,
+    "median_ppm": 1680,
+    "p25_ppm": 1470,
+    "p75_ppm": 1950,
+    "median_price": 80000,
+    "median_surface": 49,
+    "years": {},
+    "share_annexe": 0.86
+   },
+   "streets": [
+    {
+     "rue": "Rue du Chanoine Pillons",
+     "n": 25
+    },
+    {
+     "rue": "Rue du Val Saint-Martin",
+     "n": 16
+    },
+    {
+     "rue": "Rue Jules Huret",
+     "n": 12
+    },
+    {
+     "rue": "Rue du Colonel Dupuis",
+     "n": 8
+    },
+    {
+     "rue": "Rue Camille Enlart",
+     "n": 6
+    },
+    {
+     "rue": "Rue Ansart Rault",
+     "n": 6
+    },
+    {
+     "rue": "Rue Eugène Canu",
+     "n": 5
+    },
+    {
+     "rue": "Sen de la Waroquerie",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "brequerecque-village",
+   "name": "Bréquerecque Village",
+   "iris": [
+    "621601102"
+   ],
+   "n": 130,
+   "maison": {
+    "n": 93,
+    "dominated": false,
+    "median_ppm": 1660,
+    "p25_ppm": 1360,
+    "p75_ppm": 2080,
+    "median_price": 156000,
+    "median_surface": 93,
+    "years": {
+     "2023": {
+      "n": 34,
+      "median_ppm": 1600
+     },
+     "2025": {
+      "n": 32,
+      "median_ppm": 1730
+     }
+    },
+    "median_land": 180,
+    "terrain": {
+     "moins_150": {
+      "n": 32,
+      "median_ppm": 1490,
+      "median_price": 127000
+     },
+     "150_400": {
+      "n": 43,
+      "median_ppm": 1760,
+      "median_price": 165000
+     }
+    }
+   },
+   "appartement": {
+    "n": 37,
+    "dominated": false,
+    "median_ppm": 1770,
+    "p25_ppm": 1420,
+    "p75_ppm": 2000,
+    "median_price": 92000,
+    "median_surface": 49,
+    "years": {},
+    "share_annexe": 0.88
+   },
+   "streets": [
+    {
+     "rue": "Rue Panetie",
+     "n": 18
+    },
+    {
+     "rue": "Avenue John Kennedy",
+     "n": 14
+    },
+    {
+     "rue": "Rue de Brequerecque",
+     "n": 8
+    },
+    {
+     "rue": "Rue Alexandre Guilmant",
+     "n": 7
+    },
+    {
+     "rue": "Rue de Bertinghen",
+     "n": 7
+    },
+    {
+     "rue": "Rue Wallet",
+     "n": 6
+    },
+    {
+     "rue": "Rue de Rosny",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Tir à l'Arc",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "capecure",
+   "name": "Capecure",
+   "iris": [
+    "621600102"
+   ],
+   "n": 0,
+   "maison": {
+    "n": 0,
+    "years": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": []
+  },
+  {
+   "id": "centre-ville",
+   "name": "Centre Ville",
+   "iris": [
+    "621600901"
+   ],
+   "n": 186,
+   "maison": {
+    "n": 7,
+    "years": {}
+   },
+   "appartement": {
+    "n": 179,
+    "dominated": false,
+    "median_ppm": 1580,
+    "p25_ppm": 1310,
+    "p75_ppm": 1840,
+    "median_price": 78000,
+    "median_surface": 50,
+    "years": {
+     "2023": {
+      "n": 69,
+      "median_ppm": 1560
+     },
+     "2024": {
+      "n": 52,
+      "median_ppm": 1580
+     },
+     "2025": {
+      "n": 47,
+      "median_ppm": 1600
+     }
+    },
+    "share_annexe": 0.63
+   },
+   "streets": [
+    {
+     "rue": "Rue Felix Adam",
+     "n": 26
+    },
+    {
+     "rue": "Rue du Bras d'Or",
+     "n": 18
+    },
+    {
+     "rue": "Gr Grande Rue",
+     "n": 17
+    },
+    {
+     "rue": "Rue Charles Butor",
+     "n": 14
+    },
+    {
+     "rue": "Rue Saint-Louis",
+     "n": 14
+    },
+    {
+     "rue": "Rue Victor Hugo",
+     "n": 11
+    },
+    {
+     "rue": "Rue Simoneau",
+     "n": 9
+    },
+    {
+     "rue": "Rue Faidherbe",
+     "n": 9
+    }
+   ]
+  },
+  {
+   "id": "gambetta-sainte-beuve",
+   "name": "Gambetta-Sainte-Beuve",
+   "iris": [
+    "621600201"
+   ],
+   "n": 124,
+   "maison": {
+    "n": 35,
+    "dominated": false,
+    "median_ppm": 2180,
+    "p25_ppm": 1600,
+    "p75_ppm": 2830,
+    "median_price": 206000,
+    "median_surface": 104,
+    "years": {},
+    "median_land": 230,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 89,
+    "dominated": true,
+    "median_ppm": 2550,
+    "p25_ppm": 2020,
+    "p75_ppm": 3180,
+    "median_price": 150000,
+    "median_surface": 66,
+    "years": {
+     "2024": {
+      "n": 33,
+      "median_ppm": 2370
+     }
+    },
+    "share_annexe": 0.72
+   },
+   "streets": [
+    {
+     "rue": "Boulevard Sainte-Beuve",
+     "n": 42
+    },
+    {
+     "rue": "Rue de Folkestone",
+     "n": 17
+    },
+    {
+     "rue": "Rue de la Tour d'Odre",
+     "n": 14
+    },
+    {
+     "rue": "Rue du Camp de Droite",
+     "n": 9
+    },
+    {
+     "rue": "Rue Edmond Rostand",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Machicoulis",
+     "n": 5
+    },
+    {
+     "rue": "Rue des Signaux",
+     "n": 4
+    },
+    {
+     "rue": "Rue du Fort Rouge",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "langevin-charles-de-gaulle",
+   "name": "Langevin-Charles de Gaulle",
+   "iris": [
+    "621600601"
+   ],
+   "n": 75,
+   "maison": {
+    "n": 26,
+    "dominated": false,
+    "median_ppm": 1910,
+    "p25_ppm": 1590,
+    "p75_ppm": 2290,
+    "median_price": 202000,
+    "median_surface": 100,
+    "years": {},
+    "median_land": 190,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 49,
+    "dominated": false,
+    "median_ppm": 1670,
+    "p25_ppm": 1290,
+    "p75_ppm": 2080,
+    "median_price": 108000,
+    "median_surface": 78,
+    "years": {},
+    "share_annexe": 0.86
+   },
+   "streets": [
+    {
+     "rue": "Parc des Quatre Moulins",
+     "n": 17
+    },
+    {
+     "rue": "Avenue Charles de Gaulle",
+     "n": 12
+    },
+    {
+     "rue": "Rue Émile Lemaitre",
+     "n": 10
+    },
+    {
+     "rue": "Rue des Moulins",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Wicardenne",
+     "n": 7
+    },
+    {
+     "rue": "Rue Aristide Briand",
+     "n": 6
+    },
+    {
+     "rue": "Rue de la Paix",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jules Ferry",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "liane",
+   "name": "Liane",
+   "iris": [
+    "621600101"
+   ],
+   "n": 5,
+   "maison": {
+    "n": 0,
+    "years": {}
+   },
+   "appartement": {
+    "n": 5,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Allée d'Austerlitz",
+     "n": 4
+    },
+    {
+     "rue": "Boulevard Chanzy",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "liane-daunou",
+   "name": "Liane-Daunou",
+   "iris": [
+    "621601001"
+   ],
+   "n": 37,
+   "maison": {
+    "n": 0,
+    "years": {}
+   },
+   "appartement": {
+    "n": 37,
+    "dominated": true,
+    "median_ppm": 1420,
+    "p25_ppm": 1270,
+    "p75_ppm": 1550,
+    "median_price": 120000,
+    "median_surface": 86,
+    "years": {},
+    "share_annexe": 0.82
+   },
+   "streets": [
+    {
+     "rue": "Rue Salvador Allende",
+     "n": 16
+    },
+    {
+     "rue": "Rue Ferdinand Buisson",
+     "n": 11
+    },
+    {
+     "rue": "Place Rouget de Lisle",
+     "n": 8
+    },
+    {
+     "rue": "Square Marivaux",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "montplaisir-henriville",
+   "name": "Montplaisir-Henriville",
+   "iris": [
+    "621600103"
+   ],
+   "n": 37,
+   "maison": {
+    "n": 32,
+    "dominated": false,
+    "median_ppm": 1580,
+    "p25_ppm": 1380,
+    "p75_ppm": 1770,
+    "median_price": 142000,
+    "median_surface": 80,
+    "years": {},
+    "median_land": 180,
+    "terrain": {
+     "150_400": {
+      "n": 15,
+      "median_ppm": 1580,
+      "median_price": 158000
+     }
+    }
+   },
+   "appartement": {
+    "n": 5,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Maryse Bastie",
+     "n": 9
+    },
+    {
+     "rue": "Rue Antoine de Saint-Exupery",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jean Mermoz",
+     "n": 3
+    },
+    {
+     "rue": "Rue de la Résistance",
+     "n": 3
+    },
+    {
+     "rue": "Rue du Doc M Vanheeckhoet",
+     "n": 3
+    },
+    {
+     "rue": "Impasse Roger Thierry",
+     "n": 2
+    },
+    {
+     "rue": "Rue d'Outreau",
+     "n": 2
+    },
+    {
+     "rue": "Rue Pierre Brossolette",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "saint-pierre",
+   "name": "Saint-Pierre",
+   "iris": [
+    "621600401"
+   ],
+   "n": 135,
+   "maison": {
+    "n": 95,
+    "dominated": false,
+    "median_ppm": 1590,
+    "p25_ppm": 1250,
+    "p75_ppm": 1990,
+    "median_price": 123000,
+    "median_surface": 72,
+    "years": {
+     "2023": {
+      "n": 41,
+      "median_ppm": 1660
+     }
+    },
+    "median_land": 130,
+    "terrain": {
+     "moins_150": {
+      "n": 53,
+      "median_ppm": 1580,
+      "median_price": 114000
+     },
+     "150_400": {
+      "n": 30,
+      "median_ppm": 1670,
+      "median_price": 140000
+     }
+    }
+   },
+   "appartement": {
+    "n": 40,
+    "dominated": false,
+    "median_ppm": 1320,
+    "p25_ppm": 1140,
+    "p75_ppm": 1770,
+    "median_price": 103000,
+    "median_surface": 62,
+    "years": {},
+    "share_annexe": 0.83
+   },
+   "streets": [
+    {
+     "rue": "Rue de Bomarsund",
+     "n": 12
+    },
+    {
+     "rue": "Résidence Saint-Patrick",
+     "n": 12
+    },
+    {
+     "rue": "Rue de Bethune",
+     "n": 10
+    },
+    {
+     "rue": "Rue Laennec",
+     "n": 9
+    },
+    {
+     "rue": "Rue du Camp de Droite",
+     "n": 8
+    },
+    {
+     "rue": "Rue Jules Baudelocque",
+     "n": 7
+    },
+    {
+     "rue": "Rue de la Redoute",
+     "n": 6
+    },
+    {
+     "rue": "Rue des Corsaires",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "tivolli-tintelleries",
+   "name": "Tivolli-Tintelleries",
+   "iris": [
+    "621600701"
+   ],
+   "n": 113,
+   "maison": {
+    "n": 33,
+    "dominated": false,
+    "median_ppm": 1460,
+    "p25_ppm": 1170,
+    "p75_ppm": 1720,
+    "median_price": 148000,
+    "median_surface": 100,
+    "years": {},
+    "median_land": 140,
+    "terrain": {
+     "moins_150": {
+      "n": 15,
+      "median_ppm": 1340,
+      "median_price": 97000
+     }
+    }
+   },
+   "appartement": {
+    "n": 80,
+    "dominated": false,
+    "median_ppm": 1610,
+    "p25_ppm": 1340,
+    "p75_ppm": 1950,
+    "median_price": 74000,
+    "median_surface": 50,
+    "years": {},
+    "share_annexe": 0.36
+   },
+   "streets": [
+    {
+     "rue": "Boulevard Auguste Mariette",
+     "n": 22
+    },
+    {
+     "rue": "Rue Faidherbe",
+     "n": 14
+    },
+    {
+     "rue": "Rue de Tivoli",
+     "n": 10
+    },
+    {
+     "rue": "Rue de Marignan",
+     "n": 7
+    },
+    {
+     "rue": "Rue de la Paix",
+     "n": 6
+    },
+    {
+     "rue": "Rue Tour Notre Dame",
+     "n": 6
+    },
+    {
+     "rue": "Boulevard de Clocheville",
+     "n": 5
+    },
+    {
+     "rue": "Rue d'Artois",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "transition",
+   "name": "Transition",
+   "iris": [
+    "621600301"
+   ],
+   "n": 4,
+   "maison": {
+    "n": 4,
+    "years": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue du Chemin Vert",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "triennal",
+   "name": "Triennal",
+   "iris": [
+    "621600302"
+   ],
+   "n": 3,
+   "maison": {
+    "n": 3,
+    "years": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue du Chemin Vert",
+     "n": 2
+    },
+    {
+     "rue": "Rue de Wissant",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "vieille-ville-dernier-sou-vieil-atre",
+   "name": "Vieille Ville-Dernier Sou-Vieil Âtre",
+   "iris": [
+    "621600801"
+   ],
+   "n": 155,
+   "maison": {
+    "n": 62,
+    "dominated": false,
+    "median_ppm": 1700,
+    "p25_ppm": 1420,
+    "p75_ppm": 2200,
+    "median_price": 142000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 110,
+    "terrain": {
+     "moins_150": {
+      "n": 37,
+      "median_ppm": 1760,
+      "median_price": 137000
+     },
+     "150_400": {
+      "n": 15,
+      "median_ppm": 1590,
+      "median_price": 185000
+     }
+    }
+   },
+   "appartement": {
+    "n": 93,
+    "dominated": false,
+    "median_ppm": 1850,
+    "p25_ppm": 1560,
+    "p75_ppm": 2200,
+    "median_price": 105000,
+    "median_surface": 55,
+    "years": {
+     "2023": {
+      "n": 37,
+      "median_ppm": 1850
+     }
+    },
+    "share_annexe": 0.64
+   },
+   "streets": [
+    {
+     "rue": "Rue Saint-Martin",
+     "n": 22
+    },
+    {
+     "rue": "Rue de Lille",
+     "n": 10
+    },
+    {
+     "rue": "Avenue de Lattre de Tassigny",
+     "n": 8
+    },
+    {
+     "rue": "Boulevard Eurvin",
+     "n": 7
+    },
+    {
+     "rue": "Rue d'Aumont",
+     "n": 7
+    },
+    {
+     "rue": "Rue de l'Oratoire",
+     "n": 7
+    },
+    {
+     "rue": "Rue Hector Berlioz",
+     "n": 7
+    },
+    {
+     "rue": "Rue Camille Enlart",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "zac-beaurepaire",
+   "name": "ZAC Beaurepaire",
+   "iris": [
+    "621600502"
+   ],
+   "n": 26,
+   "maison": {
+    "n": 10,
+    "years": {}
+   },
+   "appartement": {
+    "n": 16,
+    "dominated": true,
+    "median_ppm": 1410,
+    "p25_ppm": 1300,
+    "p75_ppm": 1570,
+    "median_price": 98000,
+    "median_surface": 71,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Allée de Bourgogne",
+     "n": 11
+    },
+    {
+     "rue": "Rue Aristide Briand",
+     "n": 7
+    },
+    {
+     "rue": "Rue Paul Langevin",
+     "n": 3
+    },
+    {
+     "rue": "Rue de la Colonne",
+     "n": 2
+    },
+    {
+     "rue": "Avenue Charles de Gaulle",
+     "n": 2
+    },
+    {
+     "rue": "Square Louis Braille",
+     "n": 1
+    }
+   ]
+  }
+ ],
+ "rues": {
+  "maison": [
+   {
+    "rue": "Rue Panetie",
+    "n": 16,
+    "quartier": "Bréquerecque Village",
+    "median_ppm": 1840,
+    "median_surface": 94
+   },
+   {
+    "rue": "Rue Camille Enlart",
+    "n": 13,
+    "quartier": "Vieille Ville-Dernier Sou-Vieil Âtre",
+    "median_ppm": 1640,
+    "median_surface": 91
+   },
+   {
+    "rue": "Rue de Bomarsund",
+    "n": 11,
+    "quartier": "Saint-Pierre",
+    "median_ppm": 1540,
+    "median_surface": 72
+   },
+   {
+    "rue": "Rue du Chanoine Pillons",
+    "n": 15,
+    "quartier": "Branly-Four à Chaux",
+    "median_ppm": 1360,
+    "median_surface": 85
+   }
+  ],
+  "appartement": [
+   {
+    "rue": "Boulevard Sainte-Beuve",
+    "n": 24,
+    "quartier": "Gambetta-Sainte-Beuve",
+    "median_ppm": 2530,
+    "median_surface": 70
+   },
+   {
+    "rue": "Avenue Charles de Gaulle",
+    "n": 11,
+    "quartier": "Langevin-Charles de Gaulle",
+    "median_ppm": 1980,
+    "median_surface": 45
+   },
+   {
+    "rue": "Rue Saint-Martin",
+    "n": 20,
+    "quartier": "Vieille Ville-Dernier Sou-Vieil Âtre",
+    "median_ppm": 1880,
+    "median_surface": 30
+   },
+   {
+    "rue": "Rue Charles Butor",
+    "n": 13,
+    "quartier": "Centre Ville",
+    "median_ppm": 1840,
+    "median_surface": 46
+   },
+   {
+    "rue": "Rue Aristide Briand",
+    "n": 11,
+    "quartier": "Langevin-Charles de Gaulle",
+    "median_ppm": 1830,
+    "median_surface": 54
+   },
+   {
+    "rue": "Boulevard Auguste Mariette",
+    "n": 20,
+    "quartier": "Tivolli-Tintelleries",
+    "median_ppm": 1810,
+    "median_surface": 52
+   },
+   {
+    "rue": "Rue du Chanoine Pillons",
+    "n": 10,
+    "quartier": "Branly-Four à Chaux",
+    "median_ppm": 1770,
+    "median_surface": 42
+   },
+   {
+    "rue": "Rue de Lille",
+    "n": 10,
+    "quartier": "Vieille Ville-Dernier Sou-Vieil Âtre",
+    "median_ppm": 1740,
+    "median_surface": 44
+   },
+   {
+    "rue": "Gr Grande Rue",
+    "n": 19,
+    "quartier": "Centre Ville",
+    "median_ppm": 1700,
+    "median_surface": 48
+   },
+   {
+    "rue": "Rue du Bras d'Or",
+    "n": 13,
+    "quartier": "Centre Ville",
+    "median_ppm": 1700,
+    "median_surface": 56
+   },
+   {
+    "rue": "Rue Felix Adam",
+    "n": 24,
+    "quartier": "Centre Ville",
+    "median_ppm": 1590,
+    "median_surface": 38
+   },
+   {
+    "rue": "Rue Nationale",
+    "n": 15,
+    "quartier": "Ancien Rivage-Mont de Terre-Nationale",
+    "median_ppm": 1580,
+    "median_surface": 41
+   },
+   {
+    "rue": "Rue Victor Hugo",
+    "n": 10,
+    "quartier": "Centre Ville",
+    "median_ppm": 1570,
+    "median_surface": 66
+   },
+   {
+    "rue": "Rue Saint-Louis",
+    "n": 14,
+    "quartier": "Centre Ville",
+    "median_ppm": 1520,
+    "median_surface": 36
+   },
+   {
+    "rue": "Rue Faidherbe",
+    "n": 22,
+    "quartier": "Tivolli-Tintelleries",
+    "median_ppm": 1470,
+    "median_surface": 42
+   },
+   {
+    "rue": "Rue de Brequerecque",
+    "n": 10,
+    "quartier": "Bréquerecque Village",
+    "median_ppm": 1460,
+    "median_surface": 50
+   },
+   {
+    "rue": "Rue Salvador Allende",
+    "n": 16,
+    "quartier": "Liane-Daunou",
+    "median_ppm": 1440,
+    "median_surface": 89
+   },
+   {
+    "rue": "Rue Ferdinand Buisson",
+    "n": 10,
+    "quartier": "Liane-Daunou",
+    "median_ppm": 1400,
+    "median_surface": 86
+   },
+   {
+    "rue": "Allée de Bourgogne",
+    "n": 10,
+    "quartier": "ZAC Beaurepaire",
+    "median_ppm": 1380,
+    "median_surface": 72
+   },
+   {
+    "rue": "Résidence Saint-Patrick",
+    "n": 10,
+    "quartier": "Saint-Pierre",
+    "median_ppm": 1200,
+    "median_surface": 91
+   },
+   {
+    "rue": "Parc des Quatre Moulins",
+    "n": 14,
+    "quartier": "Langevin-Charles de Gaulle",
+    "median_ppm": 1120,
+    "median_surface": 100
+   }
+  ]
+ },
+ "map": {
+  "width": 320,
+  "height": 374,
+  "paths": {
+   "liane": "M129.4 272.6L134.8 284.5L138.9 294.4L144.5 312.0L149.3 328.4L149.9 329.4L152.6 338.0L142.6 341.0L142.1 340.2L141.7 337.6L130.4 313.3L120.5 287.5L120.1 282.9L119.1 277.5L118.1 277.1L117.7 276.4L117.5 275.7L118.0 274.6L113.1 264.2L113.3 263.5L114.6 262.7L115.1 261.8L115.2 259.6L116.0 259.0L122.9 255.6L126.9 263.9L127.2 265.1L127.1 266.0L126.4 266.9L129.4 272.6Z",
+   "capecure": "M54.4 274.4L55.6 270.9L55.6 268.1L51.2 253.0L50.5 245.8L0.0 205.2L0.7 204.5L2.7 204.7L4.9 203.1L29.8 179.4L31.8 178.7L37.5 179.2L38.5 178.3L38.5 177.3L36.4 175.2L37.5 174.5L39.8 176.6L39.7 177.6L46.1 182.8L55.6 189.2L66.0 194.7L65.2 195.8L67.1 202.0L67.4 206.2L63.0 209.3L64.1 211.2L62.4 211.9L65.4 217.4L72.7 212.3L73.0 212.8L72.6 213.2L72.6 214.4L74.6 215.0L69.1 218.3L72.0 224.0L80.0 220.3L81.1 222.4L82.6 221.7L81.7 220.0L86.6 216.9L88.1 220.1L89.1 219.1L89.7 219.5L88.9 217.9L94.0 215.4L94.7 216.4L96.8 215.2L91.4 204.6L102.6 210.7L103.8 211.8L110.6 226.3L111.4 225.2L110.0 221.5L110.8 221.3L115.6 233.8L116.1 234.8L117.0 234.4L117.3 235.0L116.1 237.7L122.5 253.3L123.1 253.5L126.8 251.8L132.4 249.0L131.8 246.7L120.4 221.8L114.4 211.6L114.7 210.9L113.9 209.7L97.7 199.6L70.6 185.4L48.8 173.2L49.2 172.9L80.3 190.1L84.4 191.6L86.0 192.9L91.3 193.8L102.4 200.2L111.4 206.0L112.7 206.4L113.7 205.5L128.4 229.6L131.8 237.2L133.7 239.3L133.8 240.3L133.4 240.8L134.5 248.9L135.0 253.8L135.7 257.0L138.6 263.9L140.6 267.3L129.4 272.6L126.4 266.9L127.1 266.0L127.2 265.1L126.9 263.9L122.9 255.6L116.0 259.0L115.2 259.6L115.1 261.8L114.6 262.7L113.3 263.5L113.1 264.2L118.0 274.6L117.5 275.7L117.7 276.4L118.1 277.1L119.1 277.5L120.1 282.9L120.5 287.5L130.4 313.3L141.7 337.6L142.1 340.2L142.6 341.0L152.6 338.0L160.0 361.7L148.5 365.2L147.3 359.4L125.4 359.9L127.1 348.3L128.2 346.8L129.8 345.4L130.1 343.9L128.1 340.3L127.2 335.1L124.2 328.9L121.6 326.0L116.3 322.0L108.4 318.3L103.6 316.4L99.4 315.3L94.4 315.1L92.3 313.6L85.0 312.0L81.7 309.7L69.7 292.3L59.5 270.1L57.7 271.0L54.4 274.4Z",
+   "montplaisir-henriville": "M125.4 359.9L121.4 360.0L111.1 360.1L97.8 356.5L95.4 350.0L89.9 340.9L82.3 335.6L73.6 326.6L75.1 326.3L75.9 325.6L75.8 324.7L74.0 319.6L74.1 318.4L69.5 315.4L69.5 311.1L70.0 311.1L69.2 304.7L66.6 305.8L64.0 294.9L61.0 289.7L56.6 286.5L50.2 279.0L54.4 274.4L57.7 271.0L59.5 270.1L69.7 292.3L81.7 309.7L85.0 312.0L92.3 313.6L94.4 315.1L99.4 315.3L103.6 316.4L108.4 318.3L116.3 322.0L121.6 326.0L124.2 328.9L127.2 335.1L128.1 340.3L130.1 343.9L129.8 345.4L128.2 346.8L127.1 348.3L125.4 359.9Z",
+   "gambetta-sainte-beuve": "M80.3 190.1L80.8 189.3L83.3 162.4L86.4 154.6L88.6 151.9L89.0 144.9L90.9 142.6L89.1 129.1L90.1 105.0L90.9 100.9L93.1 95.8L93.9 91.1L94.1 83.7L93.6 81.2L94.2 81.0L94.3 79.6L93.8 75.2L95.8 69.2L95.6 68.7L96.1 68.5L97.2 64.4L99.5 46.5L100.0 34.4L99.2 29.8L99.5 19.1L98.9 12.8L96.8 8.5L93.2 4.7L91.0 3.4L90.3 1.5L89.8 1.5L91.0 0.0L97.9 5.1L104.5 12.4L114.1 20.6L111.4 45.6L119.8 76.9L128.8 85.0L140.7 98.4L141.8 101.1L142.9 104.9L143.1 108.2L146.9 116.0L151.0 122.8L153.0 126.7L153.3 129.1L151.6 129.3L149.3 130.7L148.0 130.4L146.5 130.7L143.4 132.8L139.5 132.3L137.5 132.7L136.6 133.3L135.4 135.0L126.8 141.2L126.3 141.9L121.6 143.8L117.8 145.0L120.6 154.4L126.0 166.3L125.9 166.7L126.3 166.9L131.1 179.1L133.2 195.8L135.0 205.7L135.8 207.9L139.4 213.7L140.1 215.7L140.8 221.2L141.9 226.8L146.6 233.8L149.7 238.0L140.3 245.9L134.5 248.9L133.4 240.8L133.8 240.3L133.7 239.3L131.8 237.2L128.4 229.6L113.7 205.5L112.7 206.4L111.4 206.0L102.4 200.2L91.3 193.8L86.0 192.9L84.4 191.6L80.3 190.1Z",
+   "transition": "M159.9 147.2L151.3 151.5L137.7 161.0L130.5 164.7L126.5 166.4L126.0 166.3L120.6 154.4L117.8 145.0L121.6 143.8L126.3 141.9L126.8 141.2L135.4 135.0L136.6 133.3L137.5 132.7L139.5 132.3L143.4 132.8L146.5 130.7L148.0 130.4L149.3 130.7L151.6 129.3L153.3 129.1L154.3 134.5L157.7 143.6L158.6 144.6L159.9 147.2Z",
+   "triennal": "M188.2 132.7L187.7 133.8L178.6 137.8L159.9 147.2L158.6 144.6L157.7 143.6L154.3 134.5L153.3 129.1L153.0 126.7L151.0 122.8L156.1 119.8L156.4 120.0L157.1 119.7L163.7 119.8L165.4 120.2L170.7 112.6L173.9 110.3L182.2 110.9L184.5 111.9L185.7 112.9L187.1 114.4L187.9 116.0L188.4 118.5L188.0 132.0L188.2 132.7Z",
+   "aiglon": "M128.8 85.0L136.4 74.2L156.9 54.9L163.3 47.7L168.4 40.4L171.3 42.0L173.1 51.2L179.1 54.9L184.9 62.9L194.6 70.1L216.1 99.9L225.8 109.3L224.9 109.7L224.0 111.5L216.2 117.3L201.9 126.6L190.3 132.4L188.7 132.2L188.2 132.7L188.0 132.0L188.4 118.5L187.9 116.0L187.1 114.4L185.7 112.9L184.5 111.9L182.2 110.9L173.9 110.3L170.7 112.6L165.4 120.2L163.7 119.8L157.1 119.7L156.4 120.0L156.1 119.8L151.0 122.8L146.9 116.0L143.1 108.2L142.9 104.9L141.8 101.1L140.7 98.4L128.8 85.0Z",
+   "saint-pierre": "M126.0 166.3L126.5 166.4L130.5 164.7L137.7 161.0L151.3 151.5L159.9 147.2L178.6 137.8L187.7 133.8L188.2 132.7L188.7 132.2L190.3 132.4L201.9 126.6L202.9 129.9L204.2 137.8L192.8 148.3L169.9 165.6L167.4 168.2L163.9 172.9L168.0 181.7L168.5 181.9L168.4 182.5L180.6 202.3L165.5 213.3L165.2 217.9L162.5 220.1L146.6 233.8L141.9 226.8L140.8 221.2L140.1 215.7L139.4 213.7L135.8 207.9L135.0 205.7L133.2 195.8L131.1 179.1L126.3 166.9L125.9 166.7L126.0 166.3Z",
+   "beaurepaire-hors-zac-beaurepaire": "M207.2 166.1L208.6 180.6L208.2 191.0L196.5 190.9L180.6 202.3L168.4 182.5L168.5 181.9L168.0 181.7L163.9 172.9L167.4 168.2L169.9 165.6L192.8 148.3L204.2 137.8L207.8 152.6L207.6 155.3L208.1 159.3L207.2 166.1Z",
+   "zac-beaurepaire": "M245.4 157.6L245.2 158.5L241.1 171.6L223.0 166.3L218.7 166.0L207.2 166.1L208.1 159.3L207.6 155.3L207.8 152.6L204.2 137.8L202.9 129.9L201.9 126.6L216.2 117.3L224.0 111.5L224.9 109.7L225.8 109.3L251.9 117.3L250.2 121.6L252.6 122.2L252.3 123.4L249.7 122.7L244.2 135.4L248.4 137.1L244.7 146.8L239.3 144.6L236.6 144.6L236.1 152.0L246.4 154.4L245.4 157.6Z",
+   "langevin-charles-de-gaulle": "M245.2 158.5L258.3 164.0L253.4 183.5L259.7 188.2L259.3 193.4L254.8 194.9L251.4 196.9L245.4 203.0L238.4 210.7L233.8 211.8L232.8 213.2L230.8 212.5L230.7 213.2L230.0 213.4L229.4 213.0L229.4 212.5L229.8 212.1L235.3 191.6L208.2 191.0L208.6 180.6L207.2 166.1L218.7 166.0L223.0 166.3L241.1 171.6L245.2 158.5Z",
+   "tivolli-tintelleries": "M188.2 227.8L171.9 236.3L169.2 228.9L169.2 227.9L167.5 224.2L165.2 220.6L162.5 220.1L165.2 217.9L165.5 213.3L180.6 202.3L196.5 190.9L208.2 191.0L235.3 191.6L229.8 212.1L229.4 212.5L229.4 213.0L230.0 213.4L222.5 218.9L222.2 218.0L220.0 217.1L210.1 210.6L207.9 210.3L205.3 211.0L204.3 211.6L201.6 214.0L188.2 227.8Z",
+   "vieille-ville-dernier-sou-vieil-atre": "M245.4 203.0L257.2 215.2L247.2 220.7L268.4 231.6L267.7 235.5L269.8 235.5L270.1 238.6L272.4 242.1L278.1 246.4L284.7 247.5L284.4 245.9L293.1 246.7L297.2 245.7L304.0 245.9L304.7 240.8L315.4 240.8L315.3 245.7L320.0 246.5L319.0 257.6L317.4 260.7L310.0 261.8L304.5 264.0L300.4 266.3L298.1 269.3L295.4 267.0L293.1 267.6L293.1 268.6L291.4 270.8L290.1 275.2L287.5 279.9L281.7 277.7L284.7 270.5L276.4 267.8L276.7 265.6L272.5 266.1L263.5 265.2L260.9 271.8L240.6 269.1L233.6 269.8L230.1 269.8L225.0 269.6L216.0 268.1L218.5 255.5L218.0 254.1L215.8 251.9L215.0 252.0L206.8 260.5L205.7 260.9L204.1 260.7L202.5 259.8L184.5 241.7L185.9 238.3L185.2 237.3L184.3 237.2L189.7 232.3L189.8 228.5L188.9 227.8L188.2 227.8L201.6 214.0L204.3 211.6L205.3 211.0L207.9 210.3L210.1 210.6L220.0 217.1L222.2 218.0L222.5 218.9L230.0 213.4L230.7 213.2L230.8 212.5L232.8 213.2L233.8 211.8L238.4 210.7L245.4 203.0Z",
+   "centre-ville": "M146.6 233.8L162.5 220.1L165.2 220.6L167.5 224.2L169.2 227.9L169.2 228.9L171.9 236.3L188.2 227.8L188.9 227.8L189.8 228.5L189.7 232.3L184.3 237.2L180.1 240.7L167.1 247.8L170.2 252.4L172.6 254.7L168.1 261.5L159.5 278.9L159.0 279.0L146.8 271.9L145.7 271.5L143.0 271.4L142.3 270.7L140.6 267.3L138.6 263.9L135.7 257.0L135.0 253.8L134.5 248.9L140.3 245.9L149.7 238.0L146.6 233.8Z",
+   "ancien-rivage-mont-de-terre-nationale": "M216.0 268.1L214.8 273.7L207.5 271.9L203.2 277.1L203.3 278.5L202.8 278.2L202.8 282.2L202.4 286.5L200.6 293.0L196.7 301.4L195.2 299.9L195.0 299.0L194.4 299.1L185.0 293.4L159.8 279.5L159.5 278.9L168.1 261.5L172.6 254.7L170.2 252.4L167.1 247.8L180.1 240.7L184.3 237.2L185.2 237.3L185.9 238.3L184.5 241.7L202.5 259.8L204.1 260.7L205.7 260.9L206.8 260.5L215.0 252.0L215.8 251.9L218.0 254.1L218.5 255.5L216.0 268.1Z",
+   "liane-daunou": "M129.4 272.6L140.6 267.3L142.3 270.7L143.0 271.4L145.7 271.5L146.8 271.9L159.0 279.0L159.5 278.9L159.8 279.5L185.0 293.4L194.4 299.1L195.0 299.0L195.2 299.9L194.6 300.1L194.2 299.8L192.6 301.2L184.3 311.3L172.6 330.5L169.8 332.5L167.9 333.2L152.6 338.0L149.9 329.4L149.3 328.4L144.5 312.0L138.9 294.4L134.8 284.5L129.4 272.6Z",
+   "branly-four-a-chaux": "M260.9 271.8L261.2 282.1L243.9 286.6L247.8 293.1L250.4 295.4L252.9 299.0L256.6 307.8L252.4 305.1L246.5 304.1L242.0 311.1L237.1 317.7L233.7 313.4L227.2 310.1L228.2 304.9L220.2 304.4L209.7 302.2L211.6 288.5L211.4 286.2L210.7 284.8L209.1 283.0L207.1 281.1L203.3 278.5L203.2 277.1L207.5 271.9L214.8 273.7L216.0 268.1L225.0 269.6L230.1 269.8L233.6 269.8L240.6 269.1L260.9 271.8Z",
+   "brequerecque-village": "M256.6 307.8L257.5 308.6L251.6 311.3L252.7 313.3L244.9 320.8L246.0 322.6L243.0 326.3L240.0 332.3L239.0 335.9L239.2 338.6L234.8 354.6L237.2 361.0L234.8 362.0L232.2 361.0L230.5 363.2L223.8 364.2L216.7 370.1L210.8 364.1L205.2 362.0L205.0 366.4L199.1 365.9L193.8 368.1L170.5 374.3L165.4 360.0L160.0 361.7L152.6 338.0L167.9 333.2L169.8 332.5L172.6 330.5L184.3 311.3L192.6 301.2L194.2 299.8L194.6 300.1L195.2 299.9L196.7 301.4L200.6 293.0L202.4 286.5L202.8 282.2L202.8 278.2L203.3 278.5L207.1 281.1L209.1 283.0L210.7 284.8L211.4 286.2L211.6 288.5L209.7 302.2L220.2 304.4L228.2 304.9L227.2 310.1L233.7 313.4L237.1 317.7L242.0 311.1L246.5 304.1L252.4 305.1L256.6 307.8Z"
+  }
+ },
+ "unplaced": 1
+}

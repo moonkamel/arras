@@ -1,0 +1,768 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "acacias": {
+   "voisins": [
+    "dampierre",
+    "faubourg-de-paris-faubourg-sainte-catherine",
+    "gare-cannoniers",
+    "vignoble"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Professionnel du Hainaut",
+     "Lycée Technologique du Hainaut",
+     "Lycée de l'Escaut",
+     "École Maternelle des Acacias",
+     "École Élémentaire des Acacias"
+    ],
+    "verts": [
+     "Square Robert Schuman"
+    ],
+    "sante": [
+     "Clinique Médicale les Dentellières - Centre de Cancérologie",
+     "Polyclinique Vauban"
+    ],
+    "sport": [
+     "Complexe Sportif Vauban"
+    ]
+   }
+  },
+  "chasse-royale": {
+   "voisins": [
+    "dampierre",
+    "dutemple",
+    "saint-waast",
+    "vignoble"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Joséphine Baker",
+     "Groupe Scolaire Gisèle Halimi"
+    ],
+    "sport": [
+     "Complexe Sportif Chasse Royale"
+    ],
+    "verts": [
+     "Parc de Chasse-Royale"
+    ],
+    "culture": [
+     "Centre Culturel l'Odyssée",
+     "Maison du Citoyen Lucien Jonas",
+     "Médiathèque de l'Odyssée"
+    ]
+   }
+  },
+  "dampierre": {
+   "voisins": [
+    "acacias",
+    "chasse-royale",
+    "saint-waast",
+    "vignoble"
+   ],
+   "equipements": {
+    "sante": [
+     "Centre Hospitalier de Valenciennes",
+     "Clinique Teissier",
+     "Institut de Réadaptation Jean Stablinski",
+     "Unité de Soins Longue Durée Résidence du Val d'Escaut"
+    ],
+    "superieur": [
+     "IFSI - Centre Hospitalier de Valenciennes"
+    ],
+    "sport": [
+     "Gymnase René Roussel",
+     "Salle des Sports des Cheminots",
+     "Stade Sylvain Leverd"
+    ],
+    "verts": [
+     "Espace de Loisirs Jean-Luc Fugaldi",
+     "Parc Désandrouin"
+    ]
+   }
+  },
+  "dutemple": {
+   "voisins": [
+    "chasse-royale",
+    "saint-waast"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Émile Zola",
+     "École Primaire Émile Zola"
+    ],
+    "sport": [
+     "Gymnase Dutemple",
+     "Stade Christophe Laurent"
+    ]
+   }
+  },
+  "faubourg-de-lille": {
+   "voisins": [
+    "saint-michel"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Anna Foucart",
+     "École Élémentaire Jean Moulin"
+    ],
+    "verts": [
+     "Square Jacqueline Hautcœur-Prenois"
+    ]
+   }
+  },
+  "faubourg-de-paris-faubourg-sainte-catherine": {
+   "voisins": [
+    "acacias",
+    "gare-cannoniers",
+    "la-briquette",
+    "neuf-bourg",
+    "nungesser",
+    "quesnoy-delsaux",
+    "vignoble"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Saint-Jean-Baptiste de la Salle",
+     "École Primaire Louis Duvant"
+    ],
+    "verts": [
+     "Parc de l'Écluse des Repentis"
+    ],
+    "superieur": [
+     "Centre de Valorisation des Ressources Humaines",
+     "École Alliance Française"
+    ]
+   }
+  },
+  "gare-cannoniers": {
+   "voisins": [
+    "acacias",
+    "faubourg-de-paris-faubourg-sainte-catherine",
+    "mons-romainville",
+    "neuf-bourg",
+    "quesnoy-delsaux",
+    "saint-michel"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jean-Baptiste Carpeaux",
+     "Collège Sainte-Marie",
+     "Lycée Henri Wallon",
+     "École Maternelle du Cariot",
+     "École Primaire Sainte-Marie",
+     "École Primaire du Cariot"
+    ],
+    "superieur": [
+     "Ifac Chambre de Commerce et d'Industrie du Hainaut-Cambresis",
+     "Institut Polytechnique Hainaut-Cambrésis",
+     "Institut des Forces de Vente",
+     "Iscad",
+     "Université de Valenciennes et du Hainaut-Campus des Tertiales",
+     "École Gestion Commerce"
+    ],
+    "sante": [
+     "Centre de Rééducation Fonctionnelle le Val Bleu"
+    ],
+    "sport": [
+     "Gymnase des Tertiales"
+    ],
+    "culture": [
+     "Le Phénix",
+     "Médiathèque Simone Veil"
+    ],
+    "transport": [
+     "Gare Routière de Valenciennes",
+     "Gare de Valenciennes"
+    ]
+   }
+  },
+  "la-briquette": {
+   "voisins": [
+    "faubourg-de-paris-faubourg-sainte-catherine",
+    "nungesser",
+    "quesnoy-delsaux"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Hélène Boucher",
+     "École Maternelle de Saint-Exupéry",
+     "École Élémentaire Saint-Exupéry"
+    ],
+    "sport": [
+     "Gymnase Jean Chanat"
+    ],
+    "culture": [
+     "Centre Socioculturel du Faubourg de Cambrai",
+     "Espace Municipal Pierre Richard"
+    ]
+   }
+  },
+  "mons-romainville": {
+   "voisins": [
+    "gare-cannoniers",
+    "nungesser",
+    "quesnoy-delsaux",
+    "roleur",
+    "saint-michel"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Notre-Dame",
+     "Lycée Technologique la Sagesse",
+     "Lycée Watteau",
+     "École Maternelle Mathieu de Quinvigny",
+     "École Primaire Jehan Froissart"
+    ],
+    "verts": [
+     "Square Jehan Froissart",
+     "Square Paul Gosset"
+    ],
+    "culture": [
+     "Jeune Théâtre International Espace Pier Paolo Pasolini",
+     "Musée des Beaux-Arts"
+    ]
+   }
+  },
+  "neuf-bourg": {
+   "voisins": [
+    "faubourg-de-paris-faubourg-sainte-catherine",
+    "gare-cannoniers",
+    "quesnoy-delsaux"
+   ],
+   "equipements": {
+    "verts": [
+     "Square Beaudelot",
+     "Square Watteau"
+    ],
+    "ecoles": [
+     "École Primaire Saint-Jean-Baptiste de la Salle",
+     "École Élémentaire Françoise Badar"
+    ]
+   }
+  },
+  "nungesser": {
+   "voisins": [
+    "faubourg-de-paris-faubourg-sainte-catherine",
+    "la-briquette",
+    "mons-romainville",
+    "quesnoy-delsaux"
+   ],
+   "equipements": {
+    "sport": [
+     "Centre Aquatique Nungesser",
+     "Stade du Hainaut"
+    ],
+    "ecoles": [
+     "École Maternelle Jean Bonmarché",
+     "École Primaire Georges Huisman Niveau 2"
+    ],
+    "verts": [
+     "Jardin de la Rhonelle"
+    ]
+   }
+  },
+  "quesnoy-delsaux": {
+   "voisins": [
+    "faubourg-de-paris-faubourg-sainte-catherine",
+    "gare-cannoniers",
+    "la-briquette",
+    "mons-romainville",
+    "neuf-bourg",
+    "nungesser"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Henri Lemaître Niveau 1",
+     "École Primaire Marie-Immaculée"
+    ],
+    "verts": [
+     "Square de la Dodenne"
+    ]
+   }
+  },
+  "roleur": {
+   "voisins": [
+    "mons-romainville",
+    "saint-michel"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Germaine Coty",
+     "École Primaire Notre-Dame",
+     "École Élémentaire Plaine de Mons"
+    ],
+    "sport": [
+     "Complexe Sportif du Fort Minique",
+     "Salle du Hainaut"
+    ],
+    "verts": [
+     "Jardin Jacques Chirac-Parc des Prix de Rome",
+     "Square de la Plaine de Mons"
+    ]
+   }
+  },
+  "saint-michel": {
+   "voisins": [
+    "faubourg-de-lille",
+    "gare-cannoniers",
+    "mons-romainville",
+    "roleur"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Charles Eisen"
+    ],
+    "sport": [
+     "Gymnase Eisen"
+    ]
+   }
+  },
+  "saint-waast": {
+   "voisins": [
+    "chasse-royale",
+    "dampierre",
+    "dutemple"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Groupe Scolaire Jean Mineur"
+    ],
+    "verts": [
+     "Square Raymond Jouglet"
+    ],
+    "sport": [
+     "Gymnase Jean Mineur"
+    ]
+   }
+  },
+  "vignoble": {
+   "voisins": [
+    "acacias",
+    "chasse-royale",
+    "dampierre",
+    "faubourg-de-paris-faubourg-sainte-catherine"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Dampierre"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "anzin": {
+   "population": 13183,
+   "recensement": "2023",
+   "voisins": [
+    "beuvrages",
+    "bruay-sur-l-escaut",
+    "petite-foret",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Raismes"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège les Rochambelles",
+     "Lycée Professionnel Pierre-Joseph Fontaine",
+     "École Maternelle Gallieni",
+     "École Maternelle Jean Jaurès",
+     "École Maternelle du Mont d'Anzin",
+     "École Primaire Charles de Gaulle",
+     "École Primaire Jean-Baptiste Carpeaux",
+     "École Primaire du Sacré-Cœur",
+     "École Élémentaire Jean Jaurès",
+     "École Élémentaire Simone Veil"
+    ],
+    "verts": [
+     "Parc Dampierre",
+     "Parc Mathieu",
+     "Square Daniel Vandichèle"
+    ],
+    "culture": [
+     "Musée Théophile Jouglet",
+     "Salle des Fêtes",
+     "Théâtre Municipal d'Anzin"
+    ],
+    "sport": [
+     "Gymnase Bleuse Borne",
+     "Gymnase Jules Ferry",
+     "Gymnase Léo Lagrange",
+     "Hall Jules Ferry"
+    ],
+    "superieur": [
+     "Institut Régional du Travail Social des Hauts-de-France",
+     "Serre Numérique",
+     "École It de Valenciennes",
+     "École Supérieure Informatique et Communication Rubika",
+     "École de Formation Technique P Pigier Performance"
+    ],
+    "sante": [
+     "Mas la Bleuse Borne"
+    ]
+   },
+   "mairie_km": 2.1
+  },
+  "marly": {
+   "population": 11995,
+   "recensement": "2023",
+   "voisins": [
+    "aulnoy-lez-valenciennes",
+    "saint-saulve",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Estreux",
+    "Saultain"
+   ],
+   "equipements": {
+    "sport": [
+     "Golf Club de Valenciennes",
+     "Salle Edouard Gosselin",
+     "Salle Henri Dumont",
+     "Salle Louis Aragon",
+     "Salle Schumann",
+     "Tennis-Club de Marly"
+    ],
+    "ecoles": [
+     "Collège Alphonse Terroir",
+     "Groupe Scolaire Hélène Carrère d'Encausse",
+     "Groupe Scolaire Marie Curie",
+     "Lycée Professionnel François Mansart",
+     "École Maternelle Hurez Saint-Nicolas",
+     "École Élémentaire Hurez Saint-Nicolas",
+     "École Élémentaire Jules-Henri Lengrand"
+    ],
+    "verts": [
+     "Parc Jacques Brel",
+     "Parc Municipal Oscar Carpentier"
+    ],
+    "sante": [
+     "Foyer d'Accueil Médicalisé de Marly"
+    ],
+    "culture": [
+     "Salle Municipale du Caillou"
+    ]
+   },
+   "mairie_km": 1.7
+  },
+  "la-sentinelle": {
+   "population": 3103,
+   "recensement": "2023",
+   "voisins": [
+    "herin",
+    "petite-foret",
+    "trith-saint-leger",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Aubry-du-Hainaut",
+    "Prouvy"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Sentinelle",
+     "Salle Sportive Roger Hisbergues"
+    ],
+    "ecoles": [
+     "École Maternelle Paul Langevin",
+     "École Élémentaire Joliot-Curie"
+    ],
+    "culture": [
+     "Maison des Services Samuel Paty",
+     "Médiathèque Jules Verne"
+    ],
+    "verts": [
+     "Aire de Jeux la Coccinelle",
+     "Étang du Vignoble"
+    ]
+   },
+   "mairie_km": 2.9
+  },
+  "petite-foret": {
+   "population": 5054,
+   "recensement": "2023",
+   "voisins": [
+    "anzin",
+    "la-sentinelle",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Aubry-du-Hainaut",
+    "Raismes"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Pierre-Gilles de Gennes",
+     "École Maternelle Elsa Triolet",
+     "École Maternelle Saint-Exupéry",
+     "École Primaire Paul Vaillant-Couturier",
+     "École Primaire Saint-Exupéry"
+    ],
+    "verts": [
+     "Parc Nelson Mandela"
+    ],
+    "sport": [
+     "Complexe Sportif Bernard Hinault"
+    ],
+    "culture": [
+     "Espace Culturel Barbara",
+     "Espace Jules Verne"
+    ]
+   },
+   "mairie_km": 3.3
+  },
+  "beuvrages": {
+   "population": 6796,
+   "recensement": "2023",
+   "voisins": [
+    "anzin",
+    "bruay-sur-l-escaut"
+   ],
+   "autres_voisins": [
+    "Raismes"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Christian Pennynck",
+     "Salle Auguste Delaune",
+     "Salle Coubertin",
+     "Salle Léo Lagrange"
+    ],
+    "ecoles": [
+     "Collège Paul Éluard",
+     "École Maternelle Joliot-Curie",
+     "École Maternelle Pauline Kergomard",
+     "École Primaire Jules Ferry",
+     "École Élémentaire Paul Langevin"
+    ],
+    "verts": [
+     "Parc Fénelon",
+     "Parc du Ruissard",
+     "Square de l'Abbé Cherrier"
+    ],
+    "culture": [
+     "Espace André Lanquette",
+     "Salle Hubert Dubedout"
+    ]
+   },
+   "mairie_km": 3.2
+  },
+  "trith-saint-leger": {
+   "population": 6019,
+   "recensement": "2023",
+   "voisins": [
+    "aulnoy-lez-valenciennes",
+    "la-sentinelle",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Famars",
+    "Maing",
+    "Prouvy"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Paul Langevin",
+     "Lycée Professionnel Léonard de Vinci",
+     "École Maternelle Jean Mace",
+     "École Maternelle Paul Bert",
+     "École Primaire Lucie Aubrac",
+     "École Élémentaire Gustave Eiffel",
+     "École Élémentaire Jean Macé"
+    ],
+    "verts": [
+     "Square Mikolajczak",
+     "Étang de Trith"
+    ],
+    "sport": [
+     "Complexe Eugène Philippe",
+     "Complexe J Anquetil",
+     "Complexe Sportif Jean-Marie Canonne",
+     "Piscine Marcel Robert",
+     "Salle Gilbert Huguet",
+     "Salle Jacques Anquetil",
+     "Uvhc Bâtiment Louise d'Épinay"
+    ],
+    "superieur": [
+     "Insa Hdf",
+     "Institut Sociétés et Humanités (Ish)",
+     "Université de Valenciennes I.U.T. Geii",
+     "École Supérieure d'Art et de Design - Ville de Valenciennes",
+     "École Technique Supérieure de Production Industrielle"
+    ],
+    "culture": [
+     "Médiathèque Gustave Ansart",
+     "Théâtre des Forges René Carpentier"
+    ]
+   },
+   "mairie_km": 3.0
+  },
+  "aulnoy-lez-valenciennes": {
+   "population": 7080,
+   "recensement": "2023",
+   "voisins": [
+    "marly",
+    "trith-saint-leger",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Artres",
+    "Famars",
+    "Préseau",
+    "Saultain"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Madame d'Épinay",
+     "Groupe Scolaire Jules Ferry",
+     "École Maternelle Georges Brassens",
+     "École Élémentaire Émile Zola"
+    ],
+    "verts": [
+     "Jardin des Peintres",
+     "Square du Marissiau"
+    ],
+    "sport": [
+     "Centre Polyvalent Léonard de Vinci",
+     "Complexe Sportif Jean Stablinski",
+     "Salle de Sports Félicien Joly",
+     "Salle de Sports Henri Couvent",
+     "Salle de Sports Édouard Vaillant"
+    ],
+    "superieur": [
+     "Inst. Transversalites Sport Sante Valenciennes Uphf Valenciennes",
+     "Institut Commercial Marketing Publicité",
+     "Institut Informatique Entreprise Chambre de Commerce et d'Industrie",
+     "Institut Supérieur Cons Attache Direction - CCI du Hainaut-Cambrésis",
+     "Université de Valenciennes I.U.T."
+    ],
+    "culture": [
+     "Espace Culturel les Nymphéas",
+     "Médiathèque François Rabelais"
+    ]
+   },
+   "mairie_km": 3.0
+  },
+  "saint-saulve": {
+   "population": 10947,
+   "recensement": "2023",
+   "voisins": [
+    "bruay-sur-l-escaut",
+    "marly",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Escautpont",
+    "Estreux",
+    "Onnaing"
+   ],
+   "equipements": {
+    "sport": [
+     "Piscine Municipale de Saint-Saulve",
+     "Salle Saint-Exupéry",
+     "Salle Schumann",
+     "Salle des Sports Coubertin"
+    ],
+    "sante": [
+     "Centre Médico-Psychologique Ch de Valencienne",
+     "Centre de Rééducation Fonctionnelle de la Rougeville",
+     "Polyclinique du Parc"
+    ],
+    "ecoles": [
+     "Collège Lavoisier",
+     "Collège Notre-Dame",
+     "École Hexagonale des Beaux Monts",
+     "École Maternelle Suzanne Herbinière Lebert",
+     "École Maternelle du Moulin Rouge",
+     "École Primaire Notre-Dame",
+     "École Primaire du Roleur",
+     "École Primaire et Maternelle Saint-Joseph",
+     "École Élémentaire les Beaux Monts"
+    ],
+    "verts": [
+     "Parc du Roleur",
+     "Square du 11 Novembre"
+    ]
+   },
+   "mairie_km": 2.6
+  },
+  "bruay-sur-l-escaut": {
+   "population": 11644,
+   "recensement": "2023",
+   "voisins": [
+    "anzin",
+    "beuvrages",
+    "saint-saulve",
+    "valenciennes"
+   ],
+   "autres_voisins": [
+    "Escautpont",
+    "Onnaing",
+    "Raismes"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jean Macé",
+     "École Maternelle Daniel Féry",
+     "École Maternelle Henri Matisse",
+     "École Maternelle Joliot-Curie",
+     "École Maternelle Paul Langevin",
+     "École Primaire Georges Brassens",
+     "École Primaire du Centre",
+     "École Élémentaire Claude Monet",
+     "École Élémentaire Émile Zola"
+    ],
+    "sport": [
+     "Complexe Jean-Philippe Gatien",
+     "Salle Courtade",
+     "Salle de Sports Jean Macé"
+    ],
+    "culture": [
+     "Salle Goguillon",
+     "Salle Lucienne Gueux",
+     "Salle Michel Verhoeve",
+     "Salle Pierre Cuvelier"
+    ],
+    "superieur": [
+     "Université Régionale des Métiers de l'Artisanat"
+    ]
+   },
+   "mairie_km": 4.5
+  },
+  "herin": {
+   "population": 4169,
+   "recensement": "2023",
+   "voisins": [
+    "la-sentinelle"
+   ],
+   "autres_voisins": [
+    "Aubry-du-Hainaut",
+    "Bellaing",
+    "Oisy",
+    "Prouvy",
+    "Raismes",
+    "Rouvignies",
+    "Wallers",
+    "Wavrechain-sous-Denain"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Gabriel Péri",
+     "École Maternelle Joliot-Curie",
+     "École Primaire Henri Barbusse-Louise Michel"
+    ],
+    "verts": [
+     "Square du 19 Mars 1962"
+    ],
+    "sport": [
+     "Salle de Sport Auguste Delaune"
+    ]
+   },
+   "mairie_km": 5.0
+  }
+ }
+}

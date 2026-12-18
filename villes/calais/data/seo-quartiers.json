@@ -1,0 +1,2590 @@
+{
+ "period": "2022-12 – 2025-12",
+ "ville": {
+  "maison": {
+   "n": 1816,
+   "dominated": false,
+   "median_ppm": 1530,
+   "p25_ppm": 1220,
+   "p75_ppm": 1820,
+   "median_price": 130000,
+   "median_surface": 85,
+   "years": {
+    "2022": {
+     "n": 66,
+     "median_ppm": 1660
+    },
+    "2023": {
+     "n": 609,
+     "median_ppm": 1540
+    },
+    "2024": {
+     "n": 557,
+     "median_ppm": 1500
+    },
+    "2025": {
+     "n": 584,
+     "median_ppm": 1540
+    }
+   },
+   "median_land": 150,
+   "terrain": {
+    "moins_150": {
+     "n": 789,
+     "median_ppm": 1450,
+     "median_price": 113000
+    },
+    "150_400": {
+     "n": 635,
+     "median_ppm": 1560,
+     "median_price": 140000
+    },
+    "400_800": {
+     "n": 169,
+     "median_ppm": 1730,
+     "median_price": 176000
+    },
+    "plus_800": {
+     "n": 41,
+     "median_ppm": 1700,
+     "median_price": 180000
+    }
+   }
+  },
+  "appartement": {
+   "n": 634,
+   "dominated": false,
+   "median_ppm": 1950,
+   "p25_ppm": 1660,
+   "p75_ppm": 2370,
+   "median_price": 105000,
+   "median_surface": 57,
+   "years": {
+    "2022": {
+     "n": 27,
+     "median_ppm": 2040
+    },
+    "2023": {
+     "n": 211,
+     "median_ppm": 1880
+    },
+    "2024": {
+     "n": 222,
+     "median_ppm": 1900
+    },
+    "2025": {
+     "n": 174,
+     "median_ppm": 2030
+    }
+   },
+   "share_annexe": 0.78
+  }
+ },
+ "quartiers": [
+  {
+   "id": "beau-marais",
+   "name": "Beau Marais",
+   "iris": [
+    "621931201"
+   ],
+   "n": 84,
+   "maison": {
+    "n": 84,
+    "dominated": false,
+    "median_ppm": 1580,
+    "p25_ppm": 1320,
+    "p75_ppm": 1900,
+    "median_price": 147000,
+    "median_surface": 88,
+    "years": {
+     "2024": {
+      "n": 32,
+      "median_ppm": 1550
+     }
+    },
+    "median_land": 300,
+    "terrain": {
+     "150_400": {
+      "n": 46,
+      "median_ppm": 1560,
+      "median_price": 140000
+     },
+     "400_800": {
+      "n": 17,
+      "median_ppm": 1710,
+      "median_price": 180000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue du Beau Marais",
+     "n": 10
+    },
+    {
+     "rue": "Avenue Antoine de Saint-Exupery",
+     "n": 9
+    },
+    {
+     "rue": "Chemin Castre",
+     "n": 7
+    },
+    {
+     "rue": "Rue Dolain",
+     "n": 6
+    },
+    {
+     "rue": "Rue Pierre Puis",
+     "n": 6
+    },
+    {
+     "rue": "Route de Saint-Omer",
+     "n": 5
+    },
+    {
+     "rue": "Rue Montaigne",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jules Valles",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "cailloux",
+   "name": "Cailloux",
+   "iris": [
+    "621932101"
+   ],
+   "n": 92,
+   "maison": {
+    "n": 92,
+    "dominated": false,
+    "median_ppm": 1480,
+    "p25_ppm": 1230,
+    "p75_ppm": 1820,
+    "median_price": 114000,
+    "median_surface": 77,
+    "years": {
+     "2023": {
+      "n": 33,
+      "median_ppm": 1380
+     },
+     "2024": {
+      "n": 32,
+      "median_ppm": 1530
+     }
+    },
+    "median_land": 130,
+    "terrain": {
+     "moins_150": {
+      "n": 50,
+      "median_ppm": 1350,
+      "median_price": 106000
+     },
+     "150_400": {
+      "n": 29,
+      "median_ppm": 1600,
+      "median_price": 143000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue de Toul",
+     "n": 15
+    },
+    {
+     "rue": "Rue Cambronne",
+     "n": 8
+    },
+    {
+     "rue": "Rue Hoche",
+     "n": 6
+    },
+    {
+     "rue": "Rue Gallieni",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Maréchal Lyautey",
+     "n": 5
+    },
+    {
+     "rue": "Rue Augereau",
+     "n": 5
+    },
+    {
+     "rue": "Rue Kleber",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Maréchal Kellermann",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "calais-nord-esplanade",
+   "name": "Calais Nord Esplanade",
+   "iris": [
+    "621931902"
+   ],
+   "n": 86,
+   "maison": {
+    "n": 25,
+    "dominated": false,
+    "median_ppm": 2250,
+    "p25_ppm": 1930,
+    "p75_ppm": 2620,
+    "median_price": 275000,
+    "median_surface": 105,
+    "years": {},
+    "median_land": 150,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 61,
+    "dominated": false,
+    "median_ppm": 1990,
+    "p25_ppm": 1820,
+    "p75_ppm": 2300,
+    "median_price": 150000,
+    "median_surface": 77,
+    "years": {},
+    "share_annexe": 0.95
+   },
+   "streets": [
+    {
+     "rue": "Rue Leveux",
+     "n": 11
+    },
+    {
+     "rue": "Rue André Gerschel",
+     "n": 10
+    },
+    {
+     "rue": "Esp Jacques Vendroux",
+     "n": 9
+    },
+    {
+     "rue": "Rue Felix Cadras",
+     "n": 9
+    },
+    {
+     "rue": "Rue Saint-Nicolas",
+     "n": 6
+    },
+    {
+     "rue": "Rue de la Victoire",
+     "n": 6
+    },
+    {
+     "rue": "Place des Fusillés",
+     "n": 6
+    },
+    {
+     "rue": "Place du Maréchal Foch",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "calais-nord-notre-dame",
+   "name": "Calais Nord Notre-Dame",
+   "iris": [
+    "621931901"
+   ],
+   "n": 160,
+   "maison": {
+    "n": 54,
+    "dominated": false,
+    "median_ppm": 1730,
+    "p25_ppm": 1540,
+    "p75_ppm": 2290,
+    "median_price": 205000,
+    "median_surface": 98,
+    "years": {},
+    "median_land": 140,
+    "terrain": {
+     "moins_150": {
+      "n": 25,
+      "median_ppm": 1650,
+      "median_price": 182000
+     },
+     "150_400": {
+      "n": 20,
+      "median_ppm": 2190,
+      "median_price": 217000
+     }
+    }
+   },
+   "appartement": {
+    "n": 106,
+    "dominated": false,
+    "median_ppm": 1910,
+    "p25_ppm": 1670,
+    "p75_ppm": 2210,
+    "median_price": 102000,
+    "median_surface": 53,
+    "years": {
+     "2023": {
+      "n": 33,
+      "median_ppm": 1770
+     },
+     "2024": {
+      "n": 48,
+      "median_ppm": 1900
+     }
+    },
+    "share_annexe": 0.85
+   },
+   "streets": [
+    {
+     "rue": "Rue Duchesse de Kingston",
+     "n": 12
+    },
+    {
+     "rue": "Rue de Londres",
+     "n": 11
+    },
+    {
+     "rue": "Boulevard des Allies",
+     "n": 10
+    },
+    {
+     "rue": "Quai de la Tamise",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Lisbonne",
+     "n": 7
+    },
+    {
+     "rue": "Rue Gavet",
+     "n": 7
+    },
+    {
+     "rue": "Rue de Bruxelles",
+     "n": 7
+    },
+    {
+     "rue": "Rue de Madrid",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "crevecur-curie",
+   "name": "Crèvecœur Curie",
+   "iris": [
+    "621931701"
+   ],
+   "n": 128,
+   "maison": {
+    "n": 106,
+    "dominated": false,
+    "median_ppm": 1510,
+    "p25_ppm": 1280,
+    "p75_ppm": 1830,
+    "median_price": 125000,
+    "median_surface": 80,
+    "years": {
+     "2023": {
+      "n": 35,
+      "median_ppm": 1520
+     },
+     "2024": {
+      "n": 30,
+      "median_ppm": 1430
+     },
+     "2025": {
+      "n": 35,
+      "median_ppm": 1540
+     }
+    },
+    "median_land": 130,
+    "terrain": {
+     "moins_150": {
+      "n": 60,
+      "median_ppm": 1480,
+      "median_price": 111000
+     },
+     "150_400": {
+      "n": 30,
+      "median_ppm": 1560,
+      "median_price": 150000
+     }
+    }
+   },
+   "appartement": {
+    "n": 22,
+    "dominated": false,
+    "median_ppm": 1780,
+    "p25_ppm": 1670,
+    "p75_ppm": 1820,
+    "median_price": 138000,
+    "median_surface": 83,
+    "years": {},
+    "share_annexe": 0.78
+   },
+   "streets": [
+    {
+     "rue": "Boulevard Curie",
+     "n": 17
+    },
+    {
+     "rue": "Rue Newton",
+     "n": 14
+    },
+    {
+     "rue": "Rue Archimede",
+     "n": 12
+    },
+    {
+     "rue": "Rue des Prairies",
+     "n": 12
+    },
+    {
+     "rue": "Rue Gaillard",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Four à Chaux",
+     "n": 9
+    },
+    {
+     "rue": "Rue Galilee",
+     "n": 8
+    },
+    {
+     "rue": "Rue Mariotte",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "crevecur-massena",
+   "name": "Crèvecœur Massena",
+   "iris": [
+    "621931702"
+   ],
+   "n": 103,
+   "maison": {
+    "n": 71,
+    "dominated": false,
+    "median_ppm": 1370,
+    "p25_ppm": 1220,
+    "p75_ppm": 1630,
+    "median_price": 113000,
+    "median_surface": 84,
+    "years": {
+     "2023": {
+      "n": 33,
+      "median_ppm": 1380
+     }
+    },
+    "median_land": 100,
+    "terrain": {
+     "moins_150": {
+      "n": 45,
+      "median_ppm": 1370,
+      "median_price": 105000
+     },
+     "150_400": {
+      "n": 16,
+      "median_ppm": 1390,
+      "median_price": 153000
+     }
+    }
+   },
+   "appartement": {
+    "n": 32,
+    "dominated": false,
+    "median_ppm": 1690,
+    "p25_ppm": 1460,
+    "p75_ppm": 2020,
+    "median_price": 100000,
+    "median_surface": 50,
+    "years": {},
+    "share_annexe": 0.68
+   },
+   "streets": [
+    {
+     "rue": "Rue Massena",
+     "n": 17
+    },
+    {
+     "rue": "Rue des Prairies",
+     "n": 13
+    },
+    {
+     "rue": "Rue des Poilus",
+     "n": 9
+    },
+    {
+     "rue": "Rue de la Vendee",
+     "n": 7
+    },
+    {
+     "rue": "Rue Galilee",
+     "n": 6
+    },
+    {
+     "rue": "Rue Newton",
+     "n": 5
+    },
+    {
+     "rue": "Boulevard Lafayette",
+     "n": 5
+    },
+    {
+     "rue": "Rue de l'Esperance",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "fontinettes-einstein",
+   "name": "Fontinettes Einstein",
+   "iris": [
+    "621931502"
+   ],
+   "n": 108,
+   "maison": {
+    "n": 100,
+    "dominated": false,
+    "median_ppm": 1470,
+    "p25_ppm": 1190,
+    "p75_ppm": 1770,
+    "median_price": 130000,
+    "median_surface": 83,
+    "years": {
+     "2023": {
+      "n": 30,
+      "median_ppm": 1600
+     },
+     "2024": {
+      "n": 32,
+      "median_ppm": 1580
+     },
+     "2025": {
+      "n": 35,
+      "median_ppm": 1390
+     }
+    },
+    "median_land": 120,
+    "terrain": {
+     "moins_150": {
+      "n": 62,
+      "median_ppm": 1450,
+      "median_price": 120000
+     },
+     "150_400": {
+      "n": 28,
+      "median_ppm": 1620,
+      "median_price": 145000
+     }
+    }
+   },
+   "appartement": {
+    "n": 8,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue des Fleurs",
+     "n": 16
+    },
+    {
+     "rue": "Rue Martyn",
+     "n": 15
+    },
+    {
+     "rue": "Rue du Cheval Gris",
+     "n": 10
+    },
+    {
+     "rue": "Rue Pearson",
+     "n": 9
+    },
+    {
+     "rue": "Rue de Valenciennes",
+     "n": 8
+    },
+    {
+     "rue": "Rue du Four à Chaux",
+     "n": 6
+    },
+    {
+     "rue": "Boulevard Einstein",
+     "n": 6
+    },
+    {
+     "rue": "Rue Antoine Leleu",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "fontinettes-fleurs",
+   "name": "Fontinettes Fleurs",
+   "iris": [
+    "621931501"
+   ],
+   "n": 139,
+   "maison": {
+    "n": 102,
+    "dominated": false,
+    "median_ppm": 1210,
+    "p25_ppm": 1000,
+    "p75_ppm": 1470,
+    "median_price": 105000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 34,
+      "median_ppm": 1290
+     },
+     "2024": {
+      "n": 35,
+      "median_ppm": 1200
+     }
+    },
+    "median_land": 90,
+    "terrain": {
+     "moins_150": {
+      "n": 72,
+      "median_ppm": 1190,
+      "median_price": 101000
+     },
+     "150_400": {
+      "n": 16,
+      "median_ppm": 1280,
+      "median_price": 123000
+     }
+    }
+   },
+   "appartement": {
+    "n": 37,
+    "dominated": false,
+    "median_ppm": 1900,
+    "p25_ppm": 1810,
+    "p75_ppm": 2170,
+    "median_price": 100000,
+    "median_surface": 50,
+    "years": {},
+    "share_annexe": 0.67
+   },
+   "streets": [
+    {
+     "rue": "Rue des Fleurs",
+     "n": 19
+    },
+    {
+     "rue": "Rue des Fontinettes",
+     "n": 18
+    },
+    {
+     "rue": "Rue de Valenciennes",
+     "n": 15
+    },
+    {
+     "rue": "Rue Hermant",
+     "n": 14
+    },
+    {
+     "rue": "Rue de Chantilly",
+     "n": 14
+    },
+    {
+     "rue": "Rue Leavers",
+     "n": 9
+    },
+    {
+     "rue": "Rue d'Alencon",
+     "n": 8
+    },
+    {
+     "rue": "Rue Champailler",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "fort-nieulay-porte-de-paris",
+   "name": "Fort Nieulay-Porte de Paris",
+   "iris": [
+    "621931402"
+   ],
+   "n": 31,
+   "maison": {
+    "n": 30,
+    "dominated": false,
+    "median_ppm": 1240,
+    "p25_ppm": 990,
+    "p75_ppm": 1580,
+    "median_price": 96000,
+    "median_surface": 80,
+    "years": {},
+    "median_land": 120,
+    "terrain": {
+     "moins_150": {
+      "n": 15,
+      "median_ppm": 1230,
+      "median_price": 90000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Alexandre Lambert",
+     "n": 10
+    },
+    {
+     "rue": "Rue de Blida",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Mogador",
+     "n": 5
+    },
+    {
+     "rue": "Rue de Constantine",
+     "n": 4
+    },
+    {
+     "rue": "Rue Roland Legall",
+     "n": 2
+    },
+    {
+     "rue": "Rue Claude Warocquier",
+     "n": 1
+    },
+    {
+     "rue": "Avenue Roger Salengro",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "fort-nieulay-tunis",
+   "name": "Fort Nieulay-Tunis",
+   "iris": [
+    "621931401"
+   ],
+   "n": 52,
+   "maison": {
+    "n": 52,
+    "dominated": false,
+    "median_ppm": 1510,
+    "p25_ppm": 1300,
+    "p75_ppm": 1800,
+    "median_price": 130000,
+    "median_surface": 84,
+    "years": {},
+    "median_land": 170,
+    "terrain": {
+     "moins_150": {
+      "n": 16,
+      "median_ppm": 1530,
+      "median_price": 123000
+     },
+     "150_400": {
+      "n": 24,
+      "median_ppm": 1380,
+      "median_price": 128000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Avenue Roger Salengro",
+     "n": 15
+    },
+    {
+     "rue": "Rue de Djerba",
+     "n": 5
+    },
+    {
+     "rue": "Rue Fernand Gouverneur",
+     "n": 5
+    },
+    {
+     "rue": "Rue de Tunis",
+     "n": 3
+    },
+    {
+     "rue": "Rue Georges Pierru",
+     "n": 3
+    },
+    {
+     "rue": "Rue Robert Deschamps",
+     "n": 3
+    },
+    {
+     "rue": "Rue Jean Bodechon",
+     "n": 3
+    },
+    {
+     "rue": "Rue de Souchez",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "fort-nieulay-vauban",
+   "name": "Fort Nieulay-Vauban",
+   "iris": [
+    "621931403"
+   ],
+   "n": 47,
+   "maison": {
+    "n": 47,
+    "dominated": false,
+    "median_ppm": 1240,
+    "p25_ppm": 1030,
+    "p75_ppm": 1430,
+    "median_price": 93000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 220,
+    "terrain": {
+     "150_400": {
+      "n": 27,
+      "median_ppm": 1360,
+      "median_price": 93000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue d'Alger",
+     "n": 9
+    },
+    {
+     "rue": "Rue d'Oran",
+     "n": 7
+    },
+    {
+     "rue": "Rue d'Orleansville",
+     "n": 5
+    },
+    {
+     "rue": "Rue Agadir",
+     "n": 4
+    },
+    {
+     "rue": "Avenue Roger Salengro",
+     "n": 4
+    },
+    {
+     "rue": "Rue de Casablanca",
+     "n": 3
+    },
+    {
+     "rue": "Rue du Caire",
+     "n": 3
+    },
+    {
+     "rue": "Rue Alphonse Huyghes",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "front-de-mer",
+   "name": "Front de Mer",
+   "iris": [
+    "621932001"
+   ],
+   "n": 163,
+   "maison": {
+    "n": 22,
+    "dominated": false,
+    "median_ppm": 2710,
+    "p25_ppm": 2320,
+    "p75_ppm": 3080,
+    "median_price": 315000,
+    "median_surface": 116,
+    "years": {},
+    "median_land": 320,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 141,
+    "dominated": true,
+    "median_ppm": 2830,
+    "p25_ppm": 2180,
+    "p75_ppm": 3280,
+    "median_price": 122000,
+    "median_surface": 50,
+    "years": {
+     "2023": {
+      "n": 55,
+      "median_ppm": 2910
+     },
+     "2024": {
+      "n": 37,
+      "median_ppm": 2650
+     },
+     "2025": {
+      "n": 37,
+      "median_ppm": 2990
+     }
+    },
+    "share_annexe": 0.82
+   },
+   "streets": [
+    {
+     "rue": "Rue Maréchal de Lattre de Tassigny",
+     "n": 72
+    },
+    {
+     "rue": "Boulevard du Général de Gaulle",
+     "n": 25
+    },
+    {
+     "rue": "Rue Jean Moulin",
+     "n": 15
+    },
+    {
+     "rue": "Avenue Raymond Poincare",
+     "n": 13
+    },
+    {
+     "rue": "Rue Hans Apeness",
+     "n": 11
+    },
+    {
+     "rue": "Dig Gaston Berthe",
+     "n": 6
+    },
+    {
+     "rue": "Rue Alice Marie",
+     "n": 4
+    },
+    {
+     "rue": "Rue du Maréchal Leclerc",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "greuze",
+   "name": "Greuze",
+   "iris": [
+    "621930601"
+   ],
+   "n": 51,
+   "maison": {
+    "n": 51,
+    "dominated": false,
+    "median_ppm": 1520,
+    "p25_ppm": 1300,
+    "p75_ppm": 1780,
+    "median_price": 123000,
+    "median_surface": 80,
+    "years": {},
+    "median_land": 140,
+    "terrain": {
+     "moins_150": {
+      "n": 28,
+      "median_ppm": 1610,
+      "median_price": 116000
+     },
+     "150_400": {
+      "n": 16,
+      "median_ppm": 1430,
+      "median_price": 133000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Albert Durer",
+     "n": 13
+    },
+    {
+     "rue": "Rue Greuze",
+     "n": 5
+    },
+    {
+     "rue": "Rue Demont Breton",
+     "n": 5
+    },
+    {
+     "rue": "Rue Vincent",
+     "n": 4
+    },
+    {
+     "rue": "Rue Murillo",
+     "n": 4
+    },
+    {
+     "rue": "Rue Paul Cezanne",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jean François Millet",
+     "n": 4
+    },
+    {
+     "rue": "Rue Francisco Ferrer",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "hotel-de-ville-lafayette",
+   "name": "Hôtel de Ville Lafayette",
+   "iris": [
+    "621931801"
+   ],
+   "n": 131,
+   "maison": {
+    "n": 59,
+    "dominated": false,
+    "median_ppm": 1500,
+    "p25_ppm": 1210,
+    "p75_ppm": 1830,
+    "median_price": 138000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 120,
+    "terrain": {
+     "moins_150": {
+      "n": 39,
+      "median_ppm": 1440,
+      "median_price": 130000
+     }
+    }
+   },
+   "appartement": {
+    "n": 72,
+    "dominated": false,
+    "median_ppm": 1600,
+    "p25_ppm": 1360,
+    "p75_ppm": 1790,
+    "median_price": 92000,
+    "median_surface": 63,
+    "years": {},
+    "share_annexe": 0.62
+   },
+   "streets": [
+    {
+     "rue": "Rue de la Tannerie",
+     "n": 26
+    },
+    {
+     "rue": "Rue de la Pomme d'Or",
+     "n": 11
+    },
+    {
+     "rue": "Boulevard Lafayette",
+     "n": 10
+    },
+    {
+     "rue": "Quai du Commerce",
+     "n": 10
+    },
+    {
+     "rue": "Rue Vauban",
+     "n": 9
+    },
+    {
+     "rue": "Rue du Pont Lottin",
+     "n": 7
+    },
+    {
+     "rue": "Rue Verte",
+     "n": 7
+    },
+    {
+     "rue": "Rue du Jardin des Plantes",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "matisse-andrique",
+   "name": "Matisse Andrique",
+   "iris": [
+    "621930301"
+   ],
+   "n": 0,
+   "maison": {
+    "n": 0,
+    "years": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": []
+  },
+  {
+   "id": "matisse-toulouse-lautrec",
+   "name": "Matisse Toulouse-Lautrec",
+   "iris": [
+    "621930302"
+   ],
+   "n": 19,
+   "maison": {
+    "n": 19,
+    "dominated": false,
+    "median_ppm": 1730,
+    "p25_ppm": 1460,
+    "p75_ppm": 1860,
+    "median_price": 143000,
+    "median_surface": 79,
+    "years": {},
+    "median_land": 410,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Henri Guillaumet",
+     "n": 5
+    },
+    {
+     "rue": "Avenue Antoine de Saint-Exupery",
+     "n": 5
+    },
+    {
+     "rue": "Rue Jean Baptiste Corot",
+     "n": 5
+    },
+    {
+     "rue": "Rue Henri Queval",
+     "n": 3
+    },
+    {
+     "rue": "Rue William Sharp",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "mouchotte",
+   "name": "Mouchotte",
+   "iris": [
+    "621930401"
+   ],
+   "n": 6,
+   "maison": {
+    "n": 6,
+    "years": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue du Commandant Mouchotte",
+     "n": 2
+    },
+    {
+     "rue": "Rue Maryse Bastie",
+     "n": 2
+    },
+    {
+     "rue": "Rue Henri Guillaumet",
+     "n": 1
+    },
+    {
+     "rue": "Rue Jean Mermoz",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "normandie-niemen",
+   "name": "Normandie-Niémen",
+   "iris": [
+    "621930501"
+   ],
+   "n": 34,
+   "maison": {
+    "n": 34,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1370,
+    "p75_ppm": 1630,
+    "median_price": 147000,
+    "median_surface": 95,
+    "years": {},
+    "median_land": 220,
+    "terrain": {
+     "150_400": {
+      "n": 23,
+      "median_ppm": 1460,
+      "median_price": 149000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Grp Normandie Niemen",
+     "n": 8
+    },
+    {
+     "rue": "Rue Hélène Boucher",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jean Mermoz",
+     "n": 3
+    },
+    {
+     "rue": "Rue Marin la Meslee",
+     "n": 3
+    },
+    {
+     "rue": "Rue Charles Lindbergh",
+     "n": 2
+    },
+    {
+     "rue": "Rue Santos Dumont",
+     "n": 2
+    },
+    {
+     "rue": "Rue Pelletier Doisy",
+     "n": 2
+    },
+    {
+     "rue": "Rue Adolphe Pegoud",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "nouvelle-france",
+   "name": "Nouvelle France",
+   "iris": [
+    "621931101"
+   ],
+   "n": 152,
+   "maison": {
+    "n": 130,
+    "dominated": false,
+    "median_ppm": 1450,
+    "p25_ppm": 1130,
+    "p75_ppm": 1680,
+    "median_price": 114000,
+    "median_surface": 84,
+    "years": {
+     "2023": {
+      "n": 31,
+      "median_ppm": 1540
+     },
+     "2024": {
+      "n": 49,
+      "median_ppm": 1280
+     },
+     "2025": {
+      "n": 46,
+      "median_ppm": 1520
+     }
+    },
+    "median_land": 140,
+    "terrain": {
+     "moins_150": {
+      "n": 66,
+      "median_ppm": 1360,
+      "median_price": 102000
+     },
+     "150_400": {
+      "n": 44,
+      "median_ppm": 1540,
+      "median_price": 128000
+     }
+    }
+   },
+   "appartement": {
+    "n": 22,
+    "dominated": true,
+    "median_ppm": 1950,
+    "p25_ppm": 1800,
+    "p75_ppm": 2200,
+    "median_price": 112000,
+    "median_surface": 58,
+    "years": {},
+    "share_annexe": 0.78
+   },
+   "streets": [
+    {
+     "rue": "Boulevard Victor Hugo",
+     "n": 17
+    },
+    {
+     "rue": "Rue la Fontaine",
+     "n": 16
+    },
+    {
+     "rue": "Rue du Lieutenant Jacques Faguer",
+     "n": 16
+    },
+    {
+     "rue": "Boulevard de l'Égalité",
+     "n": 13
+    },
+    {
+     "rue": "Rue Regnier",
+     "n": 11
+    },
+    {
+     "rue": "Rue Rouget de l'Isle",
+     "n": 8
+    },
+    {
+     "rue": "Rue Corneille",
+     "n": 7
+    },
+    {
+     "rue": "Rue Virgile",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "petit-courgain-anatole-france",
+   "name": "Petit Courgain Anatole France",
+   "iris": [
+    "621930203"
+   ],
+   "n": 83,
+   "maison": {
+    "n": 75,
+    "dominated": false,
+    "median_ppm": 1670,
+    "p25_ppm": 1360,
+    "p75_ppm": 1840,
+    "median_price": 140000,
+    "median_surface": 86,
+    "years": {},
+    "median_land": 240,
+    "terrain": {
+     "moins_150": {
+      "n": 20,
+      "median_ppm": 1450,
+      "median_price": 104000
+     },
+     "150_400": {
+      "n": 37,
+      "median_ppm": 1680,
+      "median_price": 155000
+     }
+    }
+   },
+   "appartement": {
+    "n": 8,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Anatole France",
+     "n": 13
+    },
+    {
+     "rue": "Avenue Louis Bleriot",
+     "n": 12
+    },
+    {
+     "rue": "Rue Condorcet",
+     "n": 8
+    },
+    {
+     "rue": "Rue Lecocq",
+     "n": 7
+    },
+    {
+     "rue": "Rue Pascal",
+     "n": 5
+    },
+    {
+     "rue": "Rue Alphonse Daudet",
+     "n": 5
+    },
+    {
+     "rue": "Rue Ernest Hemingway",
+     "n": 5
+    },
+    {
+     "rue": "Rue Louguet",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "petit-courgain-mivoix",
+   "name": "Petit Courgain Mivoix",
+   "iris": [
+    "621930101"
+   ],
+   "n": 77,
+   "maison": {
+    "n": 77,
+    "dominated": false,
+    "median_ppm": 1870,
+    "p25_ppm": 1690,
+    "p75_ppm": 2300,
+    "median_price": 205000,
+    "median_surface": 100,
+    "years": {
+     "2025": {
+      "n": 30,
+      "median_ppm": 1990
+     }
+    },
+    "median_land": 510,
+    "terrain": {
+     "400_800": {
+      "n": 45,
+      "median_ppm": 1980,
+      "median_price": 228000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Route de Gravelines",
+     "n": 17
+    },
+    {
+     "rue": "Gr Grande Rue Petit Courgain",
+     "n": 16
+    },
+    {
+     "rue": "Rue Auguste Blanqui",
+     "n": 5
+    },
+    {
+     "rue": "Rue Roger Martin du Gard",
+     "n": 5
+    },
+    {
+     "rue": "Rue François Vincent Raspail",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Pont Trouille",
+     "n": 4
+    },
+    {
+     "rue": "Rue Antoine le Francq",
+     "n": 3
+    },
+    {
+     "rue": "Grande Rue Petit Courgain",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "petit-courgain-mollien",
+   "name": "Petit Courgain Mollien",
+   "iris": [
+    "621930202"
+   ],
+   "n": 45,
+   "maison": {
+    "n": 36,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1260,
+    "p75_ppm": 1710,
+    "median_price": 135000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 220,
+    "terrain": {
+     "150_400": {
+      "n": 18,
+      "median_ppm": 1590,
+      "median_price": 140000
+     }
+    }
+   },
+   "appartement": {
+    "n": 9,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Chateaubriand",
+     "n": 10
+    },
+    {
+     "rue": "Rue Claude Debussy",
+     "n": 9
+    },
+    {
+     "rue": "Rue Duguay Trouin",
+     "n": 5
+    },
+    {
+     "rue": "Rue Mollien",
+     "n": 5
+    },
+    {
+     "rue": "Rue Cap Fregate Bourgines",
+     "n": 4
+    },
+    {
+     "rue": "Rue Dupetit Thouars",
+     "n": 4
+    },
+    {
+     "rue": "Rue de Bitche",
+     "n": 3
+    },
+    {
+     "rue": "Rue Mouron",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "petit-courgain-voltaire",
+   "name": "Petit Courgain Voltaire",
+   "iris": [
+    "621930201"
+   ],
+   "n": 73,
+   "maison": {
+    "n": 73,
+    "dominated": false,
+    "median_ppm": 1540,
+    "p25_ppm": 1200,
+    "p75_ppm": 1770,
+    "median_price": 122000,
+    "median_surface": 80,
+    "years": {},
+    "median_land": 160,
+    "terrain": {
+     "moins_150": {
+      "n": 28,
+      "median_ppm": 1590,
+      "median_price": 118000
+     },
+     "150_400": {
+      "n": 26,
+      "median_ppm": 1420,
+      "median_price": 124000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue la Bruyere",
+     "n": 10
+    },
+    {
+     "rue": "Rue Pascal",
+     "n": 8
+    },
+    {
+     "rue": "Rue Voltaire",
+     "n": 8
+    },
+    {
+     "rue": "Rue Diderot",
+     "n": 7
+    },
+    {
+     "rue": "Rue Littre",
+     "n": 6
+    },
+    {
+     "rue": "Rue de Phalsbourg",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jules Simon",
+     "n": 4
+    },
+    {
+     "rue": "Rue Mollien",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "petit-pays-delaroche",
+   "name": "Petit Pays Delaroche",
+   "iris": [
+    "621931001"
+   ],
+   "n": 50,
+   "maison": {
+    "n": 50,
+    "dominated": false,
+    "median_ppm": 1540,
+    "p25_ppm": 1280,
+    "p75_ppm": 1820,
+    "median_price": 133000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 190,
+    "terrain": {
+     "150_400": {
+      "n": 30,
+      "median_ppm": 1540,
+      "median_price": 142000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Rubens",
+     "n": 16
+    },
+    {
+     "rue": "Rue Michel Ange",
+     "n": 8
+    },
+    {
+     "rue": "Boulevard de l'Égalité",
+     "n": 6
+    },
+    {
+     "rue": "Rue Mignard",
+     "n": 5
+    },
+    {
+     "rue": "Rue Ossip Zadkine",
+     "n": 4
+    },
+    {
+     "rue": "Rue Jacques Zwobada",
+     "n": 3
+    },
+    {
+     "rue": "Rue Julio Gonzalez",
+     "n": 3
+    },
+    {
+     "rue": "Rue Pablo Picasso",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "petit-pays-michel-ange",
+   "name": "Petit Pays Michel Ange",
+   "iris": [
+    "621931002"
+   ],
+   "n": 97,
+   "maison": {
+    "n": 72,
+    "dominated": false,
+    "median_ppm": 1560,
+    "p25_ppm": 1340,
+    "p75_ppm": 1980,
+    "median_price": 144000,
+    "median_surface": 90,
+    "years": {
+     "2025": {
+      "n": 30,
+      "median_ppm": 1560
+     }
+    },
+    "median_land": 190,
+    "terrain": {
+     "moins_150": {
+      "n": 20,
+      "median_ppm": 1430,
+      "median_price": 117000
+     },
+     "150_400": {
+      "n": 27,
+      "median_ppm": 1560,
+      "median_price": 150000
+     }
+    }
+   },
+   "appartement": {
+    "n": 25,
+    "dominated": false,
+    "median_ppm": 2120,
+    "p25_ppm": 1880,
+    "p75_ppm": 2370,
+    "median_price": 98000,
+    "median_surface": 56,
+    "years": {},
+    "share_annexe": 0.86
+   },
+   "streets": [
+    {
+     "rue": "Rue Francia",
+     "n": 20
+    },
+    {
+     "rue": "Quai de l'Yser",
+     "n": 10
+    },
+    {
+     "rue": "Rue Watteau",
+     "n": 9
+    },
+    {
+     "rue": "Rue Louis Garneray",
+     "n": 9
+    },
+    {
+     "rue": "Rue Leonard de Vinci",
+     "n": 9
+    },
+    {
+     "rue": "Boulevard de l'Égalité",
+     "n": 8
+    },
+    {
+     "rue": "Rue Michel Ange",
+     "n": 7
+    },
+    {
+     "rue": "Rue Deneuville",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "pont-du-leu",
+   "name": "Pont du Leu",
+   "iris": [
+    "621930901"
+   ],
+   "n": 80,
+   "maison": {
+    "n": 77,
+    "dominated": false,
+    "median_ppm": 1760,
+    "p25_ppm": 1500,
+    "p75_ppm": 2060,
+    "median_price": 135000,
+    "median_surface": 84,
+    "years": {
+     "2023": {
+      "n": 30,
+      "median_ppm": 1690
+     }
+    },
+    "median_land": 190,
+    "terrain": {
+     "moins_150": {
+      "n": 23,
+      "median_ppm": 1780,
+      "median_price": 120000
+     },
+     "150_400": {
+      "n": 30,
+      "median_ppm": 1650,
+      "median_price": 143000
+     }
+    }
+   },
+   "appartement": {
+    "n": 3,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Chemin des Regniers",
+     "n": 15
+    },
+    {
+     "rue": "Rue du Texas",
+     "n": 7
+    },
+    {
+     "rue": "Rue de Californie",
+     "n": 6
+    },
+    {
+     "rue": "Rue d'Argentine",
+     "n": 5
+    },
+    {
+     "rue": "Rue de Quebec",
+     "n": 5
+    },
+    {
+     "rue": "Rue de Puebla",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Bresil",
+     "n": 4
+    },
+    {
+     "rue": "Rue de la Guyane",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "quartier-vauxhall",
+   "name": "Quartier Vauxhall",
+   "iris": [
+    "621931802"
+   ],
+   "n": 164,
+   "maison": {
+    "n": 108,
+    "dominated": false,
+    "median_ppm": 1260,
+    "p25_ppm": 1020,
+    "p75_ppm": 1650,
+    "median_price": 122000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 45,
+      "median_ppm": 1410
+     },
+     "2024": {
+      "n": 32,
+      "median_ppm": 1220
+     },
+     "2025": {
+      "n": 30,
+      "median_ppm": 1280
+     }
+    },
+    "median_land": 100,
+    "terrain": {
+     "moins_150": {
+      "n": 73,
+      "median_ppm": 1230,
+      "median_price": 112000
+     },
+     "150_400": {
+      "n": 15,
+      "median_ppm": 1450,
+      "median_price": 165000
+     }
+    }
+   },
+   "appartement": {
+    "n": 56,
+    "dominated": false,
+    "median_ppm": 1840,
+    "p25_ppm": 1600,
+    "p75_ppm": 2170,
+    "median_price": 104000,
+    "median_surface": 57,
+    "years": {},
+    "share_annexe": 0.88
+   },
+   "streets": [
+    {
+     "rue": "Rue Alfred Delcluze",
+     "n": 29
+    },
+    {
+     "rue": "Rue du Vauxhall",
+     "n": 20
+    },
+    {
+     "rue": "Rue des Quatre Coins",
+     "n": 16
+    },
+    {
+     "rue": "Rue Monseigneur Piedfort",
+     "n": 12
+    },
+    {
+     "rue": "Rue Aristide Briand",
+     "n": 11
+    },
+    {
+     "rue": "Rue du Onze Novembre",
+     "n": 11
+    },
+    {
+     "rue": "Rue des Soupirants",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Bout des Digues",
+     "n": 9
+    }
+   ]
+  },
+  {
+   "id": "rodin",
+   "name": "Rodin",
+   "iris": [
+    "621930701"
+   ],
+   "n": 0,
+   "maison": {
+    "n": 0,
+    "years": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": []
+  },
+  {
+   "id": "tournesol",
+   "name": "Tournesol",
+   "iris": [
+    "621930801"
+   ],
+   "n": 29,
+   "maison": {
+    "n": 29,
+    "dominated": false,
+    "median_ppm": 1430,
+    "p25_ppm": 1200,
+    "p75_ppm": 1700,
+    "median_price": 118000,
+    "median_surface": 86,
+    "years": {},
+    "median_land": 230,
+    "terrain": {
+     "150_400": {
+      "n": 22,
+      "median_ppm": 1420,
+      "median_price": 119000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Louis David",
+     "n": 6
+    },
+    {
+     "rue": "Rue Edgar Degas",
+     "n": 4
+    },
+    {
+     "rue": "Rue Berthe Morisot",
+     "n": 3
+    },
+    {
+     "rue": "Rue Maurice Marinot",
+     "n": 2
+    },
+    {
+     "rue": "Rue Nicolas Poussin",
+     "n": 2
+    },
+    {
+     "rue": "Rue J M W Turner",
+     "n": 2
+    },
+    {
+     "rue": "Rue Roger Bissiere",
+     "n": 2
+    },
+    {
+     "rue": "Rue Pierre Bonnard",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "van-grutten",
+   "name": "Van Grutten",
+   "iris": [
+    "621931601"
+   ],
+   "n": 126,
+   "maison": {
+    "n": 95,
+    "dominated": false,
+    "median_ppm": 1430,
+    "p25_ppm": 1130,
+    "p75_ppm": 1650,
+    "median_price": 110000,
+    "median_surface": 77,
+    "years": {
+     "2023": {
+      "n": 34,
+      "median_ppm": 1530
+     },
+     "2025": {
+      "n": 31,
+      "median_ppm": 1380
+     }
+    },
+    "median_land": 110,
+    "terrain": {
+     "moins_150": {
+      "n": 72,
+      "median_ppm": 1410,
+      "median_price": 104000
+     }
+    }
+   },
+   "appartement": {
+    "n": 31,
+    "dominated": false,
+    "median_ppm": 1860,
+    "p25_ppm": 1460,
+    "p75_ppm": 2100,
+    "median_price": 65000,
+    "median_surface": 39,
+    "years": {},
+    "share_annexe": 0.48
+   },
+   "streets": [
+    {
+     "rue": "Rue du Vingt Neuf Juillet",
+     "n": 19
+    },
+    {
+     "rue": "Boulevard Gambetta",
+     "n": 16
+    },
+    {
+     "rue": "Rue Denis Papin",
+     "n": 14
+    },
+    {
+     "rue": "Rue Lavoisier",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Château d'Eau",
+     "n": 9
+    },
+    {
+     "rue": "Rue Colbert",
+     "n": 8
+    },
+    {
+     "rue": "Rue Auber",
+     "n": 7
+    },
+    {
+     "rue": "Rue Frédéric Sauvage",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "virval",
+   "name": "Virval",
+   "iris": [
+    "621931301"
+   ],
+   "n": 40,
+   "maison": {
+    "n": 40,
+    "dominated": false,
+    "median_ppm": 1820,
+    "p25_ppm": 1670,
+    "p75_ppm": 2010,
+    "median_price": 152000,
+    "median_surface": 82,
+    "years": {},
+    "median_land": 280,
+    "terrain": {
+     "150_400": {
+      "n": 27,
+      "median_ppm": 1850,
+      "median_price": 152000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Route de Saint-Omer",
+     "n": 8
+    },
+    {
+     "rue": "Chemin Castre",
+     "n": 5
+    },
+    {
+     "rue": "Rue Fernand Camelinat",
+     "n": 4
+    },
+    {
+     "rue": "Rue du Virval",
+     "n": 3
+    },
+    {
+     "rue": "Rue Pierre Brossolette",
+     "n": 3
+    },
+    {
+     "rue": "Rue Charles Peguy",
+     "n": 3
+    },
+    {
+     "rue": "Rue Jean Cocteau",
+     "n": 3
+    },
+    {
+     "rue": "Rue George Sand",
+     "n": 2
+    }
+   ]
+  }
+ ],
+ "rues": {
+  "maison": [
+   {
+    "rue": "Rue Pascal",
+    "n": 11,
+    "quartier": "Petit Courgain Voltaire",
+    "median_ppm": 1890,
+    "median_surface": 79
+   },
+   {
+    "rue": "Boulevard Curie",
+    "n": 11,
+    "quartier": "Crèvecœur Curie",
+    "median_ppm": 1880,
+    "median_surface": 80
+   },
+   {
+    "rue": "Avenue Antoine de Saint-Exupery",
+    "n": 13,
+    "quartier": "Beau Marais",
+    "median_ppm": 1860,
+    "median_surface": 81
+   },
+   {
+    "rue": "Chemin des Regniers",
+    "n": 14,
+    "quartier": "Pont du Leu",
+    "median_ppm": 1820,
+    "median_surface": 67
+   },
+   {
+    "rue": "Route de Gravelines",
+    "n": 15,
+    "quartier": "Petit Courgain Mivoix",
+    "median_ppm": 1760,
+    "median_surface": 94
+   },
+   {
+    "rue": "Gr Grande Rue Petit Courgain",
+    "n": 14,
+    "quartier": "Petit Courgain Mivoix",
+    "median_ppm": 1730,
+    "median_surface": 90
+   },
+   {
+    "rue": "Route de Saint-Omer",
+    "n": 12,
+    "quartier": "Virval",
+    "median_ppm": 1680,
+    "median_surface": 77
+   },
+   {
+    "rue": "Rue Albert Durer",
+    "n": 12,
+    "quartier": "Greuze",
+    "median_ppm": 1680,
+    "median_surface": 80
+   },
+   {
+    "rue": "Rue Anatole France",
+    "n": 12,
+    "quartier": "Petit Courgain Anatole France",
+    "median_ppm": 1670,
+    "median_surface": 84
+   },
+   {
+    "rue": "Rue Galilee",
+    "n": 12,
+    "quartier": "Crèvecœur Curie",
+    "median_ppm": 1650,
+    "median_surface": 82
+   },
+   {
+    "rue": "Rue Martyn",
+    "n": 14,
+    "quartier": "Fontinettes Einstein",
+    "median_ppm": 1650,
+    "median_surface": 89
+   },
+   {
+    "rue": "Chemin Castre",
+    "n": 12,
+    "quartier": "Beau Marais",
+    "median_ppm": 1600,
+    "median_surface": 82
+   },
+   {
+    "rue": "Rue des Fleurs",
+    "n": 23,
+    "quartier": "Fontinettes Einstein",
+    "median_ppm": 1590,
+    "median_surface": 78
+   },
+   {
+    "rue": "Rue Newton",
+    "n": 12,
+    "quartier": "Crèvecœur Curie",
+    "median_ppm": 1580,
+    "median_surface": 77
+   },
+   {
+    "rue": "Rue du Four à Chaux",
+    "n": 14,
+    "quartier": "Crèvecœur Curie",
+    "median_ppm": 1570,
+    "median_surface": 72
+   },
+   {
+    "rue": "Rue Francia",
+    "n": 19,
+    "quartier": "Petit Pays Michel Ange",
+    "median_ppm": 1520,
+    "median_surface": 90
+   },
+   {
+    "rue": "Rue Massena",
+    "n": 11,
+    "quartier": "Crèvecœur Massena",
+    "median_ppm": 1520,
+    "median_surface": 89
+   },
+   {
+    "rue": "Rue la Fontaine",
+    "n": 16,
+    "quartier": "Nouvelle France",
+    "median_ppm": 1500,
+    "median_surface": 69
+   },
+   {
+    "rue": "Rue Rubens",
+    "n": 16,
+    "quartier": "Petit Pays Delaroche",
+    "median_ppm": 1470,
+    "median_surface": 82
+   },
+   {
+    "rue": "Rue Michel Ange",
+    "n": 15,
+    "quartier": "Petit Pays Delaroche",
+    "median_ppm": 1460,
+    "median_surface": 85
+   },
+   {
+    "rue": "Rue Denis Papin",
+    "n": 10,
+    "quartier": "Van Grutten",
+    "median_ppm": 1440,
+    "median_surface": 75
+   },
+   {
+    "rue": "Boulevard de l'Égalité",
+    "n": 20,
+    "quartier": "Nouvelle France",
+    "median_ppm": 1430,
+    "median_surface": 90
+   },
+   {
+    "rue": "Rue du Vingt Neuf Juillet",
+    "n": 10,
+    "quartier": "Van Grutten",
+    "median_ppm": 1420,
+    "median_surface": 98
+   },
+   {
+    "rue": "Rue des Quatre Coins",
+    "n": 10,
+    "quartier": "Quartier Vauxhall",
+    "median_ppm": 1390,
+    "median_surface": 108
+   },
+   {
+    "rue": "Rue du Onze Novembre",
+    "n": 10,
+    "quartier": "Quartier Vauxhall",
+    "median_ppm": 1350,
+    "median_surface": 155
+   },
+   {
+    "rue": "Rue des Prairies",
+    "n": 18,
+    "quartier": "Crèvecœur Curie",
+    "median_ppm": 1330,
+    "median_surface": 85
+   },
+   {
+    "rue": "Rue du Cheval Gris",
+    "n": 10,
+    "quartier": "Fontinettes Einstein",
+    "median_ppm": 1320,
+    "median_surface": 99
+   },
+   {
+    "rue": "Avenue Roger Salengro",
+    "n": 17,
+    "quartier": "Fort Nieulay-Tunis",
+    "median_ppm": 1300,
+    "median_surface": 80
+   },
+   {
+    "rue": "Boulevard Victor Hugo",
+    "n": 16,
+    "quartier": "Nouvelle France",
+    "median_ppm": 1290,
+    "median_surface": 96
+   },
+   {
+    "rue": "Rue de Valenciennes",
+    "n": 13,
+    "quartier": "Fontinettes Fleurs",
+    "median_ppm": 1290,
+    "median_surface": 81
+   },
+   {
+    "rue": "Rue du Vauxhall",
+    "n": 15,
+    "quartier": "Quartier Vauxhall",
+    "median_ppm": 1280,
+    "median_surface": 82
+   },
+   {
+    "rue": "Boulevard Gambetta",
+    "n": 12,
+    "quartier": "Van Grutten",
+    "median_ppm": 1270,
+    "median_surface": 82
+   },
+   {
+    "rue": "Rue de Toul",
+    "n": 14,
+    "quartier": "Cailloux",
+    "median_ppm": 1260,
+    "median_surface": 86
+   },
+   {
+    "rue": "Rue Hermant",
+    "n": 11,
+    "quartier": "Fontinettes Fleurs",
+    "median_ppm": 1240,
+    "median_surface": 81
+   },
+   {
+    "rue": "Avenue Louis Bleriot",
+    "n": 10,
+    "quartier": "Petit Courgain Anatole France",
+    "median_ppm": 1230,
+    "median_surface": 73
+   },
+   {
+    "rue": "Rue Leavers",
+    "n": 14,
+    "quartier": "Fontinettes Fleurs",
+    "median_ppm": 1220,
+    "median_surface": 95
+   },
+   {
+    "rue": "Rue Alfred Delcluze",
+    "n": 10,
+    "quartier": "Quartier Vauxhall",
+    "median_ppm": 1170,
+    "median_surface": 80
+   },
+   {
+    "rue": "Rue Alexandre Lambert",
+    "n": 10,
+    "quartier": "Fort Nieulay-Porte de Paris",
+    "median_ppm": 1160,
+    "median_surface": 86
+   },
+   {
+    "rue": "Rue de Chantilly",
+    "n": 13,
+    "quartier": "Fontinettes Fleurs",
+    "median_ppm": 1150,
+    "median_surface": 96
+   }
+  ],
+  "appartement": [
+   {
+    "rue": "Rue Maréchal de Lattre de Tassigny",
+    "n": 54,
+    "quartier": "Front de Mer",
+    "median_ppm": 2950,
+    "median_surface": 40
+   },
+   {
+    "rue": "Avenue Raymond Poincare",
+    "n": 12,
+    "quartier": "Front de Mer",
+    "median_ppm": 2510,
+    "median_surface": 106
+   },
+   {
+    "rue": "Rue du Lieutenant Jacques Faguer",
+    "n": 13,
+    "quartier": "Nouvelle France",
+    "median_ppm": 2180,
+    "median_surface": 58
+   },
+   {
+    "rue": "Quai de l'Yser",
+    "n": 10,
+    "quartier": "Petit Pays Michel Ange",
+    "median_ppm": 2170,
+    "median_surface": 66
+   },
+   {
+    "rue": "Rue Alfred Delcluze",
+    "n": 14,
+    "quartier": "Quartier Vauxhall",
+    "median_ppm": 2100,
+    "median_surface": 58
+   },
+   {
+    "rue": "Boulevard Lafayette",
+    "n": 18,
+    "quartier": "Hôtel de Ville Lafayette",
+    "median_ppm": 1950,
+    "median_surface": 80
+   },
+   {
+    "rue": "Rue Aristide Briand",
+    "n": 10,
+    "quartier": "Quartier Vauxhall",
+    "median_ppm": 1920,
+    "median_surface": 62
+   },
+   {
+    "rue": "Rue des Fontinettes",
+    "n": 12,
+    "quartier": "Fontinettes Fleurs",
+    "median_ppm": 1910,
+    "median_surface": 42
+   },
+   {
+    "rue": "Rue Duchesse de Kingston",
+    "n": 12,
+    "quartier": "Calais Nord Notre-Dame",
+    "median_ppm": 1900,
+    "median_surface": 61
+   },
+   {
+    "rue": "Boulevard du Général de Gaulle",
+    "n": 23,
+    "quartier": "Front de Mer",
+    "median_ppm": 1870,
+    "median_surface": 62
+   },
+   {
+    "rue": "Rue des Fleurs",
+    "n": 10,
+    "quartier": "Fontinettes Fleurs",
+    "median_ppm": 1710,
+    "median_surface": 51
+   },
+   {
+    "rue": "Rue de la Tannerie",
+    "n": 17,
+    "quartier": "Hôtel de Ville Lafayette",
+    "median_ppm": 1520,
+    "median_surface": 64
+   }
+  ]
+ },
+ "map": {
+  "width": 320,
+  "height": 243,
+  "paths": {
+   "petit-courgain-mivoix": "M284.6 64.3L285.0 65.5L284.8 66.3L285.5 70.8L285.6 74.4L284.4 74.8L283.8 75.5L284.0 77.0L285.0 78.1L285.8 78.5L287.0 80.0L287.0 82.8L291.0 85.2L290.8 86.5L290.9 91.4L288.5 96.5L288.5 97.2L282.5 98.6L247.3 107.4L216.4 114.9L182.5 123.2L181.3 124.0L180.6 124.1L180.4 123.4L182.1 122.8L181.5 118.8L180.8 115.5L180.1 112.9L178.0 110.3L176.2 99.8L175.9 98.8L175.8 98.1L176.0 97.4L176.4 96.5L177.4 95.5L177.6 94.9L177.6 91.3L176.2 86.9L175.7 86.2L174.7 84.8L174.3 84.0L173.1 77.3L162.4 80.4L161.1 81.0L160.1 81.6L159.1 82.8L157.8 85.6L157.0 86.6L156.0 87.4L151.4 90.1L149.8 91.6L148.8 93.1L148.4 94.8L149.5 98.8L149.4 100.9L149.1 102.3L147.3 107.7L147.3 108.0L143.7 109.1L136.2 112.2L130.9 113.7L128.8 114.5L127.6 113.3L132.9 106.8L134.9 104.8L140.5 98.6L140.9 97.9L141.0 97.0L140.8 96.1L136.5 80.2L136.3 79.6L135.9 79.2L128.4 76.6L125.9 75.4L137.6 47.8L141.3 39.3L147.5 0.0L171.6 2.0L175.0 3.3L188.1 12.7L189.9 14.6L191.8 18.1L195.9 29.5L196.7 30.1L197.5 30.3L199.6 30.2L200.4 31.0L200.2 31.2L201.2 32.3L201.2 32.9L200.7 32.8L200.4 33.4L199.1 33.5L198.7 34.0L200.5 37.4L201.5 38.7L202.6 39.8L203.5 40.0L208.8 39.9L211.9 39.2L218.7 36.4L223.2 33.7L227.0 30.7L227.6 29.6L234.7 22.8L235.6 22.1L236.4 22.1L237.6 21.1L238.7 20.9L243.1 18.0L243.9 18.1L244.0 17.8L243.4 17.7L245.2 16.3L246.2 14.4L247.1 11.8L249.0 8.4L249.9 7.3L253.1 5.0L258.5 1.9L259.7 1.5L261.8 1.2L263.2 1.3L264.5 2.0L266.8 7.3L269.9 10.7L272.0 9.1L271.6 8.4L273.5 9.0L278.6 22.9L282.5 34.4L284.0 34.3L283.0 40.9L283.3 41.0L283.3 41.3L283.6 43.1L283.9 52.1L284.4 54.9L284.1 56.2L284.6 64.3Z",
+   "petit-courgain-voltaire": "M128.2 114.8L128.8 114.5L130.9 113.7L136.2 112.2L143.7 109.1L147.3 108.0L161.1 103.5L173.2 99.4L174.9 99.0L176.3 107.6L163.8 111.9L165.0 115.6L136.2 125.7L141.2 133.4L140.7 133.8L132.3 120.8L130.9 119.5L130.3 118.3L129.0 116.3L128.2 114.8Z",
+   "petit-courgain-mollien": "M174.9 99.0L173.2 99.4L161.1 103.5L147.3 108.0L147.3 107.7L149.1 102.3L149.4 100.9L149.5 98.8L148.4 94.8L148.8 93.1L149.8 91.6L151.4 90.1L156.0 87.4L157.0 86.6L157.8 85.6L159.1 82.8L160.1 81.6L161.1 81.0L162.4 80.4L173.1 77.3L174.3 84.0L174.7 84.8L175.7 86.2L176.2 86.9L177.6 91.3L177.6 94.9L177.4 95.5L176.4 96.5L176.0 97.4L175.8 98.1L175.9 98.8L174.9 99.0Z",
+   "petit-courgain-anatole-france": "M180.6 124.1L179.4 124.3L168.7 126.9L142.2 133.3L141.8 133.1L141.2 133.4L136.2 125.7L165.0 115.6L163.8 111.9L176.3 107.6L174.9 99.0L175.9 98.8L176.2 99.8L178.0 110.3L180.1 112.9L180.8 115.5L181.5 118.8L182.1 122.8L180.4 123.4L180.6 124.1Z",
+   "matisse-andrique": "M229.8 135.6L237.7 132.6L241.7 131.5L242.9 132.4L241.7 134.0L240.6 136.5L240.0 138.3L239.7 140.8L231.2 140.9L231.1 139.0L229.8 135.6Z",
+   "matisse-toulouse-lautrec": "M221.8 145.3L221.6 145.2L221.6 144.7L221.9 144.5L223.0 137.9L223.0 136.8L222.8 135.9L223.0 135.8L223.7 135.4L229.1 133.3L237.0 130.3L240.9 129.3L245.2 128.4L248.4 127.1L253.4 127.1L250.9 138.7L250.5 141.8L250.4 144.4L224.2 145.5L223.3 145.5L222.4 145.2L221.8 145.3Z",
+   "mouchotte": "M223.0 135.8L221.7 132.3L220.9 129.8L217.4 115.7L217.9 115.2L235.9 110.8L237.1 115.4L231.7 116.7L231.2 117.0L230.8 117.7L229.1 122.4L228.7 122.8L227.9 123.3L227.9 123.9L227.4 125.0L224.2 126.3L223.9 126.7L224.6 128.5L226.5 127.9L226.6 129.1L226.8 129.7L227.2 130.2L228.3 130.8L229.1 133.3L223.7 135.4L223.0 135.8Z",
+   "normandie-niemen": "M288.5 97.2L286.7 99.9L286.0 101.5L286.0 106.1L286.8 109.1L289.2 114.0L290.3 117.2L291.5 117.1L291.9 122.5L291.5 122.5L291.7 127.0L294.2 142.0L292.9 142.4L285.6 142.7L285.5 142.9L270.5 143.5L268.3 143.5L266.0 143.7L250.4 144.4L250.5 141.8L250.9 138.7L253.4 127.1L248.4 127.1L245.2 128.4L240.9 129.3L237.0 130.3L229.1 133.3L228.3 130.8L227.2 130.2L226.8 129.7L226.6 129.1L226.5 127.9L224.6 128.5L223.9 126.7L224.2 126.3L227.4 125.0L227.9 123.9L227.9 123.3L228.7 122.8L229.1 122.4L230.8 117.7L231.2 117.0L231.7 116.7L237.1 115.4L235.9 110.8L217.9 115.2L217.4 115.7L216.7 115.6L216.4 114.9L247.3 107.4L282.5 98.6L288.5 97.2Z",
+   "greuze": "M221.7 132.3L223.0 135.8L222.8 135.9L223.0 136.8L223.0 137.9L221.9 144.5L221.6 144.7L221.6 145.2L221.8 145.3L220.4 145.7L192.1 146.9L191.4 146.9L190.6 147.3L189.9 147.4L187.3 147.5L185.8 147.0L185.1 147.0L184.3 142.8L184.9 142.6L189.1 141.8L203.7 138.0L214.3 134.4L215.8 133.8L221.7 132.3Z",
+   "rodin": "M216.4 114.9L216.7 115.6L217.4 115.7L220.9 129.8L221.7 132.3L215.8 133.8L214.3 134.4L213.0 129.8L212.5 128.9L211.8 128.2L211.1 128.8L207.4 129.9L206.3 129.8L205.5 129.4L202.1 126.2L200.3 125.3L198.2 125.6L196.2 125.0L194.3 125.4L194.2 124.5L193.5 122.0L192.8 121.5L192.5 121.4L182.8 123.8L181.3 124.0L182.5 123.2L216.4 114.9Z",
+   "tournesol": "M180.6 124.1L181.3 124.0L182.8 123.8L192.5 121.4L192.8 121.5L193.5 122.0L194.2 124.5L194.3 125.4L196.2 125.0L198.2 125.6L200.3 125.3L202.1 126.2L205.5 129.4L206.3 129.8L207.4 129.9L211.1 128.8L211.8 128.2L212.5 128.9L213.0 129.8L214.3 134.4L203.7 138.0L189.1 141.8L184.9 142.6L184.3 142.8L185.1 147.0L184.4 147.1L184.0 146.6L183.9 146.0L179.4 124.3L180.6 124.1Z",
+   "pont-du-leu": "M162.5 195.5L161.3 197.3L160.9 199.5L160.9 201.8L161.8 211.0L161.6 216.5L161.2 219.0L160.1 218.4L159.4 218.3L155.4 218.3L155.2 220.2L151.7 218.3L134.8 211.1L133.4 209.7L132.3 207.2L131.1 206.0L129.1 204.6L128.6 203.8L127.5 200.4L113.7 203.8L101.4 205.8L96.1 206.0L90.3 206.3L92.6 204.2L94.5 202.8L96.0 202.5L99.4 200.8L102.2 198.8L104.0 197.3L106.6 193.7L109.2 189.9L110.2 187.9L110.0 187.6L111.0 185.1L112.2 180.9L112.6 176.7L112.5 175.8L114.5 177.3L115.8 178.8L116.7 180.0L117.2 181.2L118.2 180.9L123.0 180.1L123.4 180.4L123.8 180.4L124.2 180.1L124.3 179.8L125.8 179.7L131.4 178.9L131.1 183.5L131.8 183.5L137.0 184.8L142.5 186.6L146.2 187.7L149.7 188.4L154.4 188.6L158.2 188.3L167.3 187.0L167.1 188.5L166.6 190.1L165.1 192.4L162.5 195.5Z",
+   "petit-pays-delaroche": "M170.8 147.6L168.7 126.9L179.4 124.3L183.9 146.0L184.0 146.6L184.4 147.1L170.8 147.6Z",
+   "petit-pays-michel-ange": "M140.7 133.8L141.2 133.4L141.8 133.1L142.2 133.3L168.7 126.9L170.8 147.6L156.9 148.3L153.8 148.9L151.6 149.9L151.2 149.8L144.3 139.2L140.7 133.8Z",
+   "nouvelle-france": "M182.4 171.5L182.0 171.3L181.7 171.0L181.6 169.7L180.8 168.6L175.3 164.4L173.0 167.4L168.2 165.8L164.4 170.4L163.3 170.8L157.2 158.5L151.6 149.9L153.8 148.9L156.9 148.3L170.8 147.6L184.4 147.1L184.7 148.9L186.0 149.5L187.3 151.2L187.7 155.2L187.8 158.0L185.6 161.4L183.8 171.1L182.4 171.5Z",
+   "beau-marais": "M294.2 142.0L294.2 142.4L295.8 150.1L302.9 168.7L308.0 183.2L320.0 212.9L309.1 217.8L286.7 226.0L284.9 226.3L281.8 230.1L278.2 233.3L275.2 236.8L270.3 239.8L267.1 240.3L260.6 242.2L258.8 243.0L258.3 241.5L258.3 239.0L245.3 221.1L243.6 219.1L240.2 216.1L221.9 200.5L219.5 199.0L217.0 197.2L216.3 197.0L215.8 197.2L215.1 197.1L214.3 196.7L213.8 196.1L213.5 195.4L213.5 194.9L213.7 194.1L213.6 193.7L212.6 192.5L202.6 184.9L204.4 183.3L205.7 181.9L206.6 180.7L206.5 180.6L201.2 178.3L198.9 177.7L197.2 176.4L195.1 179.2L189.3 174.9L193.1 172.1L194.8 162.2L196.4 159.8L196.5 159.3L196.7 156.2L190.3 156.4L189.8 156.3L188.8 156.5L189.0 155.0L187.6 149.9L187.1 149.2L185.2 147.6L185.1 147.0L185.8 147.0L187.3 147.5L189.9 147.4L190.6 147.3L191.4 146.9L192.1 146.9L220.4 145.7L221.8 145.3L222.4 145.2L223.3 145.5L224.2 145.5L250.4 144.4L266.0 143.7L268.3 143.5L270.5 143.5L285.5 142.9L285.6 142.7L292.9 142.4L294.2 142.0Z",
+   "virval": "M240.2 216.1L239.8 217.2L234.9 214.2L229.8 211.8L218.1 208.3L207.4 204.7L204.5 203.5L195.2 200.9L170.1 192.6L169.4 193.5L166.4 195.1L164.0 195.8L162.5 195.5L165.1 192.4L166.6 190.1L167.1 188.5L167.3 187.0L167.4 186.0L166.7 181.9L181.7 178.6L182.1 176.2L182.5 172.1L182.4 171.5L183.8 171.1L185.6 161.4L187.8 158.0L187.7 155.2L187.3 151.2L186.0 149.5L184.7 148.9L184.4 147.1L185.1 147.0L185.2 147.6L187.1 149.2L187.6 149.9L189.0 155.0L188.8 156.5L189.8 156.3L190.3 156.4L196.7 156.2L196.5 159.3L196.4 159.8L194.8 162.2L193.1 172.1L189.3 174.9L195.1 179.2L197.2 176.4L198.9 177.7L201.2 178.3L206.5 180.6L206.6 180.7L205.7 181.9L204.4 183.3L202.6 184.9L212.6 192.5L213.6 193.7L213.7 194.1L213.5 194.9L213.5 195.4L213.8 196.1L214.3 196.7L215.1 197.1L215.8 197.2L216.3 197.0L217.0 197.2L219.5 199.0L221.9 200.5L240.2 216.1Z",
+   "fort-nieulay-tunis": "M84.6 204.8L82.4 204.1L77.2 203.1L75.2 203.2L65.4 201.7L53.8 196.7L51.6 196.1L51.1 196.2L48.9 195.5L47.0 194.0L41.9 193.3L39.7 191.6L37.3 188.8L36.8 187.0L32.3 188.9L20.8 177.4L21.1 178.5L20.8 178.7L14.9 171.5L13.7 170.6L12.2 168.8L6.3 159.8L6.0 159.9L2.5 153.4L2.6 151.8L1.6 152.0L0.0 148.9L2.7 148.8L2.6 147.1L8.8 146.7L10.0 143.5L10.2 140.4L11.5 140.2L13.7 139.3L17.6 139.1L19.0 137.7L20.6 133.3L21.8 133.0L26.6 134.1L26.9 130.4L33.1 122.8L51.6 113.8L52.3 112.0L48.4 108.5L48.7 107.9L50.9 108.2L52.0 107.0L53.5 106.6L53.4 105.2L54.5 105.0L55.9 104.0L56.6 107.0L58.0 110.2L59.2 112.1L64.3 119.0L65.8 121.5L49.0 132.5L49.3 135.6L49.2 136.0L49.7 138.7L44.0 139.7L40.8 141.7L41.7 143.2L42.4 147.4L43.6 147.2L44.0 149.2L51.2 148.0L51.8 151.5L60.5 150.1L68.9 148.7L69.1 139.2L74.4 139.8L74.8 139.4L75.2 139.5L75.5 140.0L76.1 140.1L77.0 140.6L78.3 141.7L79.3 143.4L79.8 145.3L80.6 146.1L81.0 145.9L81.7 146.0L82.1 146.6L81.9 147.3L82.4 150.2L82.8 160.7L82.6 162.5L82.0 164.9L82.4 165.8L83.7 166.4L83.8 170.8L84.0 174.1L84.0 179.5L84.6 204.8Z",
+   "fort-nieulay-porte-de-paris": "M49.3 135.6L49.6 135.1L52.0 133.6L55.8 139.1L56.5 139.2L58.4 137.9L60.5 150.1L51.8 151.5L51.2 148.0L44.0 149.2L43.6 147.2L42.4 147.4L41.7 143.2L40.8 141.7L44.0 139.7L49.7 138.7L49.2 136.0L49.3 135.6Z",
+   "fort-nieulay-vauban": "M65.8 121.5L66.3 122.2L66.0 122.9L66.3 123.5L67.7 123.9L74.8 128.8L79.8 133.0L80.8 134.3L81.3 135.4L81.6 136.5L81.8 143.4L81.7 144.6L81.0 145.9L80.6 146.1L79.8 145.3L79.3 143.4L78.3 141.7L77.0 140.6L76.1 140.1L75.5 140.0L75.2 139.5L74.8 139.4L74.4 139.8L69.1 139.2L68.9 148.7L60.5 150.1L58.4 137.9L56.5 139.2L55.8 139.1L52.0 133.6L49.6 135.1L49.3 135.6L49.0 132.5L65.8 121.5Z",
+   "fontinettes-fleurs": "M122.2 140.1L133.5 144.8L132.6 159.5L132.4 161.7L112.6 164.8L112.6 161.2L113.0 159.7L121.4 148.3L121.2 147.9L121.4 147.7L121.6 147.6L122.2 140.1Z",
+   "fontinettes-einstein": "M132.4 161.7L131.4 178.9L125.8 179.7L124.3 179.8L124.2 180.1L123.8 180.4L123.4 180.4L123.0 180.1L118.2 180.9L118.0 179.8L117.6 178.7L115.1 174.5L113.0 169.4L112.6 167.8L112.6 164.8L132.4 161.7Z",
+   "van-grutten": "M112.6 164.8L106.2 160.1L106.0 160.3L105.6 159.9L104.7 160.7L104.1 160.2L104.0 160.4L100.2 158.8L98.8 158.5L98.2 158.1L87.5 146.7L87.5 145.7L122.2 140.1L121.6 147.6L121.4 147.7L121.2 147.9L121.4 148.3L113.0 159.7L112.6 161.2L112.6 164.8Z",
+   "crevecur-curie": "M132.4 161.7L132.6 159.5L142.3 159.9L144.8 160.2L144.4 162.8L144.5 167.4L152.1 168.0L151.8 173.1L152.2 173.6L153.9 173.5L163.3 170.8L164.4 170.4L168.2 165.8L173.0 167.4L175.3 164.4L180.8 168.6L181.6 169.7L181.7 171.0L182.0 171.3L182.4 171.5L182.5 172.1L182.1 176.2L181.7 178.6L166.7 181.9L167.4 186.0L167.3 187.0L158.2 188.3L154.4 188.6L149.7 188.4L146.2 187.7L142.5 186.6L137.0 184.8L131.8 183.5L131.1 183.5L131.4 178.9L132.4 161.7Z",
+   "crevecur-massena": "M133.5 144.8L143.1 148.9L145.9 150.0L147.4 150.3L148.8 150.4L150.9 150.2L151.6 149.9L157.2 158.5L163.3 170.8L153.9 173.5L152.2 173.6L151.8 173.1L152.1 168.0L144.5 167.4L144.4 162.8L144.8 160.2L142.3 159.9L132.6 159.5L133.5 144.8Z",
+   "hotel-de-ville-lafayette": "M133.5 144.8L122.2 140.1L122.0 139.8L122.0 139.0L122.2 132.3L122.3 131.9L122.3 129.3L121.1 124.9L120.6 123.4L117.7 119.7L117.2 119.8L116.8 119.6L116.7 119.2L116.8 118.8L114.8 116.3L114.3 115.3L113.8 114.0L113.2 112.3L113.0 112.0L113.4 111.9L113.6 111.5L115.7 111.7L124.0 111.8L124.4 112.3L122.5 114.3L122.9 115.3L127.0 115.4L128.2 114.8L129.0 116.3L130.3 118.3L130.9 119.5L132.3 120.8L140.7 133.8L144.3 139.2L151.2 149.8L151.6 149.9L150.9 150.2L148.8 150.4L147.4 150.3L145.9 150.0L143.1 148.9L133.5 144.8Z",
+   "quartier-vauxhall": "M87.5 145.7L82.1 146.6L81.7 146.0L81.0 145.9L81.7 144.6L81.8 143.4L81.6 136.5L81.3 135.4L80.8 134.3L79.8 133.0L74.8 128.8L67.7 123.9L66.3 123.5L66.0 122.9L66.3 122.2L66.9 122.0L67.4 122.1L67.6 122.4L68.3 122.2L73.4 120.0L77.5 118.6L82.2 117.3L82.8 118.7L83.5 119.5L84.0 119.4L87.8 120.2L89.4 120.2L95.2 118.5L104.8 116.3L106.4 115.8L107.0 116.0L112.7 114.8L113.3 114.6L113.8 114.0L114.3 115.3L114.8 116.3L116.8 118.8L116.7 119.2L116.8 119.6L117.2 119.8L117.7 119.7L120.6 123.4L121.1 124.9L122.3 129.3L122.3 131.9L122.2 132.3L122.0 139.0L122.0 139.8L122.2 140.1L87.5 145.7Z",
+   "calais-nord-notre-dame": "M90.8 56.5L86.6 47.6L88.1 39.2L87.9 38.9L88.7 38.2L88.6 37.7L89.1 37.4L98.9 21.3L99.0 20.5L100.0 19.3L101.6 18.0L113.1 10.6L120.0 6.3L122.5 5.2L145.9 0.1L147.5 0.0L141.3 39.3L137.6 47.8L125.9 75.4L128.4 76.6L135.9 79.2L136.3 79.6L136.5 80.2L140.8 96.1L141.0 97.0L140.9 97.9L140.5 98.6L134.9 104.8L132.9 106.8L127.6 113.3L128.8 114.5L128.2 114.8L127.0 115.4L122.9 115.3L122.5 114.3L124.4 112.3L124.0 111.8L115.7 111.7L113.6 111.5L113.4 111.9L113.0 112.0L112.6 111.6L112.8 111.1L111.3 106.0L111.3 105.7L110.8 103.6L110.5 102.0L110.0 95.1L109.2 92.6L107.2 88.8L106.9 88.7L107.0 88.5L104.0 78.6L106.6 77.9L107.4 77.5L107.6 77.1L107.4 74.5L103.3 69.1L101.2 66.8L101.1 66.4L99.6 65.0L97.8 62.9L93.7 56.6L93.2 55.5L90.8 56.5Z",
+   "calais-nord-esplanade": "M113.0 112.0L113.2 112.3L113.8 114.0L113.3 114.6L112.7 114.8L107.0 116.0L106.4 115.8L104.8 116.3L95.2 118.5L89.4 120.2L87.8 120.2L84.0 119.4L83.5 119.5L82.8 118.7L82.2 117.3L77.5 118.6L73.4 106.4L72.6 103.6L72.6 103.2L72.9 102.7L72.8 102.2L72.6 102.0L75.2 98.8L75.9 98.3L76.9 97.8L96.7 90.3L97.4 90.5L97.6 91.0L98.1 91.0L98.6 91.6L99.4 92.1L100.3 92.7L101.0 92.9L107.8 92.9L109.2 92.6L110.0 95.1L110.5 102.0L110.8 103.6L111.3 105.7L111.3 106.0L112.8 111.1L112.6 111.6L113.0 112.0Z",
+   "front-de-mer": "M55.9 104.0L55.8 94.4L57.9 93.4L57.5 92.0L59.0 91.5L58.3 89.2L58.8 89.0L57.9 86.5L58.8 84.2L58.5 80.3L63.2 78.3L64.6 78.0L70.9 75.5L72.4 74.7L73.2 75.1L75.1 73.9L77.1 73.2L82.7 69.7L85.3 67.6L86.5 67.3L86.5 67.1L86.6 67.1L86.7 67.1L87.5 66.6L87.6 66.4L86.9 66.7L86.8 66.5L87.3 66.0L88.0 65.8L87.9 65.3L88.2 65.4L88.2 65.3L88.7 64.9L88.6 64.7L88.7 64.5L88.8 64.5L88.8 64.4L88.9 64.4L89.0 64.2L89.1 63.9L89.2 63.9L89.3 63.8L89.5 63.7L89.9 63.2L90.3 63.2L90.2 62.7L90.7 62.2L90.7 61.8L90.8 61.7L90.9 61.5L91.3 61.3L91.1 61.1L91.9 61.2L91.6 60.6L92.0 60.7L92.0 60.4L92.5 60.5L90.8 56.5L93.2 55.5L93.7 56.6L97.8 62.9L99.6 65.0L101.1 66.4L101.2 66.8L103.3 69.1L107.4 74.5L107.6 77.1L107.4 77.5L106.6 77.9L104.0 78.6L107.0 88.5L106.9 88.7L107.2 88.8L109.2 92.6L107.8 92.9L101.0 92.9L100.3 92.7L99.4 92.1L98.6 91.6L98.1 91.0L97.6 91.0L97.4 90.5L96.7 90.3L76.9 97.8L75.9 98.3L75.2 98.8L72.6 102.0L72.8 102.2L72.9 102.7L72.6 103.2L72.6 103.6L73.4 106.4L77.5 118.6L73.4 120.0L68.3 122.2L67.6 122.4L67.4 122.1L66.9 122.0L66.3 122.2L65.8 121.5L64.3 119.0L59.2 112.1L58.0 110.2L56.6 107.0L55.9 104.0Z",
+   "cailloux": "M90.3 206.3L86.5 206.0L85.1 206.3L84.7 205.6L84.6 204.8L84.0 179.5L84.0 174.1L83.8 170.8L83.7 166.4L82.4 165.8L82.0 164.9L82.6 162.5L82.8 160.7L82.4 150.2L81.9 147.3L82.1 146.6L87.5 145.7L87.5 146.7L98.2 158.1L98.8 158.5L100.2 158.8L104.0 160.4L104.1 160.2L104.7 160.7L105.6 159.9L106.0 160.3L106.2 160.1L112.6 164.8L112.6 167.8L113.0 169.4L115.1 174.5L117.6 178.7L118.0 179.8L118.2 180.9L117.2 181.2L116.7 180.0L115.8 178.8L114.5 177.3L112.5 175.8L112.6 176.7L112.2 180.9L111.0 185.1L110.0 187.6L110.2 187.9L109.2 189.9L106.6 193.7L104.0 197.3L102.2 198.8L99.4 200.8L96.0 202.5L94.5 202.8L92.6 204.2L90.3 206.3Z"
+  }
+ },
+ "unplaced": 0
+}

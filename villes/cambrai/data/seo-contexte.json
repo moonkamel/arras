@@ -1,0 +1,151 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {},
+ "communes": {
+  "neuville-saint-remy": {
+   "population": 4012,
+   "recensement": "2023",
+   "voisins": [
+    "cambrai",
+    "raillencourt-sainte-olle"
+   ],
+   "autres_voisins": [
+    "Tilloy-lez-Cambrai"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle le Petit Prince",
+     "École Primaire Jean Lebas"
+    ],
+    "sport": [
+     "Salle Jacques Anquetil",
+     "Salle Jean Baratte",
+     "Stade de Neuville-Saint-Rémy"
+    ]
+   },
+   "mairie_km": 1.6
+  },
+  "proville": {
+   "population": 3206,
+   "recensement": "2023",
+   "voisins": [
+    "cambrai",
+    "fontaine-notre-dame"
+   ],
+   "autres_voisins": [
+    "Cantaing-sur-Escaut",
+    "Marcoing",
+    "Noyelles-sur-Escaut",
+    "Rumilly-en-Cambrésis"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Charles de Gaulle"
+    ],
+    "sport": [
+     "Centre Sportif Alain Colas",
+     "Stade des Sources"
+    ],
+    "culture": [
+     "Salle de Spectacle Raymond Devos"
+    ],
+    "verts": [
+     "Bois des Sources",
+     "Le Bois des Sources"
+    ]
+   },
+   "mairie_km": 2.3
+  },
+  "escauduvres": {
+   "population": 3171,
+   "recensement": "2023",
+   "voisins": [
+    "cambrai"
+   ],
+   "autres_voisins": [
+    "Cagnoncles",
+    "Cauroir",
+    "Eswars",
+    "Naves",
+    "Ramillies",
+    "Thun-Saint-Martin",
+    "Thun-l'Évêque"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Suzanne Lanoy",
+     "École Élémentaire Irène et Frédéric Joliot-Curie",
+     "École Élémentaire Jean-Baptiste Lebas"
+    ],
+    "sport": [
+     "Gymnase Léo Lagrange",
+     "Stade Municipal Marceau Dhordain"
+    ],
+    "culture": [
+     "Médiathèque Liberté"
+    ],
+    "verts": [
+     "Square François Courbet"
+    ]
+   },
+   "mairie_km": 3.0
+  },
+  "raillencourt-sainte-olle": {
+   "population": 2127,
+   "recensement": "2023",
+   "voisins": [
+    "cambrai",
+    "fontaine-notre-dame",
+    "neuville-saint-remy"
+   ],
+   "autres_voisins": [
+    "Bourlon",
+    "Haynecourt",
+    "Sailly-lez-Cambrai",
+    "Sancourt",
+    "Tilloy-lez-Cambrai"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jules Ferry",
+     "École Primaire Joseph Ringeval",
+     "École Élémentaire Jules Ferry"
+    ],
+    "verts": [
+     "Square des Anciens Combattants"
+    ],
+    "sport": [
+     "Salle des Sports Raillencourt-Sainte-Olle"
+    ],
+    "sante": [
+     "Foyer d'Accueil Médicalisé les Cottages"
+    ]
+   },
+   "mairie_km": 2.7
+  },
+  "fontaine-notre-dame": {
+   "population": 1754,
+   "recensement": "2023",
+   "voisins": [
+    "cambrai",
+    "proville",
+    "raillencourt-sainte-olle"
+   ],
+   "autres_voisins": [
+    "Anneux",
+    "Bourlon",
+    "Cantaing-sur-Escaut"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire du Canton de Chemillé"
+    ],
+    "sport": [
+     "Stade Georges Chomié"
+    ]
+   },
+   "mairie_km": 5.5
+  }
+ }
+}

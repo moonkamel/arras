@@ -1,0 +1,310 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "centre-ville": {
+   "voisins": [
+    "faubourgs",
+    "les-castors",
+    "vauban-canal"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Notre-Dame de Sion",
+     "Lycée Notre-Dame de Sion",
+     "École Élémentaire Charles Perrault"
+    ],
+    "culture": [
+     "Musée Henri Dupuis",
+     "Musée de l'Hôtel Sandelin",
+     "Théâtre de Saint-Omer"
+    ]
+   }
+  },
+  "faubourgs": {
+   "voisins": [
+    "centre-ville",
+    "les-castors",
+    "saint-exupery-saint-michel"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Alphonse de Lamartine",
+     "École Primaire Ferdinand Buisson",
+     "École Primaire Immaculée Conception"
+    ],
+    "sport": [
+     "Salle de Sports du Brockus",
+     "Terrain de Cricket Jacques Paty"
+    ],
+    "transport": [
+     "Gare Routière de Saint-Omer",
+     "Gare de Saint-Omer"
+    ]
+   }
+  },
+  "les-castors": {
+   "voisins": [
+    "centre-ville",
+    "faubourgs",
+    "saint-exupery-saint-michel",
+    "vauban-canal"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège de l'Esplanade",
+     "École Primaire Verlaine Condorcet"
+    ],
+    "culture": [
+     "Ociné"
+    ]
+   }
+  },
+  "saint-exupery-saint-michel": {
+   "voisins": [
+    "faubourgs",
+    "les-castors",
+    "vauban-canal"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège de la Morinie",
+     "Lycée Professionnel du Pays de Saint-Omer Site Jacques Durand",
+     "École Maternelle Moulin-Prévert",
+     "École Primaire Notre-Dame"
+    ],
+    "sport": [
+     "Salle Pierre de Coubertin",
+     "Salle de Sports Sarrail",
+     "Salle de la Morinie"
+    ],
+    "culture": [
+     "Blockhaus de Saint-Omer",
+     "Maison de Quartier Saint-Exupéry"
+    ]
+   }
+  },
+  "vauban-canal": {
+   "voisins": [
+    "centre-ville",
+    "les-castors",
+    "saint-exupery-saint-michel"
+   ],
+   "equipements": {
+    "culture": [
+     "Ancienne Prison de la Motte Castrale",
+     "Cathédrale Notre-Dame",
+     "Maison du Patrimoine"
+    ],
+    "ecoles": [
+     "Collège Saint-Bertin",
+     "Lycée Alexandre Ribot",
+     "Lycée Technologique Saint-Denis",
+     "École Maternelle Michel de Montaigne",
+     "École Primaire Frida Kahlo",
+     "École Primaire Jules Ferry",
+     "École Primaire Notre-Dame",
+     "École Primaire Saint-Bertin"
+    ],
+    "verts": [
+     "Square Célina Roye",
+     "Square des Dames-Ursulines"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "longuenesse": {
+   "population": 10548,
+   "recensement": "2023",
+   "voisins": [
+    "arques",
+    "blendecques",
+    "saint-martin-lez-tatinghem",
+    "saint-omer",
+    "wizernes"
+   ],
+   "autres_voisins": [
+    "Wisques"
+   ],
+   "equipements": {
+    "sport": [
+     "Hippodrome Longuenesse",
+     "Piscine Scénéo",
+     "Salle Martine Sabau",
+     "Salle de la Morinie",
+     "Stade Gaston Bonnet",
+     "Stade des Chartreux"
+    ],
+    "ecoles": [
+     "Collège Blaise Pascal",
+     "Collège Saint-Joseph-la Malassise",
+     "Lycée Saint-Joseph-la Malassise",
+     "École Maternelle Louis Blériot",
+     "École Primaire George Sand",
+     "École Primaire Louis Pasteur",
+     "École Primaire Léon Blum",
+     "École Primaire Paul Verlaine",
+     "École Primaire du Centre"
+    ],
+    "superieur": [
+     "I.U.T. Centre Universitaire Descartes",
+     "Université du Litoral Côte d'Opale",
+     "École Supérieur de Commerce Internationael du Pas-de-Calais",
+     "École d'Ingénieurs du Littoral Côte d'Opale"
+    ],
+    "sante": [
+     "Centre Médical en Milieu Pénitentaire de Longuenesse"
+    ],
+    "culture": [
+     "Médiathèque du Château de la Tour",
+     "Sceneo"
+    ]
+   },
+   "mairie_km": 1.8
+  },
+  "saint-martin-lez-tatinghem": {
+   "population": 5843,
+   "recensement": "2023",
+   "voisins": [
+    "longuenesse",
+    "saint-omer"
+   ],
+   "autres_voisins": [
+    "Leulinghem",
+    "Salperwick",
+    "Wisques",
+    "Zudausques"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Long Jardin",
+     "École Primaire Léon Blum",
+     "École Primaire Montessori en Herbe",
+     "École Primaire du Chemin Vert"
+    ],
+    "sport": [
+     "Complexe Sportif Gilbert Liévin",
+     "Dojo Frédérique Jossinet",
+     "Salle René Hédin"
+    ],
+    "sante": [
+     "Foyer Julien Leclerc"
+    ],
+    "culture": [
+     "Maison du Rivage"
+    ]
+   },
+   "mairie_km": 1.1
+  },
+  "arques": {
+   "population": 9431,
+   "recensement": "2023",
+   "voisins": [
+    "blendecques",
+    "longuenesse",
+    "saint-omer"
+   ],
+   "autres_voisins": [
+    "Campagne-lès-Wardrecques",
+    "Clairmarais",
+    "Renescure"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Gymnique d'Arques",
+     "Piscine Municipale d'Arques",
+     "Salle Alfred André",
+     "Stade Gaston Teeten"
+    ],
+    "ecoles": [
+     "Collège Pierre Mendès France",
+     "École Primaire Albert Camus",
+     "École Primaire Jules Ferry",
+     "École Primaire Jules Lesieux",
+     "École Primaire Saint-Martin-Sainte-Thérèse",
+     "École Primaire de la Basse Meldyck",
+     "École Élémentaire du Centre"
+    ],
+    "culture": [
+     "Brasserie Goudale",
+     "Centre Culturel Daniel Balavoine-la Barcarolle",
+     "Salle Devillers"
+    ],
+    "transport": [
+     "Gare d'Arques (Chemin de Fer Touristique de la Vallée de l'Aa)"
+    ]
+   },
+   "mairie_km": 3.6
+  },
+  "blendecques": {
+   "population": 4859,
+   "recensement": "2023",
+   "voisins": [
+    "arques",
+    "longuenesse",
+    "wizernes"
+   ],
+   "autres_voisins": [
+    "Campagne-lès-Wardrecques",
+    "Helfaut",
+    "Heuringhem"
+   ],
+   "equipements": {
+    "sante": [
+     "Clinique Chirurgicale de Saint-Omer"
+    ],
+    "ecoles": [
+     "École Maternelle Chopin-Kergomard",
+     "École Primaire Privée Sainte-Famille",
+     "École Élémentaire Rachid Ben Amor"
+    ],
+    "verts": [
+     "Espace Naturel Départemental du Plateau des Landes",
+     "Parc de l'Hôtel de Ville",
+     "Square François Mitterrand"
+    ],
+    "sport": [
+     "Complexe Sportif de la Verrerie",
+     "Salle Georges Marquant"
+    ],
+    "culture": [
+     "Salle Aimé Vasseur"
+    ],
+    "transport": [
+     "Gare de Blendecques (Chemin de Fer Touristique de la Vallée de l'Aa)"
+    ]
+   },
+   "mairie_km": 4.4
+  },
+  "wizernes": {
+   "population": 3321,
+   "recensement": "2023",
+   "voisins": [
+    "blendecques",
+    "longuenesse"
+   ],
+   "autres_voisins": [
+    "Hallines",
+    "Helfaut",
+    "Wisques"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège René Cassin",
+     "École Primaire Levy-Ullmann-Perrault"
+    ],
+    "verts": [
+     "Square Henri Ferlin"
+    ],
+    "sport": [
+     "Salle des Sports Bernard Chochoy"
+    ],
+    "culture": [
+     "Salle Émile Zola"
+    ]
+   },
+   "mairie_km": 5.0
+  }
+ }
+}

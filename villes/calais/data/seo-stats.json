@@ -1,0 +1,306 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-30",
+ "zone": {
+  "maison": {
+   "n": 2347,
+   "dominated": false,
+   "median_ppm": 1620,
+   "p25_ppm": 1300,
+   "p75_ppm": 1950,
+   "median_price": 140000,
+   "median_surface": 87,
+   "years": {
+    "2022": {
+     "n": 84,
+     "median_ppm": 1780
+    },
+    "2023": {
+     "n": 777,
+     "median_ppm": 1610
+    },
+    "2024": {
+     "n": 727,
+     "median_ppm": 1610
+    },
+    "2025": {
+     "n": 759,
+     "median_ppm": 1630
+    }
+   },
+   "median_land": 190,
+   "terrain": {
+    "moins_150": {
+     "n": 803,
+     "median_ppm": 1480,
+     "median_price": 114000
+    },
+    "150_400": {
+     "n": 806,
+     "median_ppm": 1650,
+     "median_price": 146000
+    },
+    "400_800": {
+     "n": 359,
+     "median_ppm": 1850,
+     "median_price": 190000
+    },
+    "plus_800": {
+     "n": 143,
+     "median_ppm": 1860,
+     "median_price": 200000
+    }
+   }
+  },
+  "appartement": {
+   "n": 682,
+   "dominated": false,
+   "median_ppm": 1970,
+   "p25_ppm": 1670,
+   "p75_ppm": 2370,
+   "median_price": 106000,
+   "median_surface": 57,
+   "years": {
+    "2022": {
+     "n": 33,
+     "median_ppm": 2080
+    },
+    "2023": {
+     "n": 229,
+     "median_ppm": 1880
+    },
+    "2024": {
+     "n": 236,
+     "median_ppm": 1920
+    },
+    "2025": {
+     "n": 184,
+     "median_ppm": 2050
+    }
+   },
+   "share_annexe": 0.8
+  }
+ },
+ "communes": {
+  "62193": {
+   "name": "Calais",
+   "maison": {
+    "n": 1817,
+    "dominated": false,
+    "median_ppm": 1530,
+    "p25_ppm": 1220,
+    "p75_ppm": 1820,
+    "median_price": 130000,
+    "median_surface": 85,
+    "years": {
+     "2022": {
+      "n": 66,
+      "median_ppm": 1660
+     },
+     "2023": {
+      "n": 609,
+      "median_ppm": 1540
+     },
+     "2024": {
+      "n": 558,
+      "median_ppm": 1500
+     },
+     "2025": {
+      "n": 584,
+      "median_ppm": 1540
+     }
+    },
+    "median_land": 150,
+    "terrain": {
+     "moins_150": {
+      "n": 790,
+      "median_ppm": 1450,
+      "median_price": 113000
+     },
+     "150_400": {
+      "n": 635,
+      "median_ppm": 1560,
+      "median_price": 140000
+     },
+     "400_800": {
+      "n": 169,
+      "median_ppm": 1730,
+      "median_price": 176000
+     },
+     "plus_800": {
+      "n": 41,
+      "median_ppm": 1700,
+      "median_price": 180000
+     }
+    }
+   },
+   "appartement": {
+    "n": 634,
+    "dominated": false,
+    "median_ppm": 1950,
+    "p25_ppm": 1660,
+    "p75_ppm": 2370,
+    "median_price": 105000,
+    "median_surface": 57,
+    "years": {
+     "2022": {
+      "n": 27,
+      "median_ppm": 2040
+     },
+     "2023": {
+      "n": 211,
+      "median_ppm": 1880
+     },
+     "2024": {
+      "n": 222,
+      "median_ppm": 1900
+     },
+     "2025": {
+      "n": 174,
+      "median_ppm": 2030
+     }
+    },
+    "share_annexe": 0.78
+   }
+  },
+  "62239": {
+   "name": "Coquelles",
+   "maison": {
+    "n": 48,
+    "dominated": false,
+    "median_ppm": 2350,
+    "p25_ppm": 1960,
+    "p75_ppm": 2760,
+    "median_price": 226000,
+    "median_surface": 94,
+    "years": {
+     "2023": {
+      "n": 15,
+      "median_ppm": 2120
+     },
+     "2024": {
+      "n": 15,
+      "median_ppm": 2380
+     },
+     "2025": {
+      "n": 15,
+      "median_ppm": 2380
+     }
+    },
+    "median_land": 400,
+    "terrain": {
+     "150_400": {
+      "n": 20,
+      "median_ppm": 2180,
+      "median_price": 210000
+     }
+    }
+   },
+   "appartement": {
+    "n": 30,
+    "dominated": true,
+    "median_ppm": 2350,
+    "p25_ppm": 2190,
+    "p75_ppm": 2940,
+    "median_price": 154000,
+    "median_surface": 66,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "62244": {
+   "name": "Coulogne",
+   "maison": {
+    "n": 184,
+    "dominated": false,
+    "median_ppm": 1850,
+    "p25_ppm": 1550,
+    "p75_ppm": 2270,
+    "median_price": 170000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 58,
+      "median_ppm": 1740
+     },
+     "2024": {
+      "n": 58,
+      "median_ppm": 1850
+     },
+     "2025": {
+      "n": 59,
+      "median_ppm": 1960
+     }
+    },
+    "median_land": 420,
+    "terrain": {
+     "150_400": {
+      "n": 68,
+      "median_ppm": 1870,
+      "median_price": 152000
+     },
+     "400_800": {
+      "n": 59,
+      "median_ppm": 1790,
+      "median_price": 190000
+     },
+     "plus_800": {
+      "n": 29,
+      "median_ppm": 2190,
+      "median_price": 248000
+     }
+    }
+   },
+   "appartement": {
+    "n": 10
+   }
+  },
+  "62548": {
+   "name": "Marck",
+   "maison": {
+    "n": 298,
+    "dominated": false,
+    "median_ppm": 2030,
+    "p25_ppm": 1750,
+    "p75_ppm": 2280,
+    "median_price": 197000,
+    "median_surface": 97,
+    "years": {
+     "2023": {
+      "n": 95,
+      "median_ppm": 2020
+     },
+     "2024": {
+      "n": 96,
+      "median_ppm": 2030
+     },
+     "2025": {
+      "n": 101,
+      "median_ppm": 2030
+     }
+    },
+    "median_land": 480,
+    "terrain": {
+     "150_400": {
+      "n": 83,
+      "median_ppm": 2040,
+      "median_price": 190000
+     },
+     "400_800": {
+      "n": 114,
+      "median_ppm": 2030,
+      "median_price": 206000
+     },
+     "plus_800": {
+      "n": 66,
+      "median_ppm": 1980,
+      "median_price": 212000
+     }
+    }
+   },
+   "appartement": {
+    "n": 8
+   }
+  }
+ }
+}

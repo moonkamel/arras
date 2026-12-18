@@ -1,0 +1,288 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "centre-ville": {
+   "voisins": [
+    "europe-remicourt",
+    "isle",
+    "saint-jean",
+    "saint-martin-oestres",
+    "vermandois"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Henri Martin",
+     "Collège Pierre de la Ramée",
+     "Collège Saint-Jean la Croix",
+     "Lycée Henri Martin",
+     "Lycée Saint-Jean la Croix",
+     "École Maternelle Patriotes",
+     "École Primaire Amédée Ozenfant-Patriotes",
+     "École Primaire Lyon-Jumentier",
+     "École Primaire Metz",
+     "École Primaire Notre-Dame",
+     "École Primaire Saint-Jean et la Croix"
+    ],
+    "verts": [
+     "Champs Élysées",
+     "Jardin d'Horticulture",
+     "Jardin de l'Hôtel-Dieu",
+     "Square André Malraux",
+     "Square Winston Churchill"
+    ],
+    "sport": [
+     "Palais des Sports Pierre Ratte",
+     "Salle la Vaillante"
+    ],
+    "sante": [
+     "Clinique Sainte-Monique Sainte-Marie"
+    ],
+    "superieur": [
+     "Elisa - École d'Ingénieurs des Sciences Aérospatiales",
+     "École de Dessin Maurice Quentin de la Tour"
+    ],
+    "culture": [
+     "Espace Saint-Jacques - Musée des Papillons",
+     "Musée des Beaux-Arts Antoine Lécuyer",
+     "Médiathèque Guy de Maupassant",
+     "Théâtre Jean Vilar",
+     "Théâtre Quentin-le Splendid"
+    ]
+   }
+  },
+  "europe-remicourt": {
+   "voisins": [
+    "centre-ville",
+    "isle",
+    "saint-jean"
+   ],
+   "equipements": {
+    "sport": [
+     "Gymnase Bertrand Gamess",
+     "Gymnase François Collery",
+     "Gymnase Gilbert Roux",
+     "Gymnase Jacques Clin",
+     "Gymnase Jean Bouin",
+     "Gymnase Pierre Laroche",
+     "Gymnase Pierre Tassart",
+     "Gymnase Pierre de la Ramée",
+     "Gymnase Robert Schuman",
+     "Piscine Jean Bouin",
+     "Tennis Jacky Tabar"
+    ],
+    "sante": [
+     "Policlinique Saint-Claude"
+    ],
+    "ecoles": [
+     "Collège Montaigne",
+     "Lycée Condorcet",
+     "Lycée Jean Bouin",
+     "Lycée Pierre de la Ramée",
+     "Lycée Professionnel Colard Noël",
+     "Lycée Professionnel Condorcet",
+     "Sep du Lycée Jean Bouin",
+     "École Primaire Camille Desmoulins",
+     "École Primaire Pierre Laroche",
+     "École Primaire Quentin Barré",
+     "École Primaire Robert Schuman",
+     "École Élémentaire François Collery"
+    ],
+    "verts": [
+     "Square Abbé Bouvet",
+     "Square Kaiserslautern",
+     "Square René Leclerc",
+     "Square des Marronniers"
+    ],
+    "culture": [
+     "Centre Social - la Scène Europe"
+    ]
+   }
+  },
+  "isle": {
+   "voisins": [
+    "centre-ville",
+    "europe-remicourt",
+    "saint-martin-oestres"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Marthe Lefèvre",
+     "École Maternelle Paule Polvent",
+     "École Primaire Eugène Corrette",
+     "École Primaire Girondins",
+     "École Primaire Henri Arnould",
+     "École Élémentaire Marcel Pagnol"
+    ],
+    "verts": [
+     "Parc d'Isle Jacques Braconnier",
+     "Square Pierre Boulard",
+     "Square de la 2ème Division Blindée",
+     "Square du Souvenir Français"
+    ],
+    "superieur": [
+     "I.U.T. de Saint-Quentin",
+     "Institut Supérieur des Sciences et Techniques de Saint-Quentin"
+    ],
+    "sport": [
+     "Gymnase Eugène Corrette",
+     "Gymnase Gaston Joly"
+    ],
+    "transport": [
+     "Gare de Saint-Quentin",
+     "Gare du Chemin de Fer Touristique du Vermandois"
+    ]
+   }
+  },
+  "saint-jean": {
+   "voisins": [
+    "centre-ville",
+    "europe-remicourt",
+    "vermandois"
+   ],
+   "equipements": {
+    "sport": [
+     "Gymnase Charles Meunier",
+     "Gymnase Gabriel Hanotaux",
+     "Gymnase Philippidès",
+     "Stade Paul Debresie",
+     "Stade Philippe Roth"
+    ],
+    "ecoles": [
+     "Collège Gabriel Hanotaux",
+     "École Maternelle Alfred Clin",
+     "École Primaire Ferdinand Buisson",
+     "École Élémentaire Alfred Clin"
+    ],
+    "verts": [
+     "Square Pierre Arnoult"
+    ],
+    "culture": [
+     "Espace Henri Matisse"
+    ]
+   }
+  },
+  "saint-martin-oestres": {
+   "voisins": [
+    "centre-ville",
+    "isle",
+    "vermandois"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jean Moulin",
+     "Groupe Scolaire Jean Macé",
+     "École Primaire Ernest Lavisse",
+     "École Primaire Theillier-Desjardins"
+    ],
+    "verts": [
+     "Parc de la Briquetterie"
+    ],
+    "sante": [
+     "Hôpital de Jour Epsmd Saint-Quentin"
+    ]
+   }
+  },
+  "vermandois": {
+   "voisins": [
+    "centre-ville",
+    "saint-jean",
+    "saint-martin-oestres"
+   ],
+   "equipements": {
+    "sante": [
+     "CPEF Centre Hospitalier Saint-Quentin",
+     "Centre Hospitalier de Saint-Quentin",
+     "Centre Psychothérapie Centre Hospitalier Saint-Quentin"
+    ],
+    "ecoles": [
+     "École Maternelle Maria Montessori",
+     "École Maternelle Montplaisir",
+     "École Primaire Maria Montessori-Georges Bachy",
+     "École Élémentaire Paringault"
+    ],
+    "verts": [
+     "Square Romain Tricoteaux"
+    ],
+    "culture": [
+     "La Manufacture",
+     "Salle Vermand-Fayet"
+    ],
+    "superieur": [
+     "Antenne de l'Institut d'Administration des Entreprises - Saint-Quentin",
+     "École d'Ingénieurs Jules Verne"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "gauchy": {
+   "population": 5183,
+   "recensement": "2023",
+   "voisins": [
+    "saint-quentin"
+   ],
+   "autres_voisins": [
+    "Grugies",
+    "Neuville-Saint-Amand",
+    "Urvillers"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Robert Barran",
+     "Gymnase Auguste Delaune",
+     "Gymnase du Cosec",
+     "Piscine Gauchy"
+    ],
+    "ecoles": [
+     "Collège Paul Éluard",
+     "École Maternelle Georges Herbin",
+     "École Maternelle Henri Wallon",
+     "École Primaire Joliot-Curie",
+     "École Primaire Pierre Semard",
+     "École Élémentaire Henri Wallon",
+     "École Élémentaire Jules Ferry"
+    ],
+    "verts": [
+     "Parc Jean Rigollot",
+     "Parc du Millénaire",
+     "Square Jean XXIII",
+     "Square des Marronniers",
+     "Square des Thuyas",
+     "Square des Tilleuls"
+    ],
+    "sante": [
+     "Foyer d'Accueil Médicalisé la Maison du Sophora"
+    ],
+    "culture": [
+     "Maison de la Culture et des Loisirs de Gauchy"
+    ]
+   },
+   "mairie_km": 2.4
+  },
+  "harly": {
+   "population": 1569,
+   "recensement": "2023",
+   "voisins": [
+    "saint-quentin"
+   ],
+   "autres_voisins": [
+    "Homblières",
+    "Mesnil-Saint-Laurent",
+    "Neuville-Saint-Amand",
+    "Rouvroy"
+   ],
+   "equipements": {
+    "sport": [
+     "Centre Socio Culturel et Sportif Léo Lagrange",
+     "Stade Marcel Bienfait"
+    ],
+    "ecoles": [
+     "Collège Anne Frank",
+     "École Primaire Jean Zay et Louise Michel"
+    ]
+   },
+   "mairie_km": 2.7
+  }
+ }
+}

@@ -1,0 +1,464 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "beau-marais-gare-d-eau-espace-lafayette": {
+   "voisins": [
+    "catorive-mont-sorel-rabat-espace-industriel-fleming",
+    "centre-ville",
+    "gare",
+    "rue-de-lille-faubourg-d-arras"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège George Sand"
+    ],
+    "verts": [
+     "Parc de la Gare d'Eau"
+    ],
+    "sport": [
+     "Stade Arnaud Seigneur"
+    ]
+   }
+  },
+  "catorive-mont-sorel-rabat-espace-industriel-fleming": {
+   "voisins": [
+    "beau-marais-gare-d-eau-espace-lafayette",
+    "centre-ville"
+   ],
+   "equipements": {
+    "sante": [
+     "Clinique Anne d'Artois"
+    ],
+    "ecoles": [
+     "École Maternelle Louis Pasteur",
+     "École Primaire Louis Pasteur"
+    ],
+    "verts": [
+     "Parc Mythologique",
+     "Parc de la Loisne",
+     "Parc du Quai de Bruay"
+    ]
+   }
+  },
+  "centre-ville": {
+   "voisins": [
+    "beau-marais-gare-d-eau-espace-lafayette",
+    "catorive-mont-sorel-rabat-espace-industriel-fleming",
+    "gare",
+    "pierrette-jardin-public",
+    "rue-de-lille-faubourg-d-arras"
+   ],
+   "equipements": {
+    "sport": [
+     "Centre Aquatique de Béthune",
+     "Centre Sportif Leo Lagrange"
+    ],
+    "ecoles": [
+     "Collège Saint-Vaast Saint-Dominique",
+     "Collège Sainte-Famille",
+     "Lycée Louis Blaringhem",
+     "École Maternelle Madame de Sévigné",
+     "École Primaire Montessori de Béthune",
+     "École Primaire Notre-Dame-de-Lourdes",
+     "École Primaire Paul Bert",
+     "École Primaire Saint-Vaast Saint-Dominique",
+     "École Primaire Sainte-Famille",
+     "École Élémentaire Spécialisée Sévigné Mixte"
+    ],
+    "verts": [
+     "Place Lamartine",
+     "Square Léon Blum"
+    ],
+    "culture": [
+     "Comédie de Béthune",
+     "Le Palace",
+     "Médiathèque Élie Wiesel",
+     "Théâtre Municipal de Béthune"
+    ]
+   }
+  },
+  "cheminots-huit-ter": {
+   "voisins": [
+    "gare",
+    "mont-liebaut",
+    "rue-de-lille-faubourg-d-arras"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Ferdinand Buisson",
+     "École Primaire Saint-Christophe"
+    ]
+   }
+  },
+  "gare": {
+   "voisins": [
+    "beau-marais-gare-d-eau-espace-lafayette",
+    "centre-ville",
+    "cheminots-huit-ter",
+    "mont-liebaut",
+    "pierrette-jardin-public",
+    "rue-de-lille-faubourg-d-arras"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Jules Ferry"
+    ],
+    "verts": [
+     "Parc Beuvry",
+     "Parc de la Cité Blanche"
+    ],
+    "culture": [
+     "Étoile Cinémas"
+    ],
+    "transport": [
+     "Gare de Béthune"
+    ]
+   }
+  },
+  "mont-liebaut": {
+   "voisins": [
+    "cheminots-huit-ter",
+    "gare",
+    "pierrette-jardin-public"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Paul Verlaine",
+     "École Maternelle Charlemagne",
+     "École Primaire Charlemagne",
+     "École Primaire Victor Hugo"
+    ],
+    "verts": [
+     "Parc Lafayette",
+     "Parc du Mont Liébaut"
+    ],
+    "sport": [
+     "Complexe Victor Hugo"
+    ],
+    "culture": [
+     "Centre Jean Monnet",
+     "Médiathèque du Mont-Liébaut Jean Buridan"
+    ]
+   }
+  },
+  "pierrette-jardin-public": {
+   "voisins": [
+    "centre-ville",
+    "gare",
+    "mont-liebaut"
+   ],
+   "equipements": {
+    "sport": [
+     "Golf de Béthune"
+    ],
+    "verts": [
+     "Jardin Public de Béthune"
+    ]
+   }
+  },
+  "rue-de-lille-faubourg-d-arras": {
+   "voisins": [
+    "beau-marais-gare-d-eau-espace-lafayette",
+    "centre-ville",
+    "cheminots-huit-ter",
+    "gare"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lp Lycée des Métiers André Malraux",
+     "Lycée André Malraux",
+     "Lycée Saint-Vaast Saint-Dominique",
+     "Lycée des Métiers Salvador Allende",
+     "École Maternelle Jules Michelet",
+     "École Primaire Jules Michelet"
+    ],
+    "superieur": [
+     "Faculté des Sciences Appliqués",
+     "I.U.T. de Béthune",
+     "Institut de Formation en Soins Infirmiers Croix Rouge Française",
+     "Université de l'Artois"
+    ],
+    "verts": [
+     "Parc du Mont sans Pareil",
+     "Parc du Perroy"
+    ],
+    "sport": [
+     "Complexe Sportif Universitaire",
+     "Palais des Sports Henri Louchart"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "annezin": {
+   "population": 5825,
+   "recensement": "2023",
+   "voisins": [
+    "bethune",
+    "essars",
+    "fouquereuil",
+    "hinges",
+    "locon",
+    "vendin-les-bethune"
+   ],
+   "autres_voisins": [
+    "Chocques",
+    "Fouquières-lès-Béthune",
+    "Labeuvrière"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Liberté",
+     "École Maternelle Publique la Roseraie",
+     "École Maternelle les Capucines",
+     "École Primaire Liberté",
+     "École Primaire du Centre"
+    ],
+    "culture": [
+     "Musée de Poche"
+    ],
+    "verts": [
+     "La Bambinière",
+     "Parc du Marais",
+     "Parc du Quai de Marles",
+     "Square de l'Arbre de la Paix",
+     "Square des Bons Voisins"
+    ]
+   },
+   "mairie_km": 1.5
+  },
+  "essars": {
+   "population": 1753,
+   "recensement": "2023",
+   "voisins": [
+    "annezin",
+    "bethune",
+    "beuvry",
+    "locon"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "ecoles": [
+     "École Élémentaire Pierre Bachelet"
+    ]
+   },
+   "mairie_km": 2.7
+  },
+  "verquin": {
+   "population": 3445,
+   "recensement": "2023",
+   "voisins": [
+    "bethune",
+    "verquigneul"
+   ],
+   "autres_voisins": [
+    "Drouvin-le-Marais",
+    "Fouquières-lès-Béthune",
+    "Nœux-les-Mines",
+    "Vaudricourt"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Jules Ferry"
+    ],
+    "sport": [
+     "Complexe Sportif Carpentier"
+    ]
+   },
+   "mairie_km": 3.1
+  },
+  "fouquereuil": {
+   "population": 1632,
+   "recensement": "2023",
+   "voisins": [
+    "annezin",
+    "bethune"
+   ],
+   "autres_voisins": [
+    "Fouquières-lès-Béthune",
+    "Gosnay",
+    "Labeuvrière"
+   ],
+   "equipements": {},
+   "mairie_km": 3.2
+  },
+  "vendin-les-bethune": {
+   "population": 2374,
+   "recensement": "2023",
+   "voisins": [
+    "annezin",
+    "hinges"
+   ],
+   "autres_voisins": [
+    "Chocques",
+    "Gonnehem",
+    "Oblinghem"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Irène Curie"
+    ],
+    "verts": [
+     "Parc de Vendin les Béthune",
+     "Parc des Étangs Vert-Bleu",
+     "Square Georges Brassens",
+     "Square Jacques Brel"
+    ]
+   },
+   "mairie_km": 2.5
+  },
+  "verquigneul": {
+   "population": 1978,
+   "recensement": "2023",
+   "voisins": [
+    "bethune",
+    "beuvry",
+    "labourse",
+    "verquin"
+   ],
+   "autres_voisins": [
+    "Nœux-les-Mines"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Groupe Scolaire Marie-Paul Armand"
+    ],
+    "culture": [
+     "Médiathèque Jean Baclet"
+    ]
+   },
+   "mairie_km": 3.7
+  },
+  "beuvry": {
+   "population": 9189,
+   "recensement": "2023",
+   "voisins": [
+    "bethune",
+    "essars",
+    "labourse",
+    "locon",
+    "verquigneul"
+   ],
+   "autres_voisins": [
+    "Annequin",
+    "Festubert",
+    "La Couture",
+    "Sailly-Labourse"
+   ],
+   "equipements": {
+    "sante": [
+     "Centre Hospitalier de Béthune",
+     "Centre Médico-Psychiatrique Enfants-Adolescents l'Univers des Possibles",
+     "Clinique Ambroise Paré",
+     "U.S.L.D. Germond Gauthier"
+    ],
+    "ecoles": [
+     "Collège Albert Debeyre",
+     "Lycée Marguerite Yourcenar",
+     "École Maternelle Colette",
+     "École Primaire André Chénier",
+     "École Primaire Jacques Prévert",
+     "École Primaire Jean de La Fontaine",
+     "École Primaire Léo Lagrange",
+     "École Primaire Simone Veil",
+     "École Élémentaire Camus-Sand"
+    ],
+    "verts": [
+     "Domaine de la Prévôté",
+     "Espace Nelson Mandela",
+     "Espace Noël Josephe",
+     "Parc du Quinty",
+     "Parc Édith Piaf",
+     "Square Quinty",
+     "Square des Martyrs"
+    ],
+    "superieur": [
+     "Faculté des Sciences Économiques",
+     "École d'Ingénieurs de l'Artois"
+    ],
+    "culture": [
+     "Médiathèque Mots Passants"
+    ]
+   },
+   "mairie_km": 3.2
+  },
+  "hinges": {
+   "population": 2485,
+   "recensement": "2023",
+   "voisins": [
+    "annezin",
+    "locon",
+    "vendin-les-bethune"
+   ],
+   "autres_voisins": [
+    "Calonne-sur-la-Lys",
+    "Gonnehem",
+    "Lestrem",
+    "Mont-Bernanchon"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Groupe Scolaire de la Colline"
+    ],
+    "sport": [
+     "Complexe Sportif Bambucq"
+    ]
+   },
+   "mairie_km": 4.2
+  },
+  "locon": {
+   "population": 2324,
+   "recensement": "2023",
+   "voisins": [
+    "annezin",
+    "beuvry",
+    "essars",
+    "hinges"
+   ],
+   "autres_voisins": [
+    "La Couture",
+    "Lestrem"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Louis Blaringhem"
+    ],
+    "sport": [
+     "Parc des Sports de Locon"
+    ]
+   },
+   "mairie_km": 4.8
+  },
+  "labourse": {
+   "population": 2858,
+   "recensement": "2023",
+   "voisins": [
+    "beuvry",
+    "verquigneul"
+   ],
+   "autres_voisins": [
+    "Mazingarbe",
+    "Nœux-les-Mines",
+    "Sailly-Labourse"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle les Capucines",
+     "École Primaire Maurice Carême"
+    ],
+    "verts": [
+     "Parc Leo Lagrange",
+     "Parc de la Loisne",
+     "Parc du Chevalement de la Fosse 6"
+    ],
+    "sport": [
+     "Salle Corinne Dubois",
+     "Stade Claude Buisine",
+     "Stade de Foot Municipal"
+    ]
+   },
+   "mairie_km": 4.6
+  }
+ }
+}

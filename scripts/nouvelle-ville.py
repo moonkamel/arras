@@ -187,8 +187,23 @@ def joli(voie):
     return ' '.join(mots)
 
 
+def nom_officiel(voie, insee):
+    """Nom de la voie dans la Base Adresse Nationale (abréviations DVF développées)."""
+    q = urllib.parse.urlencode({'q': voie, 'citycode': insee, 'type': 'street', 'limit': 1})
+    try:
+        with urllib.request.urlopen(f'https://data.geopf.fr/geocodage/search?{q}', timeout=30) as r:
+            f = json.load(r)['features']
+    except (urllib.error.URLError, TimeoutError, ValueError):
+        return None
+    if not f or f[0]['properties'].get('citycode') != insee or f[0]['properties'].get('score', 0) < 0.5:
+        return None
+    return f[0]['properties']['name']
+
+
 def rue_exemple(folder, insee):
-    """Rue de la ville principale où il s'est vendu le plus de logements."""
+    """Exemple affiché dans le champ adresse : parmi les rues de la ville
+    principale où il s'est le plus vendu de logements, la première au nom
+    court, écrite comme dans la Base Adresse Nationale."""
     import csv
     from collections import Counter
     n = Counter()
@@ -197,7 +212,11 @@ def rue_exemple(folder, insee):
             for r in csv.DictReader(fh):
                 if r['type_local'] in ('Maison', 'Appartement') and r['adresse_nom_voie'].startswith('RUE '):
                     n[r['adresse_nom_voie']] += 1
-    return joli(n.most_common(1)[0][0]) if n else 'rue de la République'
+    for voie, _ in n.most_common(15):
+        nom = nom_officiel(voie, insee)
+        if nom and nom.lower().startswith('rue ') and len(nom.split()) <= 4:
+            return 'rue ' + re.sub(r'\b(Saint|Sainte)-([a-z])', lambda m: f'{m[1]}-{m[2].upper()}', nom[4:])
+    return 'rue de la République'
 
 
 def write_config(path, vid, items, dep, c0, bbox, prix, domaine, email, rue):

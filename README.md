@@ -105,6 +105,13 @@ on le souhaite une image d'accueil et des phrases locales (`ville.illustration`,
 `ville.local`) et une image de partage `villes/<id>/public/og.png`. Les
 pondérations sont celles mesurées à Arras.
 
+Villes créées : Douai, Lens, Béthune, Cambrai, Valenciennes, Saint-Omer,
+Boulogne-sur-Mer, Calais, Saint-Quentin (`ls villes`). Lens et Cambrai n'ont
+pas de pages quartiers : leurs zones IRIS ne portent que des numéros
+(« Cambrai 1 », « Cambrai 2 »…), pas de vrais noms de quartiers. Un test vérifie
+pour chaque ville que la configuration est complète, que le site se construit
+sans lien cassé et sans texte resté propre à Arras.
+
 Arras est la ville d'origine : `npm run build:seo` la construit dans `site/`,
 qui garde le CSS, le JS, les polices et le PHP communs. Un test vérifie que
 `site/` correspond exactement à ce que produit le modèle.

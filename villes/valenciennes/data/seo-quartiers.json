@@ -1,0 +1,1551 @@
+{
+ "period": "2022-12 – 2025-12",
+ "ville": {
+  "maison": {
+   "n": 905,
+   "dominated": false,
+   "median_ppm": 1620,
+   "p25_ppm": 1250,
+   "p75_ppm": 2000,
+   "median_price": 140000,
+   "median_surface": 88,
+   "years": {
+    "2022": {
+     "n": 28,
+     "median_ppm": 1690
+    },
+    "2023": {
+     "n": 296,
+     "median_ppm": 1650
+    },
+    "2024": {
+     "n": 262,
+     "median_ppm": 1590
+    },
+    "2025": {
+     "n": 319,
+     "median_ppm": 1630
+    }
+   },
+   "median_land": 260,
+   "terrain": {
+    "moins_150": {
+     "n": 177,
+     "median_ppm": 1440,
+     "median_price": 105000
+    },
+    "150_400": {
+     "n": 403,
+     "median_ppm": 1620,
+     "median_price": 140000
+    },
+    "400_800": {
+     "n": 147,
+     "median_ppm": 1630,
+     "median_price": 150000
+    },
+    "plus_800": {
+     "n": 86,
+     "median_ppm": 1960,
+     "median_price": 204000
+    }
+   }
+  },
+  "appartement": {
+   "n": 946,
+   "dominated": false,
+   "median_ppm": 2000,
+   "p25_ppm": 1730,
+   "p75_ppm": 2360,
+   "median_price": 106000,
+   "median_surface": 54,
+   "years": {
+    "2022": {
+     "n": 52,
+     "median_ppm": 2210
+    },
+    "2023": {
+     "n": 338,
+     "median_ppm": 2070
+    },
+    "2024": {
+     "n": 222,
+     "median_ppm": 1950
+    },
+    "2025": {
+     "n": 334,
+     "median_ppm": 1960
+    }
+   },
+   "share_annexe": 0.76
+  }
+ },
+ "quartiers": [
+  {
+   "id": "acacias",
+   "name": "Acacias",
+   "iris": [
+    "596060202"
+   ],
+   "n": 117,
+   "maison": {
+    "n": 93,
+    "dominated": false,
+    "median_ppm": 1660,
+    "p25_ppm": 1210,
+    "p75_ppm": 2110,
+    "median_price": 150000,
+    "median_surface": 99,
+    "years": {
+     "2025": {
+      "n": 35,
+      "median_ppm": 1590
+     }
+    },
+    "median_land": 210,
+    "terrain": {
+     "moins_150": {
+      "n": 19,
+      "median_ppm": 1360,
+      "median_price": 110000
+     },
+     "150_400": {
+      "n": 54,
+      "median_ppm": 1710,
+      "median_price": 173000
+     }
+    }
+   },
+   "appartement": {
+    "n": 24,
+    "dominated": false,
+    "median_ppm": 1870,
+    "p25_ppm": 1580,
+    "p75_ppm": 2020,
+    "median_price": 95000,
+    "median_surface": 52,
+    "years": {},
+    "share_annexe": 0.8
+   },
+   "streets": [
+    {
+     "rue": "Rue Saudeur",
+     "n": 15
+    },
+    {
+     "rue": "Avenue Dampierre",
+     "n": 14
+    },
+    {
+     "rue": "Avenue Villars",
+     "n": 10
+    },
+    {
+     "rue": "Rue de la Citadelle",
+     "n": 10
+    },
+    {
+     "rue": "Rue Alfred Giard",
+     "n": 9
+    },
+    {
+     "rue": "Rue de la Delivrance",
+     "n": 8
+    },
+    {
+     "rue": "Avenue Vauban",
+     "n": 7
+    },
+    {
+     "rue": "Rue Henri Durre",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "chasse-royale",
+   "name": "Chasse Royale",
+   "iris": [
+    "596060303"
+   ],
+   "n": 31,
+   "maison": {
+    "n": 31,
+    "dominated": true,
+    "median_ppm": 1440,
+    "p25_ppm": 1190,
+    "p75_ppm": 1630,
+    "median_price": 130000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 400,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Avenue de Denain",
+     "n": 14
+    },
+    {
+     "rue": "Rue Lomprez",
+     "n": 3
+    },
+    {
+     "rue": "Enc J Philippe Rameau",
+     "n": 3
+    },
+    {
+     "rue": "Rue Jean Baptiste Corot",
+     "n": 2
+    },
+    {
+     "rue": "Enc les Lys",
+     "n": 2
+    },
+    {
+     "rue": "Rue du Maroc",
+     "n": 1
+    },
+    {
+     "rue": "Rue de la Tunisie",
+     "n": 1
+    },
+    {
+     "rue": "Enc les Genets",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "dampierre",
+   "name": "Dampierre",
+   "iris": [
+    "596060203"
+   ],
+   "n": 94,
+   "maison": {
+    "n": 70,
+    "dominated": false,
+    "median_ppm": 1500,
+    "p25_ppm": 1160,
+    "p75_ppm": 1770,
+    "median_price": 130000,
+    "median_surface": 83,
+    "years": {},
+    "median_land": 240,
+    "terrain": {
+     "150_400": {
+      "n": 41,
+      "median_ppm": 1460,
+      "median_price": 125000
+     }
+    }
+   },
+   "appartement": {
+    "n": 24,
+    "dominated": false,
+    "median_ppm": 1450,
+    "p25_ppm": 1360,
+    "p75_ppm": 1640,
+    "median_price": 75000,
+    "median_surface": 50,
+    "years": {},
+    "share_annexe": 0.05
+   },
+   "streets": [
+    {
+     "rue": "Rue Jean Bart",
+     "n": 9
+    },
+    {
+     "rue": "Avenue Desandrouins",
+     "n": 8
+    },
+    {
+     "rue": "Rue Jeanne d'Arc",
+     "n": 7
+    },
+    {
+     "rue": "Rue Thiers",
+     "n": 6
+    },
+    {
+     "rue": "Rue Charles Tauchon",
+     "n": 6
+    },
+    {
+     "rue": "Rue Casimir Perier",
+     "n": 6
+    },
+    {
+     "rue": "Rue du Château d'Eau",
+     "n": 5
+    },
+    {
+     "rue": "Boulevard de la Liberté Res Bercy",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "dutemple",
+   "name": "Dutemple",
+   "iris": [
+    "596060302"
+   ],
+   "n": 19,
+   "maison": {
+    "n": 19,
+    "dominated": false,
+    "median_ppm": 1480,
+    "p25_ppm": 1180,
+    "p75_ppm": 2060,
+    "median_price": 95000,
+    "median_surface": 73,
+    "years": {},
+    "median_land": 310,
+    "terrain": {
+     "150_400": {
+      "n": 15,
+      "median_ppm": 1480,
+      "median_price": 95000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Aubry",
+     "n": 4
+    },
+    {
+     "rue": "Rue de la Maison Blanche",
+     "n": 3
+    },
+    {
+     "rue": "Rue Violette Leduc",
+     "n": 3
+    },
+    {
+     "rue": "Rue des Fougeres",
+     "n": 2
+    },
+    {
+     "rue": "Rue Hubert Cailleau",
+     "n": 2
+    },
+    {
+     "rue": "Rue du Terril",
+     "n": 1
+    },
+    {
+     "rue": "Rue de Vauquois",
+     "n": 1
+    },
+    {
+     "rue": "Rue Émile Alglave",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "faubourg-de-lille",
+   "name": "Faubourg de Lille",
+   "iris": [
+    "596060201"
+   ],
+   "n": 53,
+   "maison": {
+    "n": 43,
+    "dominated": false,
+    "median_ppm": 1020,
+    "p25_ppm": 880,
+    "p75_ppm": 1320,
+    "median_price": 96000,
+    "median_surface": 83,
+    "years": {},
+    "median_land": 130,
+    "terrain": {
+     "moins_150": {
+      "n": 24,
+      "median_ppm": 1120,
+      "median_price": 95000
+     }
+    }
+   },
+   "appartement": {
+    "n": 10,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Duponchel",
+     "n": 8
+    },
+    {
+     "rue": "Rue Gambetta",
+     "n": 7
+    },
+    {
+     "rue": "Avenue de Saint-Amand",
+     "n": 5
+    },
+    {
+     "rue": "Rue Pottier Jan",
+     "n": 5
+    },
+    {
+     "rue": "Rue Jules Delsart",
+     "n": 4
+    },
+    {
+     "rue": "Rue J Desprez P Coron Miroux",
+     "n": 4
+    },
+    {
+     "rue": "Rue de la Douane",
+     "n": 3
+    },
+    {
+     "rue": "Rue Pierre Fontaine",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "faubourg-de-paris-faubourg-sainte-catherine",
+   "name": "Faubourg de Paris-Faubourg Sainte-Catherine",
+   "iris": [
+    "596060502"
+   ],
+   "n": 162,
+   "maison": {
+    "n": 76,
+    "dominated": false,
+    "median_ppm": 1340,
+    "p25_ppm": 1080,
+    "p75_ppm": 1720,
+    "median_price": 114000,
+    "median_surface": 80,
+    "years": {
+     "2024": {
+      "n": 30,
+      "median_ppm": 1270
+     }
+    },
+    "median_land": 190,
+    "terrain": {
+     "moins_150": {
+      "n": 27,
+      "median_ppm": 1350,
+      "median_price": 87000
+     },
+     "150_400": {
+      "n": 25,
+      "median_ppm": 1270,
+      "median_price": 118000
+     }
+    }
+   },
+   "appartement": {
+    "n": 86,
+    "dominated": false,
+    "median_ppm": 2290,
+    "p25_ppm": 2060,
+    "p75_ppm": 2520,
+    "median_price": 107000,
+    "median_surface": 48,
+    "years": {
+     "2023": {
+      "n": 35,
+      "median_ppm": 2340
+     }
+    },
+    "share_annexe": 0.89
+   },
+   "streets": [
+    {
+     "rue": "Rue de la Digue Resid Rubens",
+     "n": 29
+    },
+    {
+     "rue": "Rue Henri Caffiaux",
+     "n": 13
+    },
+    {
+     "rue": "Rue de la Digue",
+     "n": 12
+    },
+    {
+     "rue": "Rue du Chemin des Planches",
+     "n": 8
+    },
+    {
+     "rue": "Rue Jean Bernier",
+     "n": 8
+    },
+    {
+     "rue": "Avenue du Fbg de Cambrai",
+     "n": 7
+    },
+    {
+     "rue": "Rue du Jolimetz",
+     "n": 7
+    },
+    {
+     "rue": "Rue du Fbg de Paris",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "gare-cannoniers",
+   "name": "Gare-Cannoniers",
+   "iris": [
+    "596060403"
+   ],
+   "n": 262,
+   "maison": {
+    "n": 20,
+    "dominated": false,
+    "median_ppm": 1490,
+    "p25_ppm": 1210,
+    "p75_ppm": 1850,
+    "median_price": 163000,
+    "median_surface": 124,
+    "years": {},
+    "median_land": 120,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 242,
+    "dominated": false,
+    "median_ppm": 2000,
+    "p25_ppm": 1750,
+    "p75_ppm": 2390,
+    "median_price": 104000,
+    "median_surface": 53,
+    "years": {
+     "2023": {
+      "n": 94,
+      "median_ppm": 2050
+     },
+     "2024": {
+      "n": 50,
+      "median_ppm": 1980
+     },
+     "2025": {
+      "n": 83,
+      "median_ppm": 1930
+     }
+    },
+    "share_annexe": 0.61
+   },
+   "streets": [
+    {
+     "rue": "Rue Henry Derycke les Tertiale",
+     "n": 31
+    },
+    {
+     "rue": "Boulevard Harpignies",
+     "n": 24
+    },
+    {
+     "rue": "Rue Percepain",
+     "n": 18
+    },
+    {
+     "rue": "Avenue d'Amsterdam",
+     "n": 16
+    },
+    {
+     "rue": "Rue Honhon",
+     "n": 11
+    },
+    {
+     "rue": "Rue de Lille",
+     "n": 10
+    },
+    {
+     "rue": "Avenue du Senateur Girard",
+     "n": 10
+    },
+    {
+     "rue": "Rue Tholoze",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "id": "la-briquette",
+   "name": "La Briquette",
+   "iris": [
+    "596060102"
+   ],
+   "n": 75,
+   "maison": {
+    "n": 69,
+    "dominated": false,
+    "median_ppm": 1580,
+    "p25_ppm": 1390,
+    "p75_ppm": 1800,
+    "median_price": 120000,
+    "median_surface": 69,
+    "years": {},
+    "median_land": 290,
+    "terrain": {
+     "150_400": {
+      "n": 43,
+      "median_ppm": 1540,
+      "median_price": 115000
+     }
+    }
+   },
+   "appartement": {
+    "n": 6,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Chemin des Bourgeois",
+     "n": 7
+    },
+    {
+     "rue": "Avenue Tourelle Chem Particulier",
+     "n": 7
+    },
+    {
+     "rue": "Rue des Royes",
+     "n": 4
+    },
+    {
+     "rue": "Rue Louise d'Epinay",
+     "n": 4
+    },
+    {
+     "rue": "Avenue de Reims",
+     "n": 4
+    },
+    {
+     "rue": "Rue René Georges",
+     "n": 4
+    },
+    {
+     "rue": "Avenue des Sycomores",
+     "n": 3
+    },
+    {
+     "rue": "Rue du Camp Romain",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "mons-romainville",
+   "name": "Mons-Romainville",
+   "iris": [
+    "596060601"
+   ],
+   "n": 148,
+   "maison": {
+    "n": 73,
+    "dominated": false,
+    "median_ppm": 1900,
+    "p25_ppm": 1560,
+    "p75_ppm": 2210,
+    "median_price": 182000,
+    "median_surface": 100,
+    "years": {
+     "2025": {
+      "n": 34,
+      "median_ppm": 1990
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "moins_150": {
+      "n": 15,
+      "median_ppm": 1730,
+      "median_price": 80000
+     },
+     "150_400": {
+      "n": 34,
+      "median_ppm": 1880,
+      "median_price": 187000
+     }
+    }
+   },
+   "appartement": {
+    "n": 75,
+    "dominated": false,
+    "median_ppm": 2110,
+    "p25_ppm": 1820,
+    "p75_ppm": 2460,
+    "median_price": 118000,
+    "median_surface": 57,
+    "years": {
+     "2025": {
+      "n": 31,
+      "median_ppm": 2260
+     }
+    },
+    "share_annexe": 0.88
+   },
+   "streets": [
+    {
+     "rue": "Rue Milhomme",
+     "n": 30
+    },
+    {
+     "rue": "Rue Charles Quint",
+     "n": 18
+    },
+    {
+     "rue": "Rue Jacques Perdrix",
+     "n": 9
+    },
+    {
+     "rue": "Boulevard Watteau Res le Cedre",
+     "n": 9
+    },
+    {
+     "rue": "Rue des Breches",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Mons",
+     "n": 7
+    },
+    {
+     "rue": "Avenue de Verdun",
+     "n": 6
+    },
+    {
+     "rue": "Rue J Perdrix Res Arc en Ciel",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "neuf-bourg",
+   "name": "Neuf-Bourg",
+   "iris": [
+    "596060401"
+   ],
+   "n": 140,
+   "maison": {
+    "n": 17,
+    "dominated": false,
+    "median_ppm": 1420,
+    "p25_ppm": 1340,
+    "p75_ppm": 1990,
+    "median_price": 106000,
+    "median_surface": 64,
+    "years": {},
+    "median_land": 60,
+    "terrain": {
+     "moins_150": {
+      "n": 15,
+      "median_ppm": 1420,
+      "median_price": 106000
+     }
+    }
+   },
+   "appartement": {
+    "n": 123,
+    "dominated": false,
+    "median_ppm": 1780,
+    "p25_ppm": 1580,
+    "p75_ppm": 2110,
+    "median_price": 111000,
+    "median_surface": 64,
+    "years": {
+     "2023": {
+      "n": 44,
+      "median_ppm": 1820
+     },
+     "2024": {
+      "n": 30,
+      "median_ppm": 1650
+     },
+     "2025": {
+      "n": 44,
+      "median_ppm": 1880
+     }
+    },
+    "share_annexe": 0.71
+   },
+   "streets": [
+    {
+     "rue": "Résidence Val Clair R S Leboucq",
+     "n": 12
+    },
+    {
+     "rue": "Rue de Paris",
+     "n": 11
+    },
+    {
+     "rue": "Place d'Armes",
+     "n": 11
+    },
+    {
+     "rue": "Avenue Dentelliere Res Catherine",
+     "n": 8
+    },
+    {
+     "rue": "Rue des Recollets",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Famars",
+     "n": 7
+    },
+    {
+     "rue": "Vc Res Saly Rue Simon Leboucq",
+     "n": 7
+    },
+    {
+     "rue": "Rue Edmond Guillaume",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "nungesser",
+   "name": "Nungesser",
+   "iris": [
+    "596060101"
+   ],
+   "n": 168,
+   "maison": {
+    "n": 90,
+    "dominated": false,
+    "median_ppm": 1750,
+    "p25_ppm": 1490,
+    "p75_ppm": 2160,
+    "median_price": 159000,
+    "median_surface": 93,
+    "years": {
+     "2023": {
+      "n": 32,
+      "median_ppm": 1940
+     }
+    },
+    "median_land": 320,
+    "terrain": {
+     "150_400": {
+      "n": 45,
+      "median_ppm": 1810,
+      "median_price": 158000
+     },
+     "400_800": {
+      "n": 17,
+      "median_ppm": 1680,
+      "median_price": 156000
+     }
+    }
+   },
+   "appartement": {
+    "n": 78,
+    "dominated": false,
+    "median_ppm": 2280,
+    "p25_ppm": 1980,
+    "p75_ppm": 2490,
+    "median_price": 126000,
+    "median_surface": 59,
+    "years": {},
+    "share_annexe": 0.9
+   },
+   "streets": [
+    {
+     "rue": "Rue Baudouin l'Edifieur",
+     "n": 25
+    },
+    {
+     "rue": "Rue Durin",
+     "n": 19
+    },
+    {
+     "rue": "Rue Baudouin Res Marin l'Mesle",
+     "n": 14
+    },
+    {
+     "rue": "Rue Jean Bonmarche",
+     "n": 12
+    },
+    {
+     "rue": "Rue de l'Atre de Gertrude",
+     "n": 11
+    },
+    {
+     "rue": "Rue Claudin Lejeune",
+     "n": 7
+    },
+    {
+     "rue": "Avenue de Verdun",
+     "n": 7
+    },
+    {
+     "rue": "Rue Jean Mermoz",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "quesnoy-delsaux",
+   "name": "Quesnoy-Delsaux",
+   "iris": [
+    "596060402"
+   ],
+   "n": 117,
+   "maison": {
+    "n": 36,
+    "dominated": false,
+    "median_ppm": 1640,
+    "p25_ppm": 1250,
+    "p75_ppm": 2130,
+    "median_price": 128000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 80,
+    "terrain": {
+     "moins_150": {
+      "n": 19,
+      "median_ppm": 1570,
+      "median_price": 86000
+     }
+    }
+   },
+   "appartement": {
+    "n": 81,
+    "dominated": false,
+    "median_ppm": 1850,
+    "p25_ppm": 1540,
+    "p75_ppm": 2150,
+    "median_price": 120000,
+    "median_surface": 70,
+    "years": {},
+    "share_annexe": 0.79
+   },
+   "streets": [
+    {
+     "rue": "Rue Delsaux",
+     "n": 13
+    },
+    {
+     "rue": "Rue Pilette",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Quesnoy",
+     "n": 9
+    },
+    {
+     "rue": "Boulevard Watteau Res la Rhonelle",
+     "n": 6
+    },
+    {
+     "rue": "Rue Comtesse",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Grand Fossart",
+     "n": 4
+    },
+    {
+     "rue": "Boulevard Carpeaux",
+     "n": 4
+    },
+    {
+     "rue": "Rue de Famars",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "roleur",
+   "name": "Roleur",
+   "iris": [
+    "596060602"
+   ],
+   "n": 112,
+   "maison": {
+    "n": 33,
+    "dominated": false,
+    "median_ppm": 1640,
+    "p25_ppm": 1300,
+    "p75_ppm": 1900,
+    "median_price": 175000,
+    "median_surface": 106,
+    "years": {},
+    "median_land": 280,
+    "terrain": {
+     "150_400": {
+      "n": 17,
+      "median_ppm": 1650,
+      "median_price": 189000
+     }
+    }
+   },
+   "appartement": {
+    "n": 79,
+    "dominated": false,
+    "median_ppm": 2060,
+    "p25_ppm": 1680,
+    "p75_ppm": 2530,
+    "median_price": 94000,
+    "median_surface": 53,
+    "years": {},
+    "share_annexe": 0.89
+   },
+   "streets": [
+    {
+     "rue": "Rue du Marquis Res Flandres",
+     "n": 15
+    },
+    {
+     "rue": "Avenue de Liege Res J. Brel",
+     "n": 12
+    },
+    {
+     "rue": "Rue du Roleur",
+     "n": 12
+    },
+    {
+     "rue": "Rue Ernest Hiolle Res Posiere",
+     "n": 10
+    },
+    {
+     "rue": "Avenue de Liege",
+     "n": 10
+    },
+    {
+     "rue": "Rue des Floralies",
+     "n": 10
+    },
+    {
+     "rue": "Rue Ernest Hiolle Res Laprade",
+     "n": 9
+    },
+    {
+     "rue": "Rue Louis Serbat",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "saint-michel",
+   "name": "Saint-Michel",
+   "iris": [
+    "596060605"
+   ],
+   "n": 118,
+   "maison": {
+    "n": 59,
+    "dominated": false,
+    "median_ppm": 1750,
+    "p25_ppm": 1450,
+    "p75_ppm": 2080,
+    "median_price": 160000,
+    "median_surface": 93,
+    "years": {},
+    "median_land": 200,
+    "terrain": {
+     "moins_150": {
+      "n": 17,
+      "median_ppm": 1620,
+      "median_price": 95000
+     },
+     "150_400": {
+      "n": 21,
+      "median_ppm": 1700,
+      "median_price": 160000
+     }
+    }
+   },
+   "appartement": {
+    "n": 59,
+    "dominated": false,
+    "median_ppm": 1860,
+    "p25_ppm": 1740,
+    "p75_ppm": 2370,
+    "median_price": 115000,
+    "median_surface": 48,
+    "years": {},
+    "share_annexe": 0.79
+   },
+   "streets": [
+    {
+     "rue": "Rue de la Longue Chasse",
+     "n": 18
+    },
+    {
+     "rue": "Avenue de Liege",
+     "n": 14
+    },
+    {
+     "rue": "Résidence Saint-Michel Ave Saint-Roch",
+     "n": 11
+    },
+    {
+     "rue": "Rue Pasteur",
+     "n": 8
+    },
+    {
+     "rue": "Rue Rougeville Res Saint-Roch",
+     "n": 7
+    },
+    {
+     "rue": "Avenue Duchesnois",
+     "n": 6
+    },
+    {
+     "rue": "Rue de l'Epaix",
+     "n": 6
+    },
+    {
+     "rue": "Rue Colart Creste",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "saint-waast",
+   "name": "Saint-Waast",
+   "iris": [
+    "596060301"
+   ],
+   "n": 101,
+   "maison": {
+    "n": 95,
+    "dominated": false,
+    "median_ppm": 1490,
+    "p25_ppm": 1260,
+    "p75_ppm": 1770,
+    "median_price": 130000,
+    "median_surface": 82,
+    "years": {
+     "2023": {
+      "n": 30,
+      "median_ppm": 1420
+     },
+     "2025": {
+      "n": 33,
+      "median_ppm": 1590
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "150_400": {
+      "n": 42,
+      "median_ppm": 1590,
+      "median_price": 137000
+     },
+     "400_800": {
+      "n": 19,
+      "median_ppm": 1450,
+      "median_price": 120000
+     }
+    }
+   },
+   "appartement": {
+    "n": 6,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue de Tinchon",
+     "n": 14
+    },
+    {
+     "rue": "Rue du Verger",
+     "n": 12
+    },
+    {
+     "rue": "Avenue Desandrouins",
+     "n": 7
+    },
+    {
+     "rue": "Avenue de la Plaine",
+     "n": 7
+    },
+    {
+     "rue": "Sen de la Place d'Anzin",
+     "n": 6
+    },
+    {
+     "rue": "Rue du Muguet",
+     "n": 6
+    },
+    {
+     "rue": "Rue du Domaine",
+     "n": 6
+    },
+    {
+     "rue": "Rue Pierre Warin",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "vignoble",
+   "name": "Vignoble",
+   "iris": [
+    "596060501"
+   ],
+   "n": 134,
+   "maison": {
+    "n": 81,
+    "dominated": false,
+    "median_ppm": 1900,
+    "p25_ppm": 1600,
+    "p75_ppm": 2210,
+    "median_price": 182000,
+    "median_surface": 94,
+    "years": {
+     "2025": {
+      "n": 33,
+      "median_ppm": 1840
+     }
+    },
+    "median_land": 590,
+    "terrain": {
+     "150_400": {
+      "n": 19,
+      "median_ppm": 1780,
+      "median_price": 142000
+     },
+     "400_800": {
+      "n": 23,
+      "median_ppm": 1850,
+      "median_price": 199000
+     },
+     "plus_800": {
+      "n": 27,
+      "median_ppm": 2230,
+      "median_price": 210000
+     }
+    }
+   },
+   "appartement": {
+    "n": 53,
+    "dominated": true,
+    "median_ppm": 2030,
+    "p25_ppm": 1890,
+    "p75_ppm": 2180,
+    "median_price": 97000,
+    "median_surface": 48,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Avenue Faidherbe",
+     "n": 37
+    },
+    {
+     "rue": "Rue Désiré Gernez",
+     "n": 14
+    },
+    {
+     "rue": "Rue Pierre Loti",
+     "n": 11
+    },
+    {
+     "rue": "Le Vignoble Res Flore",
+     "n": 8
+    },
+    {
+     "rue": "Allée des Cepages le Vignoble",
+     "n": 6
+    },
+    {
+     "rue": "Clos des Tonneliers le Vignoble",
+     "n": 6
+    },
+    {
+     "rue": "Avenue de Denain",
+     "n": 5
+    },
+    {
+     "rue": "Chemin de Prouvy",
+     "n": 5
+    }
+   ]
+  }
+ ],
+ "rues": {
+  "maison": [
+   {
+    "rue": "Rue Pierre Loti",
+    "n": 11,
+    "quartier": "Vignoble",
+    "median_ppm": 1960,
+    "median_surface": 102
+   },
+   {
+    "rue": "Avenue de Liege",
+    "n": 18,
+    "quartier": "Saint-Michel",
+    "median_ppm": 1750,
+    "median_surface": 148
+   },
+   {
+    "rue": "Rue du Roleur",
+    "n": 11,
+    "quartier": "Roleur",
+    "median_ppm": 1740,
+    "median_surface": 104
+   },
+   {
+    "rue": "Rue Charles Quint",
+    "n": 17,
+    "quartier": "Mons-Romainville",
+    "median_ppm": 1700,
+    "median_surface": 106
+   },
+   {
+    "rue": "Rue du Verger",
+    "n": 12,
+    "quartier": "Saint-Waast",
+    "median_ppm": 1690,
+    "median_surface": 82
+   },
+   {
+    "rue": "Avenue Faidherbe",
+    "n": 12,
+    "quartier": "Vignoble",
+    "median_ppm": 1460,
+    "median_surface": 103
+   },
+   {
+    "rue": "Rue Saudeur",
+    "n": 14,
+    "quartier": "Acacias",
+    "median_ppm": 1410,
+    "median_surface": 84
+   },
+   {
+    "rue": "Avenue Desandrouins",
+    "n": 14,
+    "quartier": "Dampierre",
+    "median_ppm": 1400,
+    "median_surface": 88
+   },
+   {
+    "rue": "Avenue de Denain",
+    "n": 18,
+    "quartier": "Chasse Royale",
+    "median_ppm": 1390,
+    "median_surface": 92
+   },
+   {
+    "rue": "Rue de Tinchon",
+    "n": 13,
+    "quartier": "Saint-Waast",
+    "median_ppm": 1260,
+    "median_surface": 88
+   },
+   {
+    "rue": "Avenue Dampierre",
+    "n": 10,
+    "quartier": "Acacias",
+    "median_ppm": 1210,
+    "median_surface": 111
+   }
+  ],
+  "appartement": [
+   {
+    "rue": "Rue Ernest Hiolle Res Posiere",
+    "n": 10,
+    "quartier": "Roleur",
+    "median_ppm": 2800,
+    "median_surface": 32
+   },
+   {
+    "rue": "Rue Percepain",
+    "n": 16,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 2640,
+    "median_surface": 22
+   },
+   {
+    "rue": "Boulevard Harpignies",
+    "n": 24,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 2360,
+    "median_surface": 18
+   },
+   {
+    "rue": "Rue Baudouin l'Edifieur",
+    "n": 18,
+    "quartier": "Nungesser",
+    "median_ppm": 2220,
+    "median_surface": 51
+   },
+   {
+    "rue": "Rue Durin",
+    "n": 15,
+    "quartier": "Nungesser",
+    "median_ppm": 2220,
+    "median_surface": 51
+   },
+   {
+    "rue": "Rue Jean Bonmarche",
+    "n": 10,
+    "quartier": "Nungesser",
+    "median_ppm": 2220,
+    "median_surface": 39
+   },
+   {
+    "rue": "Rue de Paris",
+    "n": 13,
+    "quartier": "Neuf-Bourg",
+    "median_ppm": 2220,
+    "median_surface": 56
+   },
+   {
+    "rue": "Rue Milhomme",
+    "n": 21,
+    "quartier": "Mons-Romainville",
+    "median_ppm": 2210,
+    "median_surface": 57
+   },
+   {
+    "rue": "Rue de la Digue Resid Rubens",
+    "n": 29,
+    "quartier": "Faubourg de Paris-Faubourg Sainte-Catherine",
+    "median_ppm": 2190,
+    "median_surface": 51
+   },
+   {
+    "rue": "Rue Delsaux",
+    "n": 10,
+    "quartier": "Quesnoy-Delsaux",
+    "median_ppm": 2150,
+    "median_surface": 66
+   },
+   {
+    "rue": "Avenue Faidherbe",
+    "n": 31,
+    "quartier": "Vignoble",
+    "median_ppm": 2090,
+    "median_surface": 46
+   },
+   {
+    "rue": "Rue Baudouin Res Marin l'Mesle",
+    "n": 12,
+    "quartier": "Nungesser",
+    "median_ppm": 2030,
+    "median_surface": 71
+   },
+   {
+    "rue": "Rue Henry Derycke les Tertiale",
+    "n": 24,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 2030,
+    "median_surface": 54
+   },
+   {
+    "rue": "Avenue d'Amsterdam",
+    "n": 15,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 2000,
+    "median_surface": 61
+   },
+   {
+    "rue": "Rue de Jemmapes",
+    "n": 10,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 1990,
+    "median_surface": 68
+   },
+   {
+    "rue": "Rue Salle le Comte",
+    "n": 10,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 1910,
+    "median_surface": 74
+   },
+   {
+    "rue": "Résidence Saint-Michel Ave Saint-Roch",
+    "n": 11,
+    "quartier": "Saint-Michel",
+    "median_ppm": 1800,
+    "median_surface": 75
+   },
+   {
+    "rue": "Avenue de Liege Res J. Brel",
+    "n": 12,
+    "quartier": "Roleur",
+    "median_ppm": 1790,
+    "median_surface": 53
+   },
+   {
+    "rue": "Place d'Armes",
+    "n": 12,
+    "quartier": "Neuf-Bourg",
+    "median_ppm": 1770,
+    "median_surface": 97
+   },
+   {
+    "rue": "Résidence Val Clair R S Leboucq",
+    "n": 11,
+    "quartier": "Neuf-Bourg",
+    "median_ppm": 1690,
+    "median_surface": 71
+   },
+   {
+    "rue": "Rue Honhon",
+    "n": 10,
+    "quartier": "Gare-Cannoniers",
+    "median_ppm": 1680,
+    "median_surface": 64
+   },
+   {
+    "rue": "Rue du Marquis Res Flandres",
+    "n": 12,
+    "quartier": "Roleur",
+    "median_ppm": 1660,
+    "median_surface": 48
+   },
+   {
+    "rue": "Rue de la Longue Chasse",
+    "n": 11,
+    "quartier": "Saint-Michel",
+    "median_ppm": 1630,
+    "median_surface": 21
+   }
+  ]
+ },
+ "map": {
+  "width": 320,
+  "height": 334,
+  "paths": {
+   "nungesser": "M253.2 230.5L252.8 233.7L253.6 236.3L250.5 240.6L246.5 255.7L241.4 268.1L232.8 281.5L230.1 289.4L225.8 298.7L224.4 303.7L209.0 297.8L209.0 280.4L208.5 278.1L206.8 272.0L204.4 259.2L203.7 253.0L203.4 247.1L203.1 245.7L199.3 234.9L198.5 233.2L197.6 231.9L198.2 232.1L199.1 232.0L204.1 229.5L204.4 229.9L219.7 221.9L223.3 220.3L223.9 220.0L224.7 220.4L225.6 219.9L227.6 220.4L253.2 230.5Z",
+   "la-briquette": "M209.0 297.8L194.3 293.2L183.0 290.5L181.2 290.6L170.1 314.0L168.8 317.7L173.4 319.7L169.2 331.5L155.5 326.5L151.5 325.0L154.7 316.1L153.3 315.2L130.0 307.7L133.7 303.3L146.9 290.3L159.7 276.0L167.1 270.9L167.6 270.2L172.5 268.9L173.9 267.8L174.7 265.4L175.7 264.7L175.6 263.8L176.4 263.3L177.1 263.6L184.6 252.5L192.7 241.3L195.2 237.4L195.7 235.5L196.5 235.1L197.4 234.3L197.8 233.2L197.6 231.9L198.5 233.2L199.3 234.9L203.1 245.7L203.4 247.1L203.7 253.0L204.4 259.2L206.8 272.0L208.5 278.1L209.0 280.4L209.0 297.8Z",
+   "faubourg-de-lille": "M145.3 135.2L164.1 96.7L187.5 105.6L193.1 99.3L196.7 98.7L201.1 87.9L201.7 94.9L201.7 100.8L200.6 106.2L198.8 111.1L196.6 115.6L191.0 124.8L180.9 138.1L174.6 147.4L166.9 145.7L165.2 145.1L145.3 135.2Z",
+   "acacias": "M136.9 156.3L145.3 135.2L165.2 145.1L166.9 145.7L174.6 147.4L172.6 150.4L171.2 153.6L167.3 166.7L166.0 173.2L165.6 179.0L165.5 183.2L153.4 188.0L146.9 205.5L142.1 220.5L141.3 221.6L130.0 211.4L120.5 202.3L118.7 201.6L118.4 201.1L118.5 200.6L119.8 198.9L136.9 156.3Z",
+   "dampierre": "M87.5 146.7L99.4 158.3L101.4 158.1L110.3 153.7L118.1 150.6L124.1 147.2L136.9 156.3L119.8 198.9L118.5 200.6L118.4 201.1L107.6 209.1L105.5 208.3L102.9 208.0L84.7 207.4L79.1 206.4L77.7 206.0L77.1 205.5L76.3 203.9L75.7 201.7L77.4 197.1L86.2 197.1L86.5 197.0L88.0 194.8L87.9 194.3L84.6 191.2L81.4 189.8L78.3 188.9L88.0 174.8L82.3 170.1L74.2 165.0L77.8 159.4L78.4 158.9L79.5 157.6L87.5 146.7Z",
+   "saint-waast": "M35.6 153.5L39.4 146.4L37.9 145.6L42.4 141.7L45.1 133.2L49.1 130.2L52.7 124.2L57.7 121.0L61.7 127.0L59.4 128.7L61.0 132.6L66.0 136.1L68.5 137.3L69.3 136.8L69.1 134.7L71.4 133.3L72.0 131.4L75.0 135.0L76.8 133.6L83.5 141.8L87.5 146.7L79.5 157.6L78.4 158.9L77.8 159.4L74.2 165.0L82.3 170.1L88.0 174.8L78.3 188.9L81.4 189.8L84.6 191.2L87.9 194.3L88.0 194.8L86.5 197.0L86.2 197.1L77.4 197.1L75.7 201.7L76.3 203.9L77.1 205.5L76.4 204.8L75.0 204.0L71.4 203.1L69.2 203.2L64.2 204.1L62.9 204.1L60.3 203.8L57.9 202.6L55.8 201.4L52.3 198.7L49.2 195.5L46.4 191.5L45.2 189.2L42.8 183.6L41.8 185.0L40.7 177.7L35.6 153.5Z",
+   "dutemple": "M24.2 216.8L15.5 213.3L16.6 205.4L6.0 202.9L7.2 195.2L9.2 188.1L8.1 179.4L0.0 177.8L3.7 165.5L5.4 165.7L13.9 152.3L16.3 154.0L17.8 152.2L23.6 155.0L30.9 149.9L35.3 153.9L35.6 153.5L40.7 177.7L41.8 185.0L41.7 190.9L41.0 195.1L39.8 198.3L38.4 201.1L35.6 205.1L34.0 206.9L24.2 216.8Z",
+   "chasse-royale": "M59.8 244.2L54.8 239.1L57.5 236.9L51.6 232.0L44.8 234.8L42.2 231.1L37.6 225.8L36.6 226.2L28.2 216.8L27.1 217.6L24.2 216.8L34.0 206.9L35.6 205.1L38.4 201.1L39.8 198.3L41.0 195.1L41.7 190.9L41.8 185.0L42.8 183.6L45.2 189.2L46.4 191.5L49.2 195.5L52.3 198.7L55.8 201.4L57.9 202.6L60.3 203.8L62.9 204.1L64.2 204.1L69.2 203.2L71.4 203.1L75.0 204.0L76.4 204.8L77.1 205.5L77.7 206.0L79.1 206.4L84.7 207.4L102.9 208.0L105.5 208.3L107.6 209.1L59.8 244.2Z",
+   "neuf-bourg": "M170.7 180.9L174.3 178.3L178.0 180.9L181.3 182.4L182.6 183.6L184.1 184.0L185.7 184.9L191.3 186.4L195.3 188.1L196.8 188.3L200.1 189.6L196.1 198.1L195.8 198.6L195.4 198.6L194.2 202.2L193.1 204.4L191.1 207.4L190.4 211.0L191.0 213.2L191.8 214.6L193.4 218.4L196.4 227.0L193.8 228.1L190.6 225.8L183.3 219.5L182.6 219.1L181.8 218.1L175.6 212.9L175.0 212.8L170.3 207.7L169.6 205.1L169.3 202.4L169.3 194.3L170.1 182.1L170.7 180.9Z",
+   "quesnoy-delsaux": "M200.1 189.6L200.7 189.5L202.0 186.8L203.4 187.4L204.3 187.5L206.2 186.9L207.7 186.1L209.1 184.9L211.2 182.1L213.4 183.4L215.4 184.1L215.8 184.4L215.9 184.9L214.7 185.8L210.5 188.0L210.3 188.3L211.8 194.4L212.3 193.4L217.4 196.0L232.5 201.7L225.6 218.7L225.7 219.3L227.6 220.4L225.6 219.9L224.7 220.4L223.9 220.0L223.3 220.3L219.7 221.9L204.4 229.9L204.1 229.5L199.1 232.0L198.2 232.1L197.6 231.9L197.2 231.3L197.0 228.9L196.4 227.0L193.4 218.4L191.8 214.6L191.0 213.2L190.4 211.0L191.1 207.4L193.1 204.4L194.2 202.2L195.4 198.6L195.8 198.6L196.1 198.1L200.1 189.6Z",
+   "gare-cannoniers": "M211.2 182.1L209.1 184.9L207.7 186.1L206.2 186.9L204.3 187.5L203.4 187.4L202.0 186.8L200.7 189.5L200.1 189.6L196.8 188.3L195.3 188.1L191.3 186.4L185.7 184.9L184.1 184.0L182.6 183.6L181.3 182.4L178.0 180.9L174.3 178.3L170.7 180.9L168.3 182.2L165.5 183.2L165.6 179.0L166.0 173.2L167.3 166.7L171.2 153.6L172.6 150.4L174.6 147.4L181.3 148.9L189.7 142.1L192.0 140.6L205.1 138.4L208.1 137.7L222.5 136.5L223.2 135.6L224.3 135.5L225.0 136.0L225.3 137.0L225.9 137.8L228.9 141.5L229.4 143.1L229.3 144.1L228.2 146.0L224.4 154.4L223.9 155.2L223.4 155.3L223.8 156.0L226.9 159.5L219.7 166.1L214.8 171.8L212.6 175.5L212.2 176.7L211.6 180.8L211.2 182.1Z",
+   "vignoble": "M105.7 332.9L97.2 328.5L59.9 309.1L52.4 304.4L54.2 300.0L57.6 297.5L72.6 291.4L81.9 276.6L84.9 277.6L85.9 275.3L79.3 269.5L66.4 254.8L59.8 244.2L107.6 209.1L118.4 201.1L118.7 201.6L120.5 202.3L130.0 211.4L141.3 221.6L139.6 225.5L134.4 227.4L134.0 231.7L135.2 236.4L135.3 238.8L134.0 242.3L132.8 248.0L132.3 249.7L128.7 259.7L123.4 272.2L122.5 273.3L121.5 273.5L120.1 274.6L118.9 275.6L117.8 277.0L117.3 278.8L120.8 280.1L110.0 319.8L105.7 332.9Z",
+   "faubourg-de-paris-faubourg-sainte-catherine": "M130.0 307.7L129.2 308.1L128.1 307.9L127.5 307.0L125.8 306.6L123.6 304.1L113.6 309.2L107.6 333.9L105.7 332.9L110.0 319.8L120.8 280.1L117.3 278.8L117.8 277.0L118.9 275.6L120.1 274.6L121.5 273.5L122.5 273.3L123.4 272.2L128.7 259.7L132.3 249.7L132.8 248.0L134.0 242.3L135.3 238.8L135.2 236.4L134.0 231.7L134.4 227.4L139.6 225.5L141.3 221.6L142.1 220.5L146.9 205.5L153.4 188.0L165.5 183.2L168.3 182.2L170.7 180.9L170.1 182.1L169.3 194.3L169.3 202.4L169.6 205.1L170.3 207.7L175.0 212.8L175.6 212.9L181.8 218.1L182.6 219.1L183.3 219.5L190.6 225.8L193.8 228.1L196.4 227.0L197.0 228.9L197.2 231.3L197.6 231.9L197.8 233.2L197.4 234.3L196.5 235.1L195.7 235.5L195.2 237.4L192.7 241.3L184.6 252.5L177.1 263.6L176.4 263.3L175.6 263.8L175.7 264.7L174.7 265.4L173.9 267.8L172.5 268.9L167.6 270.2L167.1 270.9L159.7 276.0L146.9 290.3L133.7 303.3L130.0 307.7Z",
+   "mons-romainville": "M267.2 201.7L264.3 205.0L258.8 210.0L257.2 213.5L255.9 218.7L255.3 224.2L253.2 230.5L227.6 220.4L225.7 219.3L225.6 218.7L232.5 201.7L217.4 196.0L212.3 193.4L211.8 194.4L210.3 188.3L210.5 188.0L214.7 185.8L215.9 184.9L215.8 184.4L215.4 184.1L213.4 183.4L211.2 182.1L211.6 180.8L212.2 176.7L212.6 175.5L214.8 171.8L219.7 166.1L226.9 159.5L228.3 161.9L231.9 169.3L232.3 169.2L232.8 169.5L233.0 170.3L232.6 170.7L232.8 173.6L235.0 192.0L235.7 192.1L236.6 193.2L237.9 193.7L250.4 194.2L253.7 194.4L255.5 194.8L258.1 196.0L267.2 201.7Z",
+   "roleur": "M284.5 137.6L284.5 139.5L281.8 148.5L277.5 157.4L274.5 166.3L272.9 173.5L272.5 189.4L270.6 196.1L267.2 201.7L258.1 196.0L255.5 194.8L253.7 194.4L250.4 194.2L237.9 193.7L236.6 193.2L235.7 192.1L235.0 192.0L232.8 173.6L232.6 170.7L233.0 170.3L232.8 169.5L236.8 164.9L237.7 164.1L284.5 137.6Z",
+   "saint-michel": "M201.1 87.9L236.7 25.6L238.2 23.0L240.0 21.0L257.5 12.1L274.3 0.0L272.1 48.5L280.3 51.7L283.0 47.7L282.6 43.8L289.4 46.2L288.0 50.3L288.9 51.6L291.1 51.6L297.4 48.3L298.7 48.4L301.2 49.3L302.5 53.3L303.3 54.2L313.6 53.2L316.1 56.2L319.0 58.8L320.0 64.8L319.4 69.0L318.2 71.9L312.2 79.3L311.5 79.6L312.6 85.4L307.2 90.1L305.9 90.4L297.3 89.7L295.9 90.5L294.7 91.5L290.8 97.0L290.8 98.7L292.1 100.5L289.6 104.0L284.4 108.2L278.4 108.0L277.0 108.5L275.1 110.8L273.1 118.1L278.6 124.8L279.9 125.3L286.1 129.2L287.5 130.5L287.5 131.0L286.6 131.3L284.4 133.4L283.9 136.5L284.5 137.6L237.7 164.1L236.8 164.9L232.8 169.5L232.3 169.2L231.9 169.3L228.3 161.9L226.9 159.5L223.8 156.0L223.4 155.3L223.9 155.2L224.4 154.4L228.2 146.0L229.3 144.1L229.4 143.1L228.9 141.5L225.9 137.8L225.3 137.0L225.0 136.0L224.3 135.5L223.2 135.6L222.5 136.5L208.1 137.7L205.1 138.4L192.0 140.6L189.7 142.1L181.3 148.9L174.6 147.4L180.9 138.1L191.0 124.8L196.6 115.6L198.8 111.1L200.6 106.2L201.7 100.8L201.7 94.9L201.1 87.9Z"
+  }
+ },
+ "unplaced": 0
+}

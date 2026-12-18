@@ -1,0 +1,617 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "aiglon": {
+   "voisins": [
+    "gambetta-sainte-beuve",
+    "saint-pierre",
+    "triennal",
+    "zac-beaurepaire"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Condorcet",
+     "École Maternelle Fabre d'Églantine",
+     "École Primaire Saint-Patrick",
+     "École Élémentaire François Arago"
+    ]
+   }
+  },
+  "ancien-rivage-mont-de-terre-nationale": {
+   "voisins": [
+    "branly-four-a-chaux",
+    "brequerecque-village",
+    "centre-ville",
+    "liane-daunou",
+    "vieille-ville-dernier-sou-vieil-atre"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Auguste Angellier",
+     "Collège Godefroy de Bouillon",
+     "Lycée Professionnel Jean-Charles Cazin",
+     "École Primaire Sainte-Thérèse"
+    ],
+    "superieur": [
+     "Isci Dunkerque-Côte d'Opale - Site de Boulogne-sur-Mer",
+     "Université du Littoral Côte-d'Opale - Centre Universitaire le Musée"
+    ]
+   }
+  },
+  "beaurepaire-hors-zac-beaurepaire": {
+   "voisins": [
+    "langevin-charles-de-gaulle",
+    "saint-pierre"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Mariette",
+     "École Élémentaire Jules Ferry"
+    ]
+   }
+  },
+  "branly-four-a-chaux": {
+   "voisins": [
+    "ancien-rivage-mont-de-terre-nationale",
+    "brequerecque-village",
+    "vieille-ville-dernier-sou-vieil-atre"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Polyvalent Édouard Branly",
+     "École Maternelle Grimm-Andersen",
+     "École Élémentaire Femeland-Dezoteux"
+    ]
+   }
+  },
+  "brequerecque-village": {
+   "voisins": [
+    "ancien-rivage-mont-de-terre-nationale",
+    "branly-four-a-chaux",
+    "capecure",
+    "liane-daunou"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Saint-Augustin",
+     "École Élémentaire Dezoteux"
+    ],
+    "sport": [
+     "Salle de Sports Marcourt"
+    ],
+    "culture": [
+     "Espace de la Faïencerie"
+    ],
+    "transport": [
+     "Gare de Boulogne-sur-Mer"
+    ]
+   }
+  },
+  "capecure": {
+   "voisins": [
+    "brequerecque-village",
+    "centre-ville",
+    "gambetta-sainte-beuve",
+    "liane",
+    "liane-daunou",
+    "montplaisir-henriville"
+   ],
+   "equipements": {
+    "superieur": [
+     "Université du Littoral - IUT du Littoral Côte d'Opale",
+     "École d'Ingénieurs du Littoral Côte d'Opale"
+    ],
+    "culture": [
+     "Cinéma Mégarama Boulogne-sur-Mer",
+     "L'Embarcadère"
+    ]
+   }
+  },
+  "centre-ville": {
+   "voisins": [
+    "ancien-rivage-mont-de-terre-nationale",
+    "capecure",
+    "liane-daunou",
+    "tivolli-tintelleries",
+    "vieille-ville-dernier-sou-vieil-atre"
+   ],
+   "equipements": {
+    "verts": [
+     "Square Pilatre de Rosier et Romain"
+    ],
+    "culture": [
+     "Musée Libertador San Martin",
+     "Théâtre Monsigny"
+    ]
+   }
+  },
+  "gambetta-sainte-beuve": {
+   "voisins": [
+    "aiglon",
+    "capecure",
+    "saint-pierre",
+    "transition",
+    "triennal"
+   ],
+   "equipements": {
+    "sport": [
+     "Piscine Nausicaã",
+     "Stade Jean Mecquin"
+    ],
+    "culture": [
+     "La Maison de la Beurière"
+    ],
+    "verts": [
+     "Square Émile et Gilberte Bayard"
+    ]
+   }
+  },
+  "langevin-charles-de-gaulle": {
+   "voisins": [
+    "beaurepaire-hors-zac-beaurepaire",
+    "tivolli-tintelleries",
+    "vieille-ville-dernier-sou-vieil-atre",
+    "zac-beaurepaire"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Haffreingue",
+     "Lycée Nazareth Haffreingue",
+     "École Maternelle Édouard Herriot",
+     "École Élémentaire Leuliette-Eurvin"
+    ]
+   }
+  },
+  "liane": {
+   "voisins": [
+    "capecure",
+    "liane-daunou"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Alphonse Daudet"
+    ],
+    "sport": [
+     "Palais des Sports Damrémont"
+    ]
+   }
+  },
+  "liane-daunou": {
+   "voisins": [
+    "ancien-rivage-mont-de-terre-nationale",
+    "brequerecque-village",
+    "capecure",
+    "centre-ville",
+    "liane"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Pierre Daunou",
+     "École Maternelle Perrault-la Fontaine",
+     "École Élémentaire Cary-Sauvage"
+    ],
+    "transport": [
+     "Gare Routière de Boulogne-sur-Mer"
+    ]
+   }
+  },
+  "montplaisir-henriville": {
+   "voisins": [
+    "capecure"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jean Jaurès",
+     "École Élémentaire Duchenne-Quinet"
+    ],
+    "verts": [
+     "Bois Farjon"
+    ]
+   }
+  },
+  "saint-pierre": {
+   "voisins": [
+    "aiglon",
+    "beaurepaire-hors-zac-beaurepaire",
+    "gambetta-sainte-beuve",
+    "tivolli-tintelleries",
+    "transition",
+    "triennal",
+    "zac-beaurepaire"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Louis Pasteur",
+     "École Primaire Bucaille-Pelletan",
+     "École Élémentaire Deseille"
+    ],
+    "superieur": [
+     "Ulco - Centre Universitaire Saint-Louis"
+    ],
+    "sport": [
+     "Salle de Sport Degand - Ulco"
+    ]
+   }
+  },
+  "tivolli-tintelleries": {
+   "voisins": [
+    "centre-ville",
+    "langevin-charles-de-gaulle",
+    "saint-pierre",
+    "vieille-ville-dernier-sou-vieil-atre"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Saint-Joseph de Navarin",
+     "École Maternelle Jean-Pierre Florian",
+     "École Primaire Notre-Dame"
+    ],
+    "transport": [
+     "Gare de Boulogne-Tintelleries"
+    ]
+   }
+  },
+  "transition": {
+   "voisins": [
+    "gambetta-sainte-beuve",
+    "saint-pierre",
+    "triennal"
+   ],
+   "equipements": {
+    "sport": [
+     "Salle du Chemin Vert"
+    ],
+    "culture": [
+     "Médiathèque du Sandettie"
+    ]
+   }
+  },
+  "triennal": {
+   "voisins": [
+    "aiglon",
+    "gambetta-sainte-beuve",
+    "saint-pierre",
+    "transition"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Victor Duruy",
+     "École Élémentaire Louis Blanc"
+    ],
+    "sport": [
+     "Salle Louis Blanc"
+    ]
+   }
+  },
+  "vieille-ville-dernier-sou-vieil-atre": {
+   "voisins": [
+    "ancien-rivage-mont-de-terre-nationale",
+    "branly-four-a-chaux",
+    "centre-ville",
+    "langevin-charles-de-gaulle",
+    "tivolli-tintelleries"
+   ],
+   "equipements": {
+    "sport": [
+     "Salle Demailly",
+     "Salle de Sports Mazurier",
+     "Stade de la Libération"
+    ],
+    "sante": [
+     "Centre Hospitalier Docteur Duchenne"
+    ],
+    "superieur": [
+     "Institut de Formation en Soins Infirmiers"
+    ],
+    "culture": [
+     "Château-Musée"
+    ],
+    "verts": [
+     "Square Mariette-Pacha"
+    ]
+   }
+  },
+  "zac-beaurepaire": {
+   "voisins": [
+    "aiglon",
+    "langevin-charles-de-gaulle",
+    "saint-pierre"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Paul Langevin",
+     "École Maternelle Jehan Rictus"
+    ],
+    "verts": [
+     "Parc Beaurepaire"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "le-portel": {
+   "population": 8768,
+   "recensement": "2023",
+   "voisins": [
+    "boulogne-sur-mer",
+    "equihen-plage",
+    "outreau"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "ecoles": [
+     "Lycée Professionnel Maritime de Boulogne le Portel",
+     "École Maternelle Amadeus Mozart",
+     "École Maternelle Jean de La Fontaine",
+     "École Maternelle Maurice Isidore",
+     "École Primaire Camus-Pasteur-Calmette",
+     "École Primaire Saint-Jean-Baptiste de la Salle",
+     "École Élémentaire Aristide Vallois"
+    ],
+    "verts": [
+     "Jardins de la Médiathèque",
+     "Square Ansel"
+    ],
+    "sport": [
+     "Salle Léo Lagrange",
+     "Salle de Sports Georges Carpentier"
+    ]
+   },
+   "mairie_km": 3.2
+  },
+  "saint-martin-boulogne": {
+   "population": 10888,
+   "recensement": "2023",
+   "voisins": [
+    "boulogne-sur-mer",
+    "outreau",
+    "saint-leonard",
+    "wimille"
+   ],
+   "autres_voisins": [
+    "Baincthun",
+    "Echinghen",
+    "La Capelle-lès-Boulogne",
+    "Pernes-lès-Boulogne"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif de la Waroquerie",
+     "Dojo Solidaire du Centre Georges Brassens",
+     "Salle Louis Nevians",
+     "Salle Roger Salengro",
+     "Salle de Sport André Condette",
+     "Salle des Sports Giraux Sannier",
+     "Stade Roland Bellegueule"
+    ],
+    "sante": [
+     "Centre Médical Chirurgical Obstétrical Côte d'Opale",
+     "Centre de Psychothérapie"
+    ],
+    "ecoles": [
+     "Collège Nazareth",
+     "Collège Roger Salengro",
+     "Lycée Giraux Sannier",
+     "Lycée Polyvalent des Métiers Saint-Joseph",
+     "École Maternelle Anne Frank",
+     "École Maternelle Jacques Brel",
+     "École Maternelle Jacques Prévert",
+     "École Primaire Isabelle Nacry",
+     "École Primaire Rodin-Rostand",
+     "École Primaire Saint-Charles"
+    ],
+    "verts": [
+     "Le Val Saint-Martin",
+     "Square Jacques Prévert"
+    ],
+    "superieur": [
+     "Afpi Centre de Formation d'Apprentis"
+    ],
+    "culture": [
+     "L'Atelier"
+    ]
+   },
+   "mairie_km": 1.4
+  },
+  "outreau": {
+   "population": 13138,
+   "recensement": "2023",
+   "voisins": [
+    "boulogne-sur-mer",
+    "equihen-plage",
+    "le-portel",
+    "saint-etienne-au-mont",
+    "saint-leonard",
+    "saint-martin-boulogne"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Jean-Marie François",
+     "Piscine Océane",
+     "Salle Jean Jaurès",
+     "Salle Jean-Paul Vidor",
+     "Salle de Sports Humez",
+     "Salle de Sports Marie Curie",
+     "Salle de Sports du Mont Soleil",
+     "Salle des Sports Tour du Renard"
+    ],
+    "ecoles": [
+     "Collège Albert Camus",
+     "Collège Jean Moulin",
+     "Lycée Professionnel Professeur Clerc",
+     "École Maternelle Antoine de Saint-Exupéry",
+     "École Maternelle Jacques Prévert",
+     "École Maternelle Louise Michel",
+     "École Maternelle Édouard Vaillant",
+     "École Primaire Kergomard - Macé",
+     "École Primaire Paul Bert - Roger Salengro",
+     "École Primaire Sainte-Marie",
+     "École Élémentaire Jean Jaurès",
+     "École Élémentaire les Tilleuls",
+     "École Élémentaire Édouard Vaillant"
+    ],
+    "superieur": [
+     "Inspé Académie de Lille - Antenne d'Outreau"
+    ],
+    "verts": [
+     "Parc du Mont Soleil",
+     "Square Émilienne Moreau"
+    ],
+    "culture": [
+     "Centre Culturel le Phénix",
+     "Salle Raymond Vérité",
+     "Salle des Fêtes Jean Gambart"
+    ]
+   },
+   "mairie_km": 2.6
+  },
+  "saint-leonard": {
+   "population": 3353,
+   "recensement": "2023",
+   "voisins": [
+    "outreau",
+    "saint-etienne-au-mont",
+    "saint-martin-boulogne"
+   ],
+   "autres_voisins": [
+    "Echinghen",
+    "Isques"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Françoise Dolto",
+     "École Maternelle la Maison du Jardinier",
+     "École Élémentaire Aurore",
+     "École Élémentaire Jean Rostand"
+    ],
+    "sport": [
+     "Salle des Sports Nelly et Jean Charles Huchin"
+    ],
+    "sante": [
+     "Foyer d'Accueil Médicalisé de la Liane"
+    ]
+   },
+   "mairie_km": 4.2
+  },
+  "wimille": {
+   "population": 3866,
+   "recensement": "2023",
+   "voisins": [
+    "boulogne-sur-mer",
+    "saint-martin-boulogne",
+    "wimereux"
+   ],
+   "autres_voisins": [
+    "Ambleteuse",
+    "Beuvrequen",
+    "Maninghen-Henne",
+    "Marquise",
+    "Pernes-lès-Boulogne",
+    "Pittefaux",
+    "Wacquinghen"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Pilâtre de Rozier",
+     "École Maternelle des Fleurs",
+     "École Maternelle la Colonne",
+     "École Primaire Dely-Sergent",
+     "École Primaire Jeanne d'Arc"
+    ],
+    "verts": [
+     "Parc de la Plaine d'Houlouve"
+    ],
+    "sport": [
+     "Espace Associatif Franck Lefebvre",
+     "Salle du COSEC"
+    ]
+   },
+   "mairie_km": 4.5
+  },
+  "equihen-plage": {
+   "population": 2619,
+   "recensement": "2023",
+   "voisins": [
+    "le-portel",
+    "outreau",
+    "saint-etienne-au-mont"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Jean Macé-F. Buisson"
+    ]
+   },
+   "mairie_km": 5.9
+  },
+  "wimereux": {
+   "population": 6256,
+   "recensement": "2023",
+   "voisins": [
+    "boulogne-sur-mer",
+    "wimille"
+   ],
+   "autres_voisins": [
+    "Ambleteuse"
+   ],
+   "equipements": {
+    "sport": [
+     "Golf de Wimereux",
+     "Salle Jean-Pierre Butel",
+     "Salle Pierre-Ange Romain"
+    ],
+    "ecoles": [
+     "École Maternelle Fabre d'Églantine",
+     "École Maternelle Pauline Kergomard",
+     "École Primaire Fournier Fontaine",
+     "École Primaire Jeanne d'Arc",
+     "École Primaire Louis Pasteur"
+    ],
+    "superieur": [
+     "Centre Gestion Universitaire Universite du Littoral"
+    ],
+    "verts": [
+     "Jardin de la Baie Saint-Jean",
+     "Parc du Petit Bois",
+     "Roselière de Wimereux"
+    ]
+   },
+   "mairie_km": 4.9
+  },
+  "saint-etienne-au-mont": {
+   "population": 5029,
+   "recensement": "2023",
+   "voisins": [
+    "equihen-plage",
+    "outreau",
+    "saint-leonard"
+   ],
+   "autres_voisins": [
+    "Condette",
+    "Isques",
+    "Neufchâtel-Hardelot"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif d'Audisque",
+     "Salle Albert Mamelin",
+     "Salle des Sports d'Écault"
+    ],
+    "ecoles": [
+     "Collège Paul Éluard",
+     "École Maternelle Jean Macé",
+     "École Primaire Sainte-Thérèse",
+     "École Primaire d'Écault",
+     "École Élémentaire Jules Ferry"
+    ],
+    "culture": [
+     "Médiathèque Château Calonnel",
+     "Salle des Sports du COSEC"
+    ]
+   },
+   "mairie_km": 4.9
+  }
+ }
+}

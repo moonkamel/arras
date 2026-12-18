@@ -1,0 +1,852 @@
+{
+ "period": "2022-12 – 2025-12",
+ "ville": {
+  "maison": {
+   "n": 646,
+   "dominated": false,
+   "median_ppm": 1520,
+   "p25_ppm": 1140,
+   "p75_ppm": 1860,
+   "median_price": 130000,
+   "median_surface": 86,
+   "years": {
+    "2022": {
+     "n": 17,
+     "median_ppm": 1960
+    },
+    "2023": {
+     "n": 214,
+     "median_ppm": 1540
+    },
+    "2024": {
+     "n": 190,
+     "median_ppm": 1520
+    },
+    "2025": {
+     "n": 225,
+     "median_ppm": 1480
+    }
+   },
+   "median_land": 250,
+   "terrain": {
+    "moins_150": {
+     "n": 157,
+     "median_ppm": 1230,
+     "median_price": 95000
+    },
+    "150_400": {
+     "n": 279,
+     "median_ppm": 1600,
+     "median_price": 140000
+    },
+    "400_800": {
+     "n": 107,
+     "median_ppm": 1610,
+     "median_price": 155000
+    },
+    "plus_800": {
+     "n": 37,
+     "median_ppm": 1770,
+     "median_price": 205000
+    }
+   }
+  },
+  "appartement": {
+   "n": 347,
+   "dominated": false,
+   "median_ppm": 1630,
+   "p25_ppm": 1380,
+   "p75_ppm": 1950,
+   "median_price": 78000,
+   "median_surface": 50,
+   "years": {
+    "2023": {
+     "n": 101,
+     "median_ppm": 1580
+    },
+    "2024": {
+     "n": 111,
+     "median_ppm": 1740
+    },
+    "2025": {
+     "n": 121,
+     "median_ppm": 1610
+    }
+   },
+   "share_annexe": 0.79
+  }
+ },
+ "quartiers": [
+  {
+   "id": "beau-marais-gare-d-eau-espace-lafayette",
+   "name": "Beau Marais-Gare d'Eau-Espace Lafayette",
+   "iris": [
+    "621190103"
+   ],
+   "n": 125,
+   "maison": {
+    "n": 98,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1150,
+    "p75_ppm": 1840,
+    "median_price": 136000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 31,
+      "median_ppm": 1660
+     },
+     "2025": {
+      "n": 34,
+      "median_ppm": 1490
+     }
+    },
+    "median_land": 260,
+    "terrain": {
+     "moins_150": {
+      "n": 26,
+      "median_ppm": 1330,
+      "median_price": 95000
+     },
+     "150_400": {
+      "n": 45,
+      "median_ppm": 1640,
+      "median_price": 160000
+     }
+    }
+   },
+   "appartement": {
+    "n": 27,
+    "dominated": true,
+    "median_ppm": 1450,
+    "p25_ppm": 1310,
+    "p75_ppm": 1650,
+    "median_price": 78000,
+    "median_surface": 53,
+    "years": {},
+    "share_annexe": 0.96
+   },
+   "streets": [
+    {
+     "rue": "Rue du Pont de Pierres",
+     "n": 18
+    },
+    {
+     "rue": "Rue de Lille",
+     "n": 17
+    },
+    {
+     "rue": "Rue des Sablieres Prolongee",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Pre des Soeurs",
+     "n": 8
+    },
+    {
+     "rue": "Rue Marcelin Berthelot",
+     "n": 8
+    },
+    {
+     "rue": "Rue du Beau Marais",
+     "n": 7
+    },
+    {
+     "rue": "Avenue du 8 Mai 1945",
+     "n": 5
+    },
+    {
+     "rue": "Rue Germon",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "catorive-mont-sorel-rabat-espace-industriel-fleming",
+   "name": "Catorive Mont Sorel Rabat Espace Industriel Fleming",
+   "iris": [
+    "621190102"
+   ],
+   "n": 127,
+   "maison": {
+    "n": 98,
+    "dominated": false,
+    "median_ppm": 1690,
+    "p25_ppm": 1230,
+    "p75_ppm": 1990,
+    "median_price": 148000,
+    "median_surface": 86,
+    "years": {
+     "2023": {
+      "n": 39,
+      "median_ppm": 1700
+     },
+     "2025": {
+      "n": 33,
+      "median_ppm": 1480
+     }
+    },
+    "median_land": 310,
+    "terrain": {
+     "moins_150": {
+      "n": 23,
+      "median_ppm": 1160,
+      "median_price": 70000
+     },
+     "150_400": {
+      "n": 32,
+      "median_ppm": 1770,
+      "median_price": 148000
+     },
+     "400_800": {
+      "n": 21,
+      "median_ppm": 1780,
+      "median_price": 186000
+     }
+    }
+   },
+   "appartement": {
+    "n": 29,
+    "dominated": false,
+    "median_ppm": 1770,
+    "p25_ppm": 1530,
+    "p75_ppm": 1950,
+    "median_price": 83000,
+    "median_surface": 51,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Rue Paul Doumer",
+     "n": 11
+    },
+    {
+     "rue": "Rue du Pre des Rois",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Quai de Bruay",
+     "n": 10
+    },
+    {
+     "rue": "Rue Arthur Lamendin",
+     "n": 8
+    },
+    {
+     "rue": "Rue des Anelles",
+     "n": 8
+    },
+    {
+     "rue": "Avenue du Pont des Dames",
+     "n": 7
+    },
+    {
+     "rue": "Rue du Rabat",
+     "n": 6
+    },
+    {
+     "rue": "Rue d'Annezin",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "centre-ville",
+   "name": "Centre Ville",
+   "iris": [
+    "621190101"
+   ],
+   "n": 160,
+   "maison": {
+    "n": 53,
+    "dominated": false,
+    "median_ppm": 1740,
+    "p25_ppm": 1560,
+    "p75_ppm": 2120,
+    "median_price": 200000,
+    "median_surface": 110,
+    "years": {},
+    "median_land": 260,
+    "terrain": {
+     "150_400": {
+      "n": 23,
+      "median_ppm": 1740,
+      "median_price": 225000
+     }
+    }
+   },
+   "appartement": {
+    "n": 107,
+    "dominated": false,
+    "median_ppm": 1690,
+    "p25_ppm": 1350,
+    "p75_ppm": 2090,
+    "median_price": 84000,
+    "median_surface": 54,
+    "years": {
+     "2024": {
+      "n": 43,
+      "median_ppm": 1760
+     },
+     "2025": {
+      "n": 32,
+      "median_ppm": 1630
+     }
+    },
+    "share_annexe": 0.76
+   },
+   "streets": [
+    {
+     "rue": "Rue Raoul Follereau",
+     "n": 16
+    },
+    {
+     "rue": "Rue Émile Zola",
+     "n": 15
+    },
+    {
+     "rue": "Boulevard Kitchener",
+     "n": 14
+    },
+    {
+     "rue": "Boulevard Roger Salengro",
+     "n": 9
+    },
+    {
+     "rue": "Place du Maréchal Joffre",
+     "n": 8
+    },
+    {
+     "rue": "Rue de l'Égalité",
+     "n": 7
+    },
+    {
+     "rue": "Rue Édouard Herriot",
+     "n": 7
+    },
+    {
+     "rue": "Boulevard Jean Moulin",
+     "n": 6
+    }
+   ]
+  },
+  {
+   "id": "cheminots-huit-ter",
+   "name": "Cheminots Huit Ter",
+   "iris": [
+    "621190107"
+   ],
+   "n": 74,
+   "maison": {
+    "n": 50,
+    "dominated": false,
+    "median_ppm": 1210,
+    "p25_ppm": 1070,
+    "p75_ppm": 1470,
+    "median_price": 98000,
+    "median_surface": 82,
+    "years": {},
+    "median_land": 350,
+    "terrain": {
+     "150_400": {
+      "n": 18,
+      "median_ppm": 1370,
+      "median_price": 116000
+     },
+     "400_800": {
+      "n": 17,
+      "median_ppm": 1280,
+      "median_price": 102000
+     }
+    }
+   },
+   "appartement": {
+    "n": 24,
+    "dominated": true,
+    "median_ppm": 1460,
+    "p25_ppm": 1350,
+    "p75_ppm": 1610,
+    "median_price": 72000,
+    "median_surface": 48,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Rue des Azalees",
+     "n": 21
+    },
+    {
+     "rue": "Rue de Verquin",
+     "n": 10
+    },
+    {
+     "rue": "Rue Copernic",
+     "n": 6
+    },
+    {
+     "rue": "Rue d'Orleans",
+     "n": 4
+    },
+    {
+     "rue": "Chemin Circulaire",
+     "n": 4
+    },
+    {
+     "rue": "Avenue de Lorette",
+     "n": 3
+    },
+    {
+     "rue": "Rue de la Marne",
+     "n": 3
+    },
+    {
+     "rue": "Rue de Saint-Pol",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "gare",
+   "name": "Gare",
+   "iris": [
+    "621190105"
+   ],
+   "n": 190,
+   "maison": {
+    "n": 126,
+    "dominated": false,
+    "median_ppm": 1370,
+    "p25_ppm": 1120,
+    "p75_ppm": 1720,
+    "median_price": 120000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 39,
+      "median_ppm": 1290
+     },
+     "2024": {
+      "n": 40,
+      "median_ppm": 1430
+     },
+     "2025": {
+      "n": 42,
+      "median_ppm": 1420
+     }
+    },
+    "median_land": 190,
+    "terrain": {
+     "moins_150": {
+      "n": 39,
+      "median_ppm": 1200,
+      "median_price": 98000
+     },
+     "150_400": {
+      "n": 68,
+      "median_ppm": 1520,
+      "median_price": 127000
+     }
+    }
+   },
+   "appartement": {
+    "n": 64,
+    "dominated": false,
+    "median_ppm": 1560,
+    "p25_ppm": 900,
+    "p75_ppm": 1780,
+    "median_price": 73000,
+    "median_surface": 60,
+    "years": {},
+    "share_annexe": 0.77
+   },
+   "streets": [
+    {
+     "rue": "Rue du Président Coty",
+     "n": 24
+    },
+    {
+     "rue": "Rue du Faubourg d'Arras",
+     "n": 16
+    },
+    {
+     "rue": "Avenue du Maréchal Juin",
+     "n": 12
+    },
+    {
+     "rue": "Boulevard Voltaire",
+     "n": 12
+    },
+    {
+     "rue": "Rue Reine Astrid",
+     "n": 10
+    },
+    {
+     "rue": "Boulevard Jean Moulin",
+     "n": 10
+    },
+    {
+     "rue": "Boulevard Raymond Poincare",
+     "n": 10
+    },
+    {
+     "rue": "Rue Benoite Vincent",
+     "n": 10
+    }
+   ]
+  },
+  {
+   "id": "mont-liebaut",
+   "name": "Mont Liebaut",
+   "iris": [
+    "621190106"
+   ],
+   "n": 39,
+   "maison": {
+    "n": 39,
+    "dominated": false,
+    "median_ppm": 1230,
+    "p25_ppm": 1100,
+    "p75_ppm": 1520,
+    "median_price": 107000,
+    "median_surface": 83,
+    "years": {},
+    "median_land": 230,
+    "terrain": {
+     "150_400": {
+      "n": 20,
+      "median_ppm": 1400,
+      "median_price": 120000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Boulevard de Flandre",
+     "n": 5
+    },
+    {
+     "rue": "Route de Vaudricourt",
+     "n": 5
+    },
+    {
+     "rue": "Avenue de Paris",
+     "n": 4
+    },
+    {
+     "rue": "Rue André Chenier",
+     "n": 3
+    },
+    {
+     "rue": "Rue Claude Debussy",
+     "n": 2
+    },
+    {
+     "rue": "Rue de Moscou",
+     "n": 2
+    },
+    {
+     "rue": "Boulevard de Varsovie",
+     "n": 2
+    },
+    {
+     "rue": "Boulevard des États Unis",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "pierrette-jardin-public",
+   "name": "Pierrette Jardin Public",
+   "iris": [
+    "621190104"
+   ],
+   "n": 154,
+   "maison": {
+    "n": 92,
+    "dominated": false,
+    "median_ppm": 1730,
+    "p25_ppm": 1350,
+    "p75_ppm": 2090,
+    "median_price": 161000,
+    "median_surface": 95,
+    "years": {
+     "2023": {
+      "n": 31,
+      "median_ppm": 1570
+     },
+     "2024": {
+      "n": 30,
+      "median_ppm": 1630
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "150_400": {
+      "n": 43,
+      "median_ppm": 1820,
+      "median_price": 163000
+     },
+     "400_800": {
+      "n": 24,
+      "median_ppm": 1680,
+      "median_price": 190000
+     }
+    }
+   },
+   "appartement": {
+    "n": 62,
+    "dominated": true,
+    "median_ppm": 1780,
+    "p25_ppm": 1510,
+    "p75_ppm": 2010,
+    "median_price": 84000,
+    "median_surface": 48,
+    "years": {},
+    "share_annexe": 0.93
+   },
+   "streets": [
+    {
+     "rue": "Avenue Sully",
+     "n": 44
+    },
+    {
+     "rue": "Rue Buridan",
+     "n": 27
+    },
+    {
+     "rue": "Rue Saint-Exupery",
+     "n": 7
+    },
+    {
+     "rue": "Avenue de Bruay",
+     "n": 7
+    },
+    {
+     "rue": "Boulevard Vauban",
+     "n": 6
+    },
+    {
+     "rue": "Rue Conon de Bethune",
+     "n": 5
+    },
+    {
+     "rue": "Boulevard Roger Salengro",
+     "n": 5
+    },
+    {
+     "rue": "Rue Denis Cordonnier",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "rue-de-lille-faubourg-d-arras",
+   "name": "Rue de Lille-Faubourg d'Arras",
+   "iris": [
+    "621190108"
+   ],
+   "n": 124,
+   "maison": {
+    "n": 90,
+    "dominated": false,
+    "median_ppm": 1430,
+    "p25_ppm": 1040,
+    "p75_ppm": 1770,
+    "median_price": 115000,
+    "median_surface": 84,
+    "years": {
+     "2024": {
+      "n": 32,
+      "median_ppm": 1230
+     },
+     "2025": {
+      "n": 39,
+      "median_ppm": 1590
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "moins_150": {
+      "n": 29,
+      "median_ppm": 1190,
+      "median_price": 86000
+     },
+     "150_400": {
+      "n": 26,
+      "median_ppm": 1490,
+      "median_price": 116000
+     },
+     "400_800": {
+      "n": 19,
+      "median_ppm": 1770,
+      "median_price": 150000
+     }
+    }
+   },
+   "appartement": {
+    "n": 34,
+    "dominated": true,
+    "median_ppm": 1850,
+    "p25_ppm": 1440,
+    "p75_ppm": 1900,
+    "median_price": 29000,
+    "median_surface": 16,
+    "years": {},
+    "share_annexe": 0.3
+   },
+   "streets": [
+    {
+     "rue": "Rue de l'Horlogerie",
+     "n": 21
+    },
+    {
+     "rue": "Rue de Lille",
+     "n": 16
+    },
+    {
+     "rue": "Rue du Moulin à Tabac",
+     "n": 16
+    },
+    {
+     "rue": "Rue de l'Universite",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Faubourg d'Arras",
+     "n": 9
+    },
+    {
+     "rue": "Rue du Couvent",
+     "n": 8
+    },
+    {
+     "rue": "Rue Copernic",
+     "n": 7
+    },
+    {
+     "rue": "Rue Jules Massenet",
+     "n": 6
+    }
+   ]
+  }
+ ],
+ "rues": {
+  "maison": [
+   {
+    "rue": "Avenue Sully",
+    "n": 14,
+    "quartier": "Pierrette Jardin Public",
+    "median_ppm": 1540,
+    "median_surface": 96
+   },
+   {
+    "rue": "Rue de Lille",
+    "n": 20,
+    "quartier": "Beau Marais-Gare d'Eau-Espace Lafayette",
+    "median_ppm": 1400,
+    "median_surface": 87
+   },
+   {
+    "rue": "Rue Copernic",
+    "n": 11,
+    "quartier": "Rue de Lille-Faubourg d'Arras",
+    "median_ppm": 1350,
+    "median_surface": 81
+   }
+  ],
+  "appartement": [
+   {
+    "rue": "Rue Buridan",
+    "n": 23,
+    "quartier": "Pierrette Jardin Public",
+    "median_ppm": 1940,
+    "median_surface": 46
+   },
+   {
+    "rue": "Rue de l'Horlogerie",
+    "n": 19,
+    "quartier": "Rue de Lille-Faubourg d'Arras",
+    "median_ppm": 1870,
+    "median_surface": 15
+   },
+   {
+    "rue": "Boulevard Jean Moulin",
+    "n": 10,
+    "quartier": "Gare",
+    "median_ppm": 1730,
+    "median_surface": 48
+   },
+   {
+    "rue": "Rue du Faubourg d'Arras",
+    "n": 13,
+    "quartier": "Gare",
+    "median_ppm": 1710,
+    "median_surface": 73
+   },
+   {
+    "rue": "Rue Raoul Follereau",
+    "n": 15,
+    "quartier": "Centre Ville",
+    "median_ppm": 1680,
+    "median_surface": 45
+   },
+   {
+    "rue": "Boulevard Kitchener",
+    "n": 10,
+    "quartier": "Centre Ville",
+    "median_ppm": 1660,
+    "median_surface": 46
+   },
+   {
+    "rue": "Avenue Sully",
+    "n": 29,
+    "quartier": "Pierrette Jardin Public",
+    "median_ppm": 1590,
+    "median_surface": 68
+   },
+   {
+    "rue": "Rue des Azalees",
+    "n": 21,
+    "quartier": "Cheminots Huit Ter",
+    "median_ppm": 1460,
+    "median_surface": 48
+   },
+   {
+    "rue": "Rue du Pont de Pierres",
+    "n": 13,
+    "quartier": "Beau Marais-Gare d'Eau-Espace Lafayette",
+    "median_ppm": 1340,
+    "median_surface": 52
+   },
+   {
+    "rue": "Rue Émile Zola",
+    "n": 13,
+    "quartier": "Centre Ville",
+    "median_ppm": 1250,
+    "median_surface": 65
+   }
+  ]
+ },
+ "map": {
+  "width": 320,
+  "height": 371,
+  "paths": {
+   "centre-ville": "M151.9 201.6L140.0 203.5L115.2 208.3L110.1 201.5L110.5 200.9L110.4 199.9L109.9 199.5L108.8 199.6L85.2 167.5L74.4 159.3L100.3 144.0L101.1 139.7L102.6 123.4L105.3 117.7L112.4 121.2L117.1 124.1L125.7 134.6L134.9 130.4L153.9 150.7L153.9 152.4L154.8 152.9L155.5 152.5L159.8 157.3L159.3 157.5L161.0 159.4L161.7 159.4L167.9 166.9L168.6 168.6L166.1 185.0L160.7 192.3L159.0 193.8L153.1 201.1L152.6 201.0L151.9 201.6Z",
+   "catorive-mont-sorel-rabat-espace-industriel-fleming": "M53.9 170.4L50.0 170.9L71.4 127.5L66.1 126.0L63.3 126.5L57.9 121.0L56.3 116.4L56.4 113.0L57.0 112.3L51.1 105.9L53.8 101.8L62.5 100.4L66.3 100.8L60.4 94.0L67.4 88.2L64.8 84.6L67.7 81.4L69.2 83.1L76.4 71.2L78.2 72.3L75.3 76.2L78.7 79.5L88.4 66.6L104.1 55.9L106.2 60.7L118.5 47.5L119.5 45.4L129.4 34.4L137.7 27.7L139.4 28.3L142.3 28.1L146.2 24.9L161.6 4.2L166.5 0.0L171.5 6.4L194.0 30.2L192.7 31.8L193.7 46.7L180.7 47.8L191.4 60.6L201.4 65.5L198.6 82.1L197.2 83.1L196.8 84.8L195.5 86.2L195.3 86.8L192.3 89.3L185.0 96.7L177.2 106.8L174.3 109.8L166.7 116.6L154.5 126.5L150.9 129.9L149.7 130.6L149.7 131.0L156.5 139.6L158.6 141.6L171.1 148.0L171.2 148.4L170.0 150.8L169.4 153.0L169.1 152.9L165.8 154.3L159.8 157.3L155.5 152.5L154.8 152.9L153.9 152.4L153.9 150.7L134.9 130.4L125.7 134.6L117.1 124.1L112.4 121.2L105.3 117.7L102.6 123.4L101.1 139.7L100.3 144.0L74.4 159.3L58.1 168.9L53.9 170.4Z",
+   "beau-marais-gare-d-eau-espace-lafayette": "M198.6 82.1L198.2 83.6L205.6 87.7L216.7 73.8L223.8 70.1L228.8 69.1L231.8 67.1L242.4 73.1L320.0 111.7L319.0 113.8L310.6 125.2L300.7 132.0L290.0 148.1L290.5 151.4L287.4 152.1L285.7 153.3L274.5 153.9L258.5 158.2L247.6 164.2L239.8 166.3L235.0 168.3L244.0 184.2L246.8 187.9L259.7 209.0L258.7 210.0L262.5 217.3L260.0 221.2L260.3 226.0L261.8 231.8L261.3 235.9L261.6 241.6L256.9 252.1L251.1 250.9L224.3 244.3L214.4 236.4L183.8 219.4L172.6 210.5L163.6 206.2L153.4 202.1L152.4 202.4L151.9 201.6L152.6 201.0L153.1 201.1L159.0 193.8L160.7 192.3L166.1 185.0L168.6 168.6L167.9 166.9L161.7 159.4L161.0 159.4L159.3 157.5L159.8 157.3L165.8 154.3L169.1 152.9L169.4 153.0L170.0 150.8L171.2 148.4L171.1 148.0L158.6 141.6L156.5 139.6L149.7 131.0L149.7 130.6L150.9 129.9L154.5 126.5L166.7 116.6L174.3 109.8L177.2 106.8L185.0 96.7L192.3 89.3L195.3 86.8L195.5 86.2L196.8 84.8L197.2 83.1L198.6 82.1Z",
+   "pierrette-jardin-public": "M0.0 257.1L1.5 256.0L4.8 249.8L10.2 245.8L22.7 231.6L30.8 224.9L32.8 221.9L33.1 220.0L36.1 219.8L42.7 211.5L47.4 206.9L52.3 190.5L52.8 186.6L51.5 180.4L52.0 178.0L53.4 176.2L51.5 175.5L53.9 170.4L58.1 168.9L74.4 159.3L85.2 167.5L108.8 199.6L109.9 199.5L110.4 199.9L110.5 200.9L110.1 201.5L115.2 208.3L97.7 211.7L97.1 212.3L92.8 213.0L87.6 226.3L86.7 227.6L83.7 230.7L83.0 230.7L74.2 226.9L71.9 232.0L76.2 234.3L77.2 237.0L74.0 240.4L71.8 244.2L71.2 244.5L70.2 243.6L69.6 243.6L68.7 244.0L68.3 245.5L67.4 246.8L60.6 254.9L60.3 255.7L61.4 256.2L62.2 257.5L63.2 257.7L63.0 259.8L63.4 261.0L69.9 268.0L56.4 280.2L53.7 276.9L51.3 275.3L49.4 274.9L47.9 275.1L46.7 275.7L44.3 278.2L36.6 291.6L26.1 279.3L23.8 279.0L15.0 270.1L7.3 260.6L7.0 256.9L6.0 255.5L0.0 257.1Z",
+   "gare": "M151.9 201.6L152.4 202.4L153.4 202.1L154.6 205.2L160.2 216.3L169.5 241.2L168.9 241.7L168.9 242.3L169.5 243.0L170.1 243.1L174.3 270.8L177.2 285.2L167.7 283.2L166.9 283.4L164.8 285.4L162.6 288.2L161.5 290.6L159.9 295.2L158.9 296.9L151.7 304.3L150.5 304.9L149.5 304.4L133.1 290.8L132.3 289.6L131.9 288.1L130.9 288.0L130.5 287.0L123.9 291.9L119.3 286.3L117.8 285.1L113.8 288.9L110.7 290.9L106.5 285.0L104.3 282.5L99.0 276.4L94.9 280.2L82.3 266.5L78.8 269.7L78.2 269.7L77.3 268.7L76.6 268.6L73.3 271.6L69.9 268.0L63.4 261.0L63.0 259.8L63.2 257.7L62.2 257.5L61.4 256.2L60.3 255.7L60.6 254.9L67.4 246.8L68.3 245.5L68.7 244.0L69.6 243.6L70.2 243.6L71.2 244.5L71.8 244.2L74.0 240.4L77.2 237.0L76.2 234.3L71.9 232.0L74.2 226.9L83.0 230.7L83.7 230.7L86.7 227.6L87.6 226.3L92.8 213.0L97.1 212.3L97.7 211.7L115.2 208.3L140.0 203.5L151.9 201.6Z",
+   "mont-liebaut": "M92.5 339.6L89.9 342.5L82.9 336.2L79.6 340.3L68.0 328.6L70.0 337.2L68.5 338.9L67.6 338.7L56.4 315.1L55.1 315.6L52.2 313.0L48.8 303.7L36.6 291.6L44.3 278.2L46.7 275.7L47.9 275.1L49.4 274.9L51.3 275.3L53.7 276.9L56.4 280.2L69.9 268.0L73.3 271.6L76.6 268.6L77.3 268.7L78.2 269.7L78.8 269.7L82.3 266.5L94.9 280.2L99.0 276.4L104.3 282.5L81.9 296.2L97.5 313.2L81.5 327.6L92.5 339.6Z",
+   "cheminots-huit-ter": "M195.1 363.1L185.2 369.1L183.3 370.8L178.4 364.2L175.6 366.4L169.9 357.7L176.9 351.1L173.5 347.1L176.8 344.4L175.5 342.9L168.2 349.0L162.0 343.7L157.2 349.4L152.1 343.9L140.3 336.2L136.2 331.7L137.6 329.5L130.4 322.6L130.6 321.5L125.5 316.7L120.4 322.1L117.0 313.4L109.0 319.9L109.4 320.4L92.5 339.6L81.5 327.6L97.5 313.2L81.9 296.2L104.3 282.5L106.5 285.0L110.7 290.9L113.8 288.9L117.8 285.1L119.3 286.3L123.9 291.9L130.5 287.0L130.9 288.0L131.9 288.1L132.3 289.6L133.1 290.8L149.5 304.4L150.5 304.9L151.7 304.3L158.9 296.9L159.9 295.2L161.5 290.6L162.6 288.2L164.8 285.4L166.9 283.4L167.7 283.2L177.2 285.2L178.6 290.2L184.6 317.1L187.5 328.3L187.8 331.5L195.1 363.1Z",
+   "rue-de-lille-faubourg-d-arras": "M256.9 252.1L258.6 252.5L254.8 271.7L247.1 294.2L241.4 300.3L236.7 308.5L238.3 312.9L216.7 329.5L219.8 338.9L217.6 339.9L213.6 343.4L216.2 346.7L209.7 351.8L208.1 354.9L203.0 361.0L195.3 365.2L195.1 363.1L187.8 331.5L187.5 328.3L184.6 317.1L178.6 290.2L177.2 285.2L174.3 270.8L170.1 243.1L169.5 243.0L168.9 242.3L168.9 241.7L169.5 241.2L160.2 216.3L154.6 205.2L153.4 202.1L163.6 206.2L172.6 210.5L183.8 219.4L214.4 236.4L224.3 244.3L251.1 250.9L256.9 252.1Z"
+  }
+ },
+ "unplaced": 0
+}

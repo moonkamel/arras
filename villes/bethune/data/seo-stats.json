@@ -1,0 +1,580 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-30",
+ "zone": {
+  "maison": {
+   "n": 1592,
+   "dominated": false,
+   "median_ppm": 1600,
+   "p25_ppm": 1200,
+   "p75_ppm": 1960,
+   "median_price": 145000,
+   "median_surface": 89,
+   "years": {
+    "2022": {
+     "n": 43,
+     "median_ppm": 1930
+    },
+    "2023": {
+     "n": 505,
+     "median_ppm": 1590
+    },
+    "2024": {
+     "n": 501,
+     "median_ppm": 1620
+    },
+    "2025": {
+     "n": 543,
+     "median_ppm": 1590
+    }
+   },
+   "median_land": 380,
+   "terrain": {
+    "moins_150": {
+     "n": 207,
+     "median_ppm": 1270,
+     "median_price": 95000
+    },
+    "150_400": {
+     "n": 542,
+     "median_ppm": 1590,
+     "median_price": 134000
+    },
+    "400_800": {
+     "n": 393,
+     "median_ppm": 1690,
+     "median_price": 162000
+    },
+    "plus_800": {
+     "n": 291,
+     "median_ppm": 1870,
+     "median_price": 200000
+    }
+   }
+  },
+  "appartement": {
+   "n": 392,
+   "dominated": false,
+   "median_ppm": 1610,
+   "p25_ppm": 1350,
+   "p75_ppm": 1920,
+   "median_price": 77000,
+   "median_surface": 50,
+   "years": {
+    "2022": {
+     "n": 18,
+     "median_ppm": 1750
+    },
+    "2023": {
+     "n": 120,
+     "median_ppm": 1540
+    },
+    "2024": {
+     "n": 125,
+     "median_ppm": 1690
+    },
+    "2025": {
+     "n": 129,
+     "median_ppm": 1600
+    }
+   },
+   "share_annexe": 0.81
+  }
+ },
+ "communes": {
+  "62035": {
+   "name": "Annezin",
+   "maison": {
+    "n": 222,
+    "dominated": false,
+    "median_ppm": 1540,
+    "p25_ppm": 1130,
+    "p75_ppm": 1870,
+    "median_price": 135000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 81,
+      "median_ppm": 1490
+     },
+     "2024": {
+      "n": 66,
+      "median_ppm": 1610
+     },
+     "2025": {
+      "n": 69,
+      "median_ppm": 1500
+     }
+    },
+    "median_land": 450,
+    "terrain": {
+     "moins_150": {
+      "n": 16,
+      "median_ppm": 1130,
+      "median_price": 88000
+     },
+     "150_400": {
+      "n": 74,
+      "median_ppm": 1420,
+      "median_price": 124000
+     },
+     "400_800": {
+      "n": 80,
+      "median_ppm": 1690,
+      "median_price": 165000
+     },
+     "plus_800": {
+      "n": 28,
+      "median_ppm": 1670,
+      "median_price": 186000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62119": {
+   "name": "Béthune",
+   "maison": {
+    "n": 648,
+    "dominated": false,
+    "median_ppm": 1520,
+    "p25_ppm": 1140,
+    "p75_ppm": 1860,
+    "median_price": 130000,
+    "median_surface": 86,
+    "years": {
+     "2022": {
+      "n": 17,
+      "median_ppm": 1960
+     },
+     "2023": {
+      "n": 215,
+      "median_ppm": 1530
+     },
+     "2024": {
+      "n": 190,
+      "median_ppm": 1520
+     },
+     "2025": {
+      "n": 226,
+      "median_ppm": 1480
+     }
+    },
+    "median_land": 250,
+    "terrain": {
+     "moins_150": {
+      "n": 158,
+      "median_ppm": 1240,
+      "median_price": 95000
+     },
+     "150_400": {
+      "n": 279,
+      "median_ppm": 1600,
+      "median_price": 140000
+     },
+     "400_800": {
+      "n": 108,
+      "median_ppm": 1600,
+      "median_price": 155000
+     },
+     "plus_800": {
+      "n": 37,
+      "median_ppm": 1770,
+      "median_price": 205000
+     }
+    }
+   },
+   "appartement": {
+    "n": 347,
+    "dominated": false,
+    "median_ppm": 1630,
+    "p25_ppm": 1380,
+    "p75_ppm": 1950,
+    "median_price": 78000,
+    "median_surface": 50,
+    "years": {
+     "2023": {
+      "n": 101,
+      "median_ppm": 1580
+     },
+     "2024": {
+      "n": 111,
+      "median_ppm": 1740
+     },
+     "2025": {
+      "n": 121,
+      "median_ppm": 1610
+     }
+    },
+    "share_annexe": 0.79
+   }
+  },
+  "62126": {
+   "name": "Beuvry",
+   "maison": {
+    "n": 224,
+    "dominated": false,
+    "median_ppm": 1690,
+    "p25_ppm": 1210,
+    "p75_ppm": 1960,
+    "median_price": 149000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 67,
+      "median_ppm": 1690
+     },
+     "2024": {
+      "n": 72,
+      "median_ppm": 1640
+     },
+     "2025": {
+      "n": 81,
+      "median_ppm": 1710
+     }
+    },
+    "median_land": 440,
+    "terrain": {
+     "150_400": {
+      "n": 73,
+      "median_ppm": 1590,
+      "median_price": 140000
+     },
+     "400_800": {
+      "n": 66,
+      "median_ppm": 1730,
+      "median_price": 150000
+     },
+     "plus_800": {
+      "n": 50,
+      "median_ppm": 1760,
+      "median_price": 184000
+     }
+    }
+   },
+   "appartement": {
+    "n": 29,
+    "dominated": true,
+    "median_ppm": 1470,
+    "p25_ppm": 1320,
+    "p75_ppm": 1600,
+    "median_price": 66000,
+    "median_surface": 48,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "62310": {
+   "name": "Essars",
+   "maison": {
+    "n": 50,
+    "dominated": false,
+    "median_ppm": 1740,
+    "p25_ppm": 1570,
+    "p75_ppm": 2000,
+    "median_price": 161000,
+    "median_surface": 88,
+    "years": {
+     "2025": {
+      "n": 24,
+      "median_ppm": 1680
+     }
+    },
+    "median_land": 490,
+    "terrain": {
+     "150_400": {
+      "n": 18,
+      "median_ppm": 1720,
+      "median_price": 150000
+     },
+     "plus_800": {
+      "n": 16,
+      "median_ppm": 1960,
+      "median_price": 206000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62349": {
+   "name": "Fouquereuil",
+   "maison": {
+    "n": 47,
+    "dominated": false,
+    "median_ppm": 1620,
+    "p25_ppm": 1270,
+    "p75_ppm": 2150,
+    "median_price": 158000,
+    "median_surface": 97,
+    "years": {
+     "2024": {
+      "n": 18,
+      "median_ppm": 1830
+     },
+     "2025": {
+      "n": 15,
+      "median_ppm": 1400
+     }
+    },
+    "median_land": 530,
+    "terrain": {
+     "plus_800": {
+      "n": 16,
+      "median_ppm": 1710,
+      "median_price": 169000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62454": {
+   "name": "Hinges",
+   "maison": {
+    "n": 61,
+    "dominated": false,
+    "median_ppm": 2150,
+    "p25_ppm": 1920,
+    "p75_ppm": 2570,
+    "median_price": 257000,
+    "median_surface": 112,
+    "years": {
+     "2023": {
+      "n": 15,
+      "median_ppm": 2120
+     },
+     "2024": {
+      "n": 23,
+      "median_ppm": 2150
+     },
+     "2025": {
+      "n": 22,
+      "median_ppm": 2230
+     }
+    },
+    "median_land": 1010,
+    "terrain": {
+     "plus_800": {
+      "n": 40,
+      "median_ppm": 2170,
+      "median_price": 270000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62480": {
+   "name": "Labourse",
+   "maison": {
+    "n": 79,
+    "dominated": false,
+    "median_ppm": 1710,
+    "p25_ppm": 1200,
+    "p75_ppm": 2230,
+    "median_price": 150000,
+    "median_surface": 92,
+    "years": {
+     "2023": {
+      "n": 24,
+      "median_ppm": 1550
+     },
+     "2024": {
+      "n": 29,
+      "median_ppm": 1650
+     },
+     "2025": {
+      "n": 25,
+      "median_ppm": 1830
+     }
+    },
+    "median_land": 520,
+    "terrain": {
+     "150_400": {
+      "n": 21,
+      "median_ppm": 1420,
+      "median_price": 94000
+     },
+     "400_800": {
+      "n": 36,
+      "median_ppm": 1990,
+      "median_price": 181000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62520": {
+   "name": "Locon",
+   "maison": {
+    "n": 46,
+    "dominated": false,
+    "median_ppm": 2070,
+    "p25_ppm": 1590,
+    "p75_ppm": 2380,
+    "median_price": 227000,
+    "median_surface": 104,
+    "years": {
+     "2024": {
+      "n": 15,
+      "median_ppm": 2180
+     },
+     "2025": {
+      "n": 16,
+      "median_ppm": 1890
+     }
+    },
+    "median_land": 1070,
+    "terrain": {
+     "plus_800": {
+      "n": 27,
+      "median_ppm": 2210,
+      "median_price": 275000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62841": {
+   "name": "Vendin-lès-Béthune",
+   "maison": {
+    "n": 70,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1170,
+    "p75_ppm": 1800,
+    "median_price": 150000,
+    "median_surface": 94,
+    "years": {
+     "2023": {
+      "n": 20,
+      "median_ppm": 1600
+     },
+     "2024": {
+      "n": 23,
+      "median_ppm": 1460
+     },
+     "2025": {
+      "n": 25,
+      "median_ppm": 1560
+     }
+    },
+    "median_land": 530,
+    "terrain": {
+     "150_400": {
+      "n": 18,
+      "median_ppm": 1390,
+      "median_price": 133000
+     },
+     "400_800": {
+      "n": 20,
+      "median_ppm": 1430,
+      "median_price": 152000
+     },
+     "plus_800": {
+      "n": 23,
+      "median_ppm": 1590,
+      "median_price": 181000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "62847": {
+   "name": "Verquigneul",
+   "maison": {
+    "n": 49,
+    "dominated": false,
+    "median_ppm": 1730,
+    "p25_ppm": 1370,
+    "p75_ppm": 2060,
+    "median_price": 160000,
+    "median_surface": 99,
+    "years": {
+     "2024": {
+      "n": 20,
+      "median_ppm": 1740
+     }
+    },
+    "median_land": 770,
+    "terrain": {
+     "plus_800": {
+      "n": 21,
+      "median_ppm": 1880,
+      "median_price": 220000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1
+   }
+  },
+  "62848": {
+   "name": "Verquin",
+   "maison": {
+    "n": 96,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1310,
+    "p75_ppm": 1790,
+    "median_price": 139000,
+    "median_surface": 88,
+    "years": {
+     "2023": {
+      "n": 35,
+      "median_ppm": 1520
+     },
+     "2024": {
+      "n": 32,
+      "median_ppm": 1510
+     },
+     "2025": {
+      "n": 28,
+      "median_ppm": 1600
+     }
+    },
+    "median_land": 400,
+    "terrain": {
+     "150_400": {
+      "n": 35,
+      "median_ppm": 1590,
+      "median_price": 136000
+     },
+     "400_800": {
+      "n": 26,
+      "median_ppm": 1570,
+      "median_price": 163000
+     },
+     "plus_800": {
+      "n": 17,
+      "median_ppm": 1500,
+      "median_price": 143000
+     }
+    }
+   },
+   "appartement": {
+    "n": 15,
+    "dominated": true,
+    "median_ppm": 1560,
+    "p25_ppm": 1520,
+    "p75_ppm": 1730,
+    "median_price": 78000,
+    "median_surface": 52,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  }
+ }
+}

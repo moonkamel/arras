@@ -1,0 +1,119 @@
+{
+ "years": [
+  2021,
+  2025
+ ],
+ "last_sale": "2025-12-30",
+ "ville": {
+  "maison": [
+   {
+    "year": 2021,
+    "n": 271,
+    "median_ppm": 1480
+   },
+   {
+    "year": 2022,
+    "n": 231,
+    "median_ppm": 1470
+   },
+   {
+    "year": 2023,
+    "n": 215,
+    "median_ppm": 1530
+   },
+   {
+    "year": 2024,
+    "n": 190,
+    "median_ppm": 1520
+   },
+   {
+    "year": 2025,
+    "n": 226,
+    "median_ppm": 1480
+   }
+  ],
+  "appartement": [
+   {
+    "year": 2021,
+    "n": 136,
+    "median_ppm": 1590
+   },
+   {
+    "year": 2022,
+    "n": 148,
+    "median_ppm": 1710
+   },
+   {
+    "year": 2023,
+    "n": 101,
+    "median_ppm": 1580
+   },
+   {
+    "year": 2024,
+    "n": 111,
+    "median_ppm": 1740
+   },
+   {
+    "year": 2025,
+    "n": 121,
+    "median_ppm": 1610
+   }
+  ]
+ },
+ "secteur": {
+  "maison": [
+   {
+    "year": 2021,
+    "n": 714,
+    "median_ppm": 1570
+   },
+   {
+    "year": 2022,
+    "n": 589,
+    "median_ppm": 1630
+   },
+   {
+    "year": 2023,
+    "n": 505,
+    "median_ppm": 1590
+   },
+   {
+    "year": 2024,
+    "n": 501,
+    "median_ppm": 1620
+   },
+   {
+    "year": 2025,
+    "n": 543,
+    "median_ppm": 1590
+   }
+  ],
+  "appartement": [
+   {
+    "year": 2021,
+    "n": 153,
+    "median_ppm": 1570
+   },
+   {
+    "year": 2022,
+    "n": 174,
+    "median_ppm": 1670
+   },
+   {
+    "year": 2023,
+    "n": 120,
+    "median_ppm": 1540
+   },
+   {
+    "year": 2024,
+    "n": 125,
+    "median_ppm": 1690
+   },
+   {
+    "year": 2025,
+    "n": 129,
+    "median_ppm": 1600
+   }
+  ]
+ }
+}

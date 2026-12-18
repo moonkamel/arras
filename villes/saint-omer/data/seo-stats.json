@@ -1,0 +1,403 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-30",
+ "zone": {
+  "maison": {
+   "n": 1270,
+   "dominated": false,
+   "median_ppm": 1630,
+   "p25_ppm": 1350,
+   "p75_ppm": 1940,
+   "median_price": 146000,
+   "median_surface": 90,
+   "years": {
+    "2022": {
+     "n": 37,
+     "median_ppm": 1560
+    },
+    "2023": {
+     "n": 401,
+     "median_ppm": 1670
+    },
+    "2024": {
+     "n": 385,
+     "median_ppm": 1620
+    },
+    "2025": {
+     "n": 447,
+     "median_ppm": 1610
+    }
+   },
+   "median_land": 340,
+   "terrain": {
+    "moins_150": {
+     "n": 180,
+     "median_ppm": 1400,
+     "median_price": 104000
+    },
+    "150_400": {
+     "n": 488,
+     "median_ppm": 1600,
+     "median_price": 140000
+    },
+    "400_800": {
+     "n": 335,
+     "median_ppm": 1770,
+     "median_price": 160000
+    },
+    "plus_800": {
+     "n": 139,
+     "median_ppm": 1770,
+     "median_price": 189000
+    }
+   }
+  },
+  "appartement": {
+   "n": 205,
+   "dominated": false,
+   "median_ppm": 1790,
+   "p25_ppm": 1470,
+   "p75_ppm": 2150,
+   "median_price": 110000,
+   "median_surface": 66,
+   "years": {
+    "2023": {
+     "n": 63,
+     "median_ppm": 1800
+    },
+    "2024": {
+     "n": 69,
+     "median_ppm": 1790
+    },
+    "2025": {
+     "n": 64,
+     "median_ppm": 1800
+    }
+   },
+   "share_annexe": 0.69
+  }
+ },
+ "communes": {
+  "62040": {
+   "name": "Arques",
+   "maison": {
+    "n": 273,
+    "dominated": false,
+    "median_ppm": 1640,
+    "p25_ppm": 1410,
+    "p75_ppm": 1950,
+    "median_price": 137000,
+    "median_surface": 82,
+    "years": {
+     "2023": {
+      "n": 85,
+      "median_ppm": 1680
+     },
+     "2024": {
+      "n": 78,
+      "median_ppm": 1630
+     },
+     "2025": {
+      "n": 105,
+      "median_ppm": 1620
+     }
+    },
+    "median_land": 400,
+    "terrain": {
+     "moins_150": {
+      "n": 29,
+      "median_ppm": 1510,
+      "median_price": 94000
+     },
+     "150_400": {
+      "n": 92,
+      "median_ppm": 1580,
+      "median_price": 130000
+     },
+     "400_800": {
+      "n": 96,
+      "median_ppm": 1770,
+      "median_price": 148000
+     },
+     "plus_800": {
+      "n": 28,
+      "median_ppm": 1730,
+      "median_price": 184000
+     }
+    }
+   },
+   "appartement": {
+    "n": 10
+   }
+  },
+  "62139": {
+   "name": "Blendecques",
+   "maison": {
+    "n": 179,
+    "dominated": false,
+    "median_ppm": 1540,
+    "p25_ppm": 1180,
+    "p75_ppm": 1910,
+    "median_price": 140000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 46,
+      "median_ppm": 1660
+     },
+     "2024": {
+      "n": 53,
+      "median_ppm": 1520
+     },
+     "2025": {
+      "n": 73,
+      "median_ppm": 1430
+     }
+    },
+    "median_land": 440,
+    "terrain": {
+     "moins_150": {
+      "n": 15,
+      "median_ppm": 1410,
+      "median_price": 88000
+     },
+     "150_400": {
+      "n": 57,
+      "median_ppm": 1480,
+      "median_price": 110000
+     },
+     "400_800": {
+      "n": 63,
+      "median_ppm": 1590,
+      "median_price": 151000
+     },
+     "plus_800": {
+      "n": 26,
+      "median_ppm": 1480,
+      "median_price": 183000
+     }
+    }
+   },
+   "appartement": {
+    "n": 1
+   }
+  },
+  "62525": {
+   "name": "Longuenesse",
+   "maison": {
+    "n": 251,
+    "dominated": false,
+    "median_ppm": 1690,
+    "p25_ppm": 1460,
+    "p75_ppm": 1960,
+    "median_price": 152000,
+    "median_surface": 93,
+    "years": {
+     "2023": {
+      "n": 93,
+      "median_ppm": 1720
+     },
+     "2024": {
+      "n": 70,
+      "median_ppm": 1690
+     },
+     "2025": {
+      "n": 83,
+      "median_ppm": 1660
+     }
+    },
+    "median_land": 340,
+    "terrain": {
+     "150_400": {
+      "n": 138,
+      "median_ppm": 1600,
+      "median_price": 146000
+     },
+     "400_800": {
+      "n": 55,
+      "median_ppm": 1800,
+      "median_price": 160000
+     },
+     "plus_800": {
+      "n": 27,
+      "median_ppm": 2100,
+      "median_price": 219000
+     }
+    }
+   },
+   "appartement": {
+    "n": 23,
+    "dominated": false,
+    "median_ppm": 2490,
+    "p25_ppm": 2130,
+    "p75_ppm": 2790,
+    "median_price": 123000,
+    "median_surface": 54,
+    "years": {},
+    "share_annexe": 0.74
+   }
+  },
+  "62757": {
+   "name": "Saint-Martin-lez-Tatinghem",
+   "maison": {
+    "n": 156,
+    "dominated": false,
+    "median_ppm": 1740,
+    "p25_ppm": 1500,
+    "p75_ppm": 1970,
+    "median_price": 155000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 47,
+      "median_ppm": 1810
+     },
+     "2024": {
+      "n": 57,
+      "median_ppm": 1690
+     },
+     "2025": {
+      "n": 45,
+      "median_ppm": 1820
+     }
+    },
+    "median_land": 370,
+    "terrain": {
+     "150_400": {
+      "n": 71,
+      "median_ppm": 1650,
+      "median_price": 142000
+     },
+     "400_800": {
+      "n": 45,
+      "median_ppm": 1970,
+      "median_price": 194000
+     },
+     "plus_800": {
+      "n": 21,
+      "median_ppm": 1770,
+      "median_price": 225000
+     }
+    }
+   },
+   "appartement": {
+    "n": 5
+   }
+  },
+  "62765": {
+   "name": "Saint-Omer",
+   "maison": {
+    "n": 324,
+    "dominated": false,
+    "median_ppm": 1510,
+    "p25_ppm": 1200,
+    "p75_ppm": 1900,
+    "median_price": 135000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 101,
+      "median_ppm": 1470
+     },
+     "2024": {
+      "n": 103,
+      "median_ppm": 1550
+     },
+     "2025": {
+      "n": 109,
+      "median_ppm": 1440
+     }
+    },
+    "median_land": 180,
+    "terrain": {
+     "moins_150": {
+      "n": 123,
+      "median_ppm": 1380,
+      "median_price": 107000
+     },
+     "150_400": {
+      "n": 104,
+      "median_ppm": 1670,
+      "median_price": 160000
+     },
+     "400_800": {
+      "n": 35,
+      "median_ppm": 1810,
+      "median_price": 190000
+     },
+     "plus_800": {
+      "n": 28,
+      "median_ppm": 1460,
+      "median_price": 155000
+     }
+    }
+   },
+   "appartement": {
+    "n": 166,
+    "dominated": false,
+    "median_ppm": 1700,
+    "p25_ppm": 1400,
+    "p75_ppm": 1980,
+    "median_price": 109000,
+    "median_surface": 67,
+    "years": {
+     "2023": {
+      "n": 53,
+      "median_ppm": 1700
+     },
+     "2024": {
+      "n": 53,
+      "median_ppm": 1740
+     },
+     "2025": {
+      "n": 54,
+      "median_ppm": 1690
+     }
+    },
+    "share_annexe": 0.67
+   }
+  },
+  "62902": {
+   "name": "Wizernes",
+   "maison": {
+    "n": 87,
+    "dominated": false,
+    "median_ppm": 1690,
+    "p25_ppm": 1440,
+    "p75_ppm": 1980,
+    "median_price": 158000,
+    "median_surface": 91,
+    "years": {
+     "2023": {
+      "n": 29,
+      "median_ppm": 1680
+     },
+     "2024": {
+      "n": 24,
+      "median_ppm": 1810
+     },
+     "2025": {
+      "n": 32,
+      "median_ppm": 1690
+     }
+    },
+    "median_land": 520,
+    "terrain": {
+     "150_400": {
+      "n": 24,
+      "median_ppm": 1630,
+      "median_price": 146000
+     },
+     "400_800": {
+      "n": 38,
+      "median_ppm": 1770,
+      "median_price": 170000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  }
+ }
+}

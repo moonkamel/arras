@@ -1,0 +1,685 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "beau-marais": {
+   "voisins": [
+    "greuze",
+    "matisse-toulouse-lautrec",
+    "normandie-niemen",
+    "tournesol",
+    "virval"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Beaumarais",
+     "École Primaire Saint-Vincent-Saint-Charles"
+    ],
+    "sante": [
+     "Centre Hospitalier de Calais",
+     "Clinique du Virval",
+     "Clinique les Oyats"
+    ]
+   }
+  },
+  "cailloux": {
+   "voisins": [
+    "fort-nieulay-tunis",
+    "pont-du-leu",
+    "quartier-vauxhall",
+    "van-grutten"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Élémentaire Conde"
+    ],
+    "sport": [
+     "Salle de Sports Pierre et Jean Galle"
+    ]
+   }
+  },
+  "calais-nord-esplanade": {
+   "voisins": [
+    "calais-nord-notre-dame",
+    "front-de-mer",
+    "hotel-de-ville-lafayette",
+    "quartier-vauxhall"
+   ],
+   "equipements": {
+    "sport": [
+     "Esplanade Jacques Vandroux",
+     "Piscine Émile Ranson",
+     "Stade du Souvenir"
+    ],
+    "verts": [
+     "Square Vauban"
+    ],
+    "ecoles": [
+     "Lycée Professionnel Pierre de Coubertin",
+     "École Primaire de l'Esplanade"
+    ],
+    "culture": [
+     "Citadelle de Calais"
+    ]
+   }
+  },
+  "calais-nord-notre-dame": {
+   "voisins": [
+    "calais-nord-esplanade",
+    "front-de-mer",
+    "hotel-de-ville-lafayette",
+    "petit-courgain-mivoix",
+    "petit-courgain-voltaire"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jean Macé",
+     "École Primaire Condorcet-Phare",
+     "École Primaire Notre-Dame"
+    ],
+    "verts": [
+     "Parc Richelieu"
+    ],
+    "culture": [
+     "Musée des Beaux-Arts et de la Dentelle",
+     "Pôle Chorégraphique de Calais Hervé Koubi"
+    ]
+   }
+  },
+  "crevecur-curie": {
+   "voisins": [
+    "crevecur-massena",
+    "fontinettes-einstein",
+    "nouvelle-france",
+    "pont-du-leu",
+    "virval"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège les Dentelliers",
+     "Lycée Professionnel du Détroit",
+     "École Élémentaire Archimède"
+    ],
+    "verts": [
+     "Parc du Pont Curie",
+     "Square Copernic"
+    ],
+    "sport": [
+     "Salle Nouvelle France"
+    ],
+    "sante": [
+     "Foyer Arc-en-Ciel"
+    ]
+   }
+  },
+  "crevecur-massena": {
+   "voisins": [
+    "crevecur-curie",
+    "hotel-de-ville-lafayette",
+    "petit-pays-michel-ange"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Saint-Pierre"
+    ],
+    "verts": [
+     "Parc Pierre et Marie Curie"
+    ]
+   }
+  },
+  "fontinettes-einstein": {
+   "voisins": [
+    "crevecur-curie",
+    "fontinettes-fleurs",
+    "pont-du-leu",
+    "van-grutten"
+   ],
+   "equipements": {
+    "verts": [
+     "Square des Fontinettes"
+    ]
+   }
+  },
+  "fontinettes-fleurs": {
+   "voisins": [
+    "fontinettes-einstein",
+    "hotel-de-ville-lafayette",
+    "quartier-vauxhall",
+    "van-grutten"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jeanne d'Arc",
+     "Collège Saint-Pierre",
+     "Lycée Professionnel Saint-Pierre",
+     "École Primaire Jeanne d'Arc",
+     "École Primaire Saint-Pierre",
+     "École Primaire Sainte-Agnès",
+     "École Primaire Washington"
+    ]
+   }
+  },
+  "fort-nieulay-porte-de-paris": {
+   "voisins": [
+    "fort-nieulay-tunis",
+    "fort-nieulay-vauban"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Porte de Paris"
+    ]
+   }
+  },
+  "fort-nieulay-tunis": {
+   "voisins": [
+    "cailloux",
+    "fort-nieulay-porte-de-paris",
+    "fort-nieulay-vauban",
+    "front-de-mer",
+    "quartier-vauxhall"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Lesieur"
+    ],
+    "verts": [
+     "Les Terres Saint-Roch",
+     "Parc Urbain du Fort Nieulay"
+    ]
+   }
+  },
+  "fort-nieulay-vauban": {
+   "voisins": [
+    "fort-nieulay-porte-de-paris",
+    "fort-nieulay-tunis",
+    "front-de-mer",
+    "quartier-vauxhall"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Vauban",
+     "École Maternelle Constantine",
+     "École Élémentaire Oran-Constantine"
+    ],
+    "sport": [
+     "Espace Nelson Mandela",
+     "Salle de Sports COSEC Vauban"
+    ]
+   }
+  },
+  "front-de-mer": {
+   "voisins": [
+    "calais-nord-esplanade",
+    "calais-nord-notre-dame",
+    "fort-nieulay-tunis",
+    "fort-nieulay-vauban",
+    "quartier-vauxhall"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Gymnastique Rythmique et Sportive Delphine Ledoux"
+    ],
+    "verts": [
+     "Square Gilbert Brazy"
+    ]
+   }
+  },
+  "greuze": {
+   "voisins": [
+    "beau-marais",
+    "matisse-toulouse-lautrec",
+    "mouchotte",
+    "rodin",
+    "tournesol",
+    "virval"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jean-François Millet",
+     "École Primaire Greuze"
+    ],
+    "sport": [
+     "Salle Greuze",
+     "Salle de Sports Saint-Exupéry"
+    ]
+   }
+  },
+  "hotel-de-ville-lafayette": {
+   "voisins": [
+    "calais-nord-esplanade",
+    "calais-nord-notre-dame",
+    "crevecur-massena",
+    "fontinettes-fleurs",
+    "petit-courgain-voltaire",
+    "petit-pays-michel-ange",
+    "quartier-vauxhall",
+    "van-grutten"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Annexe Collège République",
+     "Collège Jean Jaurès",
+     "Collège République",
+     "École Maternelle Gilbert La Fayette",
+     "École Élémentaire Louise Pollet"
+    ],
+    "sport": [
+     "Salle Louise Pollet",
+     "Salle de Sports République"
+    ],
+    "culture": [
+     "Cité Internationale de la Dentelle et de la Mode",
+     "Médiathèque Louis Aragon"
+    ],
+    "superieur": [
+     "Institut de Formation en Soins Infirmiers"
+    ]
+   }
+  },
+  "matisse-andrique": {
+   "voisins": [],
+   "equipements": {}
+  },
+  "matisse-toulouse-lautrec": {
+   "voisins": [
+    "beau-marais",
+    "greuze",
+    "mouchotte"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Georges Andrique",
+     "École Primaire Saint-Exupéry"
+    ],
+    "sport": [
+     "Gymnase Gauguin Matisse"
+    ]
+   }
+  },
+  "mouchotte": {
+   "voisins": [
+    "greuze",
+    "matisse-toulouse-lautrec",
+    "normandie-niemen",
+    "rodin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire René Mouchotte"
+    ]
+   }
+  },
+  "normandie-niemen": {
+   "voisins": [
+    "beau-marais",
+    "mouchotte",
+    "petit-courgain-mivoix",
+    "rodin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Professionnel Normandie-Niémen"
+    ],
+    "verts": [
+     "Plaine Farman",
+     "Square Chico Mendes"
+    ]
+   }
+  },
+  "nouvelle-france": {
+   "voisins": [
+    "crevecur-curie",
+    "petit-pays-delaroche",
+    "virval"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire H. Balzac-Nouvelle. France",
+     "École Primaire la Fontaine-Malherbe"
+    ]
+   }
+  },
+  "petit-courgain-anatole-france": {
+   "voisins": [
+    "petit-courgain-mivoix",
+    "petit-courgain-mollien",
+    "petit-courgain-voltaire",
+    "petit-pays-michel-ange",
+    "rodin",
+    "tournesol"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Courtebourne"
+    ]
+   }
+  },
+  "petit-courgain-mivoix": {
+   "voisins": [
+    "calais-nord-notre-dame",
+    "normandie-niemen",
+    "petit-courgain-anatole-france",
+    "petit-courgain-mollien",
+    "petit-courgain-voltaire",
+    "rodin",
+    "tournesol"
+   ],
+   "equipements": {
+    "sante": [
+     "Unité de Santé Mentale Georges Cabal"
+    ],
+    "ecoles": [
+     "Collège Martin Luther King",
+     "Lycée Léonard de Vinci",
+     "École Primaire Antoine Parmentier"
+    ],
+    "sport": [
+     "Complexe Icéo",
+     "Complexe Sportif et Culturel Calypso",
+     "Département Staps du Littoral",
+     "Salle Quai de la Moselle",
+     "Stade Courgain Est",
+     "Stade de l'Épopée"
+    ],
+    "superieur": [
+     "Université du Littoral",
+     "École d'Ingénieurs du Littoral"
+    ]
+   }
+  },
+  "petit-courgain-mollien": {
+   "voisins": [
+    "petit-courgain-anatole-france",
+    "petit-courgain-mivoix",
+    "petit-courgain-voltaire"
+   ],
+   "equipements": {}
+  },
+  "petit-courgain-voltaire": {
+   "voisins": [
+    "calais-nord-notre-dame",
+    "hotel-de-ville-lafayette",
+    "petit-courgain-anatole-france",
+    "petit-courgain-mivoix",
+    "petit-courgain-mollien",
+    "petit-pays-michel-ange"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Bossuet",
+     "École Élémentaire Chateaubriand"
+    ]
+   }
+  },
+  "petit-pays-delaroche": {
+   "voisins": [
+    "nouvelle-france",
+    "tournesol",
+    "virval"
+   ],
+   "equipements": {}
+  },
+  "petit-pays-michel-ange": {
+   "voisins": [
+    "crevecur-massena",
+    "hotel-de-ville-lafayette",
+    "petit-courgain-anatole-france",
+    "petit-courgain-voltaire"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Delaroche-Van Dyck"
+    ]
+   }
+  },
+  "pont-du-leu": {
+   "voisins": [
+    "cailloux",
+    "crevecur-curie",
+    "fontinettes-einstein",
+    "virval"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Pauline Kergomard",
+     "École Primaire Sainte-Germaine"
+    ],
+    "sport": [
+     "Salle de Sports Porte de Lille",
+     "Salle du Pont du Leu"
+    ]
+   }
+  },
+  "quartier-vauxhall": {
+   "voisins": [
+    "cailloux",
+    "calais-nord-esplanade",
+    "fontinettes-fleurs",
+    "fort-nieulay-tunis",
+    "fort-nieulay-vauban",
+    "front-de-mer",
+    "hotel-de-ville-lafayette",
+    "van-grutten"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Sophie Berthelot",
+     "École Primaire Sévigné-Vauxhall",
+     "École Primaire du Sacré-Cœur"
+    ],
+    "verts": [
+     "Parc Saint-Pierre"
+    ],
+    "sport": [
+     "Salle Edgar Quinet"
+    ],
+    "superieur": [
+     "École d'Art du Calaisis le Concept"
+    ],
+    "culture": [
+     "Musée Mémoire 39-45"
+    ],
+    "transport": [
+     "Gare de Calais-Ville"
+    ]
+   }
+  },
+  "rodin": {
+   "voisins": [
+    "greuze",
+    "mouchotte",
+    "normandie-niemen",
+    "petit-courgain-anatole-france",
+    "petit-courgain-mivoix",
+    "tournesol"
+   ],
+   "equipements": {
+    "sport": [
+     "Espace Marinot"
+    ],
+    "verts": [
+     "Square Alain Chaussois"
+    ],
+    "culture": [
+     "Le Petit Prince"
+    ]
+   }
+  },
+  "tournesol": {
+   "voisins": [
+    "beau-marais",
+    "greuze",
+    "petit-courgain-anatole-france",
+    "petit-courgain-mivoix",
+    "petit-pays-delaroche",
+    "rodin",
+    "virval"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Lucien Vadez",
+     "Groupe Scolaire Robert Allemand"
+    ],
+    "superieur": [
+     "I.U.T. de Calais"
+    ],
+    "verts": [
+     "Parc Bois Campagne"
+    ],
+    "sport": [
+     "Complexe Vadez"
+    ],
+    "culture": [
+     "Centre Culturel Gérard Philipe"
+    ]
+   }
+  },
+  "van-grutten": {
+   "voisins": [
+    "cailloux",
+    "fontinettes-einstein",
+    "fontinettes-fleurs",
+    "hotel-de-ville-lafayette",
+    "quartier-vauxhall"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Primaire Franklin-Stéphenson"
+    ],
+    "culture": [
+     "Le Grand Théâtre"
+    ]
+   }
+  },
+  "virval": {
+   "voisins": [
+    "beau-marais",
+    "crevecur-curie",
+    "greuze",
+    "nouvelle-france",
+    "petit-pays-delaroche",
+    "pont-du-leu",
+    "tournesol"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Élémentaire du Virval"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "coulogne": {
+   "population": 5438,
+   "recensement": "2023",
+   "voisins": [
+    "calais",
+    "coquelles",
+    "marck"
+   ],
+   "autres_voisins": [
+    "Guînes",
+    "Hames-Boucres",
+    "Les Attaques"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jean Monnet",
+     "Lycée Agricole Saint-Joseph",
+     "École Maternelle du Centre",
+     "École Primaire Roger Macke",
+     "École Primaire Sainte-Anne",
+     "École Élémentaire du Centre"
+    ],
+    "verts": [
+     "Square Arthur Delpierre",
+     "Square du Souvenir"
+    ],
+    "sport": [
+     "Salle Hauts-Champs",
+     "Salle René Demarthe",
+     "Stade Jacques Sery"
+    ],
+    "culture": [
+     "L'Octogone",
+     "Salle Polyvalente Camille Cerf"
+    ]
+   },
+   "mairie_km": 3.9
+  },
+  "coquelles": {
+   "population": 2638,
+   "recensement": "2023",
+   "voisins": [
+    "calais",
+    "coulogne"
+   ],
+   "autres_voisins": [
+    "Bonningues-lès-Calais",
+    "Fréthun",
+    "Hames-Boucres",
+    "Peuplingues",
+    "Sangatte"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Groupe Scolaire Abel Mobailly"
+    ],
+    "verts": [
+     "Parc de la Rouge Cambre",
+     "Square Pierre Matheron"
+    ],
+    "sante": [
+     "Clinique des Deux Caps"
+    ],
+    "sport": [
+     "Stade Astrid et Pierre Crespel"
+    ],
+    "culture": [
+     "Salle Jean-Pierre Poidevin"
+    ],
+    "transport": [
+     "Terminal du Tunnel sous la Manche"
+    ]
+   },
+   "mairie_km": 4.3
+  },
+  "marck": {
+   "population": 10467,
+   "recensement": "2023",
+   "voisins": [
+    "calais",
+    "coulogne"
+   ],
+   "autres_voisins": [
+    "Guemps",
+    "Les Attaques",
+    "Offekerque",
+    "Oye-Plage"
+   ],
+   "equipements": {
+    "sport": [
+     "COSEC de Marck",
+     "Complexe Sportif des Dryades",
+     "Stade Jean-Claude Agneray"
+    ],
+    "ecoles": [
+     "Collège Boris Vian",
+     "École Maternelle du Moulin",
+     "École Primaire de l'Aéroport",
+     "École Primaire des Hautes-Communes",
+     "École Primaire les Hemmes",
+     "École Élémentaire du Moulin"
+    ],
+    "verts": [
+     "Jardin du Beau Pays",
+     "Parc Simone Veil"
+    ],
+    "superieur": [
+     "École Internationale des Techniciens du Tourisme"
+    ]
+   },
+   "mairie_km": 7.2
+  }
+ }
+}
