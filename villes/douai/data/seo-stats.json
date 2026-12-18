@@ -1,0 +1,650 @@
+{
+ "period": "2022-12 – 2025-12",
+ "last_sale": "2025-12-31",
+ "zone": {
+  "maison": {
+   "n": 2331,
+   "dominated": false,
+   "median_ppm": 1530,
+   "p25_ppm": 1200,
+   "p75_ppm": 1880,
+   "median_price": 134000,
+   "median_surface": 87,
+   "years": {
+    "2022": {
+     "n": 79,
+     "median_ppm": 1570
+    },
+    "2023": {
+     "n": 724,
+     "median_ppm": 1540
+    },
+    "2024": {
+     "n": 691,
+     "median_ppm": 1520
+    },
+    "2025": {
+     "n": 837,
+     "median_ppm": 1510
+    }
+   },
+   "median_land": 330,
+   "terrain": {
+    "moins_150": {
+     "n": 287,
+     "median_ppm": 1270,
+     "median_price": 94000
+    },
+    "150_400": {
+     "n": 1010,
+     "median_ppm": 1510,
+     "median_price": 128000
+    },
+    "400_800": {
+     "n": 552,
+     "median_ppm": 1620,
+     "median_price": 151000
+    },
+    "plus_800": {
+     "n": 248,
+     "median_ppm": 1740,
+     "median_price": 187000
+    }
+   }
+  },
+  "appartement": {
+   "n": 751,
+   "dominated": false,
+   "median_ppm": 1530,
+   "p25_ppm": 1200,
+   "p75_ppm": 1920,
+   "median_price": 89000,
+   "median_surface": 60,
+   "years": {
+    "2022": {
+     "n": 36,
+     "median_ppm": 1350
+    },
+    "2023": {
+     "n": 251,
+     "median_ppm": 1550
+    },
+    "2024": {
+     "n": 224,
+     "median_ppm": 1480
+    },
+    "2025": {
+     "n": 240,
+     "median_ppm": 1620
+    }
+   },
+   "share_annexe": 0.85
+  }
+ },
+ "communes": {
+  "59028": {
+   "name": "Auby",
+   "maison": {
+    "n": 156,
+    "dominated": false,
+    "median_ppm": 1360,
+    "p25_ppm": 1140,
+    "p75_ppm": 1690,
+    "median_price": 119000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 51,
+      "median_ppm": 1260
+     },
+     "2024": {
+      "n": 53,
+      "median_ppm": 1390
+     },
+     "2025": {
+      "n": 49,
+      "median_ppm": 1390
+     }
+    },
+    "median_land": 380,
+    "terrain": {
+     "150_400": {
+      "n": 63,
+      "median_ppm": 1410,
+      "median_price": 116000
+     },
+     "400_800": {
+      "n": 46,
+      "median_ppm": 1370,
+      "median_price": 132000
+     },
+     "plus_800": {
+      "n": 18,
+      "median_ppm": 1520,
+      "median_price": 166000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "59156": {
+   "name": "Courchelettes",
+   "maison": {
+    "n": 70,
+    "dominated": false,
+    "median_ppm": 1590,
+    "p25_ppm": 1180,
+    "p75_ppm": 1920,
+    "median_price": 139000,
+    "median_surface": 83,
+    "years": {
+     "2023": {
+      "n": 16,
+      "median_ppm": 1620
+     },
+     "2024": {
+      "n": 23,
+      "median_ppm": 1460
+     },
+     "2025": {
+      "n": 27,
+      "median_ppm": 1700
+     }
+    },
+    "median_land": 340,
+    "terrain": {
+     "150_400": {
+      "n": 29,
+      "median_ppm": 1570,
+      "median_price": 141000
+     },
+     "400_800": {
+      "n": 17,
+      "median_ppm": 1600,
+      "median_price": 134000
+     }
+    }
+   },
+   "appartement": {
+    "n": 17,
+    "dominated": true,
+    "median_ppm": 2140,
+    "p25_ppm": 1980,
+    "p75_ppm": 2470,
+    "median_price": 128000,
+    "median_surface": 60,
+    "years": {},
+    "share_annexe": 1.0
+   }
+  },
+  "59165": {
+   "name": "Cuincy",
+   "maison": {
+    "n": 195,
+    "dominated": false,
+    "median_ppm": 1820,
+    "p25_ppm": 1570,
+    "p75_ppm": 2050,
+    "median_price": 157000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 61,
+      "median_ppm": 1930
+     },
+     "2024": {
+      "n": 58,
+      "median_ppm": 1700
+     },
+     "2025": {
+      "n": 74,
+      "median_ppm": 1830
+     }
+    },
+    "median_land": 350,
+    "terrain": {
+     "150_400": {
+      "n": 101,
+      "median_ppm": 1750,
+      "median_price": 147000
+     },
+     "400_800": {
+      "n": 55,
+      "median_ppm": 1930,
+      "median_price": 172000
+     },
+     "plus_800": {
+      "n": 18,
+      "median_ppm": 1940,
+      "median_price": 191000
+     }
+    }
+   },
+   "appartement": {
+    "n": 2
+   }
+  },
+  "59170": {
+   "name": "Dechy",
+   "maison": {
+    "n": 135,
+    "dominated": false,
+    "median_ppm": 1330,
+    "p25_ppm": 930,
+    "p75_ppm": 1570,
+    "median_price": 105000,
+    "median_surface": 85,
+    "years": {
+     "2023": {
+      "n": 43,
+      "median_ppm": 1350
+     },
+     "2024": {
+      "n": 40,
+      "median_ppm": 1310
+     },
+     "2025": {
+      "n": 46,
+      "median_ppm": 1340
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "moins_150": {
+      "n": 21,
+      "median_ppm": 1260,
+      "median_price": 75000
+     },
+     "150_400": {
+      "n": 71,
+      "median_ppm": 1310,
+      "median_price": 109000
+     },
+     "400_800": {
+      "n": 20,
+      "median_ppm": 1520,
+      "median_price": 143000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  },
+  "59178": {
+   "name": "Douai",
+   "maison": {
+    "n": 702,
+    "dominated": false,
+    "median_ppm": 1550,
+    "p25_ppm": 1200,
+    "p75_ppm": 1920,
+    "median_price": 141000,
+    "median_surface": 89,
+    "years": {
+     "2022": {
+      "n": 28,
+      "median_ppm": 1730
+     },
+     "2023": {
+      "n": 234,
+      "median_ppm": 1550
+     },
+     "2024": {
+      "n": 197,
+      "median_ppm": 1560
+     },
+     "2025": {
+      "n": 243,
+      "median_ppm": 1530
+     }
+    },
+    "median_land": 270,
+    "terrain": {
+     "moins_150": {
+      "n": 133,
+      "median_ppm": 1310,
+      "median_price": 105000
+     },
+     "150_400": {
+      "n": 310,
+      "median_ppm": 1590,
+      "median_price": 143000
+     },
+     "400_800": {
+      "n": 143,
+      "median_ppm": 1600,
+      "median_price": 159000
+     },
+     "plus_800": {
+      "n": 44,
+      "median_ppm": 1790,
+      "median_price": 197000
+     }
+    }
+   },
+   "appartement": {
+    "n": 628,
+    "dominated": false,
+    "median_ppm": 1560,
+    "p25_ppm": 1310,
+    "p75_ppm": 1930,
+    "median_price": 95000,
+    "median_surface": 64,
+    "years": {
+     "2022": {
+      "n": 28,
+      "median_ppm": 1350
+     },
+     "2023": {
+      "n": 203,
+      "median_ppm": 1630
+     },
+     "2024": {
+      "n": 189,
+      "median_ppm": 1500
+     },
+     "2025": {
+      "n": 208,
+      "median_ppm": 1670
+     }
+    },
+    "share_annexe": 0.86
+   }
+  },
+  "59234": {
+   "name": "Flers-en-Escrebieux",
+   "maison": {
+    "n": 114,
+    "dominated": false,
+    "median_ppm": 1570,
+    "p25_ppm": 1320,
+    "p75_ppm": 1990,
+    "median_price": 130000,
+    "median_surface": 86,
+    "years": {
+     "2023": {
+      "n": 39,
+      "median_ppm": 1670
+     },
+     "2024": {
+      "n": 39,
+      "median_ppm": 1480
+     },
+     "2025": {
+      "n": 33,
+      "median_ppm": 1690
+     }
+    },
+    "median_land": 390,
+    "terrain": {
+     "150_400": {
+      "n": 40,
+      "median_ppm": 1500,
+      "median_price": 121000
+     },
+     "400_800": {
+      "n": 28,
+      "median_ppm": 1680,
+      "median_price": 136000
+     },
+     "plus_800": {
+      "n": 21,
+      "median_ppm": 2080,
+      "median_price": 212000
+     }
+    }
+   },
+   "appartement": {
+    "n": 2
+   }
+  },
+  "59329": {
+   "name": "Lambres-lez-Douai",
+   "maison": {
+    "n": 158,
+    "dominated": false,
+    "median_ppm": 1630,
+    "p25_ppm": 1320,
+    "p75_ppm": 1940,
+    "median_price": 140000,
+    "median_surface": 82,
+    "years": {
+     "2023": {
+      "n": 41,
+      "median_ppm": 1880
+     },
+     "2024": {
+      "n": 41,
+      "median_ppm": 1540
+     },
+     "2025": {
+      "n": 71,
+      "median_ppm": 1500
+     }
+    },
+    "median_land": 350,
+    "terrain": {
+     "150_400": {
+      "n": 75,
+      "median_ppm": 1500,
+      "median_price": 120000
+     },
+     "400_800": {
+      "n": 38,
+      "median_ppm": 1720,
+      "median_price": 160000
+     },
+     "plus_800": {
+      "n": 21,
+      "median_ppm": 1640,
+      "median_price": 188000
+     }
+    }
+   },
+   "appartement": {
+    "n": 18,
+    "dominated": false,
+    "median_ppm": 1750,
+    "p25_ppm": 1540,
+    "p75_ppm": 2430,
+    "median_price": 96000,
+    "median_surface": 53,
+    "years": {},
+    "share_annexe": 0.88
+   }
+  },
+  "59334": {
+   "name": "Lauwin-Planque",
+   "maison": {
+    "n": 37,
+    "dominated": false,
+    "median_ppm": 1860,
+    "p25_ppm": 1480,
+    "p75_ppm": 2180,
+    "median_price": 157000,
+    "median_surface": 84,
+    "years": {},
+    "median_land": 390,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 2
+   }
+  },
+  "59509": {
+   "name": "Roost-Warendin",
+   "maison": {
+    "n": 170,
+    "dominated": false,
+    "median_ppm": 1740,
+    "p25_ppm": 1350,
+    "p75_ppm": 2100,
+    "median_price": 160000,
+    "median_surface": 95,
+    "years": {
+     "2023": {
+      "n": 57,
+      "median_ppm": 1690
+     },
+     "2024": {
+      "n": 52,
+      "median_ppm": 1610
+     },
+     "2025": {
+      "n": 52,
+      "median_ppm": 1850
+     }
+    },
+    "median_land": 480,
+    "terrain": {
+     "150_400": {
+      "n": 52,
+      "median_ppm": 1760,
+      "median_price": 166000
+     },
+     "400_800": {
+      "n": 55,
+      "median_ppm": 1630,
+      "median_price": 160000
+     },
+     "plus_800": {
+      "n": 36,
+      "median_ppm": 1820,
+      "median_price": 181000
+     }
+    }
+   },
+   "appartement": {
+    "n": 2
+   }
+  },
+  "59569": {
+   "name": "Sin-le-Noble",
+   "maison": {
+    "n": 416,
+    "dominated": false,
+    "median_ppm": 1420,
+    "p25_ppm": 1140,
+    "p75_ppm": 1740,
+    "median_price": 123000,
+    "median_surface": 86,
+    "years": {
+     "2023": {
+      "n": 121,
+      "median_ppm": 1480
+     },
+     "2024": {
+      "n": 128,
+      "median_ppm": 1410
+     },
+     "2025": {
+      "n": 155,
+      "median_ppm": 1430
+     }
+    },
+    "median_land": 280,
+    "terrain": {
+     "moins_150": {
+      "n": 52,
+      "median_ppm": 1340,
+      "median_price": 93000
+     },
+     "150_400": {
+      "n": 194,
+      "median_ppm": 1400,
+      "median_price": 120000
+     },
+     "400_800": {
+      "n": 89,
+      "median_ppm": 1450,
+      "median_price": 126000
+     },
+     "plus_800": {
+      "n": 39,
+      "median_ppm": 1620,
+      "median_price": 211000
+     }
+    }
+   },
+   "appartement": {
+    "n": 80,
+    "dominated": true,
+    "median_ppm": 520,
+    "p25_ppm": 470,
+    "p75_ppm": 620,
+    "median_price": 27000,
+    "median_surface": 53,
+    "years": {
+     "2023": {
+      "n": 33,
+      "median_ppm": 550
+     },
+     "2024": {
+      "n": 22,
+      "median_ppm": 560
+     },
+     "2025": {
+      "n": 21,
+      "median_ppm": 470
+     }
+    },
+    "share_annexe": 0.7
+   }
+  },
+  "59654": {
+   "name": "Waziers",
+   "maison": {
+    "n": 178,
+    "dominated": false,
+    "median_ppm": 1250,
+    "p25_ppm": 1060,
+    "p75_ppm": 1540,
+    "median_price": 113000,
+    "median_surface": 90,
+    "years": {
+     "2023": {
+      "n": 48,
+      "median_ppm": 1170
+     },
+     "2024": {
+      "n": 46,
+      "median_ppm": 1380
+     },
+     "2025": {
+      "n": 78,
+      "median_ppm": 1280
+     }
+    },
+    "median_land": 300,
+    "terrain": {
+     "moins_150": {
+      "n": 25,
+      "median_ppm": 1050,
+      "median_price": 88000
+     },
+     "150_400": {
+      "n": 69,
+      "median_ppm": 1180,
+      "median_price": 105000
+     },
+     "400_800": {
+      "n": 38,
+      "median_ppm": 1450,
+      "median_price": 141000
+     },
+     "plus_800": {
+      "n": 28,
+      "median_ppm": 1580,
+      "median_price": 180000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0
+   }
+  }
+ }
+}

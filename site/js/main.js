@@ -113,7 +113,7 @@ function render() {
   $('[data-commune-zone]').hidden = !answers.sansRue;
   if (document.activeElement !== form.rue) form.rue.value = answers.rueText ?? '';
   const prefilled = CONFIG.communes.find((c) => c.id === answers.commune);
-  form.rue.placeholder = `ex. rue Saint-Aubert, ${prefilled && !answers.rue ? prefilled.label : 'Arras'}`;
+  form.rue.placeholder = `ex. ${CONFIG.ville.rueExemple}, ${prefilled && !answers.rue ? prefilled.label : CONFIG.ville.label}`;
   $('[data-commune]').value = answers.commune ?? '';
   $('[data-commune-libre]').hidden = answers.commune !== 'autre';
   form.communeLibre.value = answers.communeLibre ?? '';
@@ -226,7 +226,7 @@ async function handleSubmit() {
       .map(({ rue, mois, surface, pieces, prix }) => ({ rue, mois, surface, pieces, prix }))
     : [];
   const known = CONFIG.communes.find((c) => c.id === answers.commune);
-  const place = known ? `à ${known.label}` : 'à Arras et alentours';
+  const place = known ? `à ${known.label}` : `à ${CONFIG.zone.label}`;
   const lead = buildLead(answers, contact, estimate, {
     params,
     token: CONFIG.lead.token,
@@ -393,7 +393,7 @@ function bindStreetSearch() {
     }
     timer = setTimeout(async () => {
       controller = new AbortController();
-      const items = await searchStreets(input.value, { signal: controller.signal });
+      const items = await searchStreets(input.value, { signal: controller.signal, near: CONFIG.ville.centre, departement: CONFIG.ville.departement });
       if (controller.signal.aborted) return;
       show(items);
       if (!items.length) status.textContent = 'Aucune rue trouvée. Vérifiez l\'orthographe, ou choisissez « Je ne trouve pas ma rue ».';

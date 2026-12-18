@@ -1,6 +1,6 @@
-// Contenu propre à chaque commune voisine d'Arras : portrait chiffré (ventes
+// Contenu propre à chaque commune voisine de la ville principale : portrait chiffré (ventes
 // DVF), équipements recensés par l'IGN et communes limitrophes.
-// Données : data/seo-stats.json (scripts/dvf-stats.py) et data/seo-contexte.json
+// Données : villes/<id>/data/seo-stats.json (scripts/dvf-stats.py) et seo-contexte.json
 // (scripts/quartiers-contexte.py). Aucun avis subjectif sur la vie locale.
 
 import {
@@ -9,12 +9,13 @@ import {
 import {
   ordinal, share, andJoin, versus, equipList,
 } from './quartiers.js';
+import { deVille } from './ville.js';
 
 const LABEL = { maison: 'maisons', appartement: 'appartements' };
 const de = (name) => (/^[AEIOUYÉÈÂÎaeiouyéèâî]/.test(name) ? `d'${name}` : `de ${name}`);
 const km = (x) => `${String(x).replace('.', ',')}${NBSP}km`;
 
-/** Rang au prix médian au m² parmi les communes du secteur (Arras comprise) où un prix est publié. */
+/** Rang au prix médian au m² parmi les communes du secteur (ville principale comprise) où un prix est publié. */
 function priceRank(ctx, c, type) {
   const list = ctx.config.communes
     .map((x) => ({ x, p: priceInfo(x, type, ctx) }))
@@ -50,7 +51,7 @@ function portrait(ctx, c, k) {
   if (k?.population) {
     p1.push(`${name} compte ${num(k.population)} habitants (INSEE${k.recensement ? `, recensement ${k.recensement}` : ''}).`);
   }
-  if (k?.mairie_km) p1.push(`Sa mairie est à ${km(k.mairie_km)} de l'hôtel de ville d'Arras, à vol d'oiseau.`);
+  if (k?.mairie_km) p1.push(`Sa mairie est à ${km(k.mairie_km)} de l'hôtel de ville ${deVille(ctx.config.ville)}, à vol d'oiseau.`);
   if (total) {
     const mix = houses / total;
     if (mix === 1) p1.push(`Les ${num(total)} logements vendus de ${period} sont tous des maisons.`);

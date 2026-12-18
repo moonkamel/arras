@@ -9,6 +9,27 @@ const CONFIG = {
     primaryColor: '#1E3A5F',
   },
 
+  // Ville principale du site : nom, code INSEE, département, centre (pour les
+  // suggestions d'adresses), exemple de rue et illustration de l'accueil.
+  // « id » doit être celui de la première commune de « communes ».
+  ville: {
+    id: 'arras',
+    label: 'Arras',
+    insee: '62041',
+    departement: '62',
+    centre: { lat: '50.29', lon: '2.78' },
+    rueExemple: 'rue Saint-Aubert',
+    // Zone des équipements (scripts/quartiers-contexte.py) : sud, ouest, nord, est.
+    bbox: [50.20, 2.64, 50.36, 2.90],
+    illustration: { src: '/img/arras-grand-place.svg?v=12', alt: 'La Grand-Place et le beffroi d\'Arras' },
+    // Phrases propres à la ville (facultatives) : sans elles, une formulation
+    // générale est utilisée.
+    local: {
+      mitoyennete: 'À Arras, où les maisons de ville en bande sont nombreuses, l\'écart se lit surtout dans la taille du terrain.',
+      mitoyenneteDeuxCotes: 'typique des maisons de ville d\'Arras',
+    },
+  },
+
   zone: { label: 'Arras et alentours' },
 
   // Adresse du site (sans « / » final) : liens canoniques, sitemap, partage.

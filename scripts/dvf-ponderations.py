@@ -2,7 +2,7 @@
 
 Usage : python3 scripts/dvf-ponderations.py <dossier des CSV DVF>
 Même dossier que pour scripts/dvf-prix.py. Résultats à reporter dans
-site/config.js, bloc coefficients."""
+villes/<id>/config.js, bloc coefficients."""
 import sys
 
 import numpy as np

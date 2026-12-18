@@ -13,6 +13,7 @@
 const RECIPIENT = 'contact@estimation-arras.fr';
 const SENDER = 'contact@estimation-arras.fr';
 const SITE_URL = 'https://estimation-arras.fr';
+const BRAND = 'Estimation Arras';
 const EVENTS = ['visite', 's2', 's3', 's4', 's5', 's6', 'envoi'];
 const LABELS = ['visite' => 'Visites', 's2' => 'Étape 2', 's3' => 'Étape 3', 's4' => 'Étape 4', 's5' => 'Étape 5', 's6' => 'Étape 6', 'envoi' => 'Demandes'];
 const SOURCES = ['facebook' => 'Facebook / Instagram', 'autre' => 'Autres'];
@@ -73,12 +74,12 @@ if ($key === '' || $given === '' || !hash_equals($key, $given)) {
         $sentFile = $dir . '/stats-cle-envoi.txt';
         if (!is_file($sentFile) || filemtime($sentFile) < time() - 3600) {
             touch($sentFile);
-            $subject = 'Lien du tableau de suivi — Estimation Arras';
+            $subject = 'Lien du tableau de suivi — ' . BRAND;
             $body = "Voici le lien privé du tableau de suivi des étapes du formulaire :\r\n\r\n"
                 . SITE_URL . '/stats.php?cle=' . $key . "\r\n\r\n"
                 . "Gardez-le pour vous : il donne accès aux chiffres de fréquentation (aucune donnée personnelle).\r\n"
                 . "Pour changer de lien, supprimez le fichier leads/stats-cle.txt sur l'hébergement, puis rouvrez " . SITE_URL . "/stats.php.";
-            $headers = ['From: Estimation Arras <' . SENDER . '>', 'MIME-Version: 1.0',
+            $headers = ['From: ' . BRAND . ' <' . SENDER . '>', 'MIME-Version: 1.0',
                 'Content-Type: text/plain; charset=UTF-8', 'Content-Transfer-Encoding: 8bit'];
             $log = getenv('LEAD_MAIL_LOG');
             if ($log) {
@@ -126,7 +127,7 @@ $body = $table('Toutes sources', null);
 foreach (SOURCES as $id => $label) $body .= $table($label, $id);
 ?><!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi du formulaire — Estimation Arras</title>
+<title>Suivi du formulaire — <?= htmlspecialchars(BRAND) ?></title>
 <style>
 body{font-family:system-ui,sans-serif;margin:16px;color:#1A2433}h1{font-size:20px}h2{font-size:16px;margin-top:24px}
 table{border-collapse:collapse;font-size:14px;display:block;overflow-x:auto}th,td{border:1px solid #E6EAF0;padding:6px 8px;text-align:right;white-space:nowrap}

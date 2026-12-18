@@ -73,12 +73,17 @@ def main(folder):
         'period': f"{(last.to_period('M') - MONTHS)} – {last.to_period('M')}",
         'cells': cells,
     }
-    OUT.parent.mkdir(exist_ok=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(',', ':')))
     print(f'{len(cells)} carreaux écrits dans {OUT} ({OUT.stat().st_size // 1024} Ko)')
 
 
 if __name__ == '__main__':
+    from ville_conf import from_argv
+    _v = from_argv(sys.argv)
+    OUT = _v['public_dir'] / 'data' / 'voisinage.json'
+    LAT0 = _v['lat0']
+    KX = math.cos(math.radians(LAT0)) * 111.32
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     main(sys.argv[1])

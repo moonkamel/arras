@@ -11,13 +11,17 @@ sous 24 h.
 | Dossier / fichier | Rôle |
 |---|---|
 | `site/` | Le site publié (HTML, CSS, JS, police Inter hébergée sur place) |
-| `site/config.js` | **Le seul fichier à modifier** : nom, prix, réception des leads, Pixel, mentions légales |
+| `villes/<id>/` | **Une ville** : `config.js` (nom, prix, réception des leads, Pixel, mentions légales), `data/` (statistiques DVF des pages), `public/` (fichiers publiés tels quels) |
+| `modele/` | Accueil, pages légales et `.htaccess`, communs à toutes les villes (`{{…}}` remplacés à la construction) |
+| `site/config.js` | Copie de `villes/arras/config.js` (générée : ne pas modifier ici) |
 | `site/lead.php` | Reçoit les demandes sur l'hébergement OVH : e-mail + `leads.csv`, e-mail de confirmation au visiteur |
 | `site/stats.php` | Compteur anonyme des étapes du formulaire et tableau de suivi |
 | `apps-script/` | Alternative non utilisée : réception par Google Sheets ([guide](apps-script/GUIDE.md)) |
+| `scripts/nouvelle-ville.py` | Crée le site d'une nouvelle ville de A à Z (voir « Nouvelle ville ») |
+| `scripts/build-ville.js` | Construit le site d'une ville (`dist/<id>/`) |
 | `scripts/dvf-prix.py` | Recalcule les prix au m² à partir des ventes DVF |
 | `scripts/dvf-voisinage.py` | Recalcule les prix du voisinage (`site/data/voisinage.json`) |
-| `scripts/dvf-quartiers.py` | Prix par quartier d'Arras (zones IRIS de l'INSEE) et par rue (`data/seo-quartiers.json`) |
+| `scripts/dvf-quartiers.py` | Prix par quartier (zones IRIS de l'INSEE) et par rue (`villes/<id>/data/seo-quartiers.json`) |
 | `scripts/dvf-ventes.py` | Ventes récentes une à une (`site/data/ventes.json`) : comparables et « ventes près de chez vous » |
 | `tests/` | Tests automatiques |
 
@@ -26,8 +30,8 @@ sous 24 h.
 1. **Leads** : `site/lead.php` envoie chaque demande à `RECIPIENT` et l'ajoute à
    `leads.csv`, rangé **à côté** du dossier `www` (dossier `leads/`, invisible
    depuis le web ; à télécharger par FileZilla et ouvrir avec Excel). Son
-   `TOKEN` doit rester identique à `lead.token` dans `site/config.js`.
-2. **Mentions légales** : dans `site/config.js`, bloc `publisher`, renseignez au
+   `TOKEN`, l'adresse et le nom du site sont recopiés depuis la configuration de la ville à la construction.
+2. **Mentions légales** : dans `villes/arras/config.js`, bloc `publisher`, renseignez au
    minimum `name` et `email`. Ajoutez `structure`, `siren` et `address` si vous
    créez une micro-entreprise.
 3. **Pixel Meta** : copiez l'identifiant du Pixel (Meta Events Manager) dans
@@ -57,21 +61,53 @@ Les prix au m² sont des médianes des ventes réelles (base publique DVF) des
 
 1. Téléchargez, pour chaque commune et chaque année, le fichier
    `https://files.data.gouv.fr/geo-dvf/latest/csv/<année>/communes/62/<code INSEE>.csv`
-   dans un dossier, sous le nom `<année>-<code INSEE>.csv` (codes dans `site/config.js`).
+   dans un dossier, sous le nom `<année>-<code INSEE>.csv` (codes dans `villes/arras/config.js`).
 2. Lancez `python3 scripts/dvf-prix.py <dossier>`.
-3. Reportez les valeurs affichées dans `prices` et `priceSource` de `site/config.js`.
+3. Reportez les valeurs affichées dans `prices` et `priceSource` de `villes/arras/config.js`.
    Puis `python3 scripts/dvf-voisinage.py <dossier>` et
    `python3 scripts/dvf-ventes.py <dossier>` (même dossier) pour les prix du
    voisinage et les ventes comparables (`site/data/`).
-4. Régénérez les pages de prix : `python3 scripts/dvf-stats.py <dossier> > data/seo-stats.json`,
-   `python3 scripts/dvf-quartiers.py <dossier> > data/seo-quartiers.json` (quartiers et rues d'Arras),
-   changez `contentUpdated` dans `site/config.js`, puis `npm run build:seo`.
+4. Régénérez les pages de prix : `python3 scripts/dvf-stats.py <dossier> > villes/arras/data/seo-stats.json`,
+   `python3 scripts/dvf-quartiers.py <dossier> > villes/arras/data/seo-quartiers.json` (quartiers et rues d'Arras),
+   changez `contentUpdated` dans `villes/arras/config.js`, puis `npm run build:seo`.
+
+Pour une autre ville, ajoutez `--ville <id>` à chaque script Python (ou relancez
+simplement `scripts/nouvelle-ville.py`, qui refait tout).
 
 Règles du calcul : ventes d'une seule maison ou d'un seul appartement, surface
 ≥ 15 m², valeurs extrêmes écartées (5 % les plus basses et les plus hautes). Si
 une commune a moins de 15 ventes pour un type de bien, ou si une seule rue
 (souvent un programme neuf) représente plus de 40 % de ses ventes, la valeur
 de toute la zone est utilisée.
+
+## Nouvelle ville
+
+Le site est un modèle : chaque ville a son dossier `villes/<id>/`, et une
+commande crée tout, à partir des seules données publiques.
+
+```bash
+python3 scripts/nouvelle-ville.py --insee 59178 --domaine estimation-douai.fr
+```
+
+1. Ville et communes voisines : IGN BD TOPO (même département, à moins de 7 km,
+   au moins 1 500 habitants, les 10 plus proches ; réglables : `--rayon`,
+   `--max`, `--pop-min`).
+2. Ventes DVF des 5 dernières années (gardées dans `.cache/dvf/<id>/`).
+3. Prix au m² → `villes/<id>/config.js` (réécrit seulement avec `--force`).
+4. Quartiers : zones IRIS (au moins 4, sinon pas de pages quartiers).
+5. Statistiques des pages, prix du voisinage, ventes comparables, équipements.
+6. Construction du site dans `dist/<id>/` (non versionné) :
+   `node scripts/build-ville.js <id>`.
+
+Avant la mise en ligne : remplir `publisher.name`
+(`node scripts/check-launch.js <id>` le vérifie), relire les prix, ajouter si
+on le souhaite une image d'accueil et des phrases locales (`ville.illustration`,
+`ville.local`) et une image de partage `villes/<id>/public/og.png`. Les
+pondérations sont celles mesurées à Arras.
+
+Arras est la ville d'origine : `npm run build:seo` la construit dans `site/`,
+qui garde le CSS, le JS, les polices et le PHP communs. Un test vérifie que
+`site/` correspond exactement à ce que produit le modèle.
 
 ## Pondérations de l'estimation
 
@@ -80,7 +116,7 @@ Nationale ; sans le numéro). On prend le prix médian au m² des ventes à moin
 500 m (grille de carreaux de 200 m, au moins 12 ventes, aucune rue à plus de
 40 % des ventes), mélangé au prix de la commune :
 `(n × médian local + 20 × prix commune) / (n + 20)`, borné entre 0,75 et
-1,3 × prix commune (bloc `voisinage` de `site/config.js`). Rue introuvable,
+1,3 × prix commune (bloc `voisinage` de `villes/arras/config.js`). Rue introuvable,
 trop peu de ventes ou service d'adresses injoignable : prix de la commune.
 Sur les ventes 2022-2025, l'écart médian entre prix réel et estimation passe de
 17,2 % à 16,7 % (maisons) et de 15,7 % à 15,4 % (appartements).
@@ -88,12 +124,12 @@ Sur les ventes 2022-2025, l'écart médian entre prix réel et estimation passe 
 **Ventes comparables (appartements).** Les appartements vendus à moins de
 1,2 km, de surface proche (± 35 %), les 15 plus proches (au moins 5) : leur
 prix au m² médian, ramené à la surface et à l'annexe du bien, est mélangé au
-prix ci-dessus avec un poids de 6 (bloc `comparables` de `site/config.js`).
+prix ci-dessus avec un poids de 6 (bloc `comparables` de `villes/arras/config.js`).
 Écart médian 14,8 % → 13,3 % sur les ventes 2022-2025. Testé aussi pour les
 maisons : aucun gain (15,9 % → 16,2 %), donc non utilisé.
 
 Prix de départ × surface, multiplié par une pondération pour chaque réponse
-(bloc `coefficients` de `site/config.js`), puis fourchette de ±10 %.
+(bloc `coefficients` de `villes/arras/config.js`), puis fourchette de ±10 %.
 
 | Critère | Valeurs | Origine |
 |---|---|---|
@@ -120,7 +156,7 @@ de ±10 %. L'écart restant vient surtout de ce que le formulaire ne voit pas
 
 13 pages `prix-immobilier-arras-<quartier>.html` et `prix-m2-rues-arras.html`,
 générées par `npm run build:seo`. Quartiers : zones IRIS de l'INSEE
-(`data/iris-arras.geojson`, IGN Géoplateforme, Licence Ouverte), zones
+(`villes/arras/data/iris.geojson`, IGN Géoplateforme, Licence Ouverte), zones
 numérotées d'un même quartier regroupées. Médiane publiée à partir de 15 ventes
 par quartier (et pas si une seule rue concentre plus de 40 % des ventes), de 10
 ventes par rue. Aucune vente une à une sur ces pages : elles sont indexées, ce
@@ -149,8 +185,8 @@ Réponse à cet e-mail → adresse de contact du site.
 
 ## Référencement (SEO)
 
-Pages générées par `npm run build:seo` à partir de `site/config.js` et
-`data/seo-stats.json` (ne pas les modifier à la main) :
+Pages générées par `npm run build:seo` à partir de `villes/arras/config.js` et
+`villes/arras/data/` (ne pas les modifier à la main) :
 
 - `prix-immobilier-<commune>.html` : prix au m² par commune (maisons, appartements,
   terrain, évolution), avec un lien vers l'estimation pré-remplie (`/?commune=…`) ;
@@ -186,7 +222,7 @@ npm run check
 
 ## Checklist de lancement
 
-- [ ] Prix au m² relus et validés (`site/config.js`, bloc `prices`).
+- [ ] Prix au m² relus et validés (`villes/arras/config.js`, bloc `prices`).
 - [ ] Mentions légales remplies (`publisher.name`, `publisher.email` au minimum) et relues.
 - [ ] `lead.php` déposé avec le reste du site.
 - [ ] Test avec un vrai lead : e-mail reçu **et** ligne dans `leads/leads.csv`.

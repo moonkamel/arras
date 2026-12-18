@@ -10,6 +10,8 @@ const RECIPIENT = 'contact@estimation-arras.fr';
 const SENDER = 'contact@estimation-arras.fr';
 const SITE = 'estimation-arras.fr';
 const TOKEN = 'arras-W2yZdmZ'; // identique à lead.token dans config.js
+const BRAND = 'Estimation Arras';
+const SITE_SALT = 'estimation-arras|'; // sel des empreintes anti-abus (propre à chaque site)
 const MIN_ELAPSED_MS = 4000;
 // Limites anti-abus (le jeton et le délai sont visibles par tous : seule la
 // vérification côté serveur protège réellement l'adresse d'envoi).
@@ -72,7 +74,7 @@ if (!(is_numeric($low) && is_numeric($high) && $low >= MIN_PRICE && $high <= MAX
 $dir = getenv('LEADS_DIR') ?: dirname(__DIR__) . '/leads';
 if (!is_dir($dir)) @mkdir($dir, 0700, true);
 $now = time();
-$hash = function ($v) { return substr(hash('sha256', 'estimation-arras|' . strtolower(trim($v))), 0, 24); };
+$hash = function ($v) { return substr(hash('sha256', SITE_SALT . strtolower(trim($v))), 0, 24); };
 // Derrière un CDN, tous les visiteurs partagent l'IP du CDN : on tient aussi compte
 // de l'adresse d'origine transmise, pour ne jamais bloquer de vrais visiteurs.
 $ipKey = $hash(($_SERVER['REMOTE_ADDR'] ?? '') . '|' . trim(explode(',', (string) ($_SERVER['HTTP_X_FORWARDED_FOR'] ?? ''))[0]));
@@ -195,7 +197,7 @@ $lines = [
     'À rappeler sous 24 h.',
 ];
 $headers = [
-    'From: Estimation Arras <' . SENDER . '>',
+    'From: ' . BRAND . ' <' . SENDER . '>',
     'MIME-Version: 1.0',
     'Content-Type: text/plain; charset=UTF-8',
     'Content-Transfer-Encoding: 8bit',
@@ -238,11 +240,11 @@ if ($sendConfirm && filter_var($email, FILTER_VALIDATE_EMAIL)) {
         '',
         'Vous n\'êtes pas à l\'origine de cette demande, ou vous souhaitez que vos données soient supprimées ? Répondez simplement à cet e-mail.',
         '',
-        'Estimation Arras',
+        BRAND,
         SITE,
     ];
-    $send($email, 'Votre estimation immobilière — Estimation Arras', implode("\r\n", $confirmation), [
-        'From: Estimation Arras <' . SENDER . '>',
+    $send($email, 'Votre estimation immobilière — ' . BRAND, implode("\r\n", $confirmation), [
+        'From: ' . BRAND . ' <' . SENDER . '>',
         'Reply-To: ' . RECIPIENT,
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',

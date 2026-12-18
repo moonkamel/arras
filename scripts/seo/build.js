@@ -5,6 +5,7 @@
 import { articles } from './articles.js';
 import { quartierPages, quartiersSection } from './quartiers.js';
 import { communeContext } from './communes.js';
+import { aVille, deVille, villePaths } from './ville.js';
 
 export const NBSP = ' ';
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
@@ -71,7 +72,7 @@ ${ld}</head>
   <header class="site-header">
     <a class="brand" href="/">
       <svg class="brand-mark" width="23" height="30" viewBox="0 0 200 260" aria-hidden="true"><path fill="#1E3A5F" d="M76 44V57H54V79H32V101H12V138C12 182 62 208 100 254C138 208 188 182 188 138V101H168V79H146V57H124V44H108V73H130V95H152V117H172V138C172 164 132 184 100 214C68 184 28 164 28 138V117H48V95H70V73H92V44Z"/><path fill="#C9A227" d="M100 6L122 30H110L100 19L90 30H78Z"/></svg>
-      <span class="brand-name">Estimation <b>Arras</b></span>
+      <span class="brand-name">Estimation <b>${esc(config.ville.label)}</b></span>
     </a>
     <a class="header-cta" href="/">Estimer mon bien</a>
   </header>
@@ -82,15 +83,23 @@ ${ld}</head>
 ${body}
   </main>
   <footer class="site-footer">
-    <a href="/prix-immobilier-arras.html">Prix par commune</a>
-    <a href="/prix-m2-rues-arras.html">Prix par quartier et par rue</a>
-    <a href="/evolution-prix-immobilier-arras.html">Évolution des prix</a>
-    <a href="/mentions-legales.html">Mentions légales</a>
+${footerLinks(config)}    <a href="/mentions-legales.html">Mentions légales</a>
     <a href="/confidentialite.html">Confidentialité</a>
   </footer>
 </body>
 </html>
 `;
+}
+
+// Liens du pied de page vers les pages de la ville principale (celles qui existent).
+function footerLinks(config) {
+  const P = villePaths(config.ville);
+  const has = config.pages ?? {};
+  return [
+    `    <a href="/${P.commune}">Prix par commune</a>\n`,
+    has.quartiers ? `    <a href="/${P.rues}">Prix par quartier et par rue</a>\n` : '',
+    has.tendance ? `    <a href="/${P.evolution}">Évolution des prix</a>\n` : '',
+  ].join('');
 }
 
 export const breadcrumb = (config, path, name) => ({
@@ -136,11 +145,11 @@ function typeSection(c, type, ctx) {
   const title = `    <h2>Prix des ${label} à ${esc(c.label)}</h2>`;
   if (p.kind === 'rare') {
     return `${title}
-    <p>Pas assez de ${type === 'appartement' ? "ventes d'appartements" : 'ventes de maisons'} à ${esc(c.label)} sur la période (${p.n}) pour publier un prix fiable. L'estimation utilise la référence du secteur d'Arras&nbsp;: ${formatPpm(p.zone)}.</p>`;
+    <p>Pas assez de ${type === 'appartement' ? "ventes d'appartements" : 'ventes de maisons'} à ${esc(c.label)} sur la période (${p.n}) pour publier un prix fiable. L'estimation utilise la référence du secteur ${deVille(ctx.config.ville)}&nbsp;: ${formatPpm(p.zone)}.</p>`;
   }
   if (p.kind === 'neuf') {
     return `${title}
-    <p>Les ${p.n} ventes d'${type === 'appartement' ? 'appartements' : 'maisons'} de la période sont dominées par un programme neuf, dont les prix ne reflètent pas le marché de l'ancien. L'estimation utilise donc la référence du secteur d'Arras&nbsp;: ${formatPpm(p.zone)}.</p>`;
+    <p>Les ${p.n} ventes d'${type === 'appartement' ? 'appartements' : 'maisons'} de la période sont dominées par un programme neuf, dont les prix ne reflètent pas le marché de l'ancien. L'estimation utilise donc la référence du secteur ${deVille(ctx.config.ville)}&nbsp;: ${formatPpm(p.zone)}.</p>`;
   }
   const s = p.s;
   const parts = [`${title}
@@ -182,10 +191,12 @@ function communePage(c, ctx) {
   const path = communePath(c);
   const m = priceInfo(c, 'maison', ctx);
   const a = priceInfo(c, 'appartement', ctx);
-  const isArras = c.id === 'arras';
+  const v = config.ville;
+  const P = villePaths(v);
+  const isVille = c.id === v.id;
   const total = (m.n ?? 0) + (a.n ?? 0);
   const head = [m.kind === 'local' ? `maisons ${formatPpm(m.price)}` : null, a.kind === 'local' ? `appartements ${formatPpm(a.price)}` : null].filter(Boolean).join(', ');
-  const h1 = `Prix immobilier à ${c.label} : prix au m² ${isArras ? 'et par quartier' : 'des maisons et appartements'}`;
+  const h1 = `Prix immobilier à ${c.label} : prix au m² ${isVille ? 'et par quartier' : 'des maisons et appartements'}`;
   const title = `Prix m² ${c.label} (${c.insee.slice(0, 2)}) : ventes réelles ${ctx.years} | ${config.brand.name}`;
   const description = `Prix au m² à ${c.label}${head ? ` : ${head}` : ''}. Médianes calculées sur ${num(total)} ventes réelles (DVF), terrain, évolution et estimation gratuite.`;
   const k = config.coefficients;
@@ -195,17 +206,17 @@ function communePage(c, ctx) {
       <div class="kpi"><span class="kpi-label">Maison</span><span class="kpi-value">${m.kind === 'local' ? formatPpm(m.price) : '—'}</span></div>
       <div class="kpi"><span class="kpi-label">Appartement</span><span class="kpi-value">${a.kind === 'local' ? formatPpm(a.price) : '—'}</span></div>
     </div>`,
-    isArras ? '' : communeContext(ctx, c).portrait,
+    isVille ? '' : communeContext(ctx, c).portrait,
     typeSection(c, 'maison', ctx),
     cta(c, `Votre bien à ${c.label} vaut-il plus ou moins que la médiane ?`),
     typeSection(c, 'appartement', ctx),
-    isArras && ctx.quartiers ? quartiersSection(ctx) : '',
+    isVille && ctx.quartiers ? quartiersSection(ctx) : '',
     `    <h2>Ce qui fait varier le prix d'un bien à ${esc(c.label)}</h2>
-    <p>À quartier égal, les ventes du secteur montrent que le prix au m² baisse avec la surface (une maison de plus de 160${NBSP}m² se vend environ ${pct(1 - k.surface.maison.at(-1).coef)} moins cher au m² que la moyenne) et monte avec le terrain (jusqu'à ${pct(k.maison.terrain.plus_1500 - 1)} au-delà de 1${NBSP}500${NBSP}m²). La mitoyenneté, l'étiquette énergie et l'état comptent aussi&nbsp;: voir <a href="/maison-mitoyenne-prix.html">l'impact de la mitoyenneté sur le prix</a> et <a href="/vendre-maison-dpe-f-g-arras.html">la décote d'une maison classée F ou G</a>.</p>`,
-    isArras && ctx.tendance ? `    <p>Comment ces prix ont-ils évolué depuis ${ctx.tendance.years[0]}&nbsp;? <a href="/evolution-prix-immobilier-arras.html">Évolution des prix à Arras, année par année</a>.</p>` : '',
-    isArras ? '' : communeContext(ctx, c).vivre,
-    isArras ? '' : communeContext(ctx, c).voisines,
-    `    <h2>${isArras ? 'Prix dans les communes autour d\'Arras' : 'Prix dans les autres communes du secteur'}</h2>`,
+    <p>À quartier égal, les ventes du secteur montrent que le prix au m² baisse avec la surface (une maison de plus de 160${NBSP}m² se vend environ ${pct(1 - k.surface.maison.at(-1).coef)} moins cher au m² que la moyenne) et monte avec le terrain (jusqu'à ${pct(k.maison.terrain.plus_1500 - 1)} au-delà de 1${NBSP}500${NBSP}m²). La mitoyenneté, l'étiquette énergie et l'état comptent aussi&nbsp;: voir <a href="/maison-mitoyenne-prix.html">l'impact de la mitoyenneté sur le prix</a> et <a href="/${P.dpe}">la décote d'une maison classée F ou G</a>.</p>`,
+    isVille && ctx.tendance ? `    <p>Comment ces prix ont-ils évolué depuis ${ctx.tendance.years[0]}&nbsp;? <a href="/${P.evolution}">Évolution des prix ${aVille(v)}, année par année</a>.</p>` : '',
+    isVille ? '' : communeContext(ctx, c).vivre,
+    isVille ? '' : communeContext(ctx, c).voisines,
+    `    <h2>${isVille ? `Prix dans les communes autour ${deVille(v)}` : 'Prix dans les autres communes du secteur'}</h2>`,
     communesTable(ctx, c.id),
     `    <h2>D'où viennent ces chiffres&nbsp;?</h2>
     <p>Base DVF (Demandes de valeurs foncières), publiée par l'administration fiscale sous Licence Ouverte. Seules les ventes d'une maison ou d'un appartement seul sont retenues&nbsp;; les 5${NBSP}% de prix au m² les plus bas et les plus hauts sont écartés. En dessous de ${MIN_SALES} ventes, aucun prix local n'est publié. Ces médianes décrivent le marché&nbsp;: la valeur d'un bien précis dépend de sa rue, de son état et de ses prestations. <a href="/estimation-immobiliere-deroulement.html">Comment se passe une estimation&nbsp;?</a></p>`,
@@ -221,7 +232,7 @@ const moisAnnee = (ym) => { const [y, m] = ym.split('-'); return `${MOIS[Number(
 function proof({ config, stats }) {
   const total = Object.values(stats.communes).reduce((s, c) => s + (c.maison?.n ?? 0) + (c.appartement?.n ?? 0), 0);
   const [a, b] = config.priceSource.period.match(/\d{4}-\d{2}/g);
-  return `<strong>${num(total)} ventes réelles</strong> analysées à Arras et alentours, de ${moisAnnee(a)} à ${moisAnnee(b)}`;
+  return `<strong>${num(total)} ventes réelles</strong> analysées ${aVille(config.ville)} et alentours, de ${moisAnnee(a)} à ${moisAnnee(b)}`;
 }
 
 // --- Assemblage --------------------------------------------------------------
@@ -239,7 +250,9 @@ ${urls}
  * @param {{config:object, stats:object, indexHtml:string}} input
  * @returns {Record<string,string>} chemin (relatif à site/) → contenu
  */
-export function buildSite({ config, stats, quartiers = null, tendance = null, contexte = null, indexHtml }) {
+export function buildSite({ config: baseConfig, stats, quartiers = null, tendance = null, contexte = null, indexHtml }) {
+  // Pages facultatives : quartiers (zones IRIS) et évolution (données annuelles).
+  const config = { ...baseConfig, pages: { quartiers: Boolean(quartiers), tendance: Boolean(tendance) } };
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
   const ctx = { config, stats, quartiers, tendance, contexte, years, updated: config.contentUpdated.label };

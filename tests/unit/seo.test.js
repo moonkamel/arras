@@ -4,11 +4,11 @@ import { readFileSync, existsSync } from 'node:fs';
 import CONFIG from '../../site/config.js';
 import { buildSite, communePath, formatPpm } from '../../scripts/seo/build.js';
 
-const stats = JSON.parse(readFileSync(new URL('../../data/seo-stats.json', import.meta.url), 'utf8'));
-const quartiers = JSON.parse(readFileSync(new URL('../../data/seo-quartiers.json', import.meta.url), 'utf8'));
+const stats = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-stats.json', import.meta.url), 'utf8'));
+const quartiers = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-quartiers.json', import.meta.url), 'utf8'));
 const indexHtml = readFileSync(new URL('../../site/index.html', import.meta.url), 'utf8');
-const tendance = JSON.parse(readFileSync(new URL('../../data/seo-tendance.json', import.meta.url), 'utf8'));
-const contexte = JSON.parse(readFileSync(new URL('../../data/seo-contexte.json', import.meta.url), 'utf8'));
+const tendance = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-tendance.json', import.meta.url), 'utf8'));
+const contexte = JSON.parse(readFileSync(new URL('../../villes/arras/data/seo-contexte.json', import.meta.url), 'utf8'));
 const files = buildSite({ config: CONFIG, stats, quartiers, tendance, contexte, indexHtml });
 const SITE = new URL('../../site/', import.meta.url);
 
@@ -158,7 +158,7 @@ test('article tendance : médianes annuelles tirées des données, sans prédict
   const html = files['evolution-prix-immobilier-arras.html'];
   assert.ok(html, 'page générée');
   for (const t of ['maison', 'appartement']) {
-    for (const r of tendance.arras[t]) assert.ok(html.includes(formatPpm(r.median_ppm)), `${t} ${r.year}`);
+    for (const r of tendance.ville[t]) assert.ok(html.includes(formatPpm(r.median_ppm)), `${t} ${r.year}`);
   }
   assert.match(html, /<h1>[^<]*2027/);
   assert.match(html, /personne ne peut/i);
@@ -168,7 +168,7 @@ test('article tendance : médianes annuelles tirées des données, sans prédict
 
 test('article tendance : le texte suit les chiffres (hausse, baisse ou stabilité)', () => {
   const t = structuredClone(tendance);
-  t.arras.maison = [{ year: 2021, n: 100, median_ppm: 2000 }, { year: 2022, n: 100, median_ppm: 1600 }];
+  t.ville.maison = [{ year: 2021, n: 100, median_ppm: 2000 }, { year: 2022, n: 100, median_ppm: 1600 }];
   const html = buildWith(t)['evolution-prix-immobilier-arras.html'];
   assert.match(html, /baisse de 20/);
 });

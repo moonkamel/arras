@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Statistiques DVF par quartier d'Arras et par rue, pour les pages
-« Prix immobilier quartier … » et « Prix au m² par rue à Arras ».
+"""Statistiques DVF par quartier de la ville principale et par rue, pour les pages
+« Prix immobilier quartier … » et « Prix au m² par rue ».
 
-Usage : python3 scripts/dvf-quartiers.py <dossier des CSV DVF> > data/seo-quartiers.json
+Usage : python3 scripts/dvf-quartiers.py <dossier des CSV DVF> [--ville <id>] > villes/<id>/data/seo-quartiers.json
 Puis : node scripts/build-seo.js
 
-Quartiers : zones IRIS de l'INSEE (data/iris-arras.geojson, IGN Géoplateforme,
+Quartiers : zones IRIS de l'INSEE (villes/<id>/data/iris.geojson, IGN Géoplateforme,
 Licence Ouverte), les zones numérotées d'un même quartier étant regroupées
 (« Saint-Pol 1 » et « Saint-Pol 2 » → « Saint-Pol »).
 Seules des statistiques agrégées sont publiées (médianes), jamais de vente une
@@ -40,8 +40,8 @@ ventes = _module('dvf_ventes', 'dvf-ventes.py')
 MONTHS = stats.MONTHS
 MIN_SALES = stats.MIN_SALES     # médiane d'un quartier publiée à partir de 15 ventes
 MIN_STREET = 10                 # médiane d'une rue publiée à partir de 10 ventes
-ARRAS = '62041'
-IRIS = HERE.parent / 'data' / 'iris-arras.geojson'
+INSEE = '62041'  # remplacés par --ville
+IRIS = HERE.parent / 'villes' / 'arras' / 'data' / 'iris.geojson'
 LAT0 = 50.29
 KX = math.cos(math.radians(LAT0)) * 111.32
 KY = 110.57
@@ -98,7 +98,7 @@ def main(folder):
     df = load(folder)
     last = df.date.max()
     start = (last.to_period('M') - MONTHS).to_timestamp()
-    df = df[(df.date >= start) & (df.insee == ARRAS) & np.isfinite(df.lat) & np.isfinite(df.lon)].copy()
+    df = df[(df.date >= start) & (df.insee == INSEE) & np.isfinite(df.lat) & np.isfinite(df.lon)].copy()
     df['rue'] = [ventes.street_label(v) for v in df.voie]
     full_years = [y for y in range(start.year, last.year + 1)
                   if df.date.min() <= np.datetime64(f'{y}-01-31') and last >= np.datetime64(f'{y}-12-01')]
@@ -112,7 +112,7 @@ def main(folder):
 
     out = {
         'period': f'{start:%Y-%m} – {last:%Y-%m}',
-        'arras': {t: stats.type_stats(df[df.type == t], t) for t in ('maison', 'appartement')},
+        'ville': {t: stats.type_stats(df[df.type == t], t) for t in ('maison', 'appartement')},
         'quartiers': [],
         'rues': {},
         'map': svg_paths(rings),
@@ -147,6 +147,10 @@ def main(folder):
 
 
 if __name__ == '__main__':
+    from ville_conf import from_argv
+    _v = from_argv(sys.argv)
+    INSEE, IRIS, LAT0 = _v['insee'], _v['data_dir'] / 'iris.geojson', _v['lat0']
+    KX = math.cos(math.radians(LAT0)) * 111.32
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     main(sys.argv[1])

@@ -1,8 +1,9 @@
 // Guides publiés avec les pages de prix. Les chiffres viennent de la
-// configuration (pondérations DVF) ou des données DVF (data/seo-tendance.json) :
+// configuration (pondérations DVF) ou des données DVF (villes/<id>/data/seo-tendance.json) :
 // rien n'est saisi à la main ici, sauf les chiffres nationaux cités avec leur source.
 
 import { formatPpm, num } from './build.js';
+import { aVille, deVille, villePaths } from './ville.js';
 
 const NBSP = ' ';
 const pct = (x) => `${Math.round(Math.abs(x) * 100)}${NBSP}%`;
@@ -13,20 +14,22 @@ const cta = (text) => `    <div class="cta">
     </div>`;
 
 function mitoyennete({ config }) {
+  const v = config.ville;
+  const loc = v.local ?? {};
   const k = config.coefficients;
   const t = k.maison.terrain;
   const m = k.maison.mitoyennete;
   return {
     path: 'maison-mitoyenne-prix.html',
-    h1: 'Maison mitoyenne à Arras : quel impact sur le prix ?',
-    title: `Maison mitoyenne : quelle décote sur le prix à Arras ? | ${config.brand.name}`,
-    description: 'Mitoyenne d\'un côté, des deux côtés ou individuelle : ce que la mitoyenneté et la taille du terrain changent au prix d\'une maison à Arras, chiffres DVF à l\'appui.',
-    body: `    <p class="lead">Une maison mitoyenne se vend en général moins cher qu'une maison individuelle de même surface. À Arras, où les maisons de ville en bande sont nombreuses, l'écart se lit surtout dans la taille du terrain.</p>
+    h1: `Maison mitoyenne ${aVille(v)} : quel impact sur le prix ?`,
+    title: `Maison mitoyenne : quelle décote sur le prix ${aVille(v)} ? | ${config.brand.name}`,
+    description: `Mitoyenne d'un côté, des deux côtés ou individuelle : ce que la mitoyenneté et la taille du terrain changent au prix d'une maison ${aVille(v)}, chiffres DVF à l'appui.`,
+    body: `    <p class="lead">Une maison mitoyenne se vend en général moins cher qu'une maison individuelle de même surface. ${loc.mitoyennete ?? 'L\'écart se lit surtout dans la taille du terrain.'}</p>
     <h2>Mitoyenne d'un côté, des deux côtés ou individuelle</h2>
-    <p>Une maison mitoyenne partage un ou deux murs avec ses voisines. Mitoyenne d'un côté (maison « jumelée »), elle garde trois façades et souvent un accès latéral au jardin. Mitoyenne des deux côtés, typique des maisons de ville d'Arras, elle n'a que deux façades&nbsp;: moins de lumière traversante, pas d'accès direct au jardin depuis la rue, et parfois plus de bruit de voisinage. En contrepartie, elle perd moins de chaleur, ce qui améliore souvent son étiquette énergie.</p>
+    <p>Une maison mitoyenne partage un ou deux murs avec ses voisines. Mitoyenne d'un côté (maison « jumelée »), elle garde trois façades et souvent un accès latéral au jardin. Mitoyenne des deux côtés${loc.mitoyenneteDeuxCotes ? `, ${loc.mitoyenneteDeuxCotes}` : ''}, elle n'a que deux façades&nbsp;: moins de lumière traversante, pas d'accès direct au jardin depuis la rue, et parfois plus de bruit de voisinage. En contrepartie, elle perd moins de chaleur, ce qui améliore souvent son étiquette énergie.</p>
     <h2>Quelle décote&nbsp;?</h2>
     <p>Les références publiées par la presse immobilière situent la décote d'une maison mitoyenne d'un côté entre 5 et 10${NBSP}% et celle d'une maison mitoyenne des deux côtés entre 10 et 15${NBSP}%, par rapport à une maison individuelle comparable (sources&nbsp;: <a href="https://www.pap.fr/acheteur/offre-achat/les-avantages-et-inconvenients-dune-maison-mitoyenne/a24000" rel="noopener">PAP</a>, <a href="https://blog.qoridor.fr/article/maison-mitoyenne" rel="noopener">Qoridor</a>). Ces pourcentages sont des ordres de grandeur nationaux, pas des mesures locales.</p>
-    <p>La base publique des ventes (DVF) ne dit pas si une maison est mitoyenne. Elle donne en revanche la surface du terrain vendu avec la maison, très liée à la mitoyenneté. À quartier et surface habitable comparables, les ventes d'Arras et des communes voisines donnent&nbsp;:</p>
+    <p>La base publique des ventes (DVF) ne dit pas si une maison est mitoyenne. Elle donne en revanche la surface du terrain vendu avec la maison, très liée à la mitoyenneté. À quartier et surface habitable comparables, les ventes ${deVille(v)} et des communes voisines donnent&nbsp;:</p>
     <div class="table-wrap">
       <table>
         <caption>Effet du terrain sur le prix au m² d'une maison, à quartier égal</caption>
@@ -55,14 +58,15 @@ function mitoyennete({ config }) {
 }
 
 function deroulement({ config }) {
+  const v = config.ville;
   return {
     path: 'estimation-immobiliere-deroulement.html',
     h1: 'Comment se passe une estimation immobilière ?',
     title: `Estimation immobilière : comment ça se passe, combien ça coûte | ${config.brand.name}`,
-    description: 'Estimation en ligne, avis de valeur, expertise : les étapes d\'une estimation immobilière à Arras, ce qui est examiné, ce que cela coûte et comment vérifier les prix de votre rue.',
+    description: 'Estimation en ligne, avis de valeur, expertise : les étapes d\'une estimation immobilière ' + aVille(v) + ', ce qui est examiné, ce que cela coûte et comment vérifier les prix de votre rue.',
     body: `    <p class="lead">Une estimation sérieuse se fait en deux temps&nbsp;: une fourchette de départ fondée sur les ventes du secteur, puis une visite qui ajuste le prix aux particularités du bien.</p>
     <h2>1. La fourchette en ligne</h2>
-    <p>Notre estimateur part du prix médian au m² des ventes réelles de votre commune (base DVF), puis l'ajuste selon la surface, le terrain, la mitoyenneté, la présence d'une cave ou d'un parking, l'état et l'étiquette énergie. Il affiche une fourchette de ±${Math.round(config.margin * 100)}${NBSP}% autour de ce prix. C'est un point de départ fiable sur le niveau de prix, pas une valeur au mètre près&nbsp;: la rue exacte, les finitions, la vue ou les travaux récents ne se voient pas dans un formulaire. <a href="/prix-immobilier-arras.html">Voir les prix par commune</a>.</p>
+    <p>Notre estimateur part du prix médian au m² des ventes réelles de votre commune (base DVF), puis l'ajuste selon la surface, le terrain, la mitoyenneté, la présence d'une cave ou d'un parking, l'état et l'étiquette énergie. Il affiche une fourchette de ±${Math.round(config.margin * 100)}${NBSP}% autour de ce prix. C'est un point de départ fiable sur le niveau de prix, pas une valeur au mètre près&nbsp;: la rue exacte, les finitions, la vue ou les travaux récents ne se voient pas dans un formulaire. <a href="/${villePaths(v).commune}">Voir les prix par commune</a>.</p>
     <h2>2. La visite</h2>
     <p>Lors de la visite, le professionnel examine notamment&nbsp;:</p>
     <ul>
@@ -118,23 +122,25 @@ function resume(rows, label) {
   return `<li>${parts.join(', ')}. ${volTxt}.</li>`;
 }
 
-function tendanceArticle({ config, tendance }) {
-  const { arras, secteur } = tendance;
+function tendanceArticle({ config, tendance, quartiers }) {
+  const v = config.ville;
+  const P = villePaths(v);
+  const { ville, secteur } = tendance;
   const [y0, y1] = tendance.years;
   return {
-    path: 'evolution-prix-immobilier-arras.html',
-    h1: 'Prix immobilier à Arras : vont-ils remonter en 2027 ?',
-    title: `Prix immobilier à Arras : évolution ${y0}-${y1} et perspectives 2027 | ${config.brand.name}`,
-    description: `Évolution réelle du prix au m² des maisons et appartements à Arras de ${y0} à ${y1}, année par année, d'après les ventes enregistrées (DVF). Ce que l'on sait, et ce que personne ne peut prédire pour 2027.`,
-    body: `    <p class="lead">Avant de se demander où vont les prix, il faut savoir d'où ils viennent. Voici l'évolution du prix au m² à Arras, année par année, calculée sur les ventes réellement signées de ${y0} à ${y1}.</p>
+    path: P.evolution,
+    h1: `Prix immobilier ${aVille(v)} : vont-ils remonter en 2027 ?`,
+    title: `Prix immobilier ${aVille(v)} : évolution ${y0}-${y1} et perspectives 2027 | ${config.brand.name}`,
+    description: `Évolution réelle du prix au m² des maisons et appartements ${aVille(v)} de ${y0} à ${y1}, année par année, d'après les ventes enregistrées (DVF). Ce que l'on sait, et ce que personne ne peut prédire pour 2027.`,
+    body: `    <p class="lead">Avant de se demander où vont les prix, il faut savoir d'où ils viennent. Voici l'évolution du prix au m² ${aVille(v)}, année par année, calculée sur les ventes réellement signées de ${y0} à ${y1}.</p>
     <h2>Ce que disent les ventes</h2>
     <ul>
-      ${resume(arras.maison, 'Maisons')}
-      ${resume(arras.appartement, 'Appartements')}
+      ${resume(ville.maison, 'Maisons')}
+      ${resume(ville.appartement, 'Appartements')}
     </ul>
-${tendanceTable(arras.maison, `Maisons à Arras : prix médian au m² par année`)}
-${tendanceTable(arras.appartement, `Appartements à Arras : prix médian au m² par année`)}
-    <p>Sur l'ensemble du secteur (Arras et les communes voisines suivies par ce site), la tendance est proche&nbsp;:</p>
+${tendanceTable(ville.maison, `Maisons ${aVille(v)} : prix médian au m² par année`)}
+${tendanceTable(ville.appartement, `Appartements ${aVille(v)} : prix médian au m² par année`)}
+    <p>Sur l'ensemble du secteur (${v.label} et les communes voisines suivies par ce site), la tendance est proche&nbsp;:</p>
     <ul>
       ${resume(secteur.maison, 'Maisons du secteur')}
       ${resume(secteur.appartement, 'Appartements du secteur')}
@@ -145,24 +151,26 @@ ${tendanceTable(arras.appartement, `Appartements à Arras : prix médian au m² 
     <ul>
       <li><strong>Le nombre de ventes</strong>&nbsp;: un marché où les volumes remontent est en général un marché où vendeurs et acheteurs se retrouvent plus facilement sur un prix.</li>
       <li><strong>Les taux de crédit</strong>&nbsp;: ils déterminent la capacité d'emprunt des acheteurs, donc le prix qu'ils peuvent payer.</li>
-      <li><strong>L'étiquette énergie</strong>&nbsp;: l'écart de prix entre logements économes et passoires thermiques s'est creusé ces dernières années (voir <a href="/vendre-maison-dpe-f-g-arras.html">la décote d'une maison classée F ou G</a>).</li>
+      <li><strong>L'étiquette énergie</strong>&nbsp;: l'écart de prix entre logements économes et passoires thermiques s'est creusé ces dernières années (voir <a href="/${P.dpe}">la décote d'une maison classée F ou G</a>).</li>
     </ul>
     <p>Pour un vendeur, attendre une hypothétique remontée a un coût&nbsp;: charges, taxe foncière, éventuel double loyer ou prêt relais. La bonne question est souvent moins «&nbsp;quand vendre&nbsp;?&nbsp;» que «&nbsp;à quel prix mon bien se vend-il aujourd'hui&nbsp;?&nbsp;».</p>
     <h2>Lire ces chiffres avec prudence</h2>
     <p>Une médiane annuelle dépend aussi des biens vendus cette année-là&nbsp;: si davantage de petites surfaces ou de biens rénovés se vendent, la médiane monte sans que chaque bien ait pris de la valeur. Les écarts de quelques pourcents d'une année sur l'autre sont donc à prendre comme des ordres de grandeur.</p>
     <h2>Méthode</h2>
-    <p>Base DVF (Demandes de valeurs foncières), publiée par l'administration fiscale sous Licence Ouverte, années civiles ${y0} à ${y1} (dernière vente enregistrée&nbsp;: ${tendance.last_sale.split('-').reverse().join('/')}). Seules les ventes d'une maison ou d'un appartement seul sont retenues&nbsp;; les 5${NBSP}% de prix au m² les plus bas et les plus hauts de chaque année sont écartés. Voir aussi <a href="/prix-immobilier-arras.html">les prix actuels par commune</a> et <a href="/prix-m2-rues-arras.html">par quartier et par rue</a>.</p>`,
+    <p>Base DVF (Demandes de valeurs foncières), publiée par l'administration fiscale sous Licence Ouverte, années civiles ${y0} à ${y1} (dernière vente enregistrée&nbsp;: ${tendance.last_sale.split('-').reverse().join('/')}). Seules les ventes d'une maison ou d'un appartement seul sont retenues&nbsp;; les 5${NBSP}% de prix au m² les plus bas et les plus hauts de chaque année sont écartés. Voir aussi <a href="/${P.commune}">les prix actuels par commune</a>${quartiers ? ` et <a href="/${P.rues}">par quartier et par rue</a>` : ''}.</p>`,
   };
 }
 
 function dpe({ config }) {
+  const v = config.ville;
+  const P = villePaths(v);
   const d = config.coefficients.dpe;
   const dec = (x) => `−${Math.round((1 - x) * 100)}${NBSP}%`;
   return {
-    path: 'vendre-maison-dpe-f-g-arras.html',
-    h1: 'Vendre une maison classée F ou G à Arras : quelle décote ?',
+    path: P.dpe,
+    h1: `Vendre une maison classée F ou G ${aVille(v)} : quelle décote ?`,
     title: `Maison classée F ou G : quelle décote à la vente ? | ${config.brand.name}`,
-    description: 'Passoire thermique : de combien une étiquette F ou G fait baisser le prix d\'une maison, audit énergétique obligatoire, calendrier locatif, et faut-il faire des travaux avant de vendre à Arras ?',
+    description: 'Passoire thermique : de combien une étiquette F ou G fait baisser le prix d\'une maison, audit énergétique obligatoire, calendrier locatif, et faut-il faire des travaux avant de vendre ' + aVille(v) + ' ?',
     body: `    <p class="lead">Une maison classée F ou G se vend moins cher qu'une maison comparable classée D. L'écart s'est creusé depuis que la location des logements les plus énergivores est progressivement interdite.</p>
     <h2>Les chiffres des notaires</h2>
     <p>Selon l'étude des Notaires de France sur la «&nbsp;valeur verte&nbsp;» des logements vendus en 2024, à caractéristiques comparables et par rapport à une étiquette D&nbsp;:</p>
@@ -171,7 +179,7 @@ function dpe({ config }) {
       <li>en 2021, ces écarts étaient de 10${NBSP}% et 17${NBSP}%&nbsp;: la décote a nettement augmenté en trois ans&nbsp;;</li>
       <li>pour les appartements, l'écart est plus faible&nbsp;: jusqu'à 12${NBSP}% pour une étiquette G.</li>
     </ul>
-    <p>Ce sont des moyennes nationales, ventilées par grande région dans l'étude (source&nbsp;: <a href="https://www.notaires.fr/fr/article/la-valeur-verte-des-logements-vendus-en-2024" rel="noopener">notaires.fr</a>). La base publique des ventes (DVF) n'indique pas l'étiquette énergie&nbsp;: il n'existe donc pas de mesure publique de cette décote propre à Arras.</p>
+    <p>Ce sont des moyennes nationales, ventilées par grande région dans l'étude (source&nbsp;: <a href="https://www.notaires.fr/fr/article/la-valeur-verte-des-logements-vendus-en-2024" rel="noopener">notaires.fr</a>). La base publique des ventes (DVF) n'indique pas l'étiquette énergie&nbsp;: il n'existe donc pas de mesure publique de cette décote propre ${aVille(v)}.</p>
     <h2>Comment notre estimation en tient compte</h2>
     <p>L'estimateur applique ${dec(d.maison.f)} à une maison classée F et ${dec(d.maison.g)} à une maison classée G (${dec(d.appartement.f)} et ${dec(d.appartement.g)} pour un appartement). C'est environ la moitié de l'écart des notaires&nbsp;: une passoire thermique est souvent aussi un bien à rénover, et l'état du bien, demandé séparément, capte déjà une partie de la décote.</p>
     ${cta('Maison classée F ou G : estimez-la en 2 minutes.')}
@@ -189,19 +197,21 @@ function dpe({ config }) {
       <li>Une rénovation lourde juste avant de vendre se récupère rarement en totalité dans le prix, et retarde la mise en vente.</li>
       <li>Vendre en l'état, avec l'audit et des devis à l'appui, rassure l'acheteur&nbsp;: il négocie sur des montants connus plutôt que sur des craintes.</li>
     </ul>
-    <p>Voir aussi <a href="/vendre-maison-arras-etapes-delais.html">les étapes et délais d'une vente</a>.</p>`,
+    <p>Voir aussi <a href="/${P.vendre}">les étapes et délais d'une vente</a>.</p>`,
   };
 }
 
-function etapes({ config }) {
+function etapes({ config, quartiers }) {
+  const v = config.ville;
+  const P = villePaths(v);
   return {
-    path: 'vendre-maison-arras-etapes-delais.html',
-    h1: 'Vendre sa maison à Arras : étapes et délais',
+    path: P.vendre,
+    h1: `Vendre sa maison ${aVille(v)} : étapes et délais`,
     title: `Vendre sa maison : étapes, diagnostics et délais légaux | ${config.brand.name}`,
     description: 'De l\'estimation à l\'acte chez le notaire : les étapes d\'une vente immobilière, les diagnostics obligatoires, le délai de rétractation de 10 jours, le droit de préemption et le calendrier type.',
     body: `    <p class="lead">Entre la décision de vendre et la remise des clés, une vente passe par des étapes fixées par la loi. Les connaître permet d'anticiper les délais et d'éviter les mauvaises surprises.</p>
     <h2>1. Estimer le bien</h2>
-    <p>Un prix juste dès la mise en vente est le premier facteur d'une vente rapide&nbsp;: un bien surévalué attire peu de visites et finit souvent par baisser son prix. Commencez par les ventes réelles du secteur (<a href="/prix-immobilier-arras.html">prix par commune</a>, <a href="/prix-m2-rues-arras.html">par quartier et par rue</a>), puis faites ajuster la valeur lors d'une visite. <a href="/estimation-immobiliere-deroulement.html">Comment se passe une estimation</a>.</p>
+    <p>Un prix juste dès la mise en vente est le premier facteur d'une vente rapide&nbsp;: un bien surévalué attire peu de visites et finit souvent par baisser son prix. Commencez par les ventes réelles du secteur (<a href="/${P.commune}">prix par commune</a>${quartiers ? `, <a href="/${P.rues}">par quartier et par rue</a>` : ''}), puis faites ajuster la valeur lors d'une visite. <a href="/estimation-immobiliere-deroulement.html">Comment se passe une estimation</a>.</p>
     <h2>2. Réunir les diagnostics</h2>
     <p>Le dossier de diagnostic technique doit être annexé à l'avant-contrat. Selon le bien, il comprend notamment&nbsp;:</p>
     <ul>

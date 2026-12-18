@@ -1,0 +1,693 @@
+{
+ "source": "IGN BD TOPO (Géoplateforme), Licence Ouverte",
+ "date": "2026-12-18",
+ "quartiers": {
+  "faubourg-de-cambrai-et-de-paris": {
+   "voisins": [
+    "quartier-de-la-gare",
+    "quartier-place-carnot",
+    "quartier-place-d-armes-et-du-barlet",
+    "quartier-residence-gayant"
+   ],
+   "equipements": {
+    "sport": [
+     "Piscine des Glacis",
+     "Salle de Sports Streinger"
+    ],
+    "ecoles": [
+     "Collège André Streinger",
+     "École Maternelle Madame de Sévigné",
+     "École Primaire de la Sainte-Union",
+     "École Élémentaire Denis Papin",
+     "École Élémentaire Jean Jaurès"
+    ],
+    "verts": [
+     "Parc Charles Bertin",
+     "Square Richmond"
+    ]
+   }
+  },
+  "hameau-de-dorignies": {
+   "voisins": [
+    "hameau-de-frais-marais",
+    "polygone-hameau-de-wagnonville",
+    "quartier-nord-est-scarpe-et-derivation"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jean de La Fontaine",
+     "École Maternelle la Mouchonnière",
+     "École Élémentaire Eugène Lenglet",
+     "École Élémentaire Ferdinand Buisson",
+     "École Élémentaire Saint-Vincent-de-Paul"
+    ],
+    "sport": [
+     "Salle des Sports Théo Bouton"
+    ],
+    "culture": [
+     "Salle des Corons Verts"
+    ]
+   }
+  },
+  "hameau-de-frais-marais": {
+   "voisins": [
+    "hameau-de-dorignies",
+    "quartier-de-la-gare",
+    "quartier-nord-est-scarpe-et-derivation"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Gayant",
+     "École Maternelle Leclerc de Hautecloque",
+     "École Primaire Tilleuls-Solitude"
+    ],
+    "verts": [
+     "Parc de la Templerie",
+     "Square de Vaucouleurs"
+    ],
+    "culture": [
+     "Maison de Proximité du Frais-Marais"
+    ]
+   }
+  },
+  "polygone-hameau-de-wagnonville": {
+   "voisins": [
+    "hameau-de-dorignies",
+    "quartier-faubourg-de-bethune",
+    "quartier-nord-est-scarpe-et-derivation",
+    "quartier-sous-prefecture"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège André Canivez",
+     "Lycée d'Enseignement Général et Technologique Agricole du Nord",
+     "École Maternelle Marie Curie",
+     "École Primaire Jeanne Georges"
+    ],
+    "verts": [
+     "Jardin Médiéval du Lycée Agricole de Douai",
+     "Parc Charles Fenain"
+    ],
+    "sport": [
+     "Salle des Sports Soulary"
+    ]
+   }
+  },
+  "quartier-casernes-caux-corbineau": {
+   "voisins": [
+    "quartier-charles-bourseul",
+    "quartier-faubourg-d-esquerchin",
+    "quartier-place-d-armes-et-du-barlet",
+    "quartier-sous-prefecture"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée d'Excellence Edgar Morin",
+     "École Maternelle Jean Monnet",
+     "École Primaire Niveau 2 Victor Bufquin",
+     "École Élémentaire d'Application Jean Andrieu"
+    ],
+    "verts": [
+     "Jardin Henri et Remy Duheme (Jardin des Plantes)",
+     "Jardin de la Fonderie"
+    ],
+    "superieur": [
+     "École Supérieure du Professorat et de l'Éducation"
+    ],
+    "sport": [
+     "Complexe de la Porte d'Arras"
+    ]
+   }
+  },
+  "quartier-charles-bourseul": {
+   "voisins": [
+    "quartier-casernes-caux-corbineau",
+    "quartier-faubourg-d-esquerchin",
+    "quartier-faubourg-de-bethune",
+    "quartier-sous-prefecture"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Theuriet",
+     "Piscine Beau Soleil (Tournesol)"
+    ],
+    "ecoles": [
+     "Lycée Professionnel Élisa Lemonnier",
+     "École Maternelle Jules Mousseron",
+     "École Régionale du 1er Degré Pour les Bateliers et Forains"
+    ],
+    "superieur": [
+     "Imt Lille - Douai Site de Bourseul"
+    ],
+    "culture": [
+     "Maison de Proximité Camille Guérin"
+    ]
+   }
+  },
+  "quartier-de-la-gare": {
+   "voisins": [
+    "faubourg-de-cambrai-et-de-paris",
+    "hameau-de-frais-marais",
+    "quartier-nord-est-scarpe-et-derivation",
+    "quartier-place-carnot"
+   ],
+   "equipements": {
+    "superieur": [
+     "École Supérieure de Vente Industrielle Internationale"
+    ],
+    "sport": [
+     "Salle de Sport Michel Henneron"
+    ],
+    "culture": [
+     "Maison de Quartier la Clochette",
+     "Maison des Associations de la Clochette"
+    ],
+    "transport": [
+     "Gare de Douai"
+    ]
+   }
+  },
+  "quartier-faubourg-d-esquerchin": {
+   "voisins": [
+    "quartier-casernes-caux-corbineau",
+    "quartier-charles-bourseul",
+    "quartier-faubourg-de-bethune",
+    "quartier-sous-prefecture"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Léonie Maiaux",
+     "École Primaire Painlevé Paul"
+    ],
+    "verts": [
+     "Square Pierre Brossolette"
+    ],
+    "culture": [
+     "Pavillon Roux"
+    ]
+   }
+  },
+  "quartier-faubourg-de-bethune": {
+   "voisins": [
+    "polygone-hameau-de-wagnonville",
+    "quartier-charles-bourseul",
+    "quartier-faubourg-d-esquerchin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Jules Ferry",
+     "École Jules et Léon Maurice",
+     "École Maternelle Bernard de Lattre"
+    ]
+   }
+  },
+  "quartier-nord-est-scarpe-et-derivation": {
+   "voisins": [
+    "hameau-de-dorignies",
+    "hameau-de-frais-marais",
+    "polygone-hameau-de-wagnonville",
+    "quartier-de-la-gare",
+    "quartier-sous-prefecture"
+   ],
+   "equipements": {
+    "superieur": [
+     "École Nationale Supérieure Mines-Telecom Nord Europe"
+    ],
+    "ecoles": [
+     "École Maternelle la Tour des Dames",
+     "École Primaire François Lemaire"
+    ],
+    "verts": [
+     "Jardin de la Tour des Dames"
+    ],
+    "sport": [
+     "Salle de Sports de la Tour des Dames"
+    ]
+   }
+  },
+  "quartier-place-carnot": {
+   "voisins": [
+    "faubourg-de-cambrai-et-de-paris",
+    "quartier-de-la-gare",
+    "quartier-place-d-armes-et-du-barlet",
+    "quartier-sous-prefecture"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Albert Châtelet",
+     "Collège Privé Saint-Jean",
+     "Collège de la Sainte-Union",
+     "Lycée Albert Châtelet",
+     "Lycée Privé Saint-Jean",
+     "Lycée Professionnel Privé Deforest de Lewarde",
+     "École Maternelle George Sand",
+     "École Primaire Saint-Jean",
+     "École Élémentaire Blancs Mouchons"
+    ],
+    "verts": [
+     "Square des Enfants de Gayant",
+     "Square du 11 Août 1944",
+     "Square du Général Giraud"
+    ],
+    "sante": [
+     "Clinique Radiologique du Pont Saint-Vaast",
+     "Utafa - Centre Hospitalier Douai"
+    ],
+    "sport": [
+     "Salle d'Escrime le Manège",
+     "Salle de Sport Étienne Maillard"
+    ],
+    "superieur": [
+     "Business School Campus International Saint Jean Douai"
+    ]
+   }
+  },
+  "quartier-place-d-armes-et-du-barlet": {
+   "voisins": [
+    "faubourg-de-cambrai-et-de-paris",
+    "quartier-casernes-caux-corbineau",
+    "quartier-place-carnot",
+    "quartier-residence-gayant"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Saint-Nicolas"
+    ],
+    "verts": [
+     "Square Jemmapes",
+     "Square Rogerol",
+     "Square du Dauphin"
+    ],
+    "culture": [
+     "L'Hippodrome"
+    ]
+   }
+  },
+  "quartier-residence-gayant": {
+   "voisins": [
+    "faubourg-de-cambrai-et-de-paris",
+    "quartier-place-d-armes-et-du-barlet"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Mohen-Capucines",
+     "École Élémentaire Robert Mohen"
+    ],
+    "sport": [
+     "Complexe Sportif Gayant",
+     "Golf Éducatif de Douai",
+     "Salle Léon Ruzewicz"
+    ]
+   }
+  },
+  "quartier-sous-prefecture": {
+   "voisins": [
+    "polygone-hameau-de-wagnonville",
+    "quartier-casernes-caux-corbineau",
+    "quartier-charles-bourseul",
+    "quartier-faubourg-d-esquerchin",
+    "quartier-nord-est-scarpe-et-derivation",
+    "quartier-place-carnot"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Lycée Jean-Baptiste Corot"
+    ],
+    "culture": [
+     "Ancien Hôtel-Dieu",
+     "Majestic",
+     "Musée de la Chartreuse",
+     "Salle Dubertret"
+    ],
+    "sport": [
+     "Salle de Sport Jean-Baptiste Corot"
+    ],
+    "superieur": [
+     "Université d'Artois Faculté de Droit Alexis de Tocqueville"
+    ]
+   }
+  }
+ },
+ "communes": {
+  "waziers": {
+   "population": 7266,
+   "recensement": "2023",
+   "voisins": [
+    "douai",
+    "sin-le-noble"
+   ],
+   "autres_voisins": [],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Maurice Thorez",
+     "Gymnase Antoine Coët",
+     "Piscine Municipale",
+     "Salle de Sport Paul Langevin",
+     "Stade Gayant"
+    ],
+    "ecoles": [
+     "Collège Romain Rolland",
+     "Lycée Professionnel Paul Langevin",
+     "École Maternelle Frédéric Chopin Ct Notre-Dame",
+     "École Maternelle Jacques Duclos",
+     "École Maternelle Joliot-Curie",
+     "École Primaire Léon Gambetta",
+     "École Primaire Maurice Guironnet",
+     "École Primaire Nicolas Copernic"
+    ],
+    "verts": [
+     "Parc Bernicourt"
+    ],
+    "culture": [
+     "Salle Polyvalente Notre-Dame"
+    ]
+   },
+   "mairie_km": 2.9
+  },
+  "sin-le-noble": {
+   "population": 16076,
+   "recensement": "2023",
+   "voisins": [
+    "dechy",
+    "douai",
+    "lambres-lez-douai",
+    "waziers"
+   ],
+   "autres_voisins": [
+    "Férin",
+    "Lallaing"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Jean Mercier",
+     "Complexe Sportif Marcel Cerdan",
+     "Oselegolf - le Bois des Retz",
+     "Piscine Tournesol",
+     "Salle Jean-Jacques Rousseau",
+     "Salle de Sport Auguste Delaune",
+     "Salle de Sport Carnot",
+     "Salle des Sports Joliot-Curie",
+     "Sourcéane"
+    ],
+    "ecoles": [
+     "Collège Anatole France",
+     "Lycée Arthur Rimbaud",
+     "École Maternelle Joliot-Curie",
+     "École Maternelle Suzanne Lanoy",
+     "École Primaire Jean Jaurès",
+     "École Primaire Molière",
+     "École Primaire Paul Langevin",
+     "École Primaire Paulette Deblock",
+     "École Primaire Roger Salengro",
+     "École Primaire Saint-Vincent de Paul",
+     "École Primaire Suzanne Lanoy",
+     "École Primaire la Sucrerie"
+    ],
+    "verts": [
+     "Square Danielle Casanova",
+     "Square Jeanne d'Arc"
+    ],
+    "culture": [
+     "Espace Albert Camus",
+     "Maison de Quartier du Marais"
+    ]
+   },
+   "mairie_km": 2.4
+  },
+  "flers-en-escrebieux": {
+   "population": 5424,
+   "recensement": "2023",
+   "voisins": [
+    "auby",
+    "douai",
+    "lauwin-planque",
+    "roost-warendin"
+   ],
+   "autres_voisins": [
+    "Courcelles-lès-Lens",
+    "Esquerchin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Henri Dès",
+     "École Primaire Pont de la Deûle",
+     "École Élémentaire Antoine de Saint-Exupéry"
+    ],
+    "verts": [
+     "Parc des Prés Loribes",
+     "Square du 8 Mai 1945"
+    ],
+    "sport": [
+     "Parc des Sports Boulan",
+     "Salle de Sports de la Deûle",
+     "Salle des Sports du Centre"
+    ]
+   },
+   "mairie_km": 3.6
+  },
+  "roost-warendin": {
+   "population": 5956,
+   "recensement": "2023",
+   "voisins": [
+    "auby",
+    "douai",
+    "flers-en-escrebieux"
+   ],
+   "autres_voisins": [
+    "Raimbeaucourt",
+    "Râches"
+   ],
+   "equipements": {
+    "ecoles": [
+     "Collège Docteur Renest Schaffener",
+     "Groupe Scolaire Roger Salengro",
+     "École Primaire Belleforrière"
+    ],
+    "verts": [
+     "Parc de Bernicourt",
+     "Square Achille Dannay"
+    ],
+    "sport": [
+     "Complexe Sportif Roost-Warendin",
+     "Stade du Centre"
+    ]
+   },
+   "mairie_km": 5.8
+  },
+  "lambres-lez-douai": {
+   "population": 4883,
+   "recensement": "2023",
+   "voisins": [
+    "courchelettes",
+    "cuincy",
+    "douai",
+    "sin-le-noble"
+   ],
+   "autres_voisins": [
+    "Brebières",
+    "Corbehem",
+    "Férin"
+   ],
+   "equipements": {
+    "sante": [
+     "Clinique Saint-Amé"
+    ],
+    "ecoles": [
+     "Collège André Malraux",
+     "École Maternelle Anne Frank",
+     "École Primaire Gallieni",
+     "École Élémentaire Roger Salengro"
+    ],
+    "verts": [
+     "Parc de l'Enfant Jésus",
+     "Square Petit",
+     "Square le Chatelier"
+    ],
+    "sport": [
+     "Salle de Sports Hennebois",
+     "Salle des Cheminots",
+     "Stade Demeny",
+     "Stade Francis Robilliart",
+     "Stade Jean-Baptiste Wiart",
+     "Stade Mégilli",
+     "Stade Robert Drecourt"
+    ],
+    "culture": [
+     "Espace Hélios",
+     "Espace J-M Stricanne",
+     "Salle des Fêtes Jules Fromont"
+    ]
+   },
+   "mairie_km": 2.0
+  },
+  "cuincy": {
+   "population": 6467,
+   "recensement": "2023",
+   "voisins": [
+    "douai",
+    "lambres-lez-douai",
+    "lauwin-planque"
+   ],
+   "autres_voisins": [
+    "Brebières",
+    "Esquerchin",
+    "Quiéry-la-Motte"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jean Zay",
+     "École Maternelle Martin Luther King",
+     "École Maternelle Pierre Mendès France",
+     "École Primaire Jean Rostand",
+     "École Primaire Joliot-Curie"
+    ],
+    "verts": [
+     "Parc des Bois Rivaux",
+     "Square André Duborper",
+     "Square Jacques Desbonnet",
+     "Square de la Paix"
+    ],
+    "sport": [
+     "Complexe Sportif Roger Couderc",
+     "Halle Multisports Polyvalente Jean Lenne"
+    ],
+    "culture": [
+     "Espace Marc Mercier",
+     "Médiathèque Louis Aragon"
+    ]
+   },
+   "mairie_km": 3.0
+  },
+  "auby": {
+   "population": 7083,
+   "recensement": "2023",
+   "voisins": [
+    "flers-en-escrebieux",
+    "roost-warendin"
+   ],
+   "autres_voisins": [
+    "Courcelles-lès-Lens",
+    "Leforest",
+    "Raimbeaucourt"
+   ],
+   "equipements": {
+    "sport": [
+     "Complexe Sportif Joliot-Curie II",
+     "Piscine Municipale Auby",
+     "Salle Paul Éluard",
+     "Salle de Sport Ladoumègue",
+     "Salle des Asturies",
+     "Stadium Aldebert Valette"
+    ],
+    "ecoles": [
+     "Collège Victor Hugo",
+     "Lycée Professionnel Ambroise Croizat",
+     "École Maternelle Gérard Philipe",
+     "École Primaire Georges Brassens-Jacques Prévert",
+     "École Primaire Jules Guesde",
+     "École Primaire Marcel Pagnol"
+    ],
+    "verts": [
+     "Parc Courbet",
+     "Parc Péru",
+     "Square Louis Meloni",
+     "Square des Anciens Combattants",
+     "Îlot Fraîcheur d'Auby"
+    ],
+    "culture": [
+     "Maison de Quartier Bon Air"
+    ]
+   },
+   "mairie_km": 5.5
+  },
+  "dechy": {
+   "population": 5338,
+   "recensement": "2023",
+   "voisins": [
+    "sin-le-noble"
+   ],
+   "autres_voisins": [
+    "Cantin",
+    "Férin",
+    "Guesnain",
+    "Gœulzin",
+    "Lallaing",
+    "Loffre",
+    "Montigny-en-Ostrevent",
+    "Roucourt"
+   ],
+   "equipements": {
+    "sante": [
+     "Centre Hospitalier de Douai",
+     "Centre Léonard de Vinci"
+    ],
+    "ecoles": [
+     "Collège Paul Langevin",
+     "École Maternelle Anne Frank",
+     "École Maternelle de la Longue Borne",
+     "École Élémentaire Joliot-Curie"
+    ],
+    "sport": [
+     "Salle Jules Ladoumègue",
+     "Salle de Sport Auguste Delaune",
+     "Stade Jean Bouin"
+    ],
+    "superieur": [
+     "Ifsi Croix-Rouge Française"
+    ]
+   },
+   "mairie_km": 3.6
+  },
+  "lauwin-planque": {
+   "population": 1608,
+   "recensement": "2023",
+   "voisins": [
+    "cuincy",
+    "douai",
+    "flers-en-escrebieux"
+   ],
+   "autres_voisins": [
+    "Esquerchin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jules Ferry",
+     "École Élémentaire Jules Ferry"
+    ],
+    "verts": [
+     "Parc Charles Fenain",
+     "Square Général de Gaulle"
+    ],
+    "sport": [
+     "Stade Charles Fenain"
+    ],
+    "culture": [
+     "Espace Jacques Rousseau",
+     "Salle Dominique Lalart"
+    ]
+   },
+   "mairie_km": 3.5
+  },
+  "courchelettes": {
+   "population": 2855,
+   "recensement": "2023",
+   "voisins": [
+    "lambres-lez-douai"
+   ],
+   "autres_voisins": [
+    "Corbehem",
+    "Férin"
+   ],
+   "equipements": {
+    "ecoles": [
+     "École Maternelle Jacques Prévert",
+     "École Primaire Oscar Lamy"
+    ],
+    "culture": [
+     "Au Fil des Mots"
+    ]
+   },
+   "mairie_km": 3.0
+  }
+ }
+}

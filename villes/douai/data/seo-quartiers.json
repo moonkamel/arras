@@ -1,0 +1,1301 @@
+{
+ "period": "2022-12 – 2025-12",
+ "ville": {
+  "maison": {
+   "n": 701,
+   "dominated": false,
+   "median_ppm": 1550,
+   "p25_ppm": 1200,
+   "p75_ppm": 1920,
+   "median_price": 141000,
+   "median_surface": 89,
+   "years": {
+    "2022": {
+     "n": 28,
+     "median_ppm": 1730
+    },
+    "2023": {
+     "n": 233,
+     "median_ppm": 1550
+    },
+    "2024": {
+     "n": 197,
+     "median_ppm": 1560
+    },
+    "2025": {
+     "n": 243,
+     "median_ppm": 1530
+    }
+   },
+   "median_land": 270,
+   "terrain": {
+    "moins_150": {
+     "n": 132,
+     "median_ppm": 1310,
+     "median_price": 105000
+    },
+    "150_400": {
+     "n": 312,
+     "median_ppm": 1590,
+     "median_price": 143000
+    },
+    "400_800": {
+     "n": 143,
+     "median_ppm": 1600,
+     "median_price": 159000
+    },
+    "plus_800": {
+     "n": 44,
+     "median_ppm": 1790,
+     "median_price": 197000
+    }
+   }
+  },
+  "appartement": {
+   "n": 628,
+   "dominated": false,
+   "median_ppm": 1560,
+   "p25_ppm": 1310,
+   "p75_ppm": 1930,
+   "median_price": 95000,
+   "median_surface": 64,
+   "years": {
+    "2022": {
+     "n": 28,
+     "median_ppm": 1350
+    },
+    "2023": {
+     "n": 203,
+     "median_ppm": 1630
+    },
+    "2024": {
+     "n": 189,
+     "median_ppm": 1500
+    },
+    "2025": {
+     "n": 208,
+     "median_ppm": 1670
+    }
+   },
+   "share_annexe": 0.86
+  }
+ },
+ "quartiers": [
+  {
+   "id": "faubourg-de-cambrai-et-de-paris",
+   "name": "Faubourg de Cambrai et de Paris",
+   "iris": [
+    "591780105"
+   ],
+   "n": 95,
+   "maison": {
+    "n": 86,
+    "dominated": false,
+    "median_ppm": 1770,
+    "p25_ppm": 1520,
+    "p75_ppm": 2040,
+    "median_price": 170000,
+    "median_surface": 92,
+    "years": {
+     "2023": {
+      "n": 30,
+      "median_ppm": 1760
+     }
+    },
+    "median_land": 300,
+    "terrain": {
+     "150_400": {
+      "n": 50,
+      "median_ppm": 1800,
+      "median_price": 160000
+     },
+     "400_800": {
+      "n": 16,
+      "median_ppm": 1730,
+      "median_price": 197000
+     }
+    }
+   },
+   "appartement": {
+    "n": 9,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Avenue du Quatre Septembre",
+     "n": 15
+    },
+    {
+     "rue": "Rue des Glacis",
+     "n": 9
+    },
+    {
+     "rue": "Rue Alexandre Descatoire",
+     "n": 9
+    },
+    {
+     "rue": "Rue Remy Duhem",
+     "n": 7
+    },
+    {
+     "rue": "Rue Constant Dutilleux",
+     "n": 7
+    },
+    {
+     "rue": "Rue Camille Corot",
+     "n": 5
+    },
+    {
+     "rue": "Avenue de Twickenham",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Fbg de Paris",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "hameau-de-dorignies",
+   "name": "Hameau de Dorignies",
+   "iris": [
+    "591780114"
+   ],
+   "n": 73,
+   "maison": {
+    "n": 73,
+    "dominated": false,
+    "median_ppm": 1230,
+    "p25_ppm": 980,
+    "p75_ppm": 1460,
+    "median_price": 90000,
+    "median_surface": 74,
+    "years": {
+     "2023": {
+      "n": 32,
+      "median_ppm": 1240
+     }
+    },
+    "median_land": 170,
+    "terrain": {
+     "moins_150": {
+      "n": 26,
+      "median_ppm": 1070,
+      "median_price": 65000
+     },
+     "150_400": {
+      "n": 23,
+      "median_ppm": 1310,
+      "median_price": 94000
+     }
+    }
+   },
+   "appartement": {
+    "n": 0,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Delfosse",
+     "n": 7
+    },
+    {
+     "rue": "Rue de la Ferme",
+     "n": 6
+    },
+    {
+     "rue": "Rue Émile Basly",
+     "n": 5
+    },
+    {
+     "rue": "Rue des Trannois",
+     "n": 5
+    },
+    {
+     "rue": "Rue Jean Jaurès",
+     "n": 5
+    },
+    {
+     "rue": "Rue Edith Piaf",
+     "n": 4
+    },
+    {
+     "rue": "Rue Victor Pecqueur",
+     "n": 4
+    },
+    {
+     "rue": "Rue du Docteur Charcot",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "hameau-de-frais-marais",
+   "name": "Hameau de Frais Marais",
+   "iris": [
+    "591780101"
+   ],
+   "n": 76,
+   "maison": {
+    "n": 54,
+    "dominated": true,
+    "median_ppm": 1520,
+    "p25_ppm": 1270,
+    "p75_ppm": 2060,
+    "median_price": 139000,
+    "median_surface": 86,
+    "years": {},
+    "median_land": 410,
+    "terrain": {
+     "150_400": {
+      "n": 17,
+      "median_ppm": 1450,
+      "median_price": 119000
+     },
+     "400_800": {
+      "n": 15,
+      "median_ppm": 1710,
+      "median_price": 151000
+     }
+    }
+   },
+   "appartement": {
+    "n": 22,
+    "dominated": true,
+    "median_ppm": 2120,
+    "p25_ppm": 1990,
+    "p75_ppm": 2330,
+    "median_price": 79000,
+    "median_surface": 38,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Rue Marguerite de Flandre",
+     "n": 28
+    },
+    {
+     "rue": "Route de Tournai",
+     "n": 26
+    },
+    {
+     "rue": "Rue d'Arcy",
+     "n": 3
+    },
+    {
+     "rue": "Rue d'Anhiers",
+     "n": 3
+    },
+    {
+     "rue": "Rue de Luneville",
+     "n": 2
+    },
+    {
+     "rue": "Chemin du Maraichon Frais Marais",
+     "n": 2
+    },
+    {
+     "rue": "Rue Abel Depret",
+     "n": 2
+    },
+    {
+     "rue": "Avenue Cardon",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "polygone-hameau-de-wagnonville",
+   "name": "Polygone Hameau de Wagnonville",
+   "iris": [
+    "591780112"
+   ],
+   "n": 90,
+   "maison": {
+    "n": 76,
+    "dominated": false,
+    "median_ppm": 1590,
+    "p25_ppm": 1270,
+    "p75_ppm": 2050,
+    "median_price": 137000,
+    "median_surface": 83,
+    "years": {
+     "2025": {
+      "n": 31,
+      "median_ppm": 1510
+     }
+    },
+    "median_land": 330,
+    "terrain": {
+     "150_400": {
+      "n": 37,
+      "median_ppm": 1620,
+      "median_price": 130000
+     },
+     "400_800": {
+      "n": 18,
+      "median_ppm": 1620,
+      "median_price": 162000
+     }
+    }
+   },
+   "appartement": {
+    "n": 14,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue du Polygone",
+     "n": 21
+    },
+    {
+     "rue": "Avenue d'Alsace Lorraine",
+     "n": 18
+    },
+    {
+     "rue": "Rue Berthe Garnier",
+     "n": 10
+    },
+    {
+     "rue": "Rue du Fbg de Bethune",
+     "n": 5
+    },
+    {
+     "rue": "Rue Martin Luther King",
+     "n": 4
+    },
+    {
+     "rue": "Rue Pierre Plouvain",
+     "n": 4
+    },
+    {
+     "rue": "Rue Henri Lajus",
+     "n": 4
+    },
+    {
+     "rue": "Rue Pierre de Ronsard",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "quartier-casernes-caux-corbineau",
+   "name": "Quartier Casernes Caux Corbineau",
+   "iris": [
+    "591780107"
+   ],
+   "n": 119,
+   "maison": {
+    "n": 49,
+    "dominated": false,
+    "median_ppm": 1560,
+    "p25_ppm": 1190,
+    "p75_ppm": 1900,
+    "median_price": 150000,
+    "median_surface": 99,
+    "years": {},
+    "median_land": 250,
+    "terrain": {
+     "150_400": {
+      "n": 18,
+      "median_ppm": 1690,
+      "median_price": 152000
+     }
+    }
+   },
+   "appartement": {
+    "n": 70,
+    "dominated": true,
+    "median_ppm": 1410,
+    "p25_ppm": 1140,
+    "p75_ppm": 1660,
+    "median_price": 85000,
+    "median_surface": 70,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Boulevard Jeanne d'Arc",
+     "n": 46
+    },
+    {
+     "rue": "Rue Lefebvre d'Orval",
+     "n": 16
+    },
+    {
+     "rue": "Rue Arthur Rimbaud",
+     "n": 12
+    },
+    {
+     "rue": "Rue d'Arras",
+     "n": 9
+    },
+    {
+     "rue": "Rue du Chemin Vert",
+     "n": 5
+    },
+    {
+     "rue": "Rue de Brebieres",
+     "n": 4
+    },
+    {
+     "rue": "Rue d'Esquerchin",
+     "n": 3
+    },
+    {
+     "rue": "Square Breguet",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "quartier-charles-bourseul",
+   "name": "Quartier Charles Bourseul",
+   "iris": [
+    "591780110"
+   ],
+   "n": 63,
+   "maison": {
+    "n": 59,
+    "dominated": false,
+    "median_ppm": 1520,
+    "p25_ppm": 1280,
+    "p75_ppm": 1750,
+    "median_price": 126000,
+    "median_surface": 80,
+    "years": {},
+    "median_land": 340,
+    "terrain": {
+     "150_400": {
+      "n": 39,
+      "median_ppm": 1560,
+      "median_price": 120000
+     }
+    }
+   },
+   "appartement": {
+    "n": 4,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue Jacques Brel",
+     "n": 6
+    },
+    {
+     "rue": "Avenue des Acacias",
+     "n": 5
+    },
+    {
+     "rue": "Rue Alexandre Ribot",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Fbg de Bethune",
+     "n": 5
+    },
+    {
+     "rue": "Rue Charles Bourseul",
+     "n": 5
+    },
+    {
+     "rue": "Allée Albert Camus",
+     "n": 4
+    },
+    {
+     "rue": "Avenue des Tilleuls",
+     "n": 4
+    },
+    {
+     "rue": "Rue de Verdun",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "id": "quartier-de-la-gare",
+   "name": "Quartier de la Gare",
+   "iris": [
+    "591780102"
+   ],
+   "n": 64,
+   "maison": {
+    "n": 6,
+    "years": {}
+   },
+   "appartement": {
+    "n": 58,
+    "dominated": false,
+    "median_ppm": 1610,
+    "p25_ppm": 1300,
+    "p75_ppm": 2060,
+    "median_price": 95000,
+    "median_surface": 50,
+    "years": {},
+    "share_annexe": 0.89
+   },
+   "streets": [
+    {
+     "rue": "Rue de Flandre",
+     "n": 13
+    },
+    {
+     "rue": "Rue de Roubaix",
+     "n": 12
+    },
+    {
+     "rue": "Rue Morel",
+     "n": 9
+    },
+    {
+     "rue": "Boulevard de Liege",
+     "n": 7
+    },
+    {
+     "rue": "Rue de l'Abbaye de Paix",
+     "n": 6
+    },
+    {
+     "rue": "Rue Saint-Michel",
+     "n": 5
+    },
+    {
+     "rue": "Rue du Temple",
+     "n": 3
+    },
+    {
+     "rue": "Rue Pierre Dubois",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "quartier-faubourg-d-esquerchin",
+   "name": "Quartier Faubourg d'Esquerchin",
+   "iris": [
+    "591780108"
+   ],
+   "n": 62,
+   "maison": {
+    "n": 41,
+    "dominated": false,
+    "median_ppm": 1620,
+    "p25_ppm": 1320,
+    "p75_ppm": 2050,
+    "median_price": 154000,
+    "median_surface": 88,
+    "years": {},
+    "median_land": 350,
+    "terrain": {
+     "150_400": {
+      "n": 23,
+      "median_ppm": 1590,
+      "median_price": 152000
+     }
+    }
+   },
+   "appartement": {
+    "n": 21,
+    "dominated": true,
+    "median_ppm": 1700,
+    "p25_ppm": 1550,
+    "p75_ppm": 2020,
+    "median_price": 96000,
+    "median_surface": 58,
+    "years": {},
+    "share_annexe": 1.0
+   },
+   "streets": [
+    {
+     "rue": "Rue Louis Bleriot",
+     "n": 11
+    },
+    {
+     "rue": "Rue du Capitaine Louis Madiot",
+     "n": 10
+    },
+    {
+     "rue": "Rue Guynemer",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Cuincy",
+     "n": 5
+    },
+    {
+     "rue": "Rue Leonie Maiaux",
+     "n": 3
+    },
+    {
+     "rue": "Rue Louis Paulhan",
+     "n": 3
+    },
+    {
+     "rue": "Avenue des Lilas",
+     "n": 3
+    },
+    {
+     "rue": "Avenue des Rosiers",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "quartier-faubourg-de-bethune",
+   "name": "Quartier Faubourg de Béthune",
+   "iris": [
+    "591780111"
+   ],
+   "n": 45,
+   "maison": {
+    "n": 42,
+    "dominated": false,
+    "median_ppm": 1710,
+    "p25_ppm": 1320,
+    "p75_ppm": 1930,
+    "median_price": 135000,
+    "median_surface": 82,
+    "years": {},
+    "median_land": 300,
+    "terrain": {
+     "150_400": {
+      "n": 22,
+      "median_ppm": 1600,
+      "median_price": 143000
+     }
+    }
+   },
+   "appartement": {
+    "n": 3,
+    "years": {}
+   },
+   "streets": [
+    {
+     "rue": "Rue du Fbg de Bethune",
+     "n": 9
+    },
+    {
+     "rue": "Avenue de Metz",
+     "n": 8
+    },
+    {
+     "rue": "Rue de Lauwin Planque",
+     "n": 4
+    },
+    {
+     "rue": "Rue du Général Herment",
+     "n": 2
+    },
+    {
+     "rue": "Impasse Leblond",
+     "n": 2
+    },
+    {
+     "rue": "Rue de Flers",
+     "n": 2
+    },
+    {
+     "rue": "Rue de Seraing",
+     "n": 2
+    },
+    {
+     "rue": "Rue Pierre Brossolette",
+     "n": 2
+    }
+   ]
+  },
+  {
+   "id": "quartier-nord-est-scarpe-et-derivation",
+   "name": "Quartier Nord-Est Scarpe et Dérivation",
+   "iris": [
+    "591780113"
+   ],
+   "n": 110,
+   "maison": {
+    "n": 42,
+    "dominated": false,
+    "median_ppm": 1480,
+    "p25_ppm": 1160,
+    "p75_ppm": 1760,
+    "median_price": 127000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 180,
+    "terrain": {}
+   },
+   "appartement": {
+    "n": 68,
+    "dominated": false,
+    "median_ppm": 1720,
+    "p25_ppm": 1320,
+    "p75_ppm": 2080,
+    "median_price": 80000,
+    "median_surface": 46,
+    "years": {
+     "2025": {
+      "n": 34,
+      "median_ppm": 1640
+     }
+    },
+    "share_annexe": 0.6
+   },
+   "streets": [
+    {
+     "rue": "Boulevard de la République",
+     "n": 27
+    },
+    {
+     "rue": "Rue Giroud",
+     "n": 12
+    },
+    {
+     "rue": "Rue François Lemaire",
+     "n": 9
+    },
+    {
+     "rue": "Boulevard Louis Breguet",
+     "n": 8
+    },
+    {
+     "rue": "Rue de la Tour des Dames",
+     "n": 8
+    },
+    {
+     "rue": "Rue de l'Abbaye des Prés",
+     "n": 8
+    },
+    {
+     "rue": "Rue Martin du Nord",
+     "n": 6
+    },
+    {
+     "rue": "Rue de Bailliencourt",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "quartier-place-carnot",
+   "name": "Quartier Place Carnot",
+   "iris": [
+    "591780103"
+   ],
+   "n": 137,
+   "maison": {
+    "n": 35,
+    "dominated": false,
+    "median_ppm": 1600,
+    "p25_ppm": 1280,
+    "p75_ppm": 2190,
+    "median_price": 195000,
+    "median_surface": 109,
+    "years": {},
+    "median_land": 150,
+    "terrain": {
+     "moins_150": {
+      "n": 16,
+      "median_ppm": 1530,
+      "median_price": 158000
+     }
+    }
+   },
+   "appartement": {
+    "n": 102,
+    "dominated": false,
+    "median_ppm": 1490,
+    "p25_ppm": 1230,
+    "p75_ppm": 1730,
+    "median_price": 100000,
+    "median_surface": 73,
+    "years": {
+     "2023": {
+      "n": 37,
+      "median_ppm": 1630
+     },
+     "2025": {
+      "n": 39,
+      "median_ppm": 1480
+     }
+    },
+    "share_annexe": 0.92
+   },
+   "streets": [
+    {
+     "rue": "Rue Notre Dame des Wetz",
+     "n": 20
+    },
+    {
+     "rue": "Rue du Gouvernement",
+     "n": 10
+    },
+    {
+     "rue": "Rue des Blancs Mouchons",
+     "n": 9
+    },
+    {
+     "rue": "Rue Saint-Jean",
+     "n": 9
+    },
+    {
+     "rue": "Place Carnot",
+     "n": 8
+    },
+    {
+     "rue": "Rue Victor Hugo",
+     "n": 8
+    },
+    {
+     "rue": "Rue Morel",
+     "n": 7
+    },
+    {
+     "rue": "Rue des Wetz",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "id": "quartier-place-d-armes-et-du-barlet",
+   "name": "Quartier Place d'Armes et du Barlet",
+   "iris": [
+    "591780104"
+   ],
+   "n": 157,
+   "maison": {
+    "n": 36,
+    "dominated": false,
+    "median_ppm": 1500,
+    "p25_ppm": 1260,
+    "p75_ppm": 1760,
+    "median_price": 170000,
+    "median_surface": 120,
+    "years": {},
+    "median_land": 160,
+    "terrain": {
+     "moins_150": {
+      "n": 15,
+      "median_ppm": 1450,
+      "median_price": 117000
+     }
+    }
+   },
+   "appartement": {
+    "n": 121,
+    "dominated": false,
+    "median_ppm": 1540,
+    "p25_ppm": 1190,
+    "p75_ppm": 1930,
+    "median_price": 90000,
+    "median_surface": 60,
+    "years": {
+     "2023": {
+      "n": 38,
+      "median_ppm": 1460
+     },
+     "2024": {
+      "n": 42,
+      "median_ppm": 1510
+     }
+    },
+    "share_annexe": 0.68
+   },
+   "streets": [
+    {
+     "rue": "Rue des Clarisses",
+     "n": 23
+    },
+    {
+     "rue": "Rue de Paris",
+     "n": 17
+    },
+    {
+     "rue": "Rue Léon Gambetta",
+     "n": 9
+    },
+    {
+     "rue": "Place d'Armes",
+     "n": 8
+    },
+    {
+     "rue": "Rue Foucques",
+     "n": 7
+    },
+    {
+     "rue": "Place Robert Schuman",
+     "n": 7
+    },
+    {
+     "rue": "Rue Neuve Notre Dame",
+     "n": 6
+    },
+    {
+     "rue": "Rue Theophile Bra",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "id": "quartier-residence-gayant",
+   "name": "Quartier Résidence Gayant",
+   "iris": [
+    "591780117"
+   ],
+   "n": 108,
+   "maison": {
+    "n": 58,
+    "dominated": true,
+    "median_ppm": 1580,
+    "p25_ppm": 1200,
+    "p75_ppm": 1980,
+    "median_price": 166000,
+    "median_surface": 100,
+    "years": {},
+    "median_land": 420,
+    "terrain": {
+     "150_400": {
+      "n": 20,
+      "median_ppm": 1770,
+      "median_price": 159000
+     },
+     "400_800": {
+      "n": 21,
+      "median_ppm": 1460,
+      "median_price": 166000
+     }
+    }
+   },
+   "appartement": {
+    "n": 50,
+    "dominated": true,
+    "median_ppm": 1530,
+    "p25_ppm": 1340,
+    "p75_ppm": 1720,
+    "median_price": 128000,
+    "median_surface": 88,
+    "years": {},
+    "share_annexe": 0.98
+   },
+   "streets": [
+    {
+     "rue": "Boulevard Pasteur",
+     "n": 28
+    },
+    {
+     "rue": "Rue de Lambres",
+     "n": 25
+    },
+    {
+     "rue": "Quai Devigne",
+     "n": 18
+    },
+    {
+     "rue": "Rue de Ferin",
+     "n": 17
+    },
+    {
+     "rue": "Rue de Cambrai",
+     "n": 13
+    },
+    {
+     "rue": "Vc Vallez",
+     "n": 2
+    },
+    {
+     "rue": "Rue Pierre Becquet de Megille",
+     "n": 1
+    },
+    {
+     "rue": "Rue de l'Abbé de l'Epee",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "quartier-sous-prefecture",
+   "name": "Quartier Sous-Préfecture",
+   "iris": [
+    "591780109"
+   ],
+   "n": 130,
+   "maison": {
+    "n": 44,
+    "dominated": false,
+    "median_ppm": 1480,
+    "p25_ppm": 1100,
+    "p75_ppm": 1870,
+    "median_price": 138000,
+    "median_surface": 90,
+    "years": {},
+    "median_land": 110,
+    "terrain": {
+     "moins_150": {
+      "n": 25,
+      "median_ppm": 1440,
+      "median_price": 108000
+     }
+    }
+   },
+   "appartement": {
+    "n": 86,
+    "dominated": false,
+    "median_ppm": 1560,
+    "p25_ppm": 1390,
+    "p75_ppm": 1910,
+    "median_price": 105000,
+    "median_surface": 70,
+    "years": {
+     "2023": {
+      "n": 32,
+      "median_ppm": 1550
+     }
+    },
+    "share_annexe": 0.86
+   },
+   "streets": [
+    {
+     "rue": "Rue Serval",
+     "n": 30
+    },
+    {
+     "rue": "Boulevard Albert 1er",
+     "n": 29
+    },
+    {
+     "rue": "Rue d'Ocre",
+     "n": 10
+    },
+    {
+     "rue": "Rue Jean de Bologne",
+     "n": 10
+    },
+    {
+     "rue": "Rue de la Herse",
+     "n": 9
+    },
+    {
+     "rue": "Rue Saint-Albin",
+     "n": 7
+    },
+    {
+     "rue": "Rue du Pont du Rivage",
+     "n": 6
+    },
+    {
+     "rue": "Boulevard de la République",
+     "n": 6
+    }
+   ]
+  }
+ ],
+ "rues": {
+  "maison": [
+   {
+    "rue": "Rue Jean de Bologne",
+    "n": 10,
+    "quartier": "Quartier Sous-Préfecture",
+    "median_ppm": 1720,
+    "median_surface": 112
+   },
+   {
+    "rue": "Avenue de Metz",
+    "n": 10,
+    "quartier": "Quartier Faubourg de Béthune",
+    "median_ppm": 1680,
+    "median_surface": 89
+   },
+   {
+    "rue": "Boulevard Jeanne d'Arc",
+    "n": 17,
+    "quartier": "Quartier Casernes Caux Corbineau",
+    "median_ppm": 1680,
+    "median_surface": 91
+   },
+   {
+    "rue": "Rue du Fbg de Bethune",
+    "n": 18,
+    "quartier": "Quartier Faubourg de Béthune",
+    "median_ppm": 1680,
+    "median_surface": 84
+   },
+   {
+    "rue": "Rue de Ferin",
+    "n": 16,
+    "quartier": "Quartier Résidence Gayant",
+    "median_ppm": 1630,
+    "median_surface": 96
+   },
+   {
+    "rue": "Avenue d'Alsace Lorraine",
+    "n": 18,
+    "quartier": "Polygone Hameau de Wagnonville",
+    "median_ppm": 1600,
+    "median_surface": 83
+   },
+   {
+    "rue": "Rue de Lambres",
+    "n": 24,
+    "quartier": "Quartier Résidence Gayant",
+    "median_ppm": 1580,
+    "median_surface": 96
+   },
+   {
+    "rue": "Avenue du Quatre Septembre",
+    "n": 10,
+    "quartier": "Faubourg de Cambrai et de Paris",
+    "median_ppm": 1520,
+    "median_surface": 139
+   },
+   {
+    "rue": "Rue du Polygone",
+    "n": 11,
+    "quartier": "Polygone Hameau de Wagnonville",
+    "median_ppm": 1380,
+    "median_surface": 87
+   },
+   {
+    "rue": "Route de Tournai",
+    "n": 25,
+    "quartier": "Hameau de Frais Marais",
+    "median_ppm": 1310,
+    "median_surface": 87
+   }
+  ],
+  "appartement": [
+   {
+    "rue": "Rue Marguerite de Flandre",
+    "n": 21,
+    "quartier": "Hameau de Frais Marais",
+    "median_ppm": 2100,
+    "median_surface": 38
+   },
+   {
+    "rue": "Rue du Polygone",
+    "n": 10,
+    "quartier": "Polygone Hameau de Wagnonville",
+    "median_ppm": 2030,
+    "median_surface": 42
+   },
+   {
+    "rue": "Rue Serval",
+    "n": 27,
+    "quartier": "Quartier Sous-Préfecture",
+    "median_ppm": 1830,
+    "median_surface": 71
+   },
+   {
+    "rue": "Rue du Capitaine Louis Madiot",
+    "n": 10,
+    "quartier": "Quartier Faubourg d'Esquerchin",
+    "median_ppm": 1780,
+    "median_surface": 46
+   },
+   {
+    "rue": "Rue Notre Dame des Wetz",
+    "n": 18,
+    "quartier": "Quartier Place Carnot",
+    "median_ppm": 1660,
+    "median_surface": 36
+   },
+   {
+    "rue": "Rue Louis Bleriot",
+    "n": 11,
+    "quartier": "Quartier Faubourg d'Esquerchin",
+    "median_ppm": 1620,
+    "median_surface": 58
+   },
+   {
+    "rue": "Quai Devigne",
+    "n": 15,
+    "quartier": "Quartier Résidence Gayant",
+    "median_ppm": 1550,
+    "median_surface": 88
+   },
+   {
+    "rue": "Rue de Paris",
+    "n": 16,
+    "quartier": "Quartier Place d'Armes et du Barlet",
+    "median_ppm": 1490,
+    "median_surface": 84
+   },
+   {
+    "rue": "Rue Lefebvre d'Orval",
+    "n": 13,
+    "quartier": "Quartier Casernes Caux Corbineau",
+    "median_ppm": 1480,
+    "median_surface": 70
+   },
+   {
+    "rue": "Rue de Roubaix",
+    "n": 10,
+    "quartier": "Quartier de la Gare",
+    "median_ppm": 1450,
+    "median_surface": 36
+   },
+   {
+    "rue": "Boulevard Albert 1er",
+    "n": 28,
+    "quartier": "Quartier Sous-Préfecture",
+    "median_ppm": 1440,
+    "median_surface": 74
+   },
+   {
+    "rue": "Boulevard Pasteur",
+    "n": 26,
+    "quartier": "Quartier Résidence Gayant",
+    "median_ppm": 1440,
+    "median_surface": 88
+   },
+   {
+    "rue": "Boulevard de la République",
+    "n": 31,
+    "quartier": "Quartier Nord-Est Scarpe et Dérivation",
+    "median_ppm": 1310,
+    "median_surface": 18
+   },
+   {
+    "rue": "Rue Morel",
+    "n": 15,
+    "quartier": "Quartier de la Gare",
+    "median_ppm": 1300,
+    "median_surface": 77
+   },
+   {
+    "rue": "Rue Arthur Rimbaud",
+    "n": 12,
+    "quartier": "Quartier Casernes Caux Corbineau",
+    "median_ppm": 1220,
+    "median_surface": 56
+   },
+   {
+    "rue": "Boulevard Jeanne d'Arc",
+    "n": 28,
+    "quartier": "Quartier Casernes Caux Corbineau",
+    "median_ppm": 1200,
+    "median_surface": 82
+   }
+  ]
+ },
+ "map": {
+  "width": 320,
+  "height": 312,
+  "paths": {
+   "hameau-de-frais-marais": "M320.0 52.6L318.8 53.2L316.0 53.0L313.9 54.4L312.1 56.8L311.4 59.8L311.7 62.6L310.9 63.7L312.4 65.7L312.4 66.5L310.5 67.7L310.0 68.3L309.2 71.6L307.2 74.4L306.6 75.9L303.7 77.6L302.0 79.5L301.2 79.8L296.3 80.7L289.8 80.2L284.9 79.1L280.2 78.5L277.1 78.9L276.3 84.5L274.2 108.9L273.7 111.2L252.7 101.3L251.5 101.8L251.3 102.3L252.1 107.6L247.4 108.5L243.9 111.6L242.4 111.4L238.4 110.8L233.0 111.4L232.2 106.2L235.7 101.9L239.2 95.1L243.4 89.8L247.1 86.5L255.9 80.7L254.8 78.5L252.5 66.5L228.7 59.0L220.6 60.9L209.8 59.6L206.3 63.2L193.6 73.6L185.9 90.4L184.5 92.5L178.2 99.6L172.9 105.3L165.9 111.0L162.8 114.1L158.8 121.3L154.0 127.3L151.1 131.7L147.7 139.3L140.2 150.7L139.2 152.2L139.3 153.0L138.7 154.0L137.8 154.3L136.4 155.5L134.0 156.4L128.2 160.5L127.8 159.6L127.2 159.3L122.1 154.4L121.2 153.7L119.3 153.0L122.3 146.4L122.6 144.3L121.0 137.4L120.4 136.2L117.2 131.9L119.0 131.2L120.6 130.1L130.1 127.9L131.5 128.1L133.2 127.2L137.0 126.4L138.5 126.5L140.8 124.4L157.5 105.2L157.9 104.3L158.3 102.8L159.0 101.9L161.3 100.6L161.4 100.4L161.7 99.9L173.1 87.7L168.9 83.9L167.7 83.1L167.5 82.6L167.6 79.7L167.8 78.3L170.2 68.3L170.2 67.3L170.7 67.0L171.1 63.6L171.2 63.0L189.9 61.7L192.7 61.3L194.7 59.7L196.8 56.1L198.0 55.8L200.6 57.0L201.7 56.7L203.2 55.2L210.3 51.6L217.1 43.5L217.1 41.7L215.8 38.0L216.3 36.8L217.4 36.3L220.9 38.4L223.0 38.4L225.6 35.6L227.3 32.6L230.2 29.1L231.8 27.8L234.5 24.2L239.1 21.8L239.4 21.1L239.3 14.2L242.4 13.1L246.2 15.3L247.2 15.4L248.0 14.9L249.0 12.7L252.1 9.7L256.2 2.5L258.0 1.2L264.1 0.0L270.0 0.1L277.4 2.4L283.4 3.0L284.4 3.7L286.2 6.3L287.4 7.1L290.7 5.5L293.9 3.1L295.7 2.9L301.2 5.4L306.0 9.2L308.9 10.8L310.2 10.8L313.5 9.6L314.2 10.0L315.9 15.2L315.8 15.9L313.9 16.7L309.1 17.7L308.4 18.6L308.8 19.9L311.8 23.9L314.6 32.4L318.2 39.2L318.9 39.8L318.1 44.0L320.0 52.6Z",
+   "quartier-de-la-gare": "M140.2 150.7L142.9 152.9L153.8 160.3L159.7 163.1L155.9 174.3L152.9 186.0L154.0 197.4L154.7 210.5L154.8 212.8L155.5 214.6L155.3 215.4L148.8 219.1L149.2 220.9L145.6 220.7L138.5 224.5L139.3 225.5L137.6 226.2L137.8 230.3L131.1 231.4L130.5 234.6L128.8 233.9L127.6 233.0L119.0 223.4L119.3 223.0L119.4 222.4L119.2 221.8L118.9 221.6L123.8 212.5L124.3 210.6L124.3 210.3L123.9 210.1L123.0 205.0L123.3 191.0L123.0 190.7L123.0 190.4L120.5 189.5L117.0 187.8L112.6 185.2L112.0 185.1L111.2 185.4L110.7 184.7L105.5 179.9L104.8 179.4L104.3 179.3L104.1 179.0L104.3 178.7L102.5 176.2L104.0 174.7L104.7 173.6L109.2 162.2L110.5 159.5L111.5 157.8L113.1 156.4L118.1 153.4L118.8 152.7L119.3 153.0L121.2 153.7L122.1 154.4L127.2 159.3L127.8 159.6L128.2 160.5L134.0 156.4L136.4 155.5L137.8 154.3L138.7 154.0L139.3 153.0L139.2 152.2L140.2 150.7Z",
+   "quartier-place-carnot": "M92.9 184.0L102.5 176.2L104.3 178.7L104.1 179.0L104.3 179.3L104.8 179.4L105.5 179.9L110.7 184.7L111.2 185.4L112.0 185.1L112.6 185.2L117.0 187.8L120.5 189.5L123.0 190.4L123.0 190.7L123.3 191.0L123.0 205.0L123.9 210.1L124.3 210.3L124.3 210.6L123.8 212.5L118.9 221.6L119.2 221.8L119.4 222.4L119.3 223.0L119.0 223.4L118.4 223.8L117.7 223.8L117.0 223.3L116.8 222.8L116.8 221.7L114.8 219.0L111.9 216.2L103.7 209.5L102.5 208.8L97.9 207.4L95.1 205.8L90.1 204.6L85.6 204.2L85.4 202.3L88.0 196.3L88.3 190.5L90.4 186.3L91.8 184.7L92.9 184.0Z",
+   "quartier-place-d-armes-et-du-barlet": "M85.6 207.7L85.6 204.2L90.1 204.6L95.1 205.8L97.9 207.4L102.5 208.8L103.7 209.5L111.9 216.2L114.8 219.0L116.8 221.7L116.8 222.8L117.0 223.3L117.7 223.8L111.6 235.3L110.5 236.9L110.4 237.5L110.0 237.9L109.5 238.0L109.1 237.8L90.2 241.9L88.8 242.6L88.9 241.9L88.3 241.3L86.2 241.2L66.0 233.9L67.2 231.5L69.0 229.4L69.1 229.1L71.0 227.5L71.8 227.3L78.2 221.1L79.4 218.8L79.5 218.2L81.6 214.7L81.9 214.7L85.3 208.8L85.6 207.7Z",
+   "faubourg-de-cambrai-et-de-paris": "M130.5 234.6L142.0 235.1L146.9 235.9L152.2 238.7L151.3 240.2L150.7 242.9L141.3 259.2L136.7 256.6L131.4 264.7L136.4 267.4L133.5 271.0L126.7 279.7L138.6 289.0L142.0 294.3L145.2 300.8L141.6 309.0L139.0 308.8L131.5 310.8L119.8 312.3L119.2 311.2L102.4 308.4L107.2 303.0L103.9 300.9L99.9 297.4L98.2 294.7L89.9 284.6L99.7 278.2L98.5 276.1L98.0 274.7L96.9 268.4L94.8 265.1L89.1 252.8L87.8 247.8L88.0 242.9L88.4 242.9L88.8 242.6L90.2 241.9L109.1 237.8L109.5 238.0L110.0 237.9L110.4 237.5L110.5 236.9L111.6 235.3L117.7 223.8L118.4 223.8L119.0 223.4L127.6 233.0L128.8 233.9L130.5 234.6Z",
+   "quartier-casernes-caux-corbineau": "M64.0 241.3L64.1 240.4L62.1 239.2L58.8 239.8L56.5 237.7L55.0 241.2L52.0 243.9L51.4 243.5L44.0 247.5L34.6 249.0L26.7 252.5L22.4 248.2L19.6 244.6L18.6 243.5L41.9 200.3L47.0 194.4L53.2 188.3L55.3 190.4L55.8 190.7L59.3 194.2L60.3 194.9L60.4 195.2L60.4 195.5L65.3 200.6L69.4 205.4L71.9 204.6L73.2 204.5L75.1 205.1L76.3 206.0L76.9 205.6L77.6 205.5L80.5 206.8L81.4 207.4L81.6 206.7L82.6 207.1L85.6 207.7L85.3 208.8L81.9 214.7L81.6 214.7L79.5 218.2L79.4 218.8L78.2 221.1L71.8 227.3L71.0 227.5L69.1 229.1L69.0 229.4L67.2 231.5L66.0 233.9L64.0 241.3Z",
+   "quartier-faubourg-d-esquerchin": "M18.6 243.5L16.6 241.1L18.0 240.0L8.1 225.4L4.8 223.6L4.5 222.5L10.0 219.6L13.2 219.3L23.0 216.3L20.0 208.8L12.5 212.5L9.2 207.8L10.0 207.3L6.2 202.5L9.1 200.1L6.6 196.7L6.6 195.4L4.5 195.2L0.0 187.3L4.2 186.5L22.7 180.4L19.4 172.0L22.9 170.8L25.7 169.3L21.5 162.2L23.8 160.3L26.7 163.5L34.3 171.1L39.9 176.2L40.2 175.9L46.4 181.5L47.3 182.7L47.7 182.9L48.0 183.2L48.1 183.7L50.0 185.5L50.8 186.4L51.6 186.8L53.2 188.3L47.0 194.4L41.9 200.3L18.6 243.5Z",
+   "quartier-sous-prefecture": "M85.6 204.2L85.6 207.7L82.6 207.1L81.6 206.7L81.4 207.4L80.5 206.8L77.6 205.5L76.9 205.6L76.3 206.0L75.1 205.1L73.2 204.5L71.9 204.6L69.4 205.4L65.3 200.6L60.4 195.5L60.4 195.2L60.3 194.9L59.3 194.2L55.8 190.7L55.3 190.4L53.2 188.3L57.7 183.7L60.5 180.1L74.8 165.9L75.9 164.9L78.7 163.8L82.1 160.2L82.9 162.1L83.2 162.3L84.3 165.0L83.8 165.8L83.0 165.8L82.8 171.0L83.2 171.9L83.0 172.7L84.4 173.2L86.9 177.6L86.6 178.0L87.0 178.5L86.6 179.0L92.9 184.0L91.8 184.7L90.4 186.3L88.3 190.5L88.0 196.3L85.4 202.3L85.6 204.2Z",
+   "quartier-charles-bourseul": "M80.8 153.0L81.8 159.0L82.1 160.2L78.7 163.8L75.9 164.9L74.8 165.9L60.5 180.1L57.7 183.7L53.2 188.3L51.6 186.8L50.8 186.4L50.0 185.5L48.1 183.7L48.0 183.2L47.7 182.9L48.6 176.6L47.1 174.5L42.9 170.0L39.9 165.3L36.9 158.3L36.2 154.4L48.4 150.6L63.3 145.2L64.4 146.2L68.9 153.3L72.3 156.6L73.2 157.7L80.8 153.0Z",
+   "quartier-faubourg-de-bethune": "M23.8 160.3L27.7 156.9L22.7 151.0L25.9 149.0L21.3 141.4L25.1 139.6L23.2 136.7L27.4 135.8L27.8 135.1L28.1 134.9L28.8 135.0L42.6 131.5L46.6 130.7L50.3 129.7L51.5 129.1L52.0 129.1L52.7 129.6L53.9 129.5L54.3 129.2L54.9 127.3L55.4 126.6L58.8 123.7L60.6 122.8L66.0 121.0L76.4 142.1L80.8 153.0L73.2 157.7L72.3 156.6L68.9 153.3L64.4 146.2L63.3 145.2L48.4 150.6L36.2 154.4L36.9 158.3L39.9 165.3L42.9 170.0L47.1 174.5L48.6 176.6L47.7 182.9L47.3 182.7L46.4 181.5L40.2 175.9L39.9 176.2L34.3 171.1L26.7 163.5L23.8 160.3Z",
+   "polygone-hameau-de-wagnonville": "M27.4 135.8L27.7 130.1L27.5 126.7L27.0 124.3L25.3 119.6L23.6 116.7L21.3 113.9L19.2 112.5L18.0 111.2L17.2 109.6L16.5 107.0L11.7 99.8L12.0 98.6L16.8 95.7L18.2 96.1L18.2 96.5L22.2 95.1L19.1 91.7L18.1 89.1L18.3 88.0L18.9 88.2L20.2 87.8L21.0 87.3L31.7 86.6L37.8 84.7L38.2 84.8L38.8 85.8L40.2 85.6L41.3 86.6L43.5 87.0L45.3 86.1L47.0 86.8L51.1 85.6L52.8 82.9L56.5 80.6L58.6 78.9L61.3 78.8L61.3 75.2L59.1 74.5L58.4 73.5L58.6 72.7L59.8 71.8L60.3 70.6L62.3 68.8L90.8 74.1L90.9 75.4L90.0 77.5L90.5 82.0L92.7 96.6L93.7 98.0L94.8 101.5L96.6 100.8L100.0 108.1L99.0 108.2L97.5 109.8L99.0 120.4L99.8 120.9L99.5 121.9L99.6 128.9L99.3 133.2L98.7 137.1L97.6 141.1L95.2 147.1L93.0 150.9L90.4 155.0L90.0 155.2L90.0 155.6L83.2 162.3L82.9 162.1L82.1 160.2L81.8 159.0L80.8 153.0L76.4 142.1L66.0 121.0L60.6 122.8L58.8 123.7L55.4 126.6L54.9 127.3L54.3 129.2L53.9 129.5L52.7 129.6L52.0 129.1L51.5 129.1L50.3 129.7L46.6 130.7L42.6 131.5L28.8 135.0L28.1 134.9L27.8 135.1L27.4 135.8Z",
+   "quartier-nord-est-scarpe-et-derivation": "M102.5 176.2L92.9 184.0L86.6 179.0L87.0 178.5L86.6 178.0L86.9 177.6L84.4 173.2L83.0 172.7L83.2 171.9L82.8 171.0L83.0 165.8L83.8 165.8L84.3 165.0L83.2 162.3L90.0 155.6L90.0 155.2L90.4 155.0L93.0 150.9L95.2 147.1L97.6 141.1L98.7 137.1L99.3 133.2L99.6 128.9L99.5 121.9L99.8 120.9L99.0 120.4L97.5 109.8L99.0 108.2L100.0 108.1L100.7 108.0L101.1 108.1L104.0 109.2L105.5 110.4L106.6 112.0L106.7 112.3L107.7 114.2L111.6 123.5L113.9 127.5L117.2 131.9L120.4 136.2L121.0 137.4L122.6 144.3L122.3 146.4L119.3 153.0L118.8 152.7L118.1 153.4L113.1 156.4L111.5 157.8L110.5 159.5L109.2 162.2L104.7 173.6L104.0 174.7L102.5 176.2Z",
+   "hameau-de-dorignies": "M90.8 74.1L92.7 74.0L93.2 74.6L96.9 73.3L112.2 69.6L116.5 67.7L122.4 65.9L129.1 62.8L140.8 66.1L171.1 63.6L170.7 67.0L170.2 67.3L170.2 68.3L167.8 78.3L167.6 79.7L167.5 82.6L167.7 83.1L168.9 83.9L173.1 87.7L161.7 99.9L161.4 100.4L161.3 100.6L159.0 101.9L158.3 102.8L157.9 104.3L157.5 105.2L140.8 124.4L138.5 126.5L137.0 126.4L133.2 127.2L131.5 128.1L130.1 127.9L120.6 130.1L119.0 131.2L117.2 131.9L113.9 127.5L111.6 123.5L107.7 114.2L106.7 112.3L106.6 112.0L105.5 110.4L104.0 109.2L101.1 108.1L100.7 108.0L100.0 108.1L96.6 100.8L94.8 101.5L93.7 98.0L92.7 96.6L90.5 82.0L90.0 77.5L90.9 75.4L90.8 74.1Z",
+   "quartier-residence-gayant": "M89.9 284.6L82.1 276.8L76.7 277.7L76.0 278.9L67.8 274.1L62.0 273.4L60.3 276.8L59.5 276.4L59.0 276.8L54.9 275.5L56.9 270.7L58.3 266.0L58.5 260.5L60.0 258.0L64.2 253.0L65.5 250.2L65.5 249.2L63.8 244.7L63.6 243.0L64.0 241.3L66.0 233.9L86.2 241.2L88.3 241.3L88.9 241.9L88.8 242.6L88.4 242.9L88.0 242.9L87.8 247.8L89.1 252.8L94.8 265.1L96.9 268.4L98.0 274.7L98.5 276.1L99.7 278.2L89.9 284.6Z"
+  }
+ },
+ "unplaced": 0
+}

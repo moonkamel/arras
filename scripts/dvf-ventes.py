@@ -25,7 +25,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from dvf_load import load  # noqa: E402
 
 MONTHS = 36
-OUT = Path(__file__).resolve().parent.parent / 'site' / 'data' / 'ventes.json'
+OUT = Path(__file__).resolve().parent.parent / 'site' / 'data' / 'ventes.json'  # Arras ; --ville : villes/<id>/public
 SMALL = {'de', 'du', 'des', 'la', 'le', 'les', 'et', 'en', 'au', 'aux', 'sur', 'sous', 'a'}
 ABBR = {'R': 'rue', 'AV': 'avenue', 'BD': 'boulevard', 'PL': 'place', 'IMP': 'impasse',
         'CHE': 'chemin', 'RTE': 'route', 'ALL': 'allée', 'SQ': 'square', 'CRS': 'cours',
@@ -108,12 +108,14 @@ def main(folder):
         ])
     data = {'period': f"{(last.to_period('M') - MONTHS)} – {last.to_period('M')}",
             'streets': streets, 'rows': rows}
-    OUT.parent.mkdir(exist_ok=True)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, separators=(',', ':'), ensure_ascii=False))
     print(f'{len(rows)} ventes, {len(streets)} rues écrites dans {OUT} ({OUT.stat().st_size // 1024} Ko)')
 
 
 if __name__ == '__main__':
+    from ville_conf import from_argv
+    OUT = from_argv(sys.argv)['public_dir'] / 'data' / 'ventes.json'
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     main(sys.argv[1])

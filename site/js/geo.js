@@ -5,7 +5,10 @@ export const ENDPOINTS = [
   'https://data.geopf.fr/geocodage/search', // Géoplateforme (IGN)
   'https://api-adresse.data.gouv.fr/search/', // ancienne adresse du même service
 ];
-const NEAR = { lat: '50.29', lon: '2.78' }; // Arras : résultats proches en premier
+// Par défaut : Arras (résultats proches en premier) et Pas-de-Calais. Le site passe
+// le centre et le département de sa ville (CONFIG.ville).
+const NEAR = { lat: '50.29', lon: '2.78' };
+const DEPARTEMENT = '62';
 const TIMEOUT_MS = 4000;
 
 // « 34 rue … », « 12 bis, rue … » : le numéro n'est ni utile ni envoyé.
@@ -31,14 +34,14 @@ const toStreet = (f) => {
  * @param {string} query texte tapé
  * @param {{fetch?:typeof fetch, signal?:AbortSignal, limit?:number}} [opts]
  * @returns {Promise<{label:string, name:string, city:string, citycode:string, postcode:string, lat:number, lon:number}[]>}
- *   rues du Pas-de-Calais ; liste vide si rien trouvé ou service injoignable
+ *   rues du département ; liste vide si rien trouvé ou service injoignable
  */
-export async function searchStreets(query, { fetch: doFetch = globalThis.fetch, signal, limit = 6 } = {}) {
+export async function searchStreets(query, { fetch: doFetch = globalThis.fetch, signal, limit = 6, near = NEAR, departement = DEPARTEMENT } = {}) {
   const q = stripNumber(query ?? '');
   if (!hasStreetName(q)) return [];
   for (const endpoint of ENDPOINTS) {
     const url = new URL(endpoint);
-    url.search = new URLSearchParams({ q, type: 'street', limit: String(limit + 4), autocomplete: '1', ...NEAR }).toString();
+    url.search = new URLSearchParams({ q, type: 'street', limit: String(limit + 4), autocomplete: '1', lat: String(near.lat), lon: String(near.lon) }).toString();
     const timeout = typeof AbortSignal !== 'undefined' && AbortSignal.timeout ? AbortSignal.timeout(TIMEOUT_MS) : undefined;
     const sig = signal && timeout && AbortSignal.any ? AbortSignal.any([signal, timeout]) : (signal ?? timeout);
     try {
@@ -48,7 +51,7 @@ export async function searchStreets(query, { fetch: doFetch = globalThis.fetch, 
       const seen = new Set();
       return (Array.isArray(data?.features) ? data.features : [])
         .map(toStreet)
-        .filter((s) => s && s.citycode.startsWith('62') && !seen.has(s.label) && seen.add(s.label))
+        .filter((s) => s && s.citycode.startsWith(departement) && !seen.has(s.label) && seen.add(s.label))
         .slice(0, limit);
     } catch (err) {
       if (signal?.aborted) return [];

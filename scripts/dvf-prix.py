@@ -4,7 +4,7 @@ des fichiers DVF géolocalisés (https://files.data.gouv.fr/geo-dvf/latest/csv/)
 
 Usage : python3 scripts/dvf-prix.py <dossier_csv>
 Le dossier contient des fichiers <annee>-<code_insee>.csv (un par commune et par an).
-Sortie : JSON {period, prices, counts} à reporter dans site/config.js.
+Sortie : JSON {period, prices, counts} à reporter dans villes/<id>/config.js.
 """
 import csv
 import json

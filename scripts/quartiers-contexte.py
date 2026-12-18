@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Équipements et voisins de chaque quartier d'Arras et de chaque commune du
-secteur, pour donner à chaque page quartier ou commune un contenu propre.
+"""Équipements et voisins de chaque quartier de la ville principale et de chaque
+commune du secteur, pour donner à chaque page quartier ou commune un contenu propre.
 
-Usage : python3 scripts/quartiers-contexte.py > data/seo-contexte.json
-Puis : node scripts/build-seo.js
+Usage : python3 scripts/quartiers-contexte.py [--ville <id>] > villes/<id>/data/seo-contexte.json
+Puis : node scripts/build-ville.js <id> (Arras : node scripts/build-seo.js)
 
 - Équipements : IGN BD TOPO (Géoplateforme, Licence Ouverte), couches
   « zone d'activité ou d'intérêt » et « équipement de transport ». Un
@@ -12,10 +12,13 @@ Puis : node scripts/build-seo.js
   enseignement supérieur, santé, sport, parcs, culture, gare), et seulement
   les équipements nommés.
 - Voisins : deux quartiers sont voisins quand leurs contours se touchent
-  (sommets à moins de 25 m), d'après data/iris-arras.geojson.
-- Communes (site/config.js) : équipements rattachés par code INSEE, communes
+  (sommets à moins de 25 m), d'après villes/<id>/data/iris.geojson (facultatif : sans
+  quartiers, seules les communes sont traitées).
+- Communes (villes/<id>/config.js) : équipements rattachés par code INSEE, communes
   limitrophes, population (INSEE, via la couche « commune » de la BD TOPO) et
-  distance à vol d'oiseau entre la mairie et l'hôtel de ville d'Arras.
+  distance à vol d'oiseau entre la mairie et l'hôtel de ville de la ville principale.
+
+Zone interrogée : ville.bbox de la configuration (sud, ouest, nord, est).
 """
 import re
 import json
@@ -26,9 +29,11 @@ import urllib.request
 from datetime import date
 from pathlib import Path
 
+from ville_conf import from_argv
+
 ROOT = Path(__file__).resolve().parent.parent
 WFS = 'https://data.geopf.fr/wfs/ows'
-BBOX = '50.20,2.64,50.36,2.90,urn:ogc:def:crs:EPSG::4326'
+BBOX = None  # fixé dans main() : « sud,ouest,nord,est,urn:ogc:def:crs:EPSG::4326 »
 LAYERS = ['BDTOPO_V3:zone_d_activite_ou_d_interet', 'BDTOPO_V3:equipement_de_transport']
 
 # (nature, nature détaillée ou None) → rubrique de la page.
@@ -131,9 +136,12 @@ def touches(a, b):
     return any((x + dx, y + dy) in b for x, y in a for dx in (-1, 0, 1) for dy in (-1, 0, 1))
 
 
-def site_communes():
-    text = (ROOT / 'site/config.js').read_text()
-    return re.findall(r"\{ id: '([^']+)', label: '[^']+', insee: '(\d{5})' \}", text)
+def bbox(ville):
+    """Rectangle de la zone (ville.bbox : sud, ouest, nord, est)."""
+    b = ville['config']['ville'].get('bbox')
+    if not b:
+        raise SystemExit('ville.bbox manquant dans la configuration (sud, ouest, nord, est)')
+    return ','.join(f'{x:.2f}' for x in b) + ',urn:ogc:def:crs:EPSG::4326'
 
 
 FIXES = [(r'^Sq ', 'Square '), (r'^Pl ', 'Place '), (r'^Ecole ', 'École '), (r'^Ssr ', 'SSR '), (r'^Usld ', 'USLD ')]
@@ -162,10 +170,14 @@ def tidy(eq):
         names.sort()
 
 
-def main():
+def main(ville):
+    global BBOX
+    BBOX = bbox(ville)
     features = {layer: fetch(layer) for layer in LAYERS}
-    iris = json.loads((ROOT / 'data/iris-arras.geojson').read_text())['features']
-    quartiers = json.loads((ROOT / 'data/seo-quartiers.json').read_text())['quartiers']
+    iris_file, q_file = ville['data_dir'] / 'iris.geojson', ville['data_dir'] / 'seo-quartiers.json'
+    has_q = iris_file.exists() and q_file.exists()
+    iris = json.loads(iris_file.read_text())['features'] if has_q else []
+    quartiers = json.loads(q_file.read_text())['quartiers'] if has_q else []
     code_to_id = {code: q['id'] for q in quartiers for code in q['iris']}
     zones = [(code_to_id[f['properties']['code_iris']], f['geometry']) for f in iris
              if f['properties']['code_iris'] in code_to_id]
@@ -201,7 +213,7 @@ def main():
         tidy(v['equipements'])
 
     # Communes du secteur.
-    mine = dict((insee, cid) for cid, insee in site_communes())
+    mine = {c['insee']: c['id'] for c in ville['config']['communes']}
     shapes = {f['properties']['code_insee']: f for f in fetch('BDTOPO_V3:commune')}
     zai = features[LAYERS[0]]
     mairies = {}
@@ -211,11 +223,11 @@ def main():
             # L'hôtel de ville prime sur une mairie annexe.
             if p.get('nature_detaillee') == 'Hôtel de ville' or p['insee_commune'] not in mairies:
                 mairies[p['insee_commune']] = centre(f['geometry'])
-    town_hall = mairies.get('62041')
+    town_hall = mairies.get(ville['insee'])
     grid = {code: cells(f['geometry']) for code, f in shapes.items() if f.get('geometry')}
     communes = {}
     for insee, cid in mine.items():
-        if cid == 'arras' or insee not in shapes:
+        if cid == ville['id'] or insee not in shapes:
             continue
         sp = shapes[insee]['properties']
         near = [code for code in grid if code != insee and touches(grid[insee], grid[code])]
@@ -246,4 +258,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    main(from_argv(sys.argv))

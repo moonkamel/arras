@@ -1,5 +1,6 @@
-// Vérifie que site/config.js est prêt pour la mise en ligne.
-// Usage : npm run check:launch
+// Vérifie que la configuration d'une ville est prête pour la mise en ligne.
+// Usage : npm run check:launch            (Arras, site/config.js)
+//         node scripts/check-launch.js <id>  (villes/<id>/config.js)
 import { pathToFileURL } from 'node:url';
 
 export function launchProblems(config) {
@@ -12,7 +13,8 @@ export function launchProblems(config) {
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { default: CONFIG } = await import('../site/config.js');
+  const id = process.argv[2];
+  const { default: CONFIG } = await import(id ? `../villes/${id}/config.js` : '../site/config.js');
   const problems = launchProblems(CONFIG);
   if (problems.length) {
     console.log('Pas prêt pour la mise en ligne :');
