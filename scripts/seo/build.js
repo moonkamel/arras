@@ -5,7 +5,7 @@
 import { articles } from './articles.js';
 import { quartierPages, quartiersSection } from './quartiers.js';
 import { communeContext } from './communes.js';
-import { pagesActualites } from './actualites.js';
+import { encartAccueil, pagesActualites } from './actualites.js';
 import { aVille, deVille, villePaths } from './ville.js';
 
 export const NBSP = ' ';
@@ -279,6 +279,16 @@ export function buildSite({ config: baseConfig, stats, quartiers = null, tendanc
   files['index.html'] = indexHtml
     .replace(marker, (_, open, close) => `${open}${communesTable(ctx)}${close}`)
     .replace(proofMarker, (_, open, close) => `${open}${proof(ctx)}${close}`);
+  // Accueil : les derniers articles avant la FAQ, et le lien en pied de page
+  // (retirés puis remis, pour pouvoir reconstruire à partir d'une page déjà générée).
+  files['index.html'] = files['index.html']
+    .replace(/\n<!-- seo:actualites -->[\s\S]*?<!-- \/seo:actualites -->/, '')
+    .replace(/\n {4}<a href="\/actualites\.html">Actualités<\/a>(?=\n {4}<a href="\/mentions-legales)/, '');
+  if (actus.length) {
+    files['index.html'] = files['index.html']
+      .replace(/\n(\s*<h2>Questions fréquentes<\/h2>)/, (_, faq) => `${encartAccueil(actualites)}\n${faq}`)
+      .replace(/(<footer class="site-footer">\n)/, '$1    <a href="/actualites.html">Actualités</a>\n');
+  }
   files['sitemap.xml'] = sitemap(config, ['index.html', ...Object.keys(files).filter((p) => p.endsWith('.html') && p !== 'index.html')], config.contentUpdated.iso);
   files['robots.txt'] = `User-agent: *\nAllow: /\nDisallow: /data/\nDisallow: /stats.php\n\nSitemap: ${config.siteUrl}/sitemap.xml\n`;
   return files;

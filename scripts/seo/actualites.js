@@ -58,8 +58,18 @@ function pageIndex(articles, { config }) {
 }
 
 /** @returns {object[]} pages (même forme que articles(ctx)) ; [] si aucun article publié. */
+const publiesTries = (articles) => articles.filter((a) => a.statut === 'publie').sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+
+/** Encart « Dernières actualités » de la page d'accueil ('' sans article publié). */
+export function encartAccueil(articles, n = 3) {
+  const publies = publiesTries(articles).slice(0, n);
+  if (!publies.length) return '';
+  const items = publies.map((a) => `        <li><a href="/${actualitePath(a)}">${esc(a.titre)}</a> <time datetime="${a.date}">${dateLongue(a.date)}</time></li>`).join('\n');
+  return `\n<!-- seo:actualites -->\n      <h2>Dernières actualités du marché</h2>\n      <ul class="actualites">\n${items}\n      </ul>\n      <p><a href="/${INDEX_ACTUALITES}">Toutes les actualités</a></p>\n<!-- /seo:actualites -->`;
+}
+
 export function pagesActualites(ctx, articles) {
-  const publies = articles.filter((a) => a.statut === 'publie').sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
+  const publies = publiesTries(articles);
   if (!publies.length) return [];
   return [pageIndex(publies, ctx), ...publies.map((a) => pageArticle(a, ctx))];
 }
