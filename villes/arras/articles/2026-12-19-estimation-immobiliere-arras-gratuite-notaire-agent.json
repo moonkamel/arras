@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-19",
+ "slug": "estimation-immobiliere-arras-gratuite-notaire-agent",
+ "publieLe": "2026-12-19T14:50:00.000Z",
+ "creneau": 3,
+ "rubrique": "conseils",
+ "sujet": "guide-estimation",
+ "lieu": "Arras",
+ "motCle": "estimation immobilière Arras",
+ "titre": "Estimation à Arras : gratuite, notaire ou agent ?",
+ "description": "Faire estimer son bien à Arras : agent gratuit, notaire payant ou outil en ligne ? Prix, fiabilité et usage de chaque méthode, avec les prix réels.",
+ "chiffreCle": {
+  "valeur": "250 €",
+  "libelle": "coût indicatif d'un avis de valeur chez le notaire"
+ },
+ "corps": "Avant de mettre un bien en vente, la première question est souvent la même : combien vaut-il vraiment, et qui peut le dire ? À Arras comme ailleurs, trois solutions s'offrent à vous : l'agent immobilier, le notaire et l'estimation en ligne. Elles n'ont ni le même prix, ni la même valeur, ni le même usage.\n\n## L'agent immobilier : gratuit, mais pas désintéressé\n\nL'estimation par une agence est en général **gratuite**. Comme le rappelle [SeLoger](https://edito.seloger.com/conseils-d-experts/vendre/combien-coute-une-estimation-maison-article-14406.html), c'est une démarche commerciale : l'agent se déplace parce qu'il espère obtenir le mandat de vente.\n\nCela a deux conséquences :\n\n- l'agent connaît le marché local et visite le bien, ce qui permet de tenir compte de l'état, de la luminosité ou des travaux ;\n- il peut être tenté d'annoncer un prix flatteur pour décrocher le mandat, quitte à proposer une baisse quelques semaines plus tard.\n\nLe bon réflexe : faire venir deux ou trois agences et demander à chacune sur quelles ventes comparables elle s'appuie. Une estimation sans références de ventes réelles ne vaut pas grand-chose.\n\n## Le notaire : un avis payant mais neutre\n\nLe notaire peut aussi estimer un bien. Ce service est **payant**. [PAP](https://www.pap.fr/vendeur/fixer-prix/immobilier-a-quoi-sert-l-avis-de-valeur/a23127) situe un avis de valeur notarié autour de 250 €, et une expertise complète coûte plus cher, de l'ordre de 300 à 750 € selon la complexité du dossier.\n\nIl faut distinguer deux documents :\n\n- **l'avis de valeur** : un document informatif, utile pour fixer un prix de vente ;\n- **l'expertise** : un rapport détaillé qui engage la responsabilité de celui qui le signe. Il est demandé dans une succession, un divorce, une donation ou une déclaration fiscale.\n\nPour une simple vente, l'avis de valeur suffit le plus souvent. L'expertise se justifie quand le prix doit pouvoir être défendu face à l'administration ou à des héritiers.\n\n## L'estimation en ligne : un premier repère en deux minutes\n\nLes estimateurs en ligne sont gratuits et immédiats. Leur qualité dépend entièrement des données utilisées. Un outil fondé sur les prix d'annonces reflète ce que les vendeurs espèrent ; un outil fondé sur les **ventes réellement signées** reflète ce que les acheteurs ont payé.\n\nÀ Arras, la base publique DVF donne un ordre de grandeur : une maison s'y vend en médiane 176 000 € pour 90 m², soit environ 1 960 €/m², avec de fortes différences selon le quartier. Un appartement se négocie autour de 2 410 €/m². Retrouvez le détail sur notre page [prix au m² à Arras](/prix-immobilier-arras.html), l'[évolution des prix année par année](/evolution-prix-immobilier-arras.html) ou, par exemple, les prix du [quartier Ronville](/prix-immobilier-arras-ronville.html).\n\nUne estimation en ligne ne voit pas votre bien : elle ne connaît ni l'état de la cuisine, ni la vue, ni les travaux à prévoir. Elle sert à arriver au rendez-vous avec l'agent en sachant déjà dans quelle fourchette se situer.\n\n## Quelle méthode choisir ?\n\nTout dépend de votre situation :\n\n- **vous vous renseignez** : commencez par une estimation en ligne fondée sur les ventes réelles ;\n- **vous vendez dans les mois qui viennent** : complétez par deux ou trois avis d'agences, et comparez leurs références ;\n- **succession, divorce, donation** : passez par le notaire, voire un expert, pour un document opposable.\n\nLes trois approches se complètent. Un prix qui s'écarte fortement des ventes réelles du quartier, dans un sens ou dans l'autre, mérite toujours une explication. Notre page [déroulement d'une estimation](/estimation-immobiliere-deroulement.html) détaille comment nous calculons la nôtre.\n\n## Questions fréquentes\n\n### Est-ce payant de faire estimer un bien immobilier ?\n\nNon chez un agent immobilier, qui se rémunère sur la vente. Oui chez un notaire ou un expert : comptez environ 250 € pour un avis de valeur notarié et davantage pour une expertise.\n\n### Peut-on estimer sa maison soi-même ?\n\nOui, pour obtenir une fourchette : comparez votre bien aux ventes récentes de votre quartier (base DVF) en tenant compte de la surface, du terrain, de l'état et de l'étiquette énergie. Pour fixer le prix final, un avis professionnel reste utile.\n\n### Notaire ou agent immobilier : lequel est le plus fiable ?\n\nLe notaire est neutre, puisqu'il n'a pas de mandat à obtenir. L'agent connaît finement la demande du moment. Le plus fiable est de croiser les deux avec les ventes réelles du secteur.",
+ "faits": [
+  "prix-median-maison",
+  "prix-maison",
+  "prix-appartement"
+ ],
+ "sources": [
+  {
+   "url": "https://www.pap.fr/vendeur/fixer-prix/immobilier-a-quoi-sert-l-avis-de-valeur/a23127",
+   "titre": "PAP : à quoi sert l'avis de valeur ?"
+  },
+  {
+   "url": "https://edito.seloger.com/conseils-d-experts/vendre/combien-coute-une-estimation-maison-article-14406.html",
+   "titre": "SeLoger : combien coûte une estimation pour votre maison ?"
+  }
+ ],
+ "modele": "redaction-manuelle",
+ "statut": "publie",
+ "problemes": []
+}
