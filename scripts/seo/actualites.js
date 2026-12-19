@@ -47,16 +47,22 @@ const publiesTries = (articles) => articles.filter((a) => a.statut === 'publie')
 
 // --- Composants --------------------------------------------------------------
 
-/** Couverture typographique : rubrique, chiffre clé (ou lieu) et légende. */
+/** Sépare « 2 410 €/m² » en valeur (2 410) et unité (€/m²). */
+function chiffre(valeur) {
+  const m = String(valeur).match(/^([+\-−]?\s?[\d\s\u00a0\u202f.,]*\d)\s*(.*)$/);
+  return m ? `<span class="cover-num">${esc(m[1].trim())}</span>${m[2] ? `<span class="cover-unit">${esc(m[2])}</span>` : ''}` : `<span class="cover-num cover-num--txt">${esc(valeur)}</span>`;
+}
+
+/** Couverture typographique : chiffre clé (ou lieu) et légende, aux couleurs de la rubrique. */
 function couverture(a, config, grande = false) {
   const r = rubrique(a);
   const fig = a.chiffreCle?.valeur
-    ? `<span class="cover-fig">${esc(a.chiffreCle.valeur)}</span><span class="cover-cap">${esc(a.chiffreCle.libelle)}</span>`
-    : `<span class="cover-fig cover-fig--lieu">${esc(a.lieu ?? config.ville.label)}</span><span class="cover-cap">${esc(RUBRIQUES[r].titre)}</span>`;
-  return `<div class="cover cover--${r}${grande ? ' cover--grande' : ''}" aria-hidden="true"><span class="cover-kicker">${esc(RUBRIQUES[r].nom)}</span><span class="cover-main">${fig}</span><span class="cover-src">${esc(config.brand.name)}</span></div>`;
+    ? `<span class="cover-fig">${chiffre(a.chiffreCle.valeur)}</span><span class="cover-cap">${esc(a.chiffreCle.libelle)}</span>`
+    : `<span class="cover-fig"><span class="cover-num cover-num--txt">${esc(a.lieu ?? config.ville.label)}</span></span><span class="cover-cap">${esc(RUBRIQUES[r].titre)}</span>`;
+  return `<div class="cover cover--${r}${grande ? ' cover--grande' : ''}" aria-hidden="true">${grande ? `<span class="cover-kicker">${esc(RUBRIQUES[r].titre)}</span>` : ''}<span class="cover-main">${fig}</span></div>`;
 }
 
-const meta = (a) => `<p class="news-meta"><span class="tag tag--${rubrique(a)}">${esc(RUBRIQUES[rubrique(a)].nom)}</span><time datetime="${a.date}">${dateCourte(a.date)}</time><span aria-hidden="true">·</span><span>${lecture(a)}</span></p>`;
+const meta = (a) => `<p class="news-meta"><span class="tag tag--${rubrique(a)}">${esc(RUBRIQUES[rubrique(a)].nom)}</span><time datetime="${a.date}">${dateCourte(a.date)}</time><span class="news-read">${lecture(a).replace(' de lecture', '')}</span></p>`;
 
 function carte(a, config) {
   return `      <article class="news-card">

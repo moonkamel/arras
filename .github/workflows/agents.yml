@@ -5,11 +5,8 @@
 name: Agents quotidiens
 
 on:
-  schedule:
-    # Cinq passages par jour, un article par passage. Heures UTC : en hiver
-    # 7 h 07, 10 h 07, 13 h 07, 16 h 07 et 19 h 07 à Paris (une heure plus tard en été).
-    # GitHub peut décaler un passage de quelques minutes aux heures chargées.
-    - cron: '7 6,9,12,15,18 * * *'
+  # Agents arrêtés (décembre 2026) : plus de passage planifié ni d'appel à l'API Claude.
+  # Les articles sont désormais rédigés et publiés depuis la session Claude Code.
   workflow_dispatch:
     inputs:
       seulement:
@@ -50,7 +47,6 @@ jobs:
         id: tournee
         env:
           AGENTS_ETAT_CLE: ${{ secrets.AGENTS_ETAT_CLE }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
           IMAP_MOT_DE_PASSE: ${{ secrets.IMAP_MOT_DE_PASSE }}
           AGENTS_VENDEUR_IBAN: ${{ secrets.AGENTS_VENDEUR_IBAN }}
