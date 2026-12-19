@@ -206,7 +206,7 @@ function communePage(c, ctx) {
   const total = (m.n ?? 0) + (a.n ?? 0);
   const head = [m.kind === 'local' ? `maisons ${formatPpm(m.price)}` : null, a.kind === 'local' ? `appartements ${formatPpm(a.price)}` : null].filter(Boolean).join(', ');
   const h1 = `Prix immobilier à ${c.label} : prix au m² ${isVille ? 'et par quartier' : 'des maisons et appartements'}`;
-  const title = `Prix m² ${c.label} (${c.insee.slice(0, 2)}) : ventes réelles ${ctx.years} | ${config.brand.name}`;
+  const title = `Prix m² ${c.label} (${c.insee.slice(0, 2)}) en ${ctx.annee} : ventes réelles${isVille ? ' et quartiers' : ''} | ${config.brand.name}`;
   const description = `Prix au m² à ${c.label}${head ? ` : ${head}` : ''}. Médianes calculées sur ${num(total)} ventes réelles (DVF), terrain, évolution et estimation gratuite.`;
   const k = config.coefficients;
   const body = [
@@ -269,7 +269,8 @@ export function buildSite({ config: baseConfig, stats, quartiers = null, tendanc
   const config = { ...baseConfig, pages: { quartiers: Boolean(quartiers), tendance: Boolean(tendance), actualites: actus.pages.length > 0 } };
   const [y0, y1] = config.priceSource.period.match(/\d{4}/g);
   const years = `${Number(y0) + (config.priceSource.period.includes('-12 ') ? 1 : 0)}-${y1}`;
-  const ctx = { config, stats, quartiers, tendance, contexte, years, updated: config.contentUpdated.label };
+  const annee = config.contentUpdated.iso.slice(0, 4);
+  const ctx = { config, stats, quartiers, tendance, contexte, years, annee, updated: config.contentUpdated.label };
   const files = {};
   for (const c of config.communes) {
     const [p, html] = communePage(c, ctx);

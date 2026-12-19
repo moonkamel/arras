@@ -253,7 +253,7 @@ function quartierPage(ctx, q) {
   const a = info(q, 'appartement');
   const head = [m.kind === 'local' ? `maisons ${formatPpm(m.price)}` : null, a.kind === 'local' ? `appartements ${formatPpm(a.price)}` : null].filter(Boolean).join(', ');
   const h1 = `Prix immobilier ${inQ(q.name)} ${A(ctx)}`;
-  const title = `${capFirst(inQ(q.name))}, ${ctx.config.ville.label} : prix au m² ${ctx.years}`;
+  const title = `${capFirst(inQ(q.name))}, ${ctx.config.ville.label} : prix au m² en ${ctx.annee ?? ctx.years}`;
   const description = `${capFirst(inQ(q.name))} ${A(ctx)}${head ? ` : ${head}` : ''}. Médianes de ${num(q.n)} ventes réelles (DVF). Estimez votre bien gratuitement.`;
   const streets = q.streets.length
     ? `    <h2>Rues du quartier où il s'est le plus vendu</h2>
