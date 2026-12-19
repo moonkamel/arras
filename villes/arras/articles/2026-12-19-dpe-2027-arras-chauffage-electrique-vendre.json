@@ -1,0 +1,39 @@
+{
+ "date": "2026-12-19",
+ "slug": "dpe-2027-arras-chauffage-electrique-vendre",
+ "publieLe": "2026-12-19T14:10:00.000Z",
+ "creneau": 2,
+ "rubrique": "reglementation",
+ "sujet": null,
+ "actu": {
+  "url": "https://www.ecologie.gouv.fr/presse/dpe-audits-energetiques-publication-larrete-abaissant-facteur-conversion-lelectricite-17-1er",
+  "date": "2026-08-26",
+  "titre": "DPE et audits énergétiques : publication de l'arrêté abaissant le facteur de conversion de l'électricité à 1,7 au 1er janvier"
+ },
+ "lieu": "Arras",
+ "motCle": "DPE 2027 Arras",
+ "titre": "DPE au 1er janvier : ce qui change pour vendre à Arras",
+ "description": "Le 1er janvier, le DPE devient plus favorable au chauffage électrique. Logements qui gagnent une classe, attestation, location : l'impact à Arras.",
+ "chiffreCle": {
+  "valeur": "300 000",
+  "libelle": "logements qui devraient sortir du statut de passoire thermique au 1er janvier"
+ },
+ "corps": "Dans moins de deux semaines, le diagnostic de performance énergétique (DPE) change de mode de calcul. À partir du 1er janvier, le coefficient qui sert à convertir l'électricité consommée en énergie primaire passe de 1,9 à **1,7**. Le [ministère de la Transition écologique](https://www.ecologie.gouv.fr/presse/dpe-audits-energetiques-publication-larrete-abaissant-facteur-conversion-lelectricite-17-1er) a confirmé la publication du texte. Pour un propriétaire arrageois chauffé à l'électricité, c'est potentiellement une meilleure étiquette sans aucuns travaux, et donc un argument de vente.\n\n## Ce que change le nouveau coefficient\n\nLe DPE classe un logement selon son énergie primaire, c'est-à-dire l'énergie nécessaire pour produire celle que l'on consomme. Pour l'électricité, on multiplie la consommation par un coefficient. Plus il est bas, plus la consommation affichée baisse.\n\nPasser de 1,9 à 1,7 réduit donc mécaniquement la consommation calculée des logements chauffés à l'électricité, de l'ordre de 10 % sur la part électrique. Les logements chauffés au gaz ou au fioul ne bougent pas.\n\nConséquence : un logement situé juste au-dessus d'un seuil peut changer de lettre. Selon l'étude d'impact reprise par [Que Choisir](https://www.quechoisir.org/actualite-dpe-le-mode-de-calcul-va-encore-changer-n178006/), environ **300 000 résidences principales** devraient quitter d'office les classes F et G, dont près de 125 000 logements loués.\n\n## Pourquoi c'est un sujet à Arras\n\nLe chauffage électrique est fréquent dans les petits appartements et les résidences des années 1970-1980. Or le marché arrageois est d'abord un marché d'appartements en centre-ville : un appartement s'y vend en médiane autour de 117 000 € pour 50 m², d'après les ventes enregistrées dans la base publique DVF. Ce sont précisément ces surfaces, souvent pénalisées par le DPE, qui ont le plus à gagner.\n\nPour situer votre bien, consultez les [prix au m² à Arras](/prix-immobilier-arras.html), le détail du [quartier Hyper Centre](/prix-immobilier-arras-hyper-centre.html) et l'[évolution des prix année par année](/evolution-prix-immobilier-arras.html).\n\nUne étiquette F ou G pèse sur le prix de vente : les acheteurs anticipent des travaux et négocient en conséquence. Nous avons détaillé cette décote dans notre guide [vendre une maison classée F ou G à Arras](/vendre-maison-dpe-f-g-arras.html). Gagner une lettre, c'est réduire cet argument de négociation.\n\n## Faut-il refaire son DPE ?\n\nNon, pas obligatoirement. Les DPE réalisés avant le 1er janvier restent valables jusqu'à leur date d'expiration. Le dispositif prévoit en revanche la possibilité d'obtenir une **attestation** tenant compte du nouveau coefficient, sans nouvelle visite du diagnostiqueur, à partir des données déjà saisies dans l'ancien diagnostic.\n\nEn pratique, si vous vendez ou louez un logement chauffé à l'électricité et que votre étiquette est proche d'un seuil :\n\n- vérifiez la date et la lettre de votre DPE actuel ;\n- après le 1er janvier, demandez l'attestation recalculée ;\n- mettez à jour votre annonce si la lettre s'améliore, car l'étiquette affichée doit correspondre au diagnostic en vigueur.\n\n## Location : un calendrier qui ne change pas\n\nLe nouveau calcul ne modifie pas le calendrier d'interdiction de louer les passoires thermiques. Depuis le 1er janvier 2025, les logements classés G ne peuvent plus faire l'objet d'un nouveau bail. Les logements classés F suivront au 1er janvier 2028, puis les logements E en 2034.\n\nPour un bailleur arrageois dont l'appartement est en F avec un chauffage électrique, le nouveau coefficient peut faire passer le bien en E et lui éviter l'échéance de 2028. Pour un investisseur, cela change la valeur d'un bien loué : un logement qui reste louable sans travaux se revend mieux.\n\n## Ce que cela change pour estimer votre bien\n\nLe DPE n'est qu'un des critères du prix : emplacement, surface, état, étage et extérieurs comptent davantage. Mais dans un marché où les acheteurs regardent leur budget de près, une meilleure lettre facilite la négociation. Avant de fixer un prix de vente, mieux vaut connaître la lettre que votre bien affichera après le 1er janvier.\n\n## Questions fréquentes\n\n### Mon logement chauffé au gaz va-t-il changer de classe ?\n\nNon. Le changement ne concerne que le coefficient de l'électricité. Un logement chauffé au gaz garde la même étiquette.\n\n### L'attestation est-elle payante ?\n\nLe principe retenu est celui d'une attestation sans nouvelle visite, établie à partir du DPE existant. Renseignez-vous auprès de votre diagnostiqueur sur les modalités.\n\n### Dois-je attendre janvier pour vendre ?\n\nPas forcément. Si votre logement est chauffé à l'électricité et proche d'un seuil, publier l'annonce avec l'étiquette recalculée début janvier peut valoir la peine. Dans les autres cas, cela ne change rien.",
+ "faits": [
+  "prix-median-appartement",
+  "prix-appartement"
+ ],
+ "sources": [
+  {
+   "url": "https://www.ecologie.gouv.fr/presse/dpe-audits-energetiques-publication-larrete-abaissant-facteur-conversion-lelectricite-17-1er",
+   "titre": "Ministère de la Transition écologique : arrêté abaissant le facteur de conversion de l'électricité à 1,7"
+  },
+  {
+   "url": "https://www.quechoisir.org/actualite-dpe-le-mode-de-calcul-va-encore-changer-n178006/",
+   "titre": "Que Choisir : DPE, le mode de calcul va encore changer"
+  }
+ ],
+ "modele": "redaction-manuelle",
+ "statut": "publie",
+ "problemes": []
+}
