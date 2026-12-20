@@ -1,0 +1,30 @@
+{
+ "date": "2026-12-20",
+ "slug": "prix-m2-quartier-arras-classement",
+ "publieLe": "2026-12-20T17:55:00.000Z",
+ "creneau": 4,
+ "rubrique": "prix",
+ "sujet": "guide-prix-quartiers",
+ "lieu": "Arras",
+ "motCle": "prix m2 quartier Arras",
+ "titre": "Prix au m² par quartier à Arras : le classement",
+ "description": "Classement des quartiers d'Arras par prix au m², maisons et appartements, d'après les ventes réelles DVF : de 1 700 €/m² à Blancs Monts à 2 430 €/m² à Vauban.",
+ "chiffreCle": {
+  "valeur": "2 430 €/m²",
+  "libelle": "prix médian d'une maison à Vauban, quartier le plus cher d'Arras"
+ },
+ "corps": "Le prix d'un bien à Arras varie fortement d'un quartier à l'autre : d'environ 1 700 €/m² à plus de 2 400 €/m² pour une maison, selon que l'on se trouve aux Blancs Monts ou à Vauban. Pour savoir ce que vaut un logement, la moyenne de la ville ne suffit pas. Voici le classement des quartiers d'Arras, calculé sur les ventes réellement signées entre décembre 2022 et décembre 2025, d'après la base publique [DVF](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/).\n\n## Maisons : le classement des quartiers\n\nPrix médian au m² des maisons vendues, du plus cher au moins cher (quartiers comptant au moins 30 ventes) :\n\n- **Vauban** : 2 430 €/m², pour un prix médian de 400 000 € ;\n- **Méaulens Saint-Géry** : 2 290 €/m², 215 000 € ;\n- **Ronville** : 2 240 €/m², 227 000 € ;\n- **Faubourg d'Amiens** : 2 150 €/m², 234 000 € ;\n- **Saint-Sauveur** : 2 140 €/m², 183 000 € ;\n- **Préfecture** : 2 080 €/m², 260 000 € ;\n- **Quartier universitaire** : 2 000 €/m², 192 000 € ;\n- **Saint-Pol** : 1 890 €/m², 158 000 € ;\n- **Jean Jaurès Cheminots** : 1 820 €/m², 145 000 € ;\n- **Les Hochettes** : 1 780 €/m², 145 000 € ;\n- **Blancs Monts Baudimont** : 1 700 €/m², 138 000 €.\n\nSaint-Michel affiche aussi un prix élevé, autour de 2 400 €/m², mais sur moins de vingt ventes : le chiffre est à prendre avec prudence. L'Hyper Centre compte peu de maisons, souvent de grandes maisons de ville.\n\nÀ l'échelle de la ville, le prix médian d'une maison est de 1 960 €/m². L'écart entre le quartier le plus cher et le moins cher dépasse donc 40 %.\n\n## Appartements : le classement des quartiers\n\nPour les appartements (quartiers comptant au moins 50 ventes) :\n\n- **Saint-Michel** : 2 810 €/m² ;\n- **Saint-Sauveur** : 2 520 €/m² ;\n- **Vauban** : 2 500 €/m² ;\n- **Quartier universitaire** : 2 500 €/m² ;\n- **Méaulens Saint-Géry** : 2 460 €/m² ;\n- **Préfecture** : 2 320 €/m² ;\n- **Hyper Centre** : 2 290 €/m², avec le plus grand nombre de ventes de la ville ;\n- **Ronville** : 2 280 €/m².\n\nLe prix médian d'un appartement à Arras est de 2 410 €/m². Les écarts sont moins marqués que pour les maisons : la surface, l'étage, l'ascenseur et l'étiquette énergie font souvent plus de différence que le quartier.\n\n## Pourquoi de tels écarts ?\n\nPlusieurs facteurs expliquent la hiérarchie des prix :\n\n- **le type de bâti** : Vauban, Ronville ou Méaulens Saint-Géry comptent de belles maisons de ville et des maisons bourgeoises, quand Blancs Monts Baudimont et Les Hochettes accueillent davantage de maisons de lotissement plus récentes et plus petites ;\n- **la proximité du centre et de la gare** : les quartiers à quelques minutes à pied des places et de la gare se vendent plus cher ;\n- **la taille des biens** : un prix au m² se lit toujours avec la surface. Les petites maisons se vendent plus cher au m² que les grandes, à quartier égal ;\n- **l'état et le DPE** : dans un même quartier, une maison rénovée et une maison à rénover peuvent s'écarter de plusieurs centaines d'euros le m².\n\n## Comment situer votre bien\n\nLe prix médian d'un quartier est un point de départ. Pour estimer un bien précisément, il faut le comparer aux ventes de sa rue et des rues voisines, puis ajuster selon la surface, le terrain, l'état et l'étiquette énergie.\n\nChaque quartier a sa page détaillée, avec les rues où se vendent le plus de biens et l'évolution des prix : par exemple [Vauban](/prix-immobilier-arras-vauban.html), [Ronville](/prix-immobilier-arras-ronville.html) ou [Blancs Monts Baudimont](/prix-immobilier-arras-blancs-monts-baudimont.html). La vue d'ensemble est sur notre page [prix au m² à Arras](/prix-immobilier-arras.html), et la tendance sur la page [évolution des prix année par année](/evolution-prix-immobilier-arras.html).\n\n## Questions fréquentes\n\n### Comment connaître le prix au m² d'un quartier ?\n\nLe plus fiable est de partir des ventes réellement signées, publiées dans la base DVF, plutôt que des prix d'annonces. Nos pages quartier calculent le prix médian au m² des maisons et des appartements à partir de ces ventes.\n\n### Quel est le quartier le plus cher d'Arras ?\n\nPour les maisons, Vauban, avec un prix médian de 2 430 €/m². Pour les appartements, Saint-Michel, autour de 2 810 €/m².\n\n### Quel est le quartier le moins cher d'Arras ?\n\nPour les maisons, Blancs Monts Baudimont, autour de 1 700 €/m², avec un prix médian de 138 000 €. C'est aussi l'un des quartiers où se vendent le plus de maisons.",
+ "faits": [
+  "prix-maison",
+  "prix-appartement"
+ ],
+ "sources": [
+  {
+   "url": "https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/",
+   "titre": "data.gouv.fr : demandes de valeurs foncières géolocalisées (DVF)"
+  }
+ ],
+ "modele": "redaction-manuelle",
+ "statut": "publie",
+ "problemes": []
+}
