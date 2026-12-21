@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-21",
+ "slug": "prix-appartement-arras-studio-t2-t3-t4",
+ "publieLe": "2026-12-21T11:55:00.000Z",
+ "creneau": 2,
+ "rubrique": "prix",
+ "sujet": "guide-prix-pieces",
+ "lieu": "Arras",
+ "motCle": "prix appartement Arras",
+ "titre": "Prix d'un appartement à Arras : studio, T2, T3, T4",
+ "description": "Prix réels d'un studio, d'un T2, d'un T3 ou d'un T4 à Arras d'après les ventes DVF : prix médian, surface, prix au m² et fourchettes par nombre de pièces.",
+ "chiffreCle": {
+  "valeur": "107 500 €",
+  "libelle": "prix médian d'un deux-pièces à Arras (ventes DVF)"
+ },
+ "corps": "Combien coûte un deux-pièces à Arras ? Et un trois-pièces familial ? Le prix moyen au m² ne répond pas vraiment à la question : un studio et un quatre-pièces ne se vendent pas au même prix au m². Nous avons calculé les prix réels par nombre de pièces, à partir des ventes d'appartements signées sur la commune d'Arras de 2023 à 2025, d'après la base publique [DVF](https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/). Environ 830 ventes d'un appartement seul ont été retenues.\n\n## Les prix par nombre de pièces\n\nPrix médian et fourchette courante (la moitié des ventes se situe dans cet intervalle) :\n\n- **Studio (1 pièce)** : 56 000 € pour 20 m² environ, soit 2 575 €/m² ; la plupart des ventes entre 49 000 € et 66 000 € ;\n- **Deux-pièces (T2)** : 107 500 € pour 45 m², soit 2 500 €/m² ; entre 82 000 € et 132 500 € ;\n- **Trois-pièces (T3)** : 155 000 € pour 69 m², soit 2 270 €/m² ; entre 125 500 € et 194 000 € ;\n- **Quatre-pièces (T4)** : 209 000 € pour 91 m², soit 2 280 €/m² ; entre 164 000 € et 265 000 € ;\n- **Cinq pièces et plus** : autour de 320 000 € pour 120 m², sur un petit nombre de ventes, souvent de grands appartements anciens du centre.\n\nÀ l'échelle de la ville, le prix médian d'un appartement est de 2 410 €/m², pour un prix médian de 117 000 € et une surface de 50 m². Le détail est sur notre page [prix au m² à Arras](/prix-immobilier-arras.html).\n\n## Pourquoi les petites surfaces coûtent plus cher au m²\n\nLe prix au m² baisse quand la surface augmente, jusqu'au T3. Plusieurs raisons :\n\n- **la demande** : studios et T2 sont recherchés par les étudiants, les jeunes actifs et les investisseurs, nombreux à Arras ;\n- **les équipements fixes** : une cuisine et une salle de bains coûtent à peu près la même chose dans 20 m² que dans 70 m² ;\n- **la rentabilité locative** : un studio se loue plus cher au m², ce qui soutient son prix à l'achat.\n\nAu-delà de quatre pièces, le prix au m² remonte : les grands appartements d'Arras sont souvent des biens de caractère dans les quartiers les plus chers du centre, comme [Saint-Michel](/prix-immobilier-arras-saint-michel.html) ou Vauban.\n\n## Le quartier pèse autant que la taille\n\nCes médianes cachent des écarts importants entre quartiers. Pour les appartements, le prix médian au m² va d'environ 2 280 €/m² à Ronville à plus de 2 800 €/m² à Saint-Michel. Un T2 bien placé près de la gare ou des places peut se vendre sensiblement plus cher que la médiane, un T2 en périphérie ou sans ascenseur en étage élevé, moins cher.\n\nD'autres critères font varier le prix d'un appartement à surface égale :\n\n- **l'étage et l'ascenseur** ;\n- **l'étiquette énergie** : depuis 2025, un logement classé G ne peut plus être loué en nouveau bail, ce qui pèse sur sa valeur pour un investisseur ;\n- **les charges de copropriété** et les travaux votés ;\n- **un extérieur** : balcon, terrasse ou place de parking.\n\n## Une tendance à surveiller\n\nLe prix médian des appartements à Arras a progressé d'environ 10 % depuis 2021, avant un léger recul de 2 % sur la dernière année complète. Avec des taux de crédit au-dessus de 4 %, les acheteurs de T3 et T4, souvent des familles qui empruntent beaucoup, sont les plus sensibles à la hausse des taux. Suivez la tendance sur notre page [évolution des prix année par année](/evolution-prix-immobilier-arras.html).\n\n## Comment estimer votre appartement\n\nPour situer votre bien, partez du prix médian de votre type d'appartement, puis ajustez selon le quartier, l'étage, l'état et le DPE. Comparez-le surtout aux ventes de votre immeuble et de votre rue, qui disent plus qu'une moyenne de ville.\n\n## Questions fréquentes\n\n### Quel est le prix d'un T2 à Arras ?\n\nUn deux-pièces se vend en médiane 107 500 € à Arras, pour environ 45 m², soit 2 500 €/m². La plupart des ventes se situent entre 82 000 € et 132 500 €.\n\n### Quel est le prix d'un T3 à Arras ?\n\nUn trois-pièces se vend en médiane 155 000 €, pour environ 69 m². La moitié des ventes se situe entre 125 500 € et 194 000 €.\n\n### Pourquoi le prix au m² d'un studio est-il plus élevé ?\n\nParce que la demande locative et étudiante est forte sur les petites surfaces, et que les équipements de base pèsent davantage dans le prix d'un petit logement.",
+ "faits": [
+  "prix-appartement",
+  "prix-median-appartement",
+  "evolution-appartement",
+  "evolution-longue-appartement"
+ ],
+ "sources": [
+  {
+   "url": "https://www.data.gouv.fr/fr/datasets/demandes-de-valeurs-foncieres-geolocalisees/",
+   "titre": "data.gouv.fr : demandes de valeurs foncières géolocalisées (DVF)"
+  }
+ ],
+ "modele": "redaction-manuelle",
+ "statut": "publie",
+ "problemes": []
+}

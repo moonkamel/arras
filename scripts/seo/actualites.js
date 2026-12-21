@@ -136,7 +136,7 @@ function pagesListe({ config }, publies, rubriques, r) {
     <div class="wrap">
       ${fil(crumbs)}
       <p class="kicker">Le journal immobilier ${deLaVille(config)}</p>
-      <h1>${h1}${suffixe ? `<span class="h1-page">${esc(suffixe)}</span>` : ''}</h1>
+      <h1>${h1}${esc(suffixe)}</h1>
       <p class="news-hero-lead">${r ? `${esc(RUBRIQUES[r].titre)} : nos articles` : "L'actualité qui fait bouger les prix — taux de crédit, réglementation, marché, projets locaux —"} décryptée pour les propriétaires ${aLaVille(config)} et dans les communes voisines, chiffres de ventes réelles à l'appui.</p>
       <p class="news-updated">Dernière publication&nbsp;: <time datetime="${liste[0].publieLe ?? liste[0].date}">${dateLongue(liste[0].date)}</time> · ${liste.length} article${liste.length > 1 ? 's' : ''}</p>
       ${onglets(rubriques, r)}
@@ -154,9 +154,9 @@ ${lot.map((a) => carte(a, config)).join('\n')}
       bare: true,
       h1: h1 + suffixe,
       title: `${r ? `${RUBRIQUES[r].titre} ${v.label}` : `Actualités immobilières ${v.label} : prix, crédit, marché`}${suffixe} | ${config.brand.name}`,
-      description: r
+      description: (r
         ? `${RUBRIQUES[r].titre} à ${v.label} et alentours : l'actualité immobilière décryptée pour les propriétaires, avec les chiffres des ventes réelles.`
-        : `Le journal immobilier ${v.label} : taux de crédit, réglementation, marché et projets locaux décryptés chaque jour pour les propriétaires, chiffres des ventes à l'appui.`,
+        : `Le journal immobilier ${v.label} : taux de crédit, réglementation, marché et projets locaux décryptés chaque jour pour les propriétaires, chiffres des ventes à l'appui.`) + (n > 1 ? ` Page ${n}.` : ''),
       lastmod: liste[0].date,
       body,
       crumbs,
